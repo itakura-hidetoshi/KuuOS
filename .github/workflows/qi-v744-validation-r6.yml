@@ -1,0 +1,1906 @@
+name: KuuOS Qi validation
+run-name: Qi v7.44 R6 binary entrance decomposition
+on:
+  push:
+    branches:
+      - validation/qi-v744-binary-r6-20261220
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Materialize pinned canonical worktree from full history
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          test "$(git -C canonical rev-parse HEAD)" = a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 69b9311a68f9baf7617134581b4c56f372a2e875
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean)" = d19b20f74c4802de1e68865c66e20c93b6f049c3
+          test "$(git -C canonical rev-parse HEAD^{tree})" = b8b52607c00f49766284c49fbb0537a1ff3a23df
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean)" = 342f84a73686646856634d059c3b1f3e63278fa4
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17343661812" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012" and .digest=="sha256:064197f3aeb471ba771d8577c4ba22ebab3ecc8b05ea5a17b39c0cf6ca2c9f77" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean" "$out/candidate.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17344427217/zip" > "$RUNNER_TEMP/v744-r1-failure.zip"
+          echo "3313e43da5c2ad02227e276f262ea30a4c9c01f7be3ed08a5fa66cd9539d99ef  $RUNNER_TEMP/v744-r1-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r1-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r1-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          unzip -p "$RUNNER_TEMP/v744-r1-failure.zip" base.txt | grep -Fx a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          unzip -p "$RUNNER_TEMP/v744-r1-failure.zip" candidate-blob.txt | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17344029746/zip" > "$RUNNER_TEMP/v744-r2-failure.zip"
+          echo "6c089d1739492b0ef0cbdf510279b80a6fbc1bf3fabeee16843ab4678d5a7126  $RUNNER_TEMP/v744-r2-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r2-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r2-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          unzip -p "$RUNNER_TEMP/v744-r2-failure.zip" direct-lean.log | sha256sum | grep -F bdf9a6832270ddd2e0bd6c7ddd607ce4cd19372c54e5aaee4759dfa3f7140f54
+          unzip -p "$RUNNER_TEMP/v744-r2-failure.zip" candidate-blob.txt | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17345241287/zip" > "$RUNNER_TEMP/v744-r3-failure.zip"
+          echo "0605bc7ca1c3b47d5c988c57c11897e41726a79b4920cf385631dddbc6615896  $RUNNER_TEMP/v744-r3-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r3-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r3-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx d975bcdd0421dad5c39ffc5d1dd46b97991ca49b
+          unzip -p "$RUNNER_TEMP/v744-r3-failure.zip" direct-lean.log | sha256sum | grep -F b5ef64aeff98088c57af30c00642307f8bc047711a2930b2a05dc1d2b754f11c
+          unzip -p "$RUNNER_TEMP/v744-r3-failure.zip" candidate-blob.txt | grep -Fx d975bcdd0421dad5c39ffc5d1dd46b97991ca49b
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17345382531/zip" > "$RUNNER_TEMP/v744-r4-failure.zip"
+          echo "1f4a5b56af36ac87d1c5d167df81130f4b15a683621bcef4b26d4567bd9fe84a  $RUNNER_TEMP/v744-r4-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r4-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r4-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx 415fc535e9f53f5e58d51889376ed65fd2bb8505
+          unzip -p "$RUNNER_TEMP/v744-r4-failure.zip" direct-lean.log | sha256sum | grep -F 3a10ed68f278f509c4faeceb2269b3aba86732d8100f12c0cd1ea2d39606a89f
+          unzip -p "$RUNNER_TEMP/v744-r4-failure.zip" candidate-blob.txt | grep -Fx 415fc535e9f53f5e58d51889376ed65fd2bb8505
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17345453916/zip" > "$RUNNER_TEMP/v744-r5-failure.zip"
+          echo "f71cb19b95803447819cc2f28f5e5d5a15bfcaeeba00710076caaa4b36a8be9b  $RUNNER_TEMP/v744-r5-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r5-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r5-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx e020b11b264f9bd30b3b39828442c5ebf06214d1
+          unzip -p "$RUNNER_TEMP/v744-r5-failure.zip" direct-lean.log | sha256sum | grep -F b7ce42decf4cc57f5caf56cb7370d3e3310302e22c0a94c782d1730f4ec24166
+          unzip -p "$RUNNER_TEMP/v744-r5-failure.zip" candidate-blob.txt | grep -Fx e020b11b264f9bd30b3b39828442c5ebf06214d1
+          qi_stage=$(mktemp -d "$RUNNER_TEMP/qi-prefetch.XXXXXXXX")
+          export qi_stage
+          xargs -P 4 -n 2 bash -euc '
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$qi_stage/$2"
+          ' fetch <<'QI_DOWNLOADS'
+          17282013792 v733-r1.zip
+          17276714854 v732-r1.zip
+          17271174502 v731-infra2.zip
+          17263304240 v730-infra.zip
+          17265180671 v730-fail1.zip
+          17233291092 v729-fail1.zip
+          17231519031 v729-fail2.zip
+          17213894679 v727-fail1.zip
+          17215890969 v727-fail2.zip
+          17209035857 v726-failed-lean.zip
+          17198873263 v724-failure.zip
+          17199057555 v724-failed-lean.zip
+          17171542727 v722-r1.zip
+          17122361123 failure-r1.zip
+          17307750834 v738-r1.zip
+          17325917666 v740-r1.zip
+          17326451460 v740-r2.zip
+          17332400117 v741-r1.zip
+          17332092104 v741-r2.zip
+          17303266030 v737-r1.zip
+          17294005814 v735-r1.zip
+          17293776785 v735-r2.zip
+          17289516603 segments.zip
+          17289584986 independent-r3.zip
+          QI_DOWNLOADS
+          mv "$qi_stage/v733-r1.zip" "$RUNNER_TEMP/v733-r1.zip"
+          echo "d2e42f28a66e16b8327cd3d71b1d7a9e96bec3cf775f721b811671a2a98e8f8c  $RUNNER_TEMP/v733-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v733-r1.zip"
+          unzip -p "$RUNNER_TEMP/v733-r1.zip" candidate.lean > "$out/v733-r1.lean"
+          unzip -p "$RUNNER_TEMP/v733-r1.zip" direct-lean.log > "$out/v733-r1.log"
+          test "$(git hash-object "$out/v733-r1.lean")" = a2cc964d388758871050e3bdb34d2d2d0c4ee427
+          echo "917eb9af72acd1a0e702762a76906af0b62a05dcf3a893ff93232b174c6cbd17  $out/v733-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v733-r1.lean" "canonical/formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean" > "$out/v733-from1.diff" || test "$?" = 1
+          echo "63672c5b387329b26f39caa9de9378900a544395af673706ada79c1e9582afd3  $out/v733-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v732-r1.zip" "$RUNNER_TEMP/v732-r1.zip"
+          echo "6748da175834002fe2dd275ccefc546db1925316aeb4b78f4a1ee18ca3f5c092  $RUNNER_TEMP/v732-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v732-r1.zip"
+          unzip -p "$RUNNER_TEMP/v732-r1.zip" candidate.lean > "$out/v732-r1.lean"
+          unzip -p "$RUNNER_TEMP/v732-r1.zip" direct-lean.log > "$out/v732-r1.log"
+          test "$(git hash-object "$out/v732-r1.lean")" = d219c5fce4697a7a03efc38d6f43b3c4a8e5ee8b
+          echo "b22b29eb66c8e4e15952d5b0f749a1e2714d65739c75c2c02c45bab973ab9826  $out/v732-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v732-r1.lean" "canonical/formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean" > "$out/v732-from1.diff" || test "$?" = 1
+          echo "98247668d8e524b7f1314b0f7ecdafe9f4ee2c8313dbaa987de99acb8da9bd9a  $out/v732-from1.diff" | sha256sum -c -
+          for entry in 17272181311:a454411fdfff6697712f4d8a43a787188abdc8c75f4b6fe08611c3bb26e45f14 17272472072:b5ac9b468960b7401604a1cdb5b3cfe7f6c2ce665a6f99fa70afb82341e84538; do
+            id="${entry%:*}"
+            archive="$RUNNER_TEMP/$id.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+            echo "${entry#*:}  $archive" | sha256sum -c -
+            unzip -tq "$archive"
+            unzip -p "$archive" candidate.lean | cmp - "canonical/formal/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.lean"
+            unzip -p "$archive" proposal.txt | grep -Fx bed39c50b2eb016500a456e4288d4a18bc4606ab
+          done
+          mv "$qi_stage/v731-infra2.zip" "$RUNNER_TEMP/v731-infra2.zip"
+          echo "fed8e3e9a8da163756b2a94cf465a33de3e92a661c8f76e75ae4763a464cce29  $RUNNER_TEMP/v731-infra2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v731-infra2.zip"
+          unzip -p "$RUNNER_TEMP/v731-infra2.zip" candidate.lean | cmp - "canonical/formal/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.lean"
+          unzip -p "$RUNNER_TEMP/v731-infra2.zip" proposal.txt | grep -Fx 2141750e8cdfd8442a28aa02fe57934c39f22ca1
+          mv "$qi_stage/v730-infra.zip" "$RUNNER_TEMP/v730-infra.zip"
+          echo "c87760c7dd3a20160691973a125443f5abe3757971be89b6c91ebac3bcea4a1f  $RUNNER_TEMP/v730-infra.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v730-infra.zip"
+          mv "$qi_stage/v730-fail1.zip" "$RUNNER_TEMP/v730-fail1.zip"
+          echo "8cfe754f76c00dd8b98bafd2cac4c016fbd23262822ef4f760943c1ae8036558  $RUNNER_TEMP/v730-fail1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v730-fail1.zip"
+          unzip -p "$RUNNER_TEMP/v730-fail1.zip" candidate.lean > "$out/v730-r1.lean"
+          unzip -p "$RUNNER_TEMP/v730-infra.zip" candidate.lean | cmp - "$out/v730-r1.lean"
+          unzip -p "$RUNNER_TEMP/v730-fail1.zip" direct-lean.log > "$out/v730-r1.log"
+          test "$(git hash-object "$out/v730-r1.lean")" = f1532b7316d1c1fa703d2269b93f98355a85a63b
+          echo "0fa777ff5fd282d6db17c4f503eaf361feb4bb128276d5a8f3d00b4fb723dff7  $out/v730-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v730-r1.lean" "canonical/formal/KUOS/Architecture/QiC60HorizontalReflectionV7_30.lean" > "$out/v730-from1.diff" || test "$?" = 1
+          echo "0735a4d617ea58ed5d68f67531aa80e08db387b92be71c416719766176c1db39  $out/v730-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v729-fail1.zip" "$RUNNER_TEMP/v729-fail1.zip"
+          echo "bfb7b10dd063d565ee877f67e1e019b64977acb0d001401163c786be6afb8c6b  $RUNNER_TEMP/v729-fail1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v729-fail1.zip"
+          unzip -p "$RUNNER_TEMP/v729-fail1.zip" candidate.lean > "$out/v729-r1.lean"
+          unzip -p "$RUNNER_TEMP/v729-fail1.zip" direct-lean.log > "$out/v729-r1.log"
+          test "$(git hash-object "$out/v729-r1.lean")" = 3ee065e489fe8855670580fefc71ad89e70e3d81
+          echo "b7d702690984521e2d428401b9f74d673d4c49475636d716117d071af3226848  $out/v729-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R3 "$out/v729-r1.lean" "canonical/formal/KUOS/Architecture/QiC60ReflectionMonadV7_29.lean" > "$out/v729-from1.diff" || test "$?" = 1
+          echo "3bd1065cd12689a54340c3abc8c69a503818f238bf24fd322318a806162f393b  $out/v729-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v729-fail2.zip" "$RUNNER_TEMP/v729-fail2.zip"
+          echo "18d11bfba8e311260b685d0e7d714a607b64a8c684d75aa1e5486ee9c564a14a  $RUNNER_TEMP/v729-fail2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v729-fail2.zip"
+          unzip -p "$RUNNER_TEMP/v729-fail2.zip" candidate.lean > "$out/v729-r2.lean"
+          unzip -p "$RUNNER_TEMP/v729-fail2.zip" direct-lean.log > "$out/v729-r2.log"
+          test "$(git hash-object "$out/v729-r2.lean")" = 93c5128496b0c2c3304dd8e55f973965e24704d1
+          echo "b80c42ad31f65a1b2729351b14967a30f35ff744755e141a59283e3a179823bf  $out/v729-r2.log" | sha256sum -c -
+          diff -U 3 --label R2 --label R3 "$out/v729-r2.lean" "canonical/formal/KUOS/Architecture/QiC60ReflectionMonadV7_29.lean" > "$out/v729-from2.diff" || test "$?" = 1
+          echo "ef31953532bdc85292e1825d581e4f827651fee277b0171efe272afde226a4cd  $out/v729-from2.diff" | sha256sum -c -
+          mv "$qi_stage/v727-fail1.zip" "$RUNNER_TEMP/v727-fail1.zip"
+          echo "7c00b1cccfaf3cb92994b4414b141d378b2053b82df6aa87f7896ea61b0e03e1  $RUNNER_TEMP/v727-fail1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v727-fail1.zip"
+          unzip -p "$RUNNER_TEMP/v727-fail1.zip" candidate.lean > "$out/v727-r1.lean"
+          unzip -p "$RUNNER_TEMP/v727-fail1.zip" direct-lean.log > "$out/v727-r1.log"
+          test "$(git hash-object "$out/v727-r1.lean")" = f39f0606ebc898ce0068ac6a5b882933b32f978b
+          echo "f112093989fb196466f1ddd76dcf0eb095cab6170b8d088a49cff499d5346240  $out/v727-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R3 "$out/v727-r1.lean" "canonical/formal/KUOS/Architecture/QiC60UniversalExitV7_27.lean" > "$out/v727-from1.diff" || test "$?" = 1
+          echo "38bf8ec9522a51292776e869b8d06b2b9989e300019af7d4b4873c0b73d76a49  $out/v727-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v727-fail2.zip" "$RUNNER_TEMP/v727-fail2.zip"
+          echo "4d0d9cd5e0ac968ce2c0558a8eba15dab4db8fab82e457a216a52fee4e23fb86  $RUNNER_TEMP/v727-fail2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v727-fail2.zip"
+          unzip -p "$RUNNER_TEMP/v727-fail2.zip" candidate.lean > "$out/v727-r2.lean"
+          unzip -p "$RUNNER_TEMP/v727-fail2.zip" direct-lean.log > "$out/v727-r2.log"
+          test "$(git hash-object "$out/v727-r2.lean")" = 8680d0fab6003dfb1443306c00cd27e42560e70d
+          echo "3506fcfedaee26fc3a2adfc2165d2b12992a6286ea3fee9b850ec7d855d6db2d  $out/v727-r2.log" | sha256sum -c -
+          diff -U 3 --label R2 --label R3 "$out/v727-r2.lean" "canonical/formal/KUOS/Architecture/QiC60UniversalExitV7_27.lean" > "$out/v727-from2.diff" || test "$?" = 1
+          echo "6f4dc62ce3bd764ce00645316308b11e5a6e167d9046977e147df63346cf61f2  $out/v727-from2.diff" | sha256sum -c -
+          mv "$qi_stage/v726-failed-lean.zip" "$RUNNER_TEMP/v726-failed-lean.zip"
+          echo "dccb54feb7563c79ad14270d0770b889a8e5cfe39a9877ee421bb80b24c67202  $RUNNER_TEMP/v726-failed-lean.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v726-failed-lean.zip"
+          unzip -p "$RUNNER_TEMP/v726-failed-lean.zip" candidate.lean > "$out/v726-r1.lean"
+          unzip -p "$RUNNER_TEMP/v726-failed-lean.zip" direct-lean.log > "$out/v726-r1.log"
+          test "$(git hash-object "$out/v726-r1.lean")" = f445fded62c5b496275ddcf0ccab14fc38ed344c
+          echo "2a40d4a4badfab52fc74ed6c58418222c0c9741fdb0964b8b8f2b089fa67cdb8  $out/v726-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v726-r1.lean" "canonical/formal/KUOS/Architecture/QiC60ZeroDescentV7_26.lean" > "$out/v726-repair.diff" || test "$?" = 1
+          echo "01f1ade17e7bac7cd9f4c33f1fff9c40823605c25d69af6c312c75ecf5dbdf81  $out/v726-repair.diff" | sha256sum -c -
+          mv "$qi_stage/v724-failure.zip" "$RUNNER_TEMP/v724-failure.zip"
+          echo "cb4e91b48b51f6161901d5d8c18d456529ea672a961beb72b1cd42a5ebdd314b  $RUNNER_TEMP/v724-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v724-failure.zip"
+          test "$(unzip -p "$RUNNER_TEMP/v724-failure.zip" proposal.txt)" = 8ee39dfc934bb70f456556fea579ff162a2e44e9
+          test "$(unzip -p "$RUNNER_TEMP/v724-failure.zip" candidate-blob.txt)" = dbb75c14158a1c2a0595642fef6810ba93996a45
+          mv "$qi_stage/v724-failed-lean.zip" "$RUNNER_TEMP/v724-failed-lean.zip"
+          echo "d6bd4ebdfbcf124cd0e0c49a5b8fff5a7057df7ff531f666f6d138af52977d42  $RUNNER_TEMP/v724-failed-lean.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v724-failed-lean.zip"
+          unzip -p "$RUNNER_TEMP/v724-failed-lean.zip" candidate.lean > "$out/v724-r2.lean"
+          unzip -p "$RUNNER_TEMP/v724-failed-lean.zip" direct-lean.log > "$out/v724-r2.log"
+          test "$(git hash-object "$out/v724-r2.lean")" = dbb75c14158a1c2a0595642fef6810ba93996a45
+          echo "2509c82afa4daf30bc58718f1a1b38fb7c732b61fd3b5c9cfe5828be91ac86ae  $out/v724-r2.log" | sha256sum -c -
+          diff -U 3 --label R2 --label R3 "$out/v724-r2.lean" "canonical/formal/KUOS/Architecture/QiC60HorizontalDescentV7_24.lean" > "$out/v724-repair.diff" || test "$?" = 1
+          echo "c134cd2157b11c6218730e79e8cdb441543be4735fc0edf96d068b5ee3125687  $out/v724-repair.diff" | sha256sum -c -
+          mv "$qi_stage/v722-r1.zip" "$RUNNER_TEMP/v722-r1.zip"
+          echo "cf33117eda07f00d246bdb1259e2c2c05fc3798d8c71b1bef880b56f39408986  $RUNNER_TEMP/v722-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v722-r1.zip"
+          unzip -p "$RUNNER_TEMP/v722-r1.zip" candidate.lean > "$out/v722-r1.lean"
+          unzip -p "$RUNNER_TEMP/v722-r1.zip" direct-lean.log > "$out/v722-r1.log"
+          test "$(git hash-object "$out/v722-r1.lean")" = 0fade978e4c5fc733726620e121c121c5e973d51
+          echo "1d49f6142262a60e8b7bf8468b4d8deac70ebed739efc6d3c35d040e37db6dc3  $out/v722-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v722-r1.lean" "canonical/formal/KUOS/Architecture/QiC60PositiveDescentV7_22.lean" > "$out/v722-repair.diff" || test "$?" = 1
+          echo "6a508cce1ecfc6f835cbdde601f609de5087260ebd5d6065802e79429f964c03  $out/v722-repair.diff" | sha256sum -c -
+          mv "$qi_stage/failure-r1.zip" "$RUNNER_TEMP/failure-r1.zip"
+          echo "4b825da027c254b65c0483f303eef7f54d391f5448688c1c735dbeede047def1  $RUNNER_TEMP/failure-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/failure-r1.zip"
+          unzip -p "$RUNNER_TEMP/failure-r1.zip" candidate.lean > "$out/r1.lean"
+          unzip -p "$RUNNER_TEMP/failure-r1.zip" direct-lean.log > "$out/r1.log"
+          test "$(git hash-object "$out/r1.lean")" = fa532e4b6b4716d16707b2436c668c03385d2cc1
+          echo "e88ba9cbc8e0be7d7c6510c3f17f970ad01bc624176c419011fe594d7a3b04ee  $out/r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/r1.lean" "canonical/formal/KUOS/Architecture/QiC60PathIsoWeightV7_18.lean" > "$out/repair.diff" || test "$?" = 1
+          echo "e81671ca90d50492619b8388a5da8fa412a7aaee38a30fed588541d0a79f448d  $out/repair.diff" | sha256sum -c -
+          test "$(git hash-object "$out/candidate.lean")" = 69b9311a68f9baf7617134581b4c56f372a2e875
+          cp "canonical/formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean" "$out/parent.lean"
+          mv "$qi_stage/v738-r1.zip" "$RUNNER_TEMP/v738-r1.zip"
+          echo "173d1e2f417fe7798dc93eaaab7cfb4e797f0a8840ec3603be6c14e40b750968  $RUNNER_TEMP/v738-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v738-r1.zip"
+          unzip -p "$RUNNER_TEMP/v738-r1.zip" candidate.lean > "$out/v738-r1.lean"
+          test "$(git hash-object "$out/v738-r1.lean")" = a814c42da583471dbc989f57a64845a82f067f30
+          unzip -p "$RUNNER_TEMP/v738-r1.zip" direct-lean.log > "$out/v738-r1.log"
+          echo "15bb62a300f0b4bed5ad8c749487da13df6a64ade108218bd2ddb8e7f8def85e  $out/v738-r1.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v738-r1.lean" "canonical/formal/KUOS/Architecture/QiC60GenuineFaceConesV7_38.lean" > "$out/v738-from1.diff" || test "$?" = 1
+          echo "f50d9ab3464ca797531880784f2767cbf64bcd13a0fbdd215100e7245d7a4c4b  $out/v738-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v740-r1.zip" "$RUNNER_TEMP/v740-r1.zip"
+          echo "f932c15efa0605e47b51fc8eae6184450238022ddc04fffe45a36a3a46aca43d  $RUNNER_TEMP/v740-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v740-r1.zip"
+          unzip -p "$RUNNER_TEMP/v740-r1.zip" candidate.lean > "$out/v740-r1.lean"
+          test "$(git hash-object "$out/v740-r1.lean")" = 1cb44e4426ba3cc4fa33159fe3ce9188f55dd3ea
+          unzip -p "$RUNNER_TEMP/v740-r1.zip" direct-lean.log > "$out/v740-r1.log"
+          echo "289018cdb37c337d9cf870072e37dcec86bdab8dbd893523f85274c95aa662da  $out/v740-r1.log" | sha256sum -c -
+          mv "$qi_stage/v740-r2.zip" "$RUNNER_TEMP/v740-r2.zip"
+          echo "858892f63605aeb7573e45522876a8fc967df27a35d4b972df9ebf5801e0aab3  $RUNNER_TEMP/v740-r2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v740-r2.zip"
+          unzip -p "$RUNNER_TEMP/v740-r2.zip" candidate.lean > "$out/v740-r2.lean"
+          test "$(git hash-object "$out/v740-r2.lean")" = 76527ac524caee4eaaf0268ffed1905416405f9e
+          unzip -p "$RUNNER_TEMP/v740-r2.zip" direct-lean.log > "$out/v740-r2.log"
+          echo "f3859f3f1a8c1cb49f72df83745acb0978a154fe830736663ead56afbf9e101e  $out/v740-r2.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v740-r1.lean" "$out/v740-r2.lean" > "$out/v740-r1.diff" || test "$?" = 1
+          echo "61fced7b99a53341df30ac15a2f428d1007bc9838d385f23b964b302d2e91ef3  $out/v740-r1.diff" | sha256sum -c -
+          diff -U3 --label R2 --label R3 "$out/v740-r2.lean" "canonical/formal/KUOS/Architecture/QiC60StrictBudgetGapV7_40.lean" > "$out/v740-r2.diff" || test "$?" = 1
+          echo "66ca6d2a73616025677561fec9362ef06cf15d33538b7eee40aa0148461b62a0  $out/v740-r2.diff" | sha256sum -c -
+          mv "$qi_stage/v741-r1.zip" "$RUNNER_TEMP/v741-r1.zip"
+          echo "4ef0a677b7ea659e977354ec2df72e5886096f8305fa6481117663dc4efe09ed  $RUNNER_TEMP/v741-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v741-r1.zip"
+          unzip -p "$RUNNER_TEMP/v741-r1.zip" candidate.lean > "$out/v741-r1.lean"
+          test "$(git hash-object "$out/v741-r1.lean")" = 3348371de551471ea2152d032a9e74cf12eb6280
+          unzip -p "$RUNNER_TEMP/v741-r1.zip" direct-lean.log > "$out/v741-r1.log"
+          echo "7e1df01c60f5f06f58defdbc7521a4be8954185f665f76474dd9eeba97928bcd  $out/v741-r1.log" | sha256sum -c -
+          mv "$qi_stage/v741-r2.zip" "$RUNNER_TEMP/v741-r2.zip"
+          echo "d51b0e724cd38bebc0b6075bb42e091a63086f6d83f4337cbac979ece3692245  $RUNNER_TEMP/v741-r2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v741-r2.zip"
+          unzip -p "$RUNNER_TEMP/v741-r2.zip" candidate.lean > "$out/v741-r2.lean"
+          test "$(git hash-object "$out/v741-r2.lean")" = 9ad43ebff908d5bbe736a7fbc248468cbe0ec27c
+          unzip -p "$RUNNER_TEMP/v741-r2.zip" direct-lean.log > "$out/v741-r2.log"
+          echo "0ef6dae0a4fb843143adefa88d53b20ee9f25115d3c65b76195d3f1aee53cb75  $out/v741-r2.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v741-r1.lean" "$out/v741-r2.lean" > "$out/v741-r1.diff" || test "$?" = 1
+          echo "59e7b3b57af0bd0e1caa1c16e04d7d0a4d10dc08a0199d2db2bbc2fba7481b93  $out/v741-r1.diff" | sha256sum -c -
+          diff -U3 --label R2 --label R3 "$out/v741-r2.lean" "canonical/formal/KUOS/Architecture/QiC60FactorBudgetV7_41.lean" > "$out/v741-r2.diff" || test "$?" = 1
+          echo "a2af9ee95e701c5e7b7d108deb2c82f8224e044647d3a319099acbcdfe79fd46  $out/v741-r2.diff" | sha256sum -c -
+          mv "$qi_stage/v737-r1.zip" "$RUNNER_TEMP/v737-r1.zip"
+          echo "7aa66b2ee2b82786136c97c5b74ee1cf7720fbd6ba266632d4cd8211d46952c2  $RUNNER_TEMP/v737-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v737-r1.zip"
+          unzip -p "$RUNNER_TEMP/v737-r1.zip" candidate.lean > "$out/v737-r1.lean"
+          test "$(git hash-object "$out/v737-r1.lean")" = 842fc766400d6df909a4dbfa38c0e60571a9e0c0
+          unzip -p "$RUNNER_TEMP/v737-r1.zip" direct-lean.log > "$out/v737-r1.log"
+          echo "a2264881c536ab35a420fc6d5c4ca8c9636f23119a21c83d735323d779b401b5  $out/v737-r1.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v737-r1.lean" "canonical/formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean" > "$out/v737-from1.diff" || test "$?" = 1
+          echo "1b8f80e34969a4610bad31e899b3b39a75cebac442796f7e0102a4422fc496c7  $out/v737-from1.diff" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50256626308" > "$out/legacy-parent-run.json"
+          jq -e '.head_sha=="2d183d30ae9c3aaa710b8976a3e41271fa7ee723" and .conclusion=="success"' "$out/legacy-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50382740644" > "$out/v730-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50401802044" > "$out/v731-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50411448501" > "$out/parent-run.json"
+          jq -e '.head_sha=="3f25d9c78f09bc6fb41144abe51c4b9962b8ecdd" and .conclusion=="success"' "$out/v730-parent-run.json"
+          jq -e '.head_sha=="0ea469e6f88c96de7f2ebf375632135bd15310ec" and .conclusion=="success"' "$out/v731-parent-run.json"
+          jq -e '.head_sha=="92f3a8711e6714f68f7b4a5dfd96d494f4b00e75" and .conclusion=="success"' "$out/parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50422350825" > "$out/v733-parent-run.json"
+          jq -e '.head_sha=="e039ad534040567bbd6448841a300c97165c092c" and .conclusion=="success"' "$out/v733-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50440396769" > "$out/v734-parent-run.json"
+          jq -e '.head_sha=="365898760a24e0510ee587e387be2dae72fdb652" and .conclusion=="success"' "$out/v734-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50448994802" > "$out/v735-parent-run.json"
+          jq -e '.head_sha=="15f491bc0c1aa7c52d2291a4ba301127466a2a72" and .conclusion=="success"' "$out/v735-parent-run.json"
+          mv "$qi_stage/v735-r1.zip" "$RUNNER_TEMP/v735-r1.zip"
+          echo "0a142888f18ef31ff6f39011c32f947886afcdf725c62d9fab92be065de493d6  $RUNNER_TEMP/v735-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v735-r1.zip"
+          unzip -p "$RUNNER_TEMP/v735-r1.zip" candidate.lean > "$out/v735-r1.lean"
+          test "$(git hash-object "$out/v735-r1.lean")" = b1a9d3da50212c22087e999095bf1f46fee6b4d1
+          mv "$qi_stage/v735-r2.zip" "$RUNNER_TEMP/v735-r2.zip"
+          echo "7126d6bb0f4f086729b2718527b1b6f65aec0eb22edbb70f8a8e0343b4f4a18f  $RUNNER_TEMP/v735-r2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v735-r2.zip"
+          unzip -p "$RUNNER_TEMP/v735-r2.zip" candidate.lean > "$out/v735-r2.lean"
+          test "$(git hash-object "$out/v735-r2.lean")" = b1a9d3da50212c22087e999095bf1f46fee6b4d1
+          unzip -p "$RUNNER_TEMP/v735-r2.zip" direct-lean.log > "$out/v735-r2.log"
+          echo "da509b7d8b5f2907fec8aa2036278e6e51b27cd4a30cc9c56809b57f6dd61dad  $out/v735-r2.log" | sha256sum -c -
+          diff -U3 --label R2 --label R3 "$out/v735-r2.lean" "canonical/formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean" > "$out/v735-from2.diff" || test "$?" = 1
+          echo "dfec2797b359806a191028f670e1b9cefde3575e6c7173675857880077c78d53  $out/v735-from2.diff" | sha256sum -c -
+          mv "$qi_stage/segments.zip" "$RUNNER_TEMP/segments.zip"
+          echo "ef352205800d9b88b6c9190b8e38b1b7e298fe3a545172bd17e5d4f31e4659ab  $RUNNER_TEMP/segments.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/segments.zip"
+          unzip -p "$RUNNER_TEMP/segments.zip" candidate.lean > "$out/v734-r1.lean"
+          test "$(git hash-object "$out/v734-r1.lean")" = e51f48e062a9e557a7f91665333118516af50bab
+          diff -U3 --label R1 --label R3 "$out/v734-r1.lean" "canonical/formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean" > "$out/v734-from1.diff" || test "$?" = 1
+          echo "9abb415b0227244bd4680f56d6de659e989168b4952089150d09ec290f90ac75  $out/v734-from1.diff" | sha256sum -c -
+          mv "$qi_stage/independent-r3.zip" "$RUNNER_TEMP/independent-r3.zip"
+          echo "1c65bd3cb9e4585d1ee8ec4debd4a88caea16ceba5792d8910ddeb5879110e7f  $RUNNER_TEMP/independent-r3.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/independent-r3.zip"
+          unzip -p "$RUNNER_TEMP/independent-r3.zip" candidate.lean | cmp - "canonical/formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean"
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50571275488" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17343512025" > "$out/cache-artifact.json"
+          jq -e '.id == 50571275488 and .head_sha == "a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17343512025 and .size_in_bytes == 1024994660 and .digest == "sha256:c1a21e1895ca20320bd76d8e846a16527c68450bab1734c977d2667bbad4638a" and .workflow_run.id == 50571275488 and .workflow_run.head_sha == "a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17343512025
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v744"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60FilteredEntrancesV7_42' > "$out/ImportProbe.lean"
+          qi_stage=$(mktemp -d "$RUNNER_TEMP/qi-prefetch.XXXXXXXX")
+          export qi_stage
+          xargs -P 4 -n 2 bash -euc '
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$qi_stage/$2"
+          ' fetch <<'QI_DOWNLOADS'
+          16960594877 strict.zip
+          16961958694 prior.zip
+          16964874347 v698.zip
+          16968690677 v699.zip
+          16969773829 v700.zip
+          16975212624 v701.zip
+          16980346138 v702.zip
+          16986731684 v703.zip
+          16993035882 v704.zip
+          16998564236 v705.zip
+          17004592557 v706.zip
+          17033069275 v707.zip
+          17054861380 v708.zip
+          17062924970 v709.zip
+          17067308287 v710.zip
+          17073896232 v711.zip
+          17078651794 v712.zip
+          17082882278 v713.zip
+          17088805117 v714.zip
+          17095302301 v715.zip
+          17108056075 v716.zip
+          17118652019 v717.zip
+          17124851153 v718.zip
+          17131862725 v719.zip
+          17139475976 v720.zip
+          17167020158 v721.zip
+          17172294811 v722.zip
+          17194271333 v723.zip
+          17201201153 v724.zip
+          17205606248 v725.zip
+          17211246113 v726.zip
+          17217587160 v727.zip
+          17227133142 v728.zip
+          17235533029 v729.zip
+          17266317257 v730.zip
+          17273848191 v731.zip
+          17277884029 v732.zip
+          17284058323 v733.zip
+          17291114188 v734.zip
+          17294956781 v735.zip
+          17301560649 v736.zip
+          17304327176 v737.zip
+          17308451320 v738.zip
+          17312280150 v739.zip
+          17328330602 v740.zip
+          17333477773 v741.zip
+          17341891574 v742.zip
+          17342709167 v743.zip
+          QI_DOWNLOADS
+          mv "$qi_stage/strict.zip" "$RUNNER_TEMP/strict.zip"
+          mv "$qi_stage/prior.zip" "$RUNNER_TEMP/prior.zip"
+          echo "1891c4bb16d7293cf70b06514cee8f86033ed677ac15dde4d6a42eb43f4ecdc5  $RUNNER_TEMP/strict.zip" | sha256sum -c -
+          echo "0180eab468a56ade868c502908586ddf5c8ad2c6f7acf751d09d36e7ee15f227  $RUNNER_TEMP/prior.zip" | sha256sum -c -
+          git show HEAD:formal/KUOS/Architecture/QiC60BinaryPathRecoveryV6_97.lean > "$out/v697.lean"
+          for zip in "$RUNNER_TEMP/strict.zip" "$RUNNER_TEMP/prior.zip"; do
+            unzip -tq "$zip"
+            unzip -p "$zip" candidate.lean | cmp - "$out/v697.lean"
+            unzip -p "$zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          done
+          git diff --name-only 023a260e8ed75ecf7fa9914de91a9c4a288dcae4 15fea398d33b4b654af44b6c9d445c80adb52f64 | tee "$out/delta.txt"
+          test "$(cat "$out/delta.txt")" = formal/KUOS/Architecture/QiC60BinaryPathRecoveryV6_97.lean
+          unzip -p "$RUNNER_TEMP/prior.zip" independent-receipt.json > "$out/parent-receipt.json"
+          jq -e '.status=="QI_V697_INDEPENDENT_GREEN" and .receipt_digest=="69d3947adb778cc11aaeda2a803952f0c1bd7f32e24b3f5b40baa199f12ae3c2"' "$out/parent-receipt.json"
+          lake build KUOS.DependentOriginationC60KuuNontrivialPhysicalStarSourceFunctorV5_264 KUOS.DependentOriginationC60KuuOnlyOriginalIncidenceDescentV5_291 > "$out/ancestors.log"
+          unzip -p "$RUNNER_TEMP/strict.zip" qi-parents.tar.zst | zstd -d | tar --skip-old-files -xf - -C .lake/build/lib/lean
+          unzip -p "$RUNNER_TEMP/prior.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60BinaryPathRecoveryV6_97.olean
+          git diff --name-only 15fea398d33b4b654af44b6c9d445c80adb52f64 56bc70849fa379b9eba49487fb26729087e28fda > "$out/delta98.txt"
+          test "$(cat "$out/delta98.txt")" = formal/KUOS/Architecture/QiC60FinitePathCutRecoveryV6_98.lean
+          mv "$qi_stage/v698.zip" "$RUNNER_TEMP/v698.zip"
+          echo "1a4d8015162afad2c28f171f8e3e37375ac2be55aaefc35ebf5b07cf84b82b93  $RUNNER_TEMP/v698.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v698.zip"
+          git show HEAD:formal/KUOS/Architecture/QiC60FinitePathCutRecoveryV6_98.lean > "$out/v698.lean"
+          unzip -p "$RUNNER_TEMP/v698.zip" candidate.lean | cmp - "$out/v698.lean"
+          unzip -p "$RUNNER_TEMP/v698.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v698.zip" independent-receipt.json > "$out/v698-receipt.json"
+          jq -e '.status=="QI_V698_INDEPENDENT_GREEN" and .receipt_digest=="ef3154c1821cae0ea9812d40537cb636737de32e9dd12017059883e2804e857b"' "$out/v698-receipt.json"
+          unzip -p "$RUNNER_TEMP/v698.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathCutRecoveryV6_98.olean
+          git diff --name-only 56bc70849fa379b9eba49487fb26729087e28fda ed5567ae9f4c3a20feb13e1f3262a9612581534e > "$out/delta99.txt"
+          test "$(cat "$out/delta99.txt")" = formal/KUOS/Architecture/QiC60FinitePathInvertibilityV6_99.lean
+          mv "$qi_stage/v699.zip" "$RUNNER_TEMP/v699.zip"
+          echo "04c4162885ecda3abc446d2e858ff26d533ef5e459e7e4951b803f60149e9766  $RUNNER_TEMP/v699.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v699.zip"
+          unzip -p "$RUNNER_TEMP/v699.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FinitePathInvertibilityV6_99.lean
+          unzip -p "$RUNNER_TEMP/v699.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v699.zip" independent-receipt.json > "$out/v699-receipt.json"
+          jq -e '.status=="QI_V699_INDEPENDENT_GREEN" and .receipt_digest=="51cdea273e50052f788a34de4a863da45102efebdc42d3dd1ebd32f181182bad"' "$out/v699-receipt.json"
+          unzip -p "$RUNNER_TEMP/v699.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathInvertibilityV6_99.olean
+          git diff --name-only ed5567ae9f4c3a20feb13e1f3262a9612581534e 822a15228b8fb6923aa01009ea72b4b68e381abb > "$out/delta700.txt"
+          test "$(cat "$out/delta700.txt")" = formal/KUOS/Architecture/QiC60FinitePathIncidenceV7_00.lean
+          mv "$qi_stage/v700.zip" "$RUNNER_TEMP/v700.zip"
+          echo "ef14b06cb06100f29830090713ddee7eae40ff0ce08ce38a7a5ba2ed19c81b85  $RUNNER_TEMP/v700.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v700.zip"
+          unzip -p "$RUNNER_TEMP/v700.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FinitePathIncidenceV7_00.lean
+          unzip -p "$RUNNER_TEMP/v700.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v700.zip" independent-receipt.json > "$out/v700-receipt.json"
+          jq -e '.status=="QI_V700_INDEPENDENT_GREEN" and .receipt_digest=="851a6404c2413dd736a38f5ef422b8797d7e2c58ecf0df6abe43c280278be125"' "$out/v700-receipt.json"
+          unzip -p "$RUNNER_TEMP/v700.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathIncidenceV7_00.olean
+          git diff --name-only 822a15228b8fb6923aa01009ea72b4b68e381abb 37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025 > "$out/delta701.txt"
+          test "$(cat "$out/delta701.txt")" = formal/KUOS/Architecture/QiC60FinitePathGluingV7_01.lean
+          mv "$qi_stage/v701.zip" "$RUNNER_TEMP/v701.zip"
+          echo "9e95f6d1542ca84a7d867ee2b2992315db3caac933e27d8ae96fd5ed3fba2a3c  $RUNNER_TEMP/v701.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v701.zip"
+          unzip -p "$RUNNER_TEMP/v701.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FinitePathGluingV7_01.lean
+          unzip -p "$RUNNER_TEMP/v701.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v701.zip" independent-receipt.json > "$out/v701-receipt.json"
+          jq -e '.status=="QI_V701_INDEPENDENT_GREEN" and .receipt_digest=="3629c694530138f155d962f3958f714bb5cb1aa850788fce96ca949fc388a7d5"' "$out/v701-receipt.json"
+          unzip -p "$RUNNER_TEMP/v701.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathGluingV7_01.olean
+          git diff --name-only 37ce7a0a32d4ba4cff4b826d4202e1e32b2c9025 17a5c477b5875279f765ec75b4cc42fe840cce36 > "$out/delta702.txt"
+          test "$(cat "$out/delta702.txt")" = formal/KUOS/Architecture/QiC60FinitePathObjectsV7_02.lean
+          mv "$qi_stage/v702.zip" "$RUNNER_TEMP/v702.zip"
+          echo "490f7559da24c0e9b2c730c50e9938c2e79dbec28de30eae8bdeb5a6ca4a4c25  $RUNNER_TEMP/v702.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v702.zip"
+          unzip -p "$RUNNER_TEMP/v702.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FinitePathObjectsV7_02.lean
+          unzip -p "$RUNNER_TEMP/v702.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v702.zip" independent-receipt.json > "$out/v702-receipt.json"
+          jq -e '.status=="QI_V702_INDEPENDENT_GREEN" and .receipt_digest=="e5b104b3068e967b57c1375aa1d6c3220a1637d0bdffac88b399ff5ba5292882"' "$out/v702-receipt.json"
+          unzip -p "$RUNNER_TEMP/v702.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathObjectsV7_02.olean
+          git diff --name-only 17a5c477b5875279f765ec75b4cc42fe840cce36 bc82b74272c14bfc404efef087ae552df0c344b8 > "$out/delta703.txt"
+          test "$(cat "$out/delta703.txt")" = formal/KUOS/Architecture/QiC60FinitePathLimitV7_03.lean
+          mv "$qi_stage/v703.zip" "$RUNNER_TEMP/v703.zip"
+          echo "19304333f349bf3613e35cd1d8ca8cc21dee1468fc57ecf31e8a27f80053c143  $RUNNER_TEMP/v703.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v703.zip"
+          git show HEAD:formal/KUOS/Architecture/QiC60FinitePathLimitV7_03.lean > "$out/v703.lean"
+          unzip -p "$RUNNER_TEMP/v703.zip" candidate.lean | cmp - "$out/v703.lean"
+          unzip -p "$RUNNER_TEMP/v703.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v703.zip" independent-receipt.json > "$out/v703-receipt.json"
+          jq -e '.status=="QI_V703_INDEPENDENT_GREEN" and .receipt_digest=="800ed4f6932fdb702a77080f486da66558cadaa8b366d4df44ca95668fc030e8"' "$out/v703-receipt.json"
+          unzip -p "$RUNNER_TEMP/v703.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathLimitV7_03.olean
+          git diff --name-only bc82b74272c14bfc404efef087ae552df0c344b8 4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b > "$out/delta704.txt"
+          test "$(cat "$out/delta704.txt")" = formal/KUOS/Architecture/QiC60FinitePathHorizontalDescentV7_04.lean
+          mv "$qi_stage/v704.zip" "$RUNNER_TEMP/v704.zip"
+          echo "c76f4cd9e091c5260712b48070a9aec7f5c4e711ad60d63da4826218007e38dd  $RUNNER_TEMP/v704.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v704.zip"
+          git show HEAD:formal/KUOS/Architecture/QiC60FinitePathHorizontalDescentV7_04.lean > "$out/v704.lean"
+          unzip -p "$RUNNER_TEMP/v704.zip" candidate.lean | cmp - "$out/v704.lean"
+          unzip -p "$RUNNER_TEMP/v704.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v704.zip" independent-receipt.json > "$out/v704-receipt.json"
+          jq -e '.status=="QI_V704_INDEPENDENT_GREEN" and .receipt_digest=="51f2888d3759568fc19d10c9a32eac51444a1d1f5cac69f3ceff3e157f8aca4f"' "$out/v704-receipt.json"
+          unzip -p "$RUNNER_TEMP/v704.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathHorizontalDescentV7_04.olean
+          git diff --name-only 4bd1f907a2f52fa7e5fe64aea035eb6c45ae227b a2da44b1339712076620bb1847d46174d49c022a > "$out/delta705.txt"
+          test "$(cat "$out/delta705.txt")" = formal/KUOS/Architecture/QiC60FinitePathCoherenceDescentV7_05.lean
+          mv "$qi_stage/v705.zip" "$RUNNER_TEMP/v705.zip"
+          echo "ab6efe8c64b1e6d2580e7c5218b05077f86811007074e7a54e35140440d5c828  $RUNNER_TEMP/v705.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v705.zip"
+          git show HEAD:formal/KUOS/Architecture/QiC60FinitePathCoherenceDescentV7_05.lean > "$out/v705.lean"
+          unzip -p "$RUNNER_TEMP/v705.zip" candidate.lean | cmp - "$out/v705.lean"
+          unzip -p "$RUNNER_TEMP/v705.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v705.zip" independent-receipt.json > "$out/v705-receipt.json"
+          jq -e '.status=="QI_V705_INDEPENDENT_GREEN" and .receipt_digest=="3f4ef7bfc65798119a621a44d5a20bf020184ab2f47d83e7678bcb48297ae3b6"' "$out/v705-receipt.json"
+          unzip -p "$RUNNER_TEMP/v705.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FinitePathCoherenceDescentV7_05.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60PathIndexedIncidenceV7_06.lean > "$out/v706.lean"
+          git diff --name-only a2da44b1339712076620bb1847d46174d49c022a 4c6a2057af44f95d98b35bcdff69a172f743c6ca > "$out/delta706.txt"
+          test "$(cat "$out/delta706.txt")" = formal/KUOS/Architecture/QiC60PathIndexedIncidenceV7_06.lean
+          mv "$qi_stage/v706.zip" "$RUNNER_TEMP/v706.zip"
+          echo "aaf91979b14505f083d50799ce33c1eef77343bd9e240134086b628e3ebcb3ae  $RUNNER_TEMP/v706.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v706.zip"
+          unzip -p "$RUNNER_TEMP/v706.zip" candidate.lean | cmp - "$out/v706.lean"
+          unzip -p "$RUNNER_TEMP/v706.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v706.zip" independent-receipt.json > "$out/v706-receipt.json"
+          jq -e '.status=="QI_V706_INDEPENDENT_GREEN" and .receipt_digest=="c090eafc91ef6980dd140a715805bdf516a97d7d4ad72106192ffc4209076b04"' "$out/v706-receipt.json"
+          unzip -p "$RUNNER_TEMP/v706.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIndexedIncidenceV7_06.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60PathShapeDescentV7_07.lean > "$out/v707.lean"
+          git diff --name-only 4c6a2057af44f95d98b35bcdff69a172f743c6ca b999f5ac604b0d6789c19e047d57604cbcb88818 > "$out/delta707.txt"
+          test "$(cat "$out/delta707.txt")" = formal/KUOS/Architecture/QiC60PathShapeDescentV7_07.lean
+          mv "$qi_stage/v707.zip" "$RUNNER_TEMP/v707.zip"
+          echo "e7ed1fa4b850e7cd7011069380aaa8c48d9aefe5ca1a1ea18060e88f3a50c880  $RUNNER_TEMP/v707.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v707.zip"
+          unzip -p "$RUNNER_TEMP/v707.zip" candidate.lean | cmp - "$out/v707.lean"
+          unzip -p "$RUNNER_TEMP/v707.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v707.zip" independent-receipt.json > "$out/v707-receipt.json"
+          jq -e '.status=="QI_V707_INDEPENDENT_GREEN" and .receipt_digest=="22a988f671d0ecb00fb3c8ed56b28340b6dfa4193f8463b60641e771eae53137"' "$out/v707-receipt.json"
+          unzip -p "$RUNNER_TEMP/v707.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathShapeDescentV7_07.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60TotalPathLimitV7_08.lean > "$out/v708.lean"
+          git diff --name-only b999f5ac604b0d6789c19e047d57604cbcb88818 e6a5b589ae42eacca3c22edf954642d5bc7d3405 > "$out/delta708.txt"
+          test "$(cat "$out/delta708.txt")" = formal/KUOS/Architecture/QiC60TotalPathLimitV7_08.lean
+          mv "$qi_stage/v708.zip" "$RUNNER_TEMP/v708.zip"
+          echo "b8424191a17860e2703538c271908775b843a282f885ba431306c73cb697d7b2  $RUNNER_TEMP/v708.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v708.zip"
+          unzip -p "$RUNNER_TEMP/v708.zip" candidate.lean | cmp - "$out/v708.lean"
+          unzip -p "$RUNNER_TEMP/v708.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v708.zip" independent-receipt.json > "$out/v708-receipt.json"
+          jq -e '.status=="QI_V708_INDEPENDENT_GREEN" and .receipt_digest=="14225b1cff297fa11f62ad77972f5289985ae3ef121c70d4f4e5f0c6096a81d2"' "$out/v708-receipt.json"
+          unzip -p "$RUNNER_TEMP/v708.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60TotalPathLimitV7_08.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60TotalHorizontalDescentV7_09.lean > "$out/v709.lean"
+          git diff --name-only e6a5b589ae42eacca3c22edf954642d5bc7d3405 7307602f9e2adee60407073807814bd4dac6bda6 > "$out/delta709.txt"
+          test "$(cat "$out/delta709.txt")" = formal/KUOS/Architecture/QiC60TotalHorizontalDescentV7_09.lean
+          mv "$qi_stage/v709.zip" "$RUNNER_TEMP/v709.zip"
+          echo "c5733539d9ce3d413b98852cbb893a77fabd1885b0e019769a20bb1a1da90d72  $RUNNER_TEMP/v709.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v709.zip"
+          unzip -p "$RUNNER_TEMP/v709.zip" candidate.lean | cmp - "$out/v709.lean"
+          unzip -p "$RUNNER_TEMP/v709.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v709.zip" independent-receipt.json > "$out/v709-receipt.json"
+          jq -e '.status=="QI_V709_INDEPENDENT_GREEN" and .receipt_digest=="7500f3780dd7067b05036030fd50199762ac9199bc112ce41dae60ea03591a84"' "$out/v709-receipt.json"
+          unzip -p "$RUNNER_TEMP/v709.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60TotalHorizontalDescentV7_09.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60PathIsoDescentV7_10.lean > "$out/v710.lean"
+          git diff --name-only 7307602f9e2adee60407073807814bd4dac6bda6 5ca12d623310b21438e72fe207b6c13e60f161b6 > "$out/delta710.txt"
+          test "$(cat "$out/delta710.txt")" = formal/KUOS/Architecture/QiC60PathIsoDescentV7_10.lean
+          mv "$qi_stage/v710.zip" "$RUNNER_TEMP/v710.zip"
+          echo "c75809c93854f63135263ed6ad44fc761bf3ade1f17d0aeaadb2a8823a7ed3aa  $RUNNER_TEMP/v710.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v710.zip"
+          unzip -p "$RUNNER_TEMP/v710.zip" candidate.lean | cmp - "$out/v710.lean"
+          unzip -p "$RUNNER_TEMP/v710.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v710.zip" independent-receipt.json > "$out/v710-receipt.json"
+          jq -e '.status=="QI_V710_INDEPENDENT_GREEN" and .receipt_digest=="e956eed5c77014d8c6cc4622734fb7a8e956486d5fbcb70885e91479e44bb047"' "$out/v710-receipt.json"
+          unzip -p "$RUNNER_TEMP/v710.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoDescentV7_10.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60PathIsoMorphismDescentV7_11.lean > "$out/v711.lean"
+          git diff --name-only 5ca12d623310b21438e72fe207b6c13e60f161b6 2c6f71ac460beacfa7afa4cdb5939726f471be5b > "$out/delta711.txt"
+          test "$(cat "$out/delta711.txt")" = formal/KUOS/Architecture/QiC60PathIsoMorphismDescentV7_11.lean
+          mv "$qi_stage/v711.zip" "$RUNNER_TEMP/v711.zip"
+          echo "5672c6d4a6e7f092077a56cbc74681c7bdeebf69a82a054c79dcc6eeab0673d6  $RUNNER_TEMP/v711.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v711.zip"
+          unzip -p "$RUNNER_TEMP/v711.zip" candidate.lean | cmp - "$out/v711.lean"
+          unzip -p "$RUNNER_TEMP/v711.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v711.zip" independent-receipt.json > "$out/v711-receipt.json"
+          jq -e '.status=="QI_V711_INDEPENDENT_GREEN" and .receipt_digest=="ab2ad94f2d1995df6176c46bd25caf2aa0287125615489978672ec0d26e170a3"' "$out/v711-receipt.json"
+          unzip -p "$RUNNER_TEMP/v711.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoMorphismDescentV7_11.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60PathIsoDescentCategoryV7_12.lean > "$out/v712.lean"
+          git diff --name-only 2c6f71ac460beacfa7afa4cdb5939726f471be5b ed929d5b89d71dd15e4ee844ca95b9d300fedf63 > "$out/delta712.txt"
+          test "$(cat "$out/delta712.txt")" = formal/KUOS/Architecture/QiC60PathIsoDescentCategoryV7_12.lean
+          mv "$qi_stage/v712.zip" "$RUNNER_TEMP/v712.zip"
+          echo "188e5053381f1c04560639c6ebe51a32dfdcc144f70b4ae63faf28b4dddd7869  $RUNNER_TEMP/v712.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v712.zip"
+          unzip -p "$RUNNER_TEMP/v712.zip" candidate.lean | cmp - "$out/v712.lean"
+          unzip -p "$RUNNER_TEMP/v712.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v712.zip" independent-receipt.json > "$out/v712-receipt.json"
+          jq -e '.status=="QI_V712_INDEPENDENT_GREEN" and .receipt_digest=="4248b3d2234e879be3e8b2e0b1881b574f499ed761646a5ab8fb87ee6bea28f1"' "$out/v712-receipt.json"
+          unzip -p "$RUNNER_TEMP/v712.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoDescentCategoryV7_12.olean
+          git show HEAD:formal/KUOS/Architecture/QiC60PathIsoDescentEquivalenceV7_13.lean > "$out/v713.lean"
+          git diff --name-only ed929d5b89d71dd15e4ee844ca95b9d300fedf63 4b3ee0d69f2f6c914fa9a5b38811d78ad60c2769 > "$out/delta713.txt"
+          test "$(cat "$out/delta713.txt")" = formal/KUOS/Architecture/QiC60PathIsoDescentEquivalenceV7_13.lean
+          mv "$qi_stage/v713.zip" "$RUNNER_TEMP/v713.zip"
+          echo "b8d794a533a41b0b60e9d69b7451f1fb90fb5bfac926a603a5b3420e87fdc44e  $RUNNER_TEMP/v713.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v713.zip"
+          unzip -p "$RUNNER_TEMP/v713.zip" candidate.lean | cmp - "$out/v713.lean"
+          unzip -p "$RUNNER_TEMP/v713.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v713.zip" independent-receipt.json > "$out/v713-receipt.json"
+          jq -e '.status=="QI_V713_INDEPENDENT_GREEN" and .receipt_digest=="777b74c21940b14e41c9b6973497c7fdc2693725c514d25c15ce0a2c1a14e358"' "$out/v713-receipt.json"
+          unzip -p "$RUNNER_TEMP/v713.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoDescentEquivalenceV7_13.olean
+          git diff --name-only 4b3ee0d69f2f6c914fa9a5b38811d78ad60c2769 4c245fc7d6c511bd24b1804af09716657988f7f1 > "$out/delta714.txt"
+          test "$(cat "$out/delta714.txt")" = formal/KUOS/Architecture/QiC60PathIsoHorizontalV7_14.lean
+          mv "$qi_stage/v714.zip" "$RUNNER_TEMP/v714.zip"
+          echo "dab46cbc1102b16b5b3e9200c8369bb5f54880ace16dc269e2b8ae716e565bc4  $RUNNER_TEMP/v714.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v714.zip"
+          unzip -p "$RUNNER_TEMP/v714.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60PathIsoHorizontalV7_14.lean
+          unzip -p "$RUNNER_TEMP/v714.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v714.zip" independent-receipt.json > "$out/v714-receipt.json"
+          jq -e '.status=="QI_V714_INDEPENDENT_GREEN" and .receipt_digest=="d45da5c1b904d37ef417f24da64244e9b85f80beef5686938265602a86661fb7"' "$out/v714-receipt.json"
+          unzip -p "$RUNNER_TEMP/v714.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoHorizontalV7_14.olean
+          git diff --name-only 4c245fc7d6c511bd24b1804af09716657988f7f1 905e07af75bda56f3ea87912110d494e7a954fab > "$out/delta715.txt"
+          test "$(cat "$out/delta715.txt")" = formal/KUOS/Architecture/QiC60PathIsoCoherenceV7_15.lean
+          mv "$qi_stage/v715.zip" "$RUNNER_TEMP/v715.zip"
+          echo "097982a2fc1701055c56e853e5157830cb8bfd87acbccfe0e6ed83978712f22e  $RUNNER_TEMP/v715.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v715.zip"
+          unzip -p "$RUNNER_TEMP/v715.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60PathIsoCoherenceV7_15.lean
+          unzip -p "$RUNNER_TEMP/v715.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v715.zip" independent-receipt.json > "$out/v715-receipt.json"
+          jq -e '.status=="QI_V715_INDEPENDENT_GREEN" and .receipt_digest=="bbd768d5f37b6c078cb39531ad1e529d7cbc3edc90ade033e7ec5429fc47a3b0"' "$out/v715-receipt.json"
+          unzip -p "$RUNNER_TEMP/v715.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoCoherenceV7_15.olean
+          git diff --name-only 905e07af75bda56f3ea87912110d494e7a954fab 4e3527e20e1498bfe8ff1f02dce28fd7ac87d347 > "$out/delta716.txt"
+          test "$(cat "$out/delta716.txt")" = formal/KUOS/Architecture/QiC60PathIsoBicategoryV7_16.lean
+          mv "$qi_stage/v716.zip" "$RUNNER_TEMP/v716.zip"
+          echo "baed5a7a4d5308b54a397aa8dc99f69aab6f450ff8b9a1916c60dc688ae1ddc8  $RUNNER_TEMP/v716.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v716.zip"
+          unzip -p "$RUNNER_TEMP/v716.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60PathIsoBicategoryV7_16.lean
+          unzip -p "$RUNNER_TEMP/v716.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v716.zip" independent-receipt.json > "$out/v716-receipt.json"
+          jq -e '.status=="QI_V716_INDEPENDENT_GREEN" and .receipt_digest=="dbf7b651be3afa051d9fe1faa1a14449e057d9eb5b8e2bc314bf63b80ab1e321"' "$out/v716-receipt.json"
+          unzip -p "$RUNNER_TEMP/v716.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoBicategoryV7_16.olean
+          git diff --name-only 4e3527e20e1498bfe8ff1f02dce28fd7ac87d347 2919a0eab26e1aac7cdfce7e5bb7dccc38c91ddb > "$out/delta717.txt"
+          test "$(cat "$out/delta717.txt")" = formal/KUOS/Architecture/QiC60GlobalPathComparisonV7_17.lean
+          mv "$qi_stage/v717.zip" "$RUNNER_TEMP/v717.zip"
+          echo "b37391114ecebdd5fa6a0d335cf72ca238e291aee091725b41e9d2253bdfdaa0  $RUNNER_TEMP/v717.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v717.zip"
+          unzip -p "$RUNNER_TEMP/v717.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60GlobalPathComparisonV7_17.lean"
+          unzip -p "$RUNNER_TEMP/v717.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v717.zip" independent-receipt.json > "$out/v717-receipt.json"
+          jq -e '.status=="QI_V717_INDEPENDENT_GREEN" and .receipt_digest=="57e0bf1824981cb0b8b483804069b7c32e2ee296d1c606597919b3df1c86d30f"' "$out/v717-receipt.json"
+          unzip -p "$RUNNER_TEMP/v717.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60GlobalPathComparisonV7_17.olean
+          git diff --name-only 2919a0eab26e1aac7cdfce7e5bb7dccc38c91ddb 1749fe28e54432146fd3a37c72236636fc105ff3 > "$out/delta718.txt"
+          test "$(cat "$out/delta718.txt")" = formal/KUOS/Architecture/QiC60PathIsoWeightV7_18.lean
+          mv "$qi_stage/v718.zip" "$RUNNER_TEMP/v718.zip"
+          echo "b0f2d0660a979e63e58cf0de0fef62a16ce9a10637ea5f2d5b34e231f697e0b6  $RUNNER_TEMP/v718.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v718.zip"
+          unzip -p "$RUNNER_TEMP/v718.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60PathIsoWeightV7_18.lean"
+          unzip -p "$RUNNER_TEMP/v718.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v718.zip" independent-receipt.json > "$out/v718-receipt.json"
+          jq -e '.status=="QI_V718_INDEPENDENT_GREEN" and .receipt_digest=="32090f50cafaa994f6843d25ad0f29759565563f60c352d7459fdca853016536"' "$out/v718-receipt.json"
+          unzip -p "$RUNNER_TEMP/v718.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathIsoWeightV7_18.olean
+          git diff --name-only 1749fe28e54432146fd3a37c72236636fc105ff3 b99fe61eafdf12eb5251da0ce64b307f8f318188 > "$out/delta719.txt"
+          test "$(cat "$out/delta719.txt")" = formal/KUOS/Architecture/QiC60PathBalanceV7_19.lean
+          mv "$qi_stage/v719.zip" "$RUNNER_TEMP/v719.zip"
+          echo "46eae8feed7ee559fd02a7c058594ef96be80fc01b8170175dad25abb822c292  $RUNNER_TEMP/v719.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v719.zip"
+          unzip -p "$RUNNER_TEMP/v719.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60PathBalanceV7_19.lean"
+          unzip -p "$RUNNER_TEMP/v719.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v719.zip" independent-receipt.json > "$out/v719-receipt.json"
+          jq -e '.status=="QI_V719_INDEPENDENT_GREEN" and .receipt_digest=="ac688f70c4b0f6b3be59a1c651730b6fdf7d70cea19a1f4e88567890592ccd6e"' "$out/v719-receipt.json"
+          unzip -p "$RUNNER_TEMP/v719.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PathBalanceV7_19.olean
+          git diff --name-only b99fe61eafdf12eb5251da0ce64b307f8f318188 4885573f19bffab57bfada3050115fd94003e381 > "$out/delta720.txt"
+          test "$(cat "$out/delta720.txt")" = formal/KUOS/Architecture/QiC60ComparisonCocycleV7_20.lean
+          mv "$qi_stage/v720.zip" "$RUNNER_TEMP/v720.zip"
+          echo "c28529491be3bab832aa851352d3b65226d61db178b8769b5667381119b71ac3  $RUNNER_TEMP/v720.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v720.zip"
+          unzip -p "$RUNNER_TEMP/v720.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60ComparisonCocycleV7_20.lean"
+          unzip -p "$RUNNER_TEMP/v720.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v720.zip" independent-receipt.json > "$out/v720-receipt.json"
+          jq -e '.status=="QI_V720_INDEPENDENT_GREEN" and .receipt_digest=="48c504ac03188b9f50e38a9fb674973a72844bb4bcad97b3ea7b7ea4da322d5b"' "$out/v720-receipt.json"
+          unzip -p "$RUNNER_TEMP/v720.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60ComparisonCocycleV7_20.olean
+          git diff --name-only 4885573f19bffab57bfada3050115fd94003e381 1bd4654264848069c8b172326d87a5b64e02c033 > "$out/delta721.txt"
+          test "$(cat "$out/delta721.txt")" = formal/KUOS/Architecture/QiC60CoherentDescentV7_21.lean
+          mv "$qi_stage/v721.zip" "$RUNNER_TEMP/v721.zip"
+          echo "3c05b3ea009dbb7d0e6414fecab27d552e9d0ea8e79c8f53ead29f7e21e15ab1  $RUNNER_TEMP/v721.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v721.zip"
+          unzip -p "$RUNNER_TEMP/v721.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60CoherentDescentV7_21.lean"
+          unzip -p "$RUNNER_TEMP/v721.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v721.zip" independent-receipt.json > "$out/v721-receipt.json"
+          jq -e '.status=="QI_V721_INDEPENDENT_GREEN" and .receipt_digest=="4b0786b2888f7381939afeafdd6d6ac2866555c007f4ebee4bf833241a2b6031"' "$out/v721-receipt.json"
+          unzip -p "$RUNNER_TEMP/v721.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60CoherentDescentV7_21.olean
+          git diff --name-only 1bd4654264848069c8b172326d87a5b64e02c033 8a299d26a5edb14018fe474411c7c8738ad66188 > "$out/delta722.txt"
+          test "$(cat "$out/delta722.txt")" = formal/KUOS/Architecture/QiC60PositiveDescentV7_22.lean
+          mv "$qi_stage/v722.zip" "$RUNNER_TEMP/v722.zip"
+          echo "00b663815e5f12cda76bc46f32b4d0abf64675e8a272c93081da507446c7ddc0  $RUNNER_TEMP/v722.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v722.zip"
+          unzip -p "$RUNNER_TEMP/v722.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60PositiveDescentV7_22.lean"
+          unzip -p "$RUNNER_TEMP/v722.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v722.zip" independent-receipt.json > "$out/v722-receipt.json"
+          jq -e '.status=="QI_V722_INDEPENDENT_GREEN" and .receipt_digest=="221e14a7ec25c63521fafffa9d997777c71b734492f1dcd318fb9b44336ce60a"' "$out/v722-receipt.json"
+          unzip -p "$RUNNER_TEMP/v722.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60PositiveDescentV7_22.olean
+          git diff --name-only bac4e07bd2f0369bcaa1dfab9b4f5ec57e3a63d8 1c4878ffce6d263c6225729b0e277cad58188c80 > "$out/delta-eta.txt"
+          test "$(cat "$out/delta-eta.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV1.lean
+          git diff --name-only 8a299d26a5edb14018fe474411c7c8738ad66188 bac4e07bd2f0369bcaa1dfab9b4f5ec57e3a63d8 > "$out/delta723.txt"
+          test "$(cat "$out/delta723.txt")" = formal/KUOS/Architecture/QiC60DirectedFramesV7_23.lean
+          mv "$qi_stage/v723.zip" "$RUNNER_TEMP/v723.zip"
+          echo "4c20e3f7de7fa170fd14e6d613ffe3f375ea19e6bab5c1bf80815daa9696ed52  $RUNNER_TEMP/v723.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v723.zip"
+          unzip -p "$RUNNER_TEMP/v723.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60DirectedFramesV7_23.lean"
+          unzip -p "$RUNNER_TEMP/v723.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v723.zip" independent-receipt.json > "$out/v723-receipt.json"
+          jq -e '.status=="QI_V723_INDEPENDENT_GREEN" and .receipt_digest=="69b165566631663eb36f6f3c3fa2d111585fa088c1467f4a51ffbca9541c861b"' "$out/v723-receipt.json"
+          unzip -p "$RUNNER_TEMP/v723.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60DirectedFramesV7_23.olean
+          git diff --name-only 1c4878ffce6d263c6225729b0e277cad58188c80 b150a2d2e9ec61662032dc485940e4d4253bd5f5 > "$out/delta-eta2.txt"
+          test "$(cat "$out/delta-eta2.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV2.lean
+          git diff --name-only b150a2d2e9ec61662032dc485940e4d4253bd5f5 6326e3ff627187a8b9658af103bf8d9122270d2f > "$out/delta724.txt"
+          test "$(cat "$out/delta724.txt")" = formal/KUOS/Architecture/QiC60HorizontalDescentV7_24.lean
+          mv "$qi_stage/v724.zip" "$RUNNER_TEMP/v724.zip"
+          echo "050cd4b2abd99d319d7420bd8a0ddc3c4c213293c563e27e74936970a942d829  $RUNNER_TEMP/v724.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v724.zip"
+          unzip -p "$RUNNER_TEMP/v724.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60HorizontalDescentV7_24.lean"
+          unzip -p "$RUNNER_TEMP/v724.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v724.zip" independent-receipt.json > "$out/v724-receipt.json"
+          jq -e '.status=="QI_V724_INDEPENDENT_GREEN" and .receipt_digest=="264a87e140fe6281f1234baa06991df28e66a76a7bc8fd6b59724d76e0387cd1"' "$out/v724-receipt.json"
+          unzip -p "$RUNNER_TEMP/v724.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60HorizontalDescentV7_24.olean
+          git diff --name-only 6326e3ff627187a8b9658af103bf8d9122270d2f e11ae44fff62043f74dd0d74571ebb9c74e590c8 > "$out/delta-eta3.txt"
+          test "$(cat "$out/delta-eta3.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV3.lean
+          git diff --name-only e11ae44fff62043f74dd0d74571ebb9c74e590c8 310c5f25a8b825a9ee3e3f8ac21c8e1deb3c495b > "$out/delta725.txt"
+          test "$(cat "$out/delta725.txt")" = formal/KUOS/Architecture/QiC60CoherentBicategoryV7_25.lean
+          mv "$qi_stage/v725.zip" "$RUNNER_TEMP/v725.zip"
+          echo "920679aff7a3849feff11b741eb9b2892e020460383bfb40086b87c166b4393f  $RUNNER_TEMP/v725.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v725.zip"
+          unzip -p "$RUNNER_TEMP/v725.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60CoherentBicategoryV7_25.lean"
+          unzip -p "$RUNNER_TEMP/v725.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v725.zip" independent-receipt.json > "$out/v725-receipt.json"
+          jq -e '.status=="QI_V725_INDEPENDENT_GREEN" and .receipt_digest=="c80419c8dfd88c32cb82a17567369f0da08de2af4801eff665bab75cd313da01"' "$out/v725-receipt.json"
+          unzip -p "$RUNNER_TEMP/v725.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60CoherentBicategoryV7_25.olean
+          git diff --name-only 310c5f25a8b825a9ee3e3f8ac21c8e1deb3c495b 8e8087401022f88094334acf96b644c1d3e9dbb2 > "$out/delta-eta4.txt"
+          test "$(cat "$out/delta-eta4.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV4.lean
+          git diff --name-only 8e8087401022f88094334acf96b644c1d3e9dbb2 2f3b8d5d0dd29fa67b6df4eff6291574bf5c423a > "$out/delta726.txt"
+          test "$(cat "$out/delta726.txt")" = formal/KUOS/Architecture/QiC60ZeroDescentV7_26.lean
+          mv "$qi_stage/v726.zip" "$RUNNER_TEMP/v726.zip"
+          echo "8d940c0a754de0a5b398c09c74629359c61ba06776802834d3c16c83995c128f  $RUNNER_TEMP/v726.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v726.zip"
+          unzip -p "$RUNNER_TEMP/v726.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60ZeroDescentV7_26.lean
+          unzip -p "$RUNNER_TEMP/v726.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v726.zip" independent-receipt.json > "$out/v726-receipt.json"
+          jq -e '.status=="QI_V726_INDEPENDENT_GREEN" and .receipt_digest=="bed680241b9da6000120b26947e1a9a75c4c4372783e9212150b81a839dd1c33"' "$out/v726-receipt.json"
+          unzip -p "$RUNNER_TEMP/v726.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60ZeroDescentV7_26.olean
+          git diff --name-only 2f3b8d5d0dd29fa67b6df4eff6291574bf5c423a 8bb20edda75eb605c8dc6a62eed4ece97b34a5a0 > "$out/delta-eta5.txt"
+          test "$(cat "$out/delta-eta5.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV5.lean
+          git diff --name-only 8bb20edda75eb605c8dc6a62eed4ece97b34a5a0 ba460ab1a8f108ab074440897788e74c1d611eaa > "$out/delta-eta6.txt"
+          test "$(cat "$out/delta-eta6.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV6.lean
+          git diff --name-only ba460ab1a8f108ab074440897788e74c1d611eaa d4c41565471a09ea7bd8e590bca5cb7d911f0426 > "$out/delta727.txt"
+          test "$(cat "$out/delta727.txt")" = formal/KUOS/Architecture/QiC60UniversalExitV7_27.lean
+          git diff --name-only d4c41565471a09ea7bd8e590bca5cb7d911f0426 3e82bd32fd1e9b01e0a752de40d0219a420e0a85 > "$out/delta-eta7.txt"
+          test "$(cat "$out/delta-eta7.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV7.lean
+          mv "$qi_stage/v727.zip" "$RUNNER_TEMP/v727.zip"
+          echo "8f2843a1850f24b8acda5539782b1b693880946498806da5ba90ada18d2cb25f  $RUNNER_TEMP/v727.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v727.zip"
+          unzip -p "$RUNNER_TEMP/v727.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60UniversalExitV7_27.lean
+          unzip -p "$RUNNER_TEMP/v727.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v727.zip" independent-receipt.json > "$out/v727-receipt.json"
+          jq -e '.status=="QI_V727_INDEPENDENT_GREEN" and .receipt_digest=="f204422e30a9ffef1cb83de0f6660ffdfe5adc04b3bb08d20f3bfb68232f083e"' "$out/v727-receipt.json"
+          unzip -p "$RUNNER_TEMP/v727.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60UniversalExitV7_27.olean
+          git diff --name-only 3e82bd32fd1e9b01e0a752de40d0219a420e0a85 6459c5842675bbc1d0b55af6288d7bb44545907c > "$out/delta728.txt"
+          test "$(cat "$out/delta728.txt")" = formal/KUOS/Architecture/QiC60ReflectionV7_28.lean
+          mv "$qi_stage/v728.zip" "$RUNNER_TEMP/v728.zip"
+          echo "50e1f1f03d85e696cae278925cc83d4790a3e9ba7e9baf4d5942ae0933239712  $RUNNER_TEMP/v728.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v728.zip"
+          unzip -p "$RUNNER_TEMP/v728.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60ReflectionV7_28.lean
+          unzip -p "$RUNNER_TEMP/v728.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v728.zip" independent-receipt.json > "$out/v728-receipt.json"
+          jq -e '.status=="QI_V728_INDEPENDENT_GREEN" and .receipt_digest=="7cdcd8416c39d3dc3d774a17387e5be977fdbc557ee9735bcc95e11e21e0595f"' "$out/v728-receipt.json"
+          unzip -p "$RUNNER_TEMP/v728.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60ReflectionV7_28.olean
+          git diff --name-only 6459c5842675bbc1d0b55af6288d7bb44545907c 951bd9511da1e6d9addbc62c5fad0f565877178e > "$out/delta-eta8.txt"
+          test "$(cat "$out/delta-eta8.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV8.lean
+          git diff --name-only 951bd9511da1e6d9addbc62c5fad0f565877178e 0b2b2fb37c51c3adaa509242f62f17be396dde28 > "$out/delta729.txt"
+          test "$(cat "$out/delta729.txt")" = formal/KUOS/Architecture/QiC60ReflectionMonadV7_29.lean
+          mv "$qi_stage/v729.zip" "$RUNNER_TEMP/v729.zip"
+          echo "5bc178f1af63beeaaee770d879cd2afc348f1849ffa4b745f47b74300500af2e  $RUNNER_TEMP/v729.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v729.zip"
+          unzip -p "$RUNNER_TEMP/v729.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60ReflectionMonadV7_29.lean
+          unzip -p "$RUNNER_TEMP/v729.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v729.zip" independent-receipt.json > "$out/v729-receipt.json"
+          jq -e '.status=="QI_V729_INDEPENDENT_GREEN" and .receipt_digest=="cd735035d9da3f75c044ace0f5bedd67374de6e4ed845d51133f5b865bd9a08c"' "$out/v729-receipt.json"
+          unzip -p "$RUNNER_TEMP/v729.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60ReflectionMonadV7_29.olean
+          git diff --name-only 0b2b2fb37c51c3adaa509242f62f17be396dde28 c95d047d29c3044ee6671cd3f4787f69448b0f4d > "$out/delta730.txt"
+          test "$(cat "$out/delta730.txt")" = formal/KUOS/Architecture/QiC60HorizontalReflectionV7_30.lean
+          mv "$qi_stage/v730.zip" "$RUNNER_TEMP/v730.zip"
+          echo "b6d096a415596c0bc10e81689669905082f4399726b6330227e23ca9a1243413  $RUNNER_TEMP/v730.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v730.zip"
+          unzip -p "$RUNNER_TEMP/v730.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60HorizontalReflectionV7_30.lean
+          unzip -p "$RUNNER_TEMP/v730.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v730.zip" independent-receipt.json > "$out/v730-receipt.json"
+          jq -e '.status=="QI_V730_INDEPENDENT_GREEN" and .receipt_digest=="a9bd994e89c1e770a0711691e61d28b1d7c5fd05971b5962ba02ffa6c846ca27"' "$out/v730-receipt.json"
+          unzip -p "$RUNNER_TEMP/v730.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60HorizontalReflectionV7_30.olean
+          git diff --name-only c95d047d29c3044ee6671cd3f4787f69448b0f4d 9eda00d353a854b46acade45581372b0bd6469a9 > "$out/delta-eta9.txt"
+          test "$(cat "$out/delta-eta9.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV9.lean
+          git diff --name-only 9eda00d353a854b46acade45581372b0bd6469a9 d9f1b4853c0614d20ee973d8845f5e21a14741c1 > "$out/delta-docs.txt"
+          diff <(printf '%s\n' README.md ROADMAP.md) "$out/delta-docs.txt"
+          git diff --name-only d9f1b4853c0614d20ee973d8845f5e21a14741c1 6cdac538e8280c83395e7e4a3b85308d84031da5 > "$out/delta731.txt"
+          test "$(cat "$out/delta731.txt")" = formal/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.lean
+          mv "$qi_stage/v731.zip" "$RUNNER_TEMP/v731.zip"
+          echo "a9a94ffce8fff44d821744ecbbc016407399cd79ce0c0ce6f038216cabccef06  $RUNNER_TEMP/v731.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v731.zip"
+          unzip -p "$RUNNER_TEMP/v731.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.lean
+          unzip -p "$RUNNER_TEMP/v731.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v731.zip" independent-receipt.json > "$out/v731-receipt.json"
+          jq -e '.status=="QI_V731_INDEPENDENT_GREEN" and .receipt_digest=="5b6176a423ac75eca0ea964fff18c03d8d5d728be4ac8cf943dcd40326607769"' "$out/v731-receipt.json"
+          unzip -p "$RUNNER_TEMP/v731.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.olean
+          git diff --name-only 6cdac538e8280c83395e7e4a3b85308d84031da5 6f5aaeaca3bf2d62adaa0f60c325500a337c4a66 > "$out/delta-eta10.txt"
+          test "$(cat "$out/delta-eta10.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV10.lean
+          git diff --name-only 6f5aaeaca3bf2d62adaa0f60c325500a337c4a66 5054f38e7d46f16e3d8bcf2b63f6787c40d0f110 > "$out/delta732.txt"
+          test "$(cat "$out/delta732.txt")" = formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean
+          mv "$qi_stage/v732.zip" "$RUNNER_TEMP/v732.zip"
+          echo "04c5475865bf31c4487854b9c9b179398702db127c6e710ee42ca17f4703dbb7  $RUNNER_TEMP/v732.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v732.zip"
+          unzip -p "$RUNNER_TEMP/v732.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean
+          unzip -p "$RUNNER_TEMP/v732.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v732.zip" independent-receipt.json > "$out/v732-receipt.json"
+          jq -e '.status=="QI_V732_INDEPENDENT_GREEN" and .receipt_digest=="fb0a1efde9d453072b765f798496cfd0e34d7b857545ce6e27fe58f9beb3f4cb"' "$out/v732-receipt.json"
+          unzip -p "$RUNNER_TEMP/v732.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60DirectionalReflectionV7_32.olean
+          git diff --name-only 5054f38e7d46f16e3d8bcf2b63f6787c40d0f110 d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e > "$out/delta-eta11.txt"
+          test "$(cat "$out/delta-eta11.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV11.lean
+          git diff --name-only d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e 530d0d72a3c0ee062db56811f8b5c74f458b21c1 > "$out/delta733.txt"
+          test "$(cat "$out/delta733.txt")" = formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean
+          git diff --name-only 530d0d72a3c0ee062db56811f8b5c74f458b21c1 5a613a4a9f9d0294aa2ca2e99138e73ca9169167 > "$out/delta-eta12.txt"
+          test "$(cat "$out/delta-eta12.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV12.lean
+          mv "$qi_stage/v733.zip" "$RUNNER_TEMP/v733.zip"
+          echo "72610dbba02708df0ccc52fb7edbcc454e6707744398c12c1e9faca3aaf2eb0e  $RUNNER_TEMP/v733.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v733.zip"
+          unzip -p "$RUNNER_TEMP/v733.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean
+          unzip -p "$RUNNER_TEMP/v733.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v733.zip" independent-receipt.json > "$out/v733-receipt.json"
+          jq -e '.status=="QI_V733_INDEPENDENT_GREEN" and .receipt_digest=="dfda4495bca344483ff4a4247977fcacf4db8dd10014fcabe04cf59406ded9ed"' "$out/v733-receipt.json"
+          unzip -p "$RUNNER_TEMP/v733.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.olean
+          git diff --name-only 5a613a4a9f9d0294aa2ca2e99138e73ca9169167 6117fbe85160f7bd3687517e8c7bfed3bf21cfff > "$out/delta-eta13.txt"
+          test "$(cat "$out/delta-eta13.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV13.lean
+          git diff --name-only 6117fbe85160f7bd3687517e8c7bfed3bf21cfff bb1080e8dcd5e687963c73f041596f1214d856cc > "$out/delta734.txt"
+          test "$(cat "$out/delta734.txt")" = formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean
+          mv "$qi_stage/v734.zip" "$RUNNER_TEMP/v734.zip"
+          echo "d3e61398ebb670796819e4ac43f9181c1ef8de21cd7e9416cf77171a5651cedf  $RUNNER_TEMP/v734.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v734.zip"
+          unzip -p "$RUNNER_TEMP/v734.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean
+          unzip -p "$RUNNER_TEMP/v734.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v734.zip" independent-receipt.json > "$out/v734-receipt.json"
+          jq -e '.status=="QI_V734_INDEPENDENT_GREEN" and .receipt_digest=="df0d52e4b1ad41f36270cfe785d09b03287cefe6271e3e0db6b4f076c62047e9"' "$out/v734-receipt.json"
+          unzip -p "$RUNNER_TEMP/v734.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.olean
+          git diff --name-only bb1080e8dcd5e687963c73f041596f1214d856cc f1a79ef8a901eb89389c82b2e4898fca0f879207 > "$out/delta-eta14.txt"
+          test "$(cat "$out/delta-eta14.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV14.lean
+          git diff --name-only f1a79ef8a901eb89389c82b2e4898fca0f879207 2031909a904b4b26c30758d4cefe51eb806071e7 > "$out/delta735.txt"
+          test "$(cat "$out/delta735.txt")" = formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean
+          git diff --name-only 2031909a904b4b26c30758d4cefe51eb806071e7 b01dd1e9880d668a281948fc9b8ec6fc2e8c81ff > "$out/delta-eta15.txt"
+          test "$(cat "$out/delta-eta15.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV15.lean
+          mv "$qi_stage/v735.zip" "$RUNNER_TEMP/v735.zip"
+          echo "f732a4eb254c4f081eae0d916ac569bcd876a4d38d996da0621fce4366b0e4a3  $RUNNER_TEMP/v735.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v735.zip"
+          unzip -p "$RUNNER_TEMP/v735.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean"
+          unzip -p "$RUNNER_TEMP/v735.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v735.zip" independent-receipt.json > "$out/v735-receipt.json"
+          jq -e '.status=="QI_V735_INDEPENDENT_GREEN" and .receipt_digest=="25a38a584ba2a8a5806552c6ab3bdf55f04ccfba009cdafc38a68cb302e84c49"' "$out/v735-receipt.json"
+          unzip -p "$RUNNER_TEMP/v735.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.olean
+          git diff --name-only b01dd1e9880d668a281948fc9b8ec6fc2e8c81ff 1d6d111b5730c6a4f3a108be5929fad4af6e6442 > "$out/delta736.txt"
+          test "$(cat "$out/delta736.txt")" = formal/KUOS/Architecture/QiC60VertexEntranceV7_36.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50463535506" > "$out/v736-parent-run.json"
+          jq -e '.head_sha=="2a67a2a024a6631edf6057d57cf37f87e56c9dcb" and .conclusion=="success"' "$out/v736-parent-run.json"
+          mv "$qi_stage/v736.zip" "$RUNNER_TEMP/v736.zip"
+          echo "8dc39bc28fcbcb8bfa43823df20927e3adada4f11ece16d38775817c97608d2e  $RUNNER_TEMP/v736.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v736.zip"
+          unzip -p "$RUNNER_TEMP/v736.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60VertexEntranceV7_36.lean"
+          unzip -p "$RUNNER_TEMP/v736.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v736.zip" independent-receipt.json > "$out/v736-receipt.json"
+          jq -e '.status=="QI_V736_INDEPENDENT_GREEN" and .receipt_digest=="6d2baf1a52344969786602e56ffcfc9b7abe6709b30863b593caf56ea63f3e9f"' "$out/v736-receipt.json"
+          unzip -p "$RUNNER_TEMP/v736.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60VertexEntranceV7_36.olean
+          git diff --name-only 1d6d111b5730c6a4f3a108be5929fad4af6e6442 3645a7b981a8c0f62929d472384b642ccd350a0c > "$out/delta-eta16.txt"
+          test "$(cat "$out/delta-eta16.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV16.lean
+          git diff --name-only 3645a7b981a8c0f62929d472384b642ccd350a0c 26d813c59c4535b1e531732081a9f9710925c541 > "$out/delta737.txt"
+          test "$(cat "$out/delta737.txt")" = formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50471150546" > "$out/v737-parent-run.json"
+          jq -e '.head_sha=="de6ec5410d7bd0c8e138ec45ce931211fe8ab598" and .conclusion=="success"' "$out/v737-parent-run.json"
+          mv "$qi_stage/v737.zip" "$RUNNER_TEMP/v737.zip"
+          echo "d5c6c3799529bc3bd014ba69802f942b8b13ecb097cb4b39292a5295cd69ee99  $RUNNER_TEMP/v737.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v737.zip"
+          unzip -p "$RUNNER_TEMP/v737.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean"
+          unzip -p "$RUNNER_TEMP/v737.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v737.zip" independent-receipt.json > "$out/v737-receipt.json"
+          jq -e '.status=="QI_V737_INDEPENDENT_GREEN" and .receipt_digest=="bbe92855e71c820f9b6ff6468f548fff0a83b0d871fbd8ad43c8f22a3dc5c279"' "$out/v737-receipt.json"
+          unzip -p "$RUNNER_TEMP/v737.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60EdgeEntranceV7_37.olean
+          git diff --name-only 26d813c59c4535b1e531732081a9f9710925c541 4c475e2dec9928a3841e16bb2984b38dc795b6a9 > "$out/delta738.txt"
+          test "$(cat "$out/delta738.txt")" = formal/KUOS/Architecture/QiC60GenuineFaceConesV7_38.lean
+          git diff --name-only 4c475e2dec9928a3841e16bb2984b38dc795b6a9 26043b455ae16ec48e3d584a787d16c8badf6214 > "$out/delta-eta17.txt"
+          test "$(cat "$out/delta-eta17.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV17.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50482242276" > "$out/v738-parent-run.json"
+          jq -e '.head_sha=="267e4ae7438f21dd3c7fcaa1c85e1040951454e4" and .conclusion=="success"' "$out/v738-parent-run.json"
+          mv "$qi_stage/v738.zip" "$RUNNER_TEMP/v738.zip"
+          echo "4ba1f2a9a7f611f4ec147c1ea927cffcb569ea7d9159afc772f06968ceb2420c  $RUNNER_TEMP/v738.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v738.zip"
+          unzip -p "$RUNNER_TEMP/v738.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60GenuineFaceConesV7_38.lean"
+          unzip -p "$RUNNER_TEMP/v738.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v738.zip" independent-receipt.json > "$out/v738-receipt.json"
+          jq -e '.status=="QI_V738_INDEPENDENT_GREEN" and .receipt_digest=="b7f4b3ea6d06c91a91d7f0763e32c19f145dd1b276b307f614a991489f5ed169"' "$out/v738-receipt.json"
+          unzip -p "$RUNNER_TEMP/v738.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60GenuineFaceConesV7_38.olean
+          git diff --name-only 26043b455ae16ec48e3d584a787d16c8badf6214 6cd2b78cd26dc4187f8aef892ad83c1f955f1b3a > "$out/delta739.txt"
+          test "$(cat "$out/delta739.txt")" = formal/KUOS/Architecture/QiC60FlagwiseEntranceV7_39.lean
+          git diff --name-only 6cd2b78cd26dc4187f8aef892ad83c1f955f1b3a 02595b35ad1cffdfc42fe1d1be27b8feebb11093 > "$out/delta-eta18.txt"
+          test "$(cat "$out/delta-eta18.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV18.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50490043813" > "$out/v739-parent-run.json"
+          jq -e '.head_sha=="b0b1ab96de1382fc64477c8ac142803c59811fd3" and .conclusion=="success"' "$out/v739-parent-run.json"
+          mv "$qi_stage/v739.zip" "$RUNNER_TEMP/v739.zip"
+          echo "e173c4eeebb79afecfcacd07dd230e0c1e7be62ece4f31e20addb7854dbcd3d7  $RUNNER_TEMP/v739.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v739.zip"
+          unzip -p "$RUNNER_TEMP/v739.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60FlagwiseEntranceV7_39.lean"
+          unzip -p "$RUNNER_TEMP/v739.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v739.zip" independent-receipt.json > "$out/v739-receipt.json"
+          jq -e '.status=="QI_V739_INDEPENDENT_GREEN" and .receipt_digest=="7c9abc91f7bf79b1b13fa5ec96ecbf55862db8dee6a1fc559edbd3e439c63a7d"' "$out/v739-receipt.json"
+          unzip -p "$RUNNER_TEMP/v739.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FlagwiseEntranceV7_39.olean
+          git diff --name-only 02595b35ad1cffdfc42fe1d1be27b8feebb11093 2ff9d404fd022514a4345abf0ef660918bd15992 > "$out/delta-eta19.txt"
+          test "$(cat "$out/delta-eta19.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV19.lean
+          git diff --name-only 2ff9d404fd022514a4345abf0ef660918bd15992 9be6e638a0c5e7ef05ef24e5755136bb9affa13c > "$out/delta740.txt"
+          test "$(cat "$out/delta740.txt")" = formal/KUOS/Architecture/QiC60StrictBudgetGapV7_40.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50529719846" > "$out/v740-parent-run.json"
+          jq -e '.head_sha=="c090643bca54e0fddce30dff909435538b17b1db" and .conclusion=="success"' "$out/v740-parent-run.json"
+          mv "$qi_stage/v740.zip" "$RUNNER_TEMP/v740.zip"
+          echo "6760298b076903889ebd22b8e94c5e8dfcb401d5b855d04e63fa7f197b0efa52  $RUNNER_TEMP/v740.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v740.zip"
+          unzip -p "$RUNNER_TEMP/v740.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60StrictBudgetGapV7_40.lean"
+          unzip -p "$RUNNER_TEMP/v740.zip" locked-dependencies.json | cmp - "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v740.zip" independent-receipt.json > "$out/v740-receipt.json"
+          jq -e '.status=="QI_V740_INDEPENDENT_GREEN" and .receipt_digest=="3f76609500dee1296caf510ad3851e4da3495b5d449ebe1fc64bdbfa5e643fbe"' "$out/v740-receipt.json"
+          unzip -p "$RUNNER_TEMP/v740.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60StrictBudgetGapV7_40.olean
+          git diff --name-only 9be6e638a0c5e7ef05ef24e5755136bb9affa13c a372dcea73760004b10bcf113c0bcab994fb10f4 > "$out/delta741-0.txt"
+          printf '%s\n' 'formal/KUOS/Architecture/QiC60FactorBudgetV7_41.lean' | cmp - "$out/delta741-0.txt"
+          git diff --name-only a372dcea73760004b10bcf113c0bcab994fb10f4 3577a4742797e139deac61549cdf7caa57663837 > "$out/delta741-1.txt"
+          printf '%s\n' 'formal/KUOS/Architecture/DependentOriginationEtaV20.lean' | cmp - "$out/delta741-1.txt"
+          git diff --name-only 3577a4742797e139deac61549cdf7caa57663837 0625a214eceb9000d92fd3e8640b3711d752fde8 > "$out/delta741-2.txt"
+          printf '%s\n' '.github/workflows/lean-certified-project-cache-v1.yml' | cmp - "$out/delta741-2.txt"
+          git diff --name-only 0625a214eceb9000d92fd3e8640b3711d752fde8 c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c > "$out/delta741-3.txt"
+          printf '%s\n' '.github/workflows/lean-certified-project-cache-v1.yml' 'scripts/ci_render_qi_prefetch.py' 'tests/test_ci_render_qi_prefetch.py' 'tests/test_ci_verified_lean_project_cache_v1.py' | cmp - "$out/delta741-3.txt"
+          git diff --name-only c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c 5c6d29a8bd815d2401290b6dd138a2c0975172e3 > "$out/delta741-4.txt"
+          printf '%s\n' 'scripts/ci_render_do_eta.py' 'tests/test_ci_render_do_eta.py' | cmp - "$out/delta741-4.txt"
+          git diff --name-only 5c6d29a8bd815d2401290b6dd138a2c0975172e3 52000765fec0a3ca647a4fe2547cf812575e5b0b > "$out/delta741-5.txt"
+          printf '%s\n' '.github/workflows/ci-completion-inbox.yml' 'scripts/ci_render_do_eta.py' 'scripts/ci_render_qi_prefetch.py' 'tests/test_ci_render_do_eta.py' 'tests/test_ci_render_qi_prefetch.py' | cmp - "$out/delta741-5.txt"
+          git diff --name-only 52000765fec0a3ca647a4fe2547cf812575e5b0b 05c0f02d67d8a979422f3e57a53aef8c96221700 > "$out/delta741-6.txt"
+          printf '%s\n' 'formal/KUOS/Architecture/DependentOriginationEtaV21.lean' | cmp - "$out/delta741-6.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50543931581" > "$out/v741-parent-run.json"
+          jq -e '.head_sha=="fc0514450d983eae42e0123022bda8a398ab8238" and .conclusion=="success"' "$out/v741-parent-run.json"
+          mv "$qi_stage/v741.zip" "$RUNNER_TEMP/v741.zip"
+          echo "6bebda56c781097bd5dbfd7231930039f2b5c8e5ecbee6aadbfb364ed6d0cad0  $RUNNER_TEMP/v741.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v741.zip"
+          unzip -p "$RUNNER_TEMP/v741.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FactorBudgetV7_41.lean
+          unzip -p "$RUNNER_TEMP/v741.zip" locked-dependencies.json > "$out/v741-pins.json"
+          unzip -p "$RUNNER_TEMP/v741.zip" independent-receipt.json > "$out/v741-receipt.json"
+          jq -e '.status=="QI_V741_INDEPENDENT_GREEN" and .receipt_digest=="1dac5c9867d4c6c75cf35cab153c240eb8b8be578d78d8e0591930ab2ca99973"' "$out/v741-receipt.json"
+          cmp "$out/v741-pins.json" "$out/locked-dependencies.json"
+          unzip -p "$RUNNER_TEMP/v741.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FactorBudgetV7_41.olean
+          git diff --name-only 05c0f02d67d8a979422f3e57a53aef8c96221700 7d584b79196aa4372098dd8b558adf6cb316d8c8 > "$out/delta742.txt"
+          test "$(cat "$out/delta742.txt")" = formal/KUOS/Architecture/QiC60FilteredEntrancesV7_42.lean
+          git diff --name-only 7d584b79196aa4372098dd8b558adf6cb316d8c8 a7b433aa7c211ca48bdc0ccefaee8ff1925ec708 > "$out/delta742-eta.txt"
+          test "$(cat "$out/delta742-eta.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV22.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50566279527" > "$out/v742-parent-run.json"
+          jq -e '.head_sha=="a0d41136445d7ee44f46928a6245ede695c9437f" and .conclusion=="success"' "$out/v742-parent-run.json"
+          mv "$qi_stage/v742.zip" "$RUNNER_TEMP/v742.zip"
+          echo "c50aaa71188424bf3b1b2b8326ced350c31115e3b8d015a2c1c49b46a7b40cc8  $RUNNER_TEMP/v742.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v742.zip"
+          unzip -p "$RUNNER_TEMP/v742.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FilteredEntrancesV7_42.lean
+          unzip -p "$RUNNER_TEMP/v742.zip" locked-dependencies.json > "$out/v742-pins.json"
+          unzip -p "$RUNNER_TEMP/v742.zip" independent-receipt.json > "$out/v742-receipt.json"
+          jq -e '.status=="QI_V742_INDEPENDENT_GREEN" and .receipt_digest=="5901bec66504dc78398ce2bc0e8f1b179dbd47fafce68a7ebe7f7b475dc2b86a"' "$out/v742-receipt.json"
+          unzip -p "$RUNNER_TEMP/v742.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60FilteredEntrancesV7_42.olean
+          cmp "$out/v742-pins.json" "$out/locked-dependencies.json"
+          git diff --name-only a7b433aa7c211ca48bdc0ccefaee8ff1925ec708 a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 > "$out/delta743.txt"
+          test "$(cat "$out/delta743.txt")" = formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50569612030" > "$out/v743-parent-run.json"
+          jq -e '.head_sha=="ea2ae59667704bf1446512d5104ac0f4327965cc" and .conclusion=="success"' "$out/v743-parent-run.json"
+          mv "$qi_stage/v743.zip" "$RUNNER_TEMP/v743.zip"
+          echo "9c3eb02bf8b7d324831d35391dcba05733c2316ac22c142baa5ae1dae990eb26  $RUNNER_TEMP/v743.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v743.zip"
+          unzip -p "$RUNNER_TEMP/v743.zip" candidate.lean | cmp - "$out/parent.lean"
+          unzip -p "$RUNNER_TEMP/v743.zip" locked-dependencies.json > "$out/v743-pins.json"
+          unzip -p "$RUNNER_TEMP/v743.zip" independent-receipt.json > "$out/v743-receipt.json"
+          jq -e '.status=="QI_V743_INDEPENDENT_GREEN" and .receipt_digest=="701e691d1bc6b93ab948cf7a4524bf2a44421a4dd0b88f7d687b67af1acc1227"' "$out/v743-receipt.json"
+          unzip -p "$RUNNER_TEMP/v743.zip" candidate.olean > .lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean
+          cmp "$out/v743-pins.json" "$out/locked-dependencies.json"
+
+
+
+
+
+
+          # Canonical source publication does not imply every internal leaf is cached.
+          # Record the actual import result; materialize only the missing target
+          # using the pinned Lean build and then require the same import to pass.
+          test "$(git rev-parse HEAD:formal/KUOS/DependentOriginationCoherentBiadjunctionActualLiftV5_101.lean)" = f4909ca283f23f6b25c515f6cd119ce43ba202a1
+          echo "import KUOS.DependentOriginationCoherentBiadjunctionActualLiftV5_101" > "$out/DO101.lean"
+          if ! lake env lean "$out/DO101.lean" > "$out/do101-before.log" 2>&1; then
+            lake build KUOS.DependentOriginationCoherentBiadjunctionActualLiftV5_101 2>&1 | tee "$out/do101-build.log"
+          fi
+          lake env lean "$out/DO101.lean" 2>&1 | tee "$out/do101.log"
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' 'restored_cache_import_success' > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            grep -F 'QiC60FilteredEntrancesV7_42.olean' "$out/import-before.log"
+            grep -F 'does not exist' "$out/import-before.log"
+            test ! -e .lake/build/lib/lean/KUOS/Architecture/QiC60FilteredEntrancesV7_42.olean
+            printf '%s\n' 'targeted_pinned_parent_build' > "$out/parent-materialization-mode.txt"
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60FilteredEntrancesV7_42 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60FilteredEntrancesV7_42.olean
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/QiC60FilteredEntrancesV7_42.olean > "$out/parent-olean.sha256"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/DependentOriginationStrongTransModificationPostcompositionV5_62.lean)" = 738d31e14dc4194ab933f5a926e798819b5d9cad
+          echo "import KUOS.DependentOriginationStrongTransModificationPostcompositionV5_62" > "$out/DOProbe.lean"
+          if ! lake env lean "$out/DOProbe.lean" > "$out/do-before.log" 2>&1; then
+            lake build KUOS.DependentOriginationStrongTransModificationPostcompositionV5_62 2>&1 | tee "$out/do-build.log"
+          fi
+          lake env lean "$out/DOProbe.lean" 2>&1 | tee "$out/do-import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/QiC60FilteredEntrancesV7_42.lean)" = eae60a1d59ac714c51fe7501f0b240c62ce8cc1e
+          git diff --exit-code
+      - name: Evaluate binary path and flag decompositions in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          target="formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v744"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names) == len(set(names)) == 18
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60SharedEdgeV744."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V744_R6_DIRECT_LEAN_GREEN","base":"a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012","candidate_blob":"69b9311a68f9baf7617134581b4c56f372a2e875","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":18,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"coherent_descent_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.QiC60BinaryEntranceDecompositionV7_44
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Middle, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744First, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Second, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Comp, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Iso, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744AtomicSplit, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Underlying, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Exchange, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Path, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744PathWeight, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FibreExchange, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagMid, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagFirst, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagSecond, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagComp, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagEval, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Flag, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagWeight]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v744-r6-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v744/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Materialize pinned canonical worktree from full history
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          test "$(git -C canonical rev-parse HEAD)" = a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 69b9311a68f9baf7617134581b4c56f372a2e875
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean)" = d19b20f74c4802de1e68865c66e20c93b6f049c3
+          test "$(git -C canonical rev-parse HEAD^{tree})" = b8b52607c00f49766284c49fbb0537a1ff3a23df
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean)" = 342f84a73686646856634d059c3b1f3e63278fa4
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17343661812" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012" and .digest=="sha256:064197f3aeb471ba771d8577c4ba22ebab3ecc8b05ea5a17b39c0cf6ca2c9f77" and .expired==false' "$out/catalog.json"
+          cp "proposal/formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean" "$out/candidate.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17344427217/zip" > "$RUNNER_TEMP/v744-r1-failure.zip"
+          echo "3313e43da5c2ad02227e276f262ea30a4c9c01f7be3ed08a5fa66cd9539d99ef  $RUNNER_TEMP/v744-r1-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r1-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r1-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          unzip -p "$RUNNER_TEMP/v744-r1-failure.zip" base.txt | grep -Fx a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          unzip -p "$RUNNER_TEMP/v744-r1-failure.zip" candidate-blob.txt | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17344029746/zip" > "$RUNNER_TEMP/v744-r2-failure.zip"
+          echo "6c089d1739492b0ef0cbdf510279b80a6fbc1bf3fabeee16843ab4678d5a7126  $RUNNER_TEMP/v744-r2-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r2-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r2-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          unzip -p "$RUNNER_TEMP/v744-r2-failure.zip" direct-lean.log | sha256sum | grep -F bdf9a6832270ddd2e0bd6c7ddd607ce4cd19372c54e5aaee4759dfa3f7140f54
+          unzip -p "$RUNNER_TEMP/v744-r2-failure.zip" candidate-blob.txt | grep -Fx 9ee4035d8622ef140b1dad3b67cc4ffc4ee8d2b7
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17345241287/zip" > "$RUNNER_TEMP/v744-r3-failure.zip"
+          echo "0605bc7ca1c3b47d5c988c57c11897e41726a79b4920cf385631dddbc6615896  $RUNNER_TEMP/v744-r3-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r3-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r3-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx d975bcdd0421dad5c39ffc5d1dd46b97991ca49b
+          unzip -p "$RUNNER_TEMP/v744-r3-failure.zip" direct-lean.log | sha256sum | grep -F b5ef64aeff98088c57af30c00642307f8bc047711a2930b2a05dc1d2b754f11c
+          unzip -p "$RUNNER_TEMP/v744-r3-failure.zip" candidate-blob.txt | grep -Fx d975bcdd0421dad5c39ffc5d1dd46b97991ca49b
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17345382531/zip" > "$RUNNER_TEMP/v744-r4-failure.zip"
+          echo "1f4a5b56af36ac87d1c5d167df81130f4b15a683621bcef4b26d4567bd9fe84a  $RUNNER_TEMP/v744-r4-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r4-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r4-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx 415fc535e9f53f5e58d51889376ed65fd2bb8505
+          unzip -p "$RUNNER_TEMP/v744-r4-failure.zip" direct-lean.log | sha256sum | grep -F 3a10ed68f278f509c4faeceb2269b3aba86732d8100f12c0cd1ea2d39606a89f
+          unzip -p "$RUNNER_TEMP/v744-r4-failure.zip" candidate-blob.txt | grep -Fx 415fc535e9f53f5e58d51889376ed65fd2bb8505
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17345453916/zip" > "$RUNNER_TEMP/v744-r5-failure.zip"
+          echo "f71cb19b95803447819cc2f28f5e5d5a15bfcaeeba00710076caaa4b36a8be9b  $RUNNER_TEMP/v744-r5-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v744-r5-failure.zip"
+          unzip -p "$RUNNER_TEMP/v744-r5-failure.zip" candidate.lean | git hash-object --stdin | grep -Fx e020b11b264f9bd30b3b39828442c5ebf06214d1
+          unzip -p "$RUNNER_TEMP/v744-r5-failure.zip" direct-lean.log | sha256sum | grep -F b7ce42decf4cc57f5caf56cb7370d3e3310302e22c0a94c782d1730f4ec24166
+          unzip -p "$RUNNER_TEMP/v744-r5-failure.zip" candidate-blob.txt | grep -Fx e020b11b264f9bd30b3b39828442c5ebf06214d1
+          qi_stage=$(mktemp -d "$RUNNER_TEMP/qi-prefetch.XXXXXXXX")
+          export qi_stage
+          xargs -P 4 -n 2 bash -euc '
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$qi_stage/$2"
+          ' fetch <<'QI_DOWNLOADS'
+          17282013792 v733-r1.zip
+          17276714854 v732-r1.zip
+          17271174502 v731-infra2.zip
+          17263304240 v730-infra.zip
+          17265180671 v730-fail1.zip
+          17233291092 v729-fail1.zip
+          17231519031 v729-fail2.zip
+          17213894679 v727-fail1.zip
+          17215890969 v727-fail2.zip
+          17209035857 v726-failed-lean.zip
+          17198873263 v724-failure.zip
+          17199057555 v724-failed-lean.zip
+          17171542727 v722-r1.zip
+          17122361123 failure-r1.zip
+          17307750834 v738-r1.zip
+          17325917666 v740-r1.zip
+          17326451460 v740-r2.zip
+          17332400117 v741-r1.zip
+          17332092104 v741-r2.zip
+          17303266030 v737-r1.zip
+          17294005814 v735-r1.zip
+          17293776785 v735-r2.zip
+          17289516603 segments.zip
+          17289584986 independent-r3.zip
+          QI_DOWNLOADS
+          mv "$qi_stage/v733-r1.zip" "$RUNNER_TEMP/v733-r1.zip"
+          echo "d2e42f28a66e16b8327cd3d71b1d7a9e96bec3cf775f721b811671a2a98e8f8c  $RUNNER_TEMP/v733-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v733-r1.zip"
+          unzip -p "$RUNNER_TEMP/v733-r1.zip" candidate.lean > "$out/v733-r1.lean"
+          unzip -p "$RUNNER_TEMP/v733-r1.zip" direct-lean.log > "$out/v733-r1.log"
+          test "$(git hash-object "$out/v733-r1.lean")" = a2cc964d388758871050e3bdb34d2d2d0c4ee427
+          echo "917eb9af72acd1a0e702762a76906af0b62a05dcf3a893ff93232b174c6cbd17  $out/v733-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v733-r1.lean" "canonical/formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean" > "$out/v733-from1.diff" || test "$?" = 1
+          echo "63672c5b387329b26f39caa9de9378900a544395af673706ada79c1e9582afd3  $out/v733-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v732-r1.zip" "$RUNNER_TEMP/v732-r1.zip"
+          echo "6748da175834002fe2dd275ccefc546db1925316aeb4b78f4a1ee18ca3f5c092  $RUNNER_TEMP/v732-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v732-r1.zip"
+          unzip -p "$RUNNER_TEMP/v732-r1.zip" candidate.lean > "$out/v732-r1.lean"
+          unzip -p "$RUNNER_TEMP/v732-r1.zip" direct-lean.log > "$out/v732-r1.log"
+          test "$(git hash-object "$out/v732-r1.lean")" = d219c5fce4697a7a03efc38d6f43b3c4a8e5ee8b
+          echo "b22b29eb66c8e4e15952d5b0f749a1e2714d65739c75c2c02c45bab973ab9826  $out/v732-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v732-r1.lean" "canonical/formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean" > "$out/v732-from1.diff" || test "$?" = 1
+          echo "98247668d8e524b7f1314b0f7ecdafe9f4ee2c8313dbaa987de99acb8da9bd9a  $out/v732-from1.diff" | sha256sum -c -
+          for entry in 17272181311:a454411fdfff6697712f4d8a43a787188abdc8c75f4b6fe08611c3bb26e45f14 17272472072:b5ac9b468960b7401604a1cdb5b3cfe7f6c2ce665a6f99fa70afb82341e84538; do
+            id="${entry%:*}"
+            archive="$RUNNER_TEMP/$id.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$archive"
+            echo "${entry#*:}  $archive" | sha256sum -c -
+            unzip -tq "$archive"
+            unzip -p "$archive" candidate.lean | cmp - "canonical/formal/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.lean"
+            unzip -p "$archive" proposal.txt | grep -Fx bed39c50b2eb016500a456e4288d4a18bc4606ab
+          done
+          mv "$qi_stage/v731-infra2.zip" "$RUNNER_TEMP/v731-infra2.zip"
+          echo "fed8e3e9a8da163756b2a94cf465a33de3e92a661c8f76e75ae4763a464cce29  $RUNNER_TEMP/v731-infra2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v731-infra2.zip"
+          unzip -p "$RUNNER_TEMP/v731-infra2.zip" candidate.lean | cmp - "canonical/formal/KUOS/Architecture/QiC60ReflectionPseudofunctorV7_31.lean"
+          unzip -p "$RUNNER_TEMP/v731-infra2.zip" proposal.txt | grep -Fx 2141750e8cdfd8442a28aa02fe57934c39f22ca1
+          mv "$qi_stage/v730-infra.zip" "$RUNNER_TEMP/v730-infra.zip"
+          echo "c87760c7dd3a20160691973a125443f5abe3757971be89b6c91ebac3bcea4a1f  $RUNNER_TEMP/v730-infra.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v730-infra.zip"
+          mv "$qi_stage/v730-fail1.zip" "$RUNNER_TEMP/v730-fail1.zip"
+          echo "8cfe754f76c00dd8b98bafd2cac4c016fbd23262822ef4f760943c1ae8036558  $RUNNER_TEMP/v730-fail1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v730-fail1.zip"
+          unzip -p "$RUNNER_TEMP/v730-fail1.zip" candidate.lean > "$out/v730-r1.lean"
+          unzip -p "$RUNNER_TEMP/v730-infra.zip" candidate.lean | cmp - "$out/v730-r1.lean"
+          unzip -p "$RUNNER_TEMP/v730-fail1.zip" direct-lean.log > "$out/v730-r1.log"
+          test "$(git hash-object "$out/v730-r1.lean")" = f1532b7316d1c1fa703d2269b93f98355a85a63b
+          echo "0fa777ff5fd282d6db17c4f503eaf361feb4bb128276d5a8f3d00b4fb723dff7  $out/v730-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v730-r1.lean" "canonical/formal/KUOS/Architecture/QiC60HorizontalReflectionV7_30.lean" > "$out/v730-from1.diff" || test "$?" = 1
+          echo "0735a4d617ea58ed5d68f67531aa80e08db387b92be71c416719766176c1db39  $out/v730-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v729-fail1.zip" "$RUNNER_TEMP/v729-fail1.zip"
+          echo "bfb7b10dd063d565ee877f67e1e019b64977acb0d001401163c786be6afb8c6b  $RUNNER_TEMP/v729-fail1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v729-fail1.zip"
+          unzip -p "$RUNNER_TEMP/v729-fail1.zip" candidate.lean > "$out/v729-r1.lean"
+          unzip -p "$RUNNER_TEMP/v729-fail1.zip" direct-lean.log > "$out/v729-r1.log"
+          test "$(git hash-object "$out/v729-r1.lean")" = 3ee065e489fe8855670580fefc71ad89e70e3d81
+          echo "b7d702690984521e2d428401b9f74d673d4c49475636d716117d071af3226848  $out/v729-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R3 "$out/v729-r1.lean" "canonical/formal/KUOS/Architecture/QiC60ReflectionMonadV7_29.lean" > "$out/v729-from1.diff" || test "$?" = 1
+          echo "3bd1065cd12689a54340c3abc8c69a503818f238bf24fd322318a806162f393b  $out/v729-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v729-fail2.zip" "$RUNNER_TEMP/v729-fail2.zip"
+          echo "18d11bfba8e311260b685d0e7d714a607b64a8c684d75aa1e5486ee9c564a14a  $RUNNER_TEMP/v729-fail2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v729-fail2.zip"
+          unzip -p "$RUNNER_TEMP/v729-fail2.zip" candidate.lean > "$out/v729-r2.lean"
+          unzip -p "$RUNNER_TEMP/v729-fail2.zip" direct-lean.log > "$out/v729-r2.log"
+          test "$(git hash-object "$out/v729-r2.lean")" = 93c5128496b0c2c3304dd8e55f973965e24704d1
+          echo "b80c42ad31f65a1b2729351b14967a30f35ff744755e141a59283e3a179823bf  $out/v729-r2.log" | sha256sum -c -
+          diff -U 3 --label R2 --label R3 "$out/v729-r2.lean" "canonical/formal/KUOS/Architecture/QiC60ReflectionMonadV7_29.lean" > "$out/v729-from2.diff" || test "$?" = 1
+          echo "ef31953532bdc85292e1825d581e4f827651fee277b0171efe272afde226a4cd  $out/v729-from2.diff" | sha256sum -c -
+          mv "$qi_stage/v727-fail1.zip" "$RUNNER_TEMP/v727-fail1.zip"
+          echo "7c00b1cccfaf3cb92994b4414b141d378b2053b82df6aa87f7896ea61b0e03e1  $RUNNER_TEMP/v727-fail1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v727-fail1.zip"
+          unzip -p "$RUNNER_TEMP/v727-fail1.zip" candidate.lean > "$out/v727-r1.lean"
+          unzip -p "$RUNNER_TEMP/v727-fail1.zip" direct-lean.log > "$out/v727-r1.log"
+          test "$(git hash-object "$out/v727-r1.lean")" = f39f0606ebc898ce0068ac6a5b882933b32f978b
+          echo "f112093989fb196466f1ddd76dcf0eb095cab6170b8d088a49cff499d5346240  $out/v727-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R3 "$out/v727-r1.lean" "canonical/formal/KUOS/Architecture/QiC60UniversalExitV7_27.lean" > "$out/v727-from1.diff" || test "$?" = 1
+          echo "38bf8ec9522a51292776e869b8d06b2b9989e300019af7d4b4873c0b73d76a49  $out/v727-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v727-fail2.zip" "$RUNNER_TEMP/v727-fail2.zip"
+          echo "4d0d9cd5e0ac968ce2c0558a8eba15dab4db8fab82e457a216a52fee4e23fb86  $RUNNER_TEMP/v727-fail2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v727-fail2.zip"
+          unzip -p "$RUNNER_TEMP/v727-fail2.zip" candidate.lean > "$out/v727-r2.lean"
+          unzip -p "$RUNNER_TEMP/v727-fail2.zip" direct-lean.log > "$out/v727-r2.log"
+          test "$(git hash-object "$out/v727-r2.lean")" = 8680d0fab6003dfb1443306c00cd27e42560e70d
+          echo "3506fcfedaee26fc3a2adfc2165d2b12992a6286ea3fee9b850ec7d855d6db2d  $out/v727-r2.log" | sha256sum -c -
+          diff -U 3 --label R2 --label R3 "$out/v727-r2.lean" "canonical/formal/KUOS/Architecture/QiC60UniversalExitV7_27.lean" > "$out/v727-from2.diff" || test "$?" = 1
+          echo "6f4dc62ce3bd764ce00645316308b11e5a6e167d9046977e147df63346cf61f2  $out/v727-from2.diff" | sha256sum -c -
+          mv "$qi_stage/v726-failed-lean.zip" "$RUNNER_TEMP/v726-failed-lean.zip"
+          echo "dccb54feb7563c79ad14270d0770b889a8e5cfe39a9877ee421bb80b24c67202  $RUNNER_TEMP/v726-failed-lean.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v726-failed-lean.zip"
+          unzip -p "$RUNNER_TEMP/v726-failed-lean.zip" candidate.lean > "$out/v726-r1.lean"
+          unzip -p "$RUNNER_TEMP/v726-failed-lean.zip" direct-lean.log > "$out/v726-r1.log"
+          test "$(git hash-object "$out/v726-r1.lean")" = f445fded62c5b496275ddcf0ccab14fc38ed344c
+          echo "2a40d4a4badfab52fc74ed6c58418222c0c9741fdb0964b8b8f2b089fa67cdb8  $out/v726-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v726-r1.lean" "canonical/formal/KUOS/Architecture/QiC60ZeroDescentV7_26.lean" > "$out/v726-repair.diff" || test "$?" = 1
+          echo "01f1ade17e7bac7cd9f4c33f1fff9c40823605c25d69af6c312c75ecf5dbdf81  $out/v726-repair.diff" | sha256sum -c -
+          mv "$qi_stage/v724-failure.zip" "$RUNNER_TEMP/v724-failure.zip"
+          echo "cb4e91b48b51f6161901d5d8c18d456529ea672a961beb72b1cd42a5ebdd314b  $RUNNER_TEMP/v724-failure.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v724-failure.zip"
+          test "$(unzip -p "$RUNNER_TEMP/v724-failure.zip" proposal.txt)" = 8ee39dfc934bb70f456556fea579ff162a2e44e9
+          test "$(unzip -p "$RUNNER_TEMP/v724-failure.zip" candidate-blob.txt)" = dbb75c14158a1c2a0595642fef6810ba93996a45
+          mv "$qi_stage/v724-failed-lean.zip" "$RUNNER_TEMP/v724-failed-lean.zip"
+          echo "d6bd4ebdfbcf124cd0e0c49a5b8fff5a7057df7ff531f666f6d138af52977d42  $RUNNER_TEMP/v724-failed-lean.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v724-failed-lean.zip"
+          unzip -p "$RUNNER_TEMP/v724-failed-lean.zip" candidate.lean > "$out/v724-r2.lean"
+          unzip -p "$RUNNER_TEMP/v724-failed-lean.zip" direct-lean.log > "$out/v724-r2.log"
+          test "$(git hash-object "$out/v724-r2.lean")" = dbb75c14158a1c2a0595642fef6810ba93996a45
+          echo "2509c82afa4daf30bc58718f1a1b38fb7c732b61fd3b5c9cfe5828be91ac86ae  $out/v724-r2.log" | sha256sum -c -
+          diff -U 3 --label R2 --label R3 "$out/v724-r2.lean" "canonical/formal/KUOS/Architecture/QiC60HorizontalDescentV7_24.lean" > "$out/v724-repair.diff" || test "$?" = 1
+          echo "c134cd2157b11c6218730e79e8cdb441543be4735fc0edf96d068b5ee3125687  $out/v724-repair.diff" | sha256sum -c -
+          mv "$qi_stage/v722-r1.zip" "$RUNNER_TEMP/v722-r1.zip"
+          echo "cf33117eda07f00d246bdb1259e2c2c05fc3798d8c71b1bef880b56f39408986  $RUNNER_TEMP/v722-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v722-r1.zip"
+          unzip -p "$RUNNER_TEMP/v722-r1.zip" candidate.lean > "$out/v722-r1.lean"
+          unzip -p "$RUNNER_TEMP/v722-r1.zip" direct-lean.log > "$out/v722-r1.log"
+          test "$(git hash-object "$out/v722-r1.lean")" = 0fade978e4c5fc733726620e121c121c5e973d51
+          echo "1d49f6142262a60e8b7bf8468b4d8deac70ebed739efc6d3c35d040e37db6dc3  $out/v722-r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/v722-r1.lean" "canonical/formal/KUOS/Architecture/QiC60PositiveDescentV7_22.lean" > "$out/v722-repair.diff" || test "$?" = 1
+          echo "6a508cce1ecfc6f835cbdde601f609de5087260ebd5d6065802e79429f964c03  $out/v722-repair.diff" | sha256sum -c -
+          mv "$qi_stage/failure-r1.zip" "$RUNNER_TEMP/failure-r1.zip"
+          echo "4b825da027c254b65c0483f303eef7f54d391f5448688c1c735dbeede047def1  $RUNNER_TEMP/failure-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/failure-r1.zip"
+          unzip -p "$RUNNER_TEMP/failure-r1.zip" candidate.lean > "$out/r1.lean"
+          unzip -p "$RUNNER_TEMP/failure-r1.zip" direct-lean.log > "$out/r1.log"
+          test "$(git hash-object "$out/r1.lean")" = fa532e4b6b4716d16707b2436c668c03385d2cc1
+          echo "e88ba9cbc8e0be7d7c6510c3f17f970ad01bc624176c419011fe594d7a3b04ee  $out/r1.log" | sha256sum -c -
+          diff -U 3 --label R1 --label R2 "$out/r1.lean" "canonical/formal/KUOS/Architecture/QiC60PathIsoWeightV7_18.lean" > "$out/repair.diff" || test "$?" = 1
+          echo "e81671ca90d50492619b8388a5da8fa412a7aaee38a30fed588541d0a79f448d  $out/repair.diff" | sha256sum -c -
+          test "$(git hash-object "$out/candidate.lean")" = 69b9311a68f9baf7617134581b4c56f372a2e875
+          cp "canonical/formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean" "$out/parent.lean"
+          mv "$qi_stage/v738-r1.zip" "$RUNNER_TEMP/v738-r1.zip"
+          echo "173d1e2f417fe7798dc93eaaab7cfb4e797f0a8840ec3603be6c14e40b750968  $RUNNER_TEMP/v738-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v738-r1.zip"
+          unzip -p "$RUNNER_TEMP/v738-r1.zip" candidate.lean > "$out/v738-r1.lean"
+          test "$(git hash-object "$out/v738-r1.lean")" = a814c42da583471dbc989f57a64845a82f067f30
+          unzip -p "$RUNNER_TEMP/v738-r1.zip" direct-lean.log > "$out/v738-r1.log"
+          echo "15bb62a300f0b4bed5ad8c749487da13df6a64ade108218bd2ddb8e7f8def85e  $out/v738-r1.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v738-r1.lean" "canonical/formal/KUOS/Architecture/QiC60GenuineFaceConesV7_38.lean" > "$out/v738-from1.diff" || test "$?" = 1
+          echo "f50d9ab3464ca797531880784f2767cbf64bcd13a0fbdd215100e7245d7a4c4b  $out/v738-from1.diff" | sha256sum -c -
+          mv "$qi_stage/v740-r1.zip" "$RUNNER_TEMP/v740-r1.zip"
+          echo "f932c15efa0605e47b51fc8eae6184450238022ddc04fffe45a36a3a46aca43d  $RUNNER_TEMP/v740-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v740-r1.zip"
+          unzip -p "$RUNNER_TEMP/v740-r1.zip" candidate.lean > "$out/v740-r1.lean"
+          test "$(git hash-object "$out/v740-r1.lean")" = 1cb44e4426ba3cc4fa33159fe3ce9188f55dd3ea
+          unzip -p "$RUNNER_TEMP/v740-r1.zip" direct-lean.log > "$out/v740-r1.log"
+          echo "289018cdb37c337d9cf870072e37dcec86bdab8dbd893523f85274c95aa662da  $out/v740-r1.log" | sha256sum -c -
+          mv "$qi_stage/v740-r2.zip" "$RUNNER_TEMP/v740-r2.zip"
+          echo "858892f63605aeb7573e45522876a8fc967df27a35d4b972df9ebf5801e0aab3  $RUNNER_TEMP/v740-r2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v740-r2.zip"
+          unzip -p "$RUNNER_TEMP/v740-r2.zip" candidate.lean > "$out/v740-r2.lean"
+          test "$(git hash-object "$out/v740-r2.lean")" = 76527ac524caee4eaaf0268ffed1905416405f9e
+          unzip -p "$RUNNER_TEMP/v740-r2.zip" direct-lean.log > "$out/v740-r2.log"
+          echo "f3859f3f1a8c1cb49f72df83745acb0978a154fe830736663ead56afbf9e101e  $out/v740-r2.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v740-r1.lean" "$out/v740-r2.lean" > "$out/v740-r1.diff" || test "$?" = 1
+          echo "61fced7b99a53341df30ac15a2f428d1007bc9838d385f23b964b302d2e91ef3  $out/v740-r1.diff" | sha256sum -c -
+          diff -U3 --label R2 --label R3 "$out/v740-r2.lean" "canonical/formal/KUOS/Architecture/QiC60StrictBudgetGapV7_40.lean" > "$out/v740-r2.diff" || test "$?" = 1
+          echo "66ca6d2a73616025677561fec9362ef06cf15d33538b7eee40aa0148461b62a0  $out/v740-r2.diff" | sha256sum -c -
+          mv "$qi_stage/v741-r1.zip" "$RUNNER_TEMP/v741-r1.zip"
+          echo "4ef0a677b7ea659e977354ec2df72e5886096f8305fa6481117663dc4efe09ed  $RUNNER_TEMP/v741-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v741-r1.zip"
+          unzip -p "$RUNNER_TEMP/v741-r1.zip" candidate.lean > "$out/v741-r1.lean"
+          test "$(git hash-object "$out/v741-r1.lean")" = 3348371de551471ea2152d032a9e74cf12eb6280
+          unzip -p "$RUNNER_TEMP/v741-r1.zip" direct-lean.log > "$out/v741-r1.log"
+          echo "7e1df01c60f5f06f58defdbc7521a4be8954185f665f76474dd9eeba97928bcd  $out/v741-r1.log" | sha256sum -c -
+          mv "$qi_stage/v741-r2.zip" "$RUNNER_TEMP/v741-r2.zip"
+          echo "d51b0e724cd38bebc0b6075bb42e091a63086f6d83f4337cbac979ece3692245  $RUNNER_TEMP/v741-r2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v741-r2.zip"
+          unzip -p "$RUNNER_TEMP/v741-r2.zip" candidate.lean > "$out/v741-r2.lean"
+          test "$(git hash-object "$out/v741-r2.lean")" = 9ad43ebff908d5bbe736a7fbc248468cbe0ec27c
+          unzip -p "$RUNNER_TEMP/v741-r2.zip" direct-lean.log > "$out/v741-r2.log"
+          echo "0ef6dae0a4fb843143adefa88d53b20ee9f25115d3c65b76195d3f1aee53cb75  $out/v741-r2.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v741-r1.lean" "$out/v741-r2.lean" > "$out/v741-r1.diff" || test "$?" = 1
+          echo "59e7b3b57af0bd0e1caa1c16e04d7d0a4d10dc08a0199d2db2bbc2fba7481b93  $out/v741-r1.diff" | sha256sum -c -
+          diff -U3 --label R2 --label R3 "$out/v741-r2.lean" "canonical/formal/KUOS/Architecture/QiC60FactorBudgetV7_41.lean" > "$out/v741-r2.diff" || test "$?" = 1
+          echo "a2af9ee95e701c5e7b7d108deb2c82f8224e044647d3a319099acbcdfe79fd46  $out/v741-r2.diff" | sha256sum -c -
+          mv "$qi_stage/v737-r1.zip" "$RUNNER_TEMP/v737-r1.zip"
+          echo "7aa66b2ee2b82786136c97c5b74ee1cf7720fbd6ba266632d4cd8211d46952c2  $RUNNER_TEMP/v737-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v737-r1.zip"
+          unzip -p "$RUNNER_TEMP/v737-r1.zip" candidate.lean > "$out/v737-r1.lean"
+          test "$(git hash-object "$out/v737-r1.lean")" = 842fc766400d6df909a4dbfa38c0e60571a9e0c0
+          unzip -p "$RUNNER_TEMP/v737-r1.zip" direct-lean.log > "$out/v737-r1.log"
+          echo "a2264881c536ab35a420fc6d5c4ca8c9636f23119a21c83d735323d779b401b5  $out/v737-r1.log" | sha256sum -c -
+          diff -U3 --label R1 --label R2 "$out/v737-r1.lean" "canonical/formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean" > "$out/v737-from1.diff" || test "$?" = 1
+          echo "1b8f80e34969a4610bad31e899b3b39a75cebac442796f7e0102a4422fc496c7  $out/v737-from1.diff" | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50256626308" > "$out/legacy-parent-run.json"
+          jq -e '.head_sha=="2d183d30ae9c3aaa710b8976a3e41271fa7ee723" and .conclusion=="success"' "$out/legacy-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50382740644" > "$out/v730-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50401802044" > "$out/v731-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50411448501" > "$out/parent-run.json"
+          jq -e '.head_sha=="3f25d9c78f09bc6fb41144abe51c4b9962b8ecdd" and .conclusion=="success"' "$out/v730-parent-run.json"
+          jq -e '.head_sha=="0ea469e6f88c96de7f2ebf375632135bd15310ec" and .conclusion=="success"' "$out/v731-parent-run.json"
+          jq -e '.head_sha=="92f3a8711e6714f68f7b4a5dfd96d494f4b00e75" and .conclusion=="success"' "$out/parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50422350825" > "$out/v733-parent-run.json"
+          jq -e '.head_sha=="e039ad534040567bbd6448841a300c97165c092c" and .conclusion=="success"' "$out/v733-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50440396769" > "$out/v734-parent-run.json"
+          jq -e '.head_sha=="365898760a24e0510ee587e387be2dae72fdb652" and .conclusion=="success"' "$out/v734-parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50448994802" > "$out/v735-parent-run.json"
+          jq -e '.head_sha=="15f491bc0c1aa7c52d2291a4ba301127466a2a72" and .conclusion=="success"' "$out/v735-parent-run.json"
+          mv "$qi_stage/v735-r1.zip" "$RUNNER_TEMP/v735-r1.zip"
+          echo "0a142888f18ef31ff6f39011c32f947886afcdf725c62d9fab92be065de493d6  $RUNNER_TEMP/v735-r1.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v735-r1.zip"
+          unzip -p "$RUNNER_TEMP/v735-r1.zip" candidate.lean > "$out/v735-r1.lean"
+          test "$(git hash-object "$out/v735-r1.lean")" = b1a9d3da50212c22087e999095bf1f46fee6b4d1
+          mv "$qi_stage/v735-r2.zip" "$RUNNER_TEMP/v735-r2.zip"
+          echo "7126d6bb0f4f086729b2718527b1b6f65aec0eb22edbb70f8a8e0343b4f4a18f  $RUNNER_TEMP/v735-r2.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v735-r2.zip"
+          unzip -p "$RUNNER_TEMP/v735-r2.zip" candidate.lean > "$out/v735-r2.lean"
+          test "$(git hash-object "$out/v735-r2.lean")" = b1a9d3da50212c22087e999095bf1f46fee6b4d1
+          unzip -p "$RUNNER_TEMP/v735-r2.zip" direct-lean.log > "$out/v735-r2.log"
+          echo "da509b7d8b5f2907fec8aa2036278e6e51b27cd4a30cc9c56809b57f6dd61dad  $out/v735-r2.log" | sha256sum -c -
+          diff -U3 --label R2 --label R3 "$out/v735-r2.lean" "canonical/formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean" > "$out/v735-from2.diff" || test "$?" = 1
+          echo "dfec2797b359806a191028f670e1b9cefde3575e6c7173675857880077c78d53  $out/v735-from2.diff" | sha256sum -c -
+          mv "$qi_stage/segments.zip" "$RUNNER_TEMP/segments.zip"
+          echo "ef352205800d9b88b6c9190b8e38b1b7e298fe3a545172bd17e5d4f31e4659ab  $RUNNER_TEMP/segments.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/segments.zip"
+          unzip -p "$RUNNER_TEMP/segments.zip" candidate.lean > "$out/v734-r1.lean"
+          test "$(git hash-object "$out/v734-r1.lean")" = e51f48e062a9e557a7f91665333118516af50bab
+          diff -U3 --label R1 --label R3 "$out/v734-r1.lean" "canonical/formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean" > "$out/v734-from1.diff" || test "$?" = 1
+          echo "9abb415b0227244bd4680f56d6de659e989168b4952089150d09ec290f90ac75  $out/v734-from1.diff" | sha256sum -c -
+          mv "$qi_stage/independent-r3.zip" "$RUNNER_TEMP/independent-r3.zip"
+          echo "1c65bd3cb9e4585d1ee8ec4debd4a88caea16ceba5792d8910ddeb5879110e7f  $RUNNER_TEMP/independent-r3.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/independent-r3.zip"
+          unzip -p "$RUNNER_TEMP/independent-r3.zip" candidate.lean | cmp - "canonical/formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean"
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50571275488" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17343512025" > "$out/cache-artifact.json"
+          jq -e '.id == 50571275488 and .head_sha == "a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17343512025 and .size_in_bytes == 1024994660 and .digest == "sha256:c1a21e1895ca20320bd76d8e846a16527c68450bab1734c977d2667bbad4638a" and .workflow_run.id == 50571275488 and .workflow_run.head_sha == "a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17343512025
+          git diff --name-only 6f5aaeaca3bf2d62adaa0f60c325500a337c4a66 5054f38e7d46f16e3d8bcf2b63f6787c40d0f110 > "$out/delta732.txt"
+          test "$(cat "$out/delta732.txt")" = formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean
+          qi_stage=$(mktemp -d "$RUNNER_TEMP/qi-prefetch.XXXXXXXX")
+          export qi_stage
+          xargs -P 4 -n 2 bash -euc '
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$qi_stage/$2"
+          ' fetch <<'QI_DOWNLOADS'
+          17277884029 v732.zip
+          17284058323 v733.zip
+          17291114188 v734.zip
+          17294956781 v735.zip
+          17301560649 v736.zip
+          17304327176 v737.zip
+          17308451320 v738.zip
+          17312280150 v739.zip
+          17328330602 v740.zip
+          17333477773 v741.zip
+          17341891574 v742.zip
+          17342709167 v743.zip
+          QI_DOWNLOADS
+          mv "$qi_stage/v732.zip" "$RUNNER_TEMP/v732.zip"
+          echo "04c5475865bf31c4487854b9c9b179398702db127c6e710ee42ca17f4703dbb7  $RUNNER_TEMP/v732.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v732.zip"
+          unzip -p "$RUNNER_TEMP/v732.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60DirectionalReflectionV7_32.lean
+          unzip -p "$RUNNER_TEMP/v732.zip" locked-dependencies.json > "$out/v732-pins.json"
+          unzip -p "$RUNNER_TEMP/v732.zip" independent-receipt.json > "$out/v732-receipt.json"
+          jq -e '.status=="QI_V732_INDEPENDENT_GREEN" and .receipt_digest=="fb0a1efde9d453072b765f798496cfd0e34d7b857545ce6e27fe58f9beb3f4cb"' "$out/v732-receipt.json"
+          unzip -p "$RUNNER_TEMP/v732.zip" candidate.olean > "$RUNNER_TEMP/v732.olean"
+          git diff --name-only 5054f38e7d46f16e3d8bcf2b63f6787c40d0f110 d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e > "$out/delta-eta11.txt"
+          test "$(cat "$out/delta-eta11.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV11.lean
+          git diff --name-only d134fdf8d40b471b2a939f9813fdc8eb21e1aa7e 530d0d72a3c0ee062db56811f8b5c74f458b21c1 > "$out/delta733.txt"
+          test "$(cat "$out/delta733.txt")" = formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean
+          git diff --name-only 530d0d72a3c0ee062db56811f8b5c74f458b21c1 5a613a4a9f9d0294aa2ca2e99138e73ca9169167 > "$out/delta-eta12.txt"
+          test "$(cat "$out/delta-eta12.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV12.lean
+          mv "$qi_stage/v733.zip" "$RUNNER_TEMP/v733.zip"
+          echo "72610dbba02708df0ccc52fb7edbcc454e6707744398c12c1e9faca3aaf2eb0e  $RUNNER_TEMP/v733.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v733.zip"
+          unzip -p "$RUNNER_TEMP/v733.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60BicategoricalIdempotenceV7_33.lean
+          unzip -p "$RUNNER_TEMP/v733.zip" locked-dependencies.json > "$out/v733-pins.json"
+          unzip -p "$RUNNER_TEMP/v733.zip" independent-receipt.json > "$out/v733-receipt.json"
+          jq -e '.status=="QI_V733_INDEPENDENT_GREEN" and .receipt_digest=="dfda4495bca344483ff4a4247977fcacf4db8dd10014fcabe04cf59406ded9ed"' "$out/v733-receipt.json"
+          unzip -p "$RUNNER_TEMP/v733.zip" candidate.olean > "$RUNNER_TEMP/v733.olean"
+          git diff --name-only 5a613a4a9f9d0294aa2ca2e99138e73ca9169167 6117fbe85160f7bd3687517e8c7bfed3bf21cfff > "$out/delta-eta13.txt"
+          test "$(cat "$out/delta-eta13.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV13.lean
+          git diff --name-only 6117fbe85160f7bd3687517e8c7bfed3bf21cfff bb1080e8dcd5e687963c73f041596f1214d856cc > "$out/delta734.txt"
+          test "$(cat "$out/delta734.txt")" = formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean
+          mv "$qi_stage/v734.zip" "$RUNNER_TEMP/v734.zip"
+          echo "d3e61398ebb670796819e4ac43f9181c1ef8de21cd7e9416cf77171a5651cedf  $RUNNER_TEMP/v734.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v734.zip"
+          unzip -p "$RUNNER_TEMP/v734.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60DirectionalCoherenceV7_34.lean
+          unzip -p "$RUNNER_TEMP/v734.zip" locked-dependencies.json > "$out/v734-pins.json"
+          unzip -p "$RUNNER_TEMP/v734.zip" independent-receipt.json > "$out/v734-receipt.json"
+          jq -e '.status=="QI_V734_INDEPENDENT_GREEN" and .receipt_digest=="df0d52e4b1ad41f36270cfe785d09b03287cefe6271e3e0db6b4f076c62047e9"' "$out/v734-receipt.json"
+          unzip -p "$RUNNER_TEMP/v734.zip" candidate.olean > "$RUNNER_TEMP/v734.olean"
+          git diff --name-only bb1080e8dcd5e687963c73f041596f1214d856cc f1a79ef8a901eb89389c82b2e4898fca0f879207 > "$out/delta-eta14.txt"
+          test "$(cat "$out/delta-eta14.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV14.lean
+          git diff --name-only f1a79ef8a901eb89389c82b2e4898fca0f879207 2031909a904b4b26c30758d4cefe51eb806071e7 > "$out/delta735.txt"
+          test "$(cat "$out/delta735.txt")" = formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean
+          git diff --name-only 2031909a904b4b26c30758d4cefe51eb806071e7 b01dd1e9880d668a281948fc9b8ec6fc2e8c81ff > "$out/delta-eta15.txt"
+          test "$(cat "$out/delta-eta15.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV15.lean
+          mv "$qi_stage/v735.zip" "$RUNNER_TEMP/v735.zip"
+          echo "f732a4eb254c4f081eae0d916ac569bcd876a4d38d996da0621fce4366b0e4a3  $RUNNER_TEMP/v735.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v735.zip"
+          unzip -p "$RUNNER_TEMP/v735.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean"
+          unzip -p "$RUNNER_TEMP/v735.zip" locked-dependencies.json > "$out/v735-pins.json"
+          unzip -p "$RUNNER_TEMP/v735.zip" independent-receipt.json > "$out/v735-receipt.json"
+          jq -e '.status=="QI_V735_INDEPENDENT_GREEN" and .receipt_digest=="25a38a584ba2a8a5806552c6ab3bdf55f04ccfba009cdafc38a68cb302e84c49"' "$out/v735-receipt.json"
+          unzip -p "$RUNNER_TEMP/v735.zip" candidate.olean > "$RUNNER_TEMP/v735.olean"
+          git diff --name-only b01dd1e9880d668a281948fc9b8ec6fc2e8c81ff 1d6d111b5730c6a4f3a108be5929fad4af6e6442 > "$out/delta736.txt"
+          test "$(cat "$out/delta736.txt")" = formal/KUOS/Architecture/QiC60VertexEntranceV7_36.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50463535506" > "$out/v736-parent-run.json"
+          jq -e '.head_sha=="2a67a2a024a6631edf6057d57cf37f87e56c9dcb" and .conclusion=="success"' "$out/v736-parent-run.json"
+          mv "$qi_stage/v736.zip" "$RUNNER_TEMP/v736.zip"
+          echo "8dc39bc28fcbcb8bfa43823df20927e3adada4f11ece16d38775817c97608d2e  $RUNNER_TEMP/v736.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v736.zip"
+          unzip -p "$RUNNER_TEMP/v736.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60VertexEntranceV7_36.lean"
+          unzip -p "$RUNNER_TEMP/v736.zip" locked-dependencies.json > "$out/v736-pins.json"
+          unzip -p "$RUNNER_TEMP/v736.zip" independent-receipt.json > "$out/v736-receipt.json"
+          jq -e '.status=="QI_V736_INDEPENDENT_GREEN" and .receipt_digest=="6d2baf1a52344969786602e56ffcfc9b7abe6709b30863b593caf56ea63f3e9f"' "$out/v736-receipt.json"
+          unzip -p "$RUNNER_TEMP/v736.zip" candidate.olean > "$RUNNER_TEMP/v736.olean"
+          git diff --name-only 1d6d111b5730c6a4f3a108be5929fad4af6e6442 3645a7b981a8c0f62929d472384b642ccd350a0c > "$out/delta-eta16.txt"
+          test "$(cat "$out/delta-eta16.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV16.lean
+          git diff --name-only 3645a7b981a8c0f62929d472384b642ccd350a0c 26d813c59c4535b1e531732081a9f9710925c541 > "$out/delta737.txt"
+          test "$(cat "$out/delta737.txt")" = formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50471150546" > "$out/v737-parent-run.json"
+          jq -e '.head_sha=="de6ec5410d7bd0c8e138ec45ce931211fe8ab598" and .conclusion=="success"' "$out/v737-parent-run.json"
+          mv "$qi_stage/v737.zip" "$RUNNER_TEMP/v737.zip"
+          echo "d5c6c3799529bc3bd014ba69802f942b8b13ecb097cb4b39292a5295cd69ee99  $RUNNER_TEMP/v737.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v737.zip"
+          unzip -p "$RUNNER_TEMP/v737.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60EdgeEntranceV7_37.lean"
+          unzip -p "$RUNNER_TEMP/v737.zip" locked-dependencies.json > "$out/v737-pins.json"
+          unzip -p "$RUNNER_TEMP/v737.zip" independent-receipt.json > "$out/v737-receipt.json"
+          jq -e '.status=="QI_V737_INDEPENDENT_GREEN" and .receipt_digest=="bbe92855e71c820f9b6ff6468f548fff0a83b0d871fbd8ad43c8f22a3dc5c279"' "$out/v737-receipt.json"
+          unzip -p "$RUNNER_TEMP/v737.zip" candidate.olean > "$RUNNER_TEMP/v737.olean"
+          git diff --name-only 26d813c59c4535b1e531732081a9f9710925c541 4c475e2dec9928a3841e16bb2984b38dc795b6a9 > "$out/delta738.txt"
+          test "$(cat "$out/delta738.txt")" = formal/KUOS/Architecture/QiC60GenuineFaceConesV7_38.lean
+          git diff --name-only 4c475e2dec9928a3841e16bb2984b38dc795b6a9 26043b455ae16ec48e3d584a787d16c8badf6214 > "$out/delta-eta17.txt"
+          test "$(cat "$out/delta-eta17.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV17.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50482242276" > "$out/v738-parent-run.json"
+          jq -e '.head_sha=="267e4ae7438f21dd3c7fcaa1c85e1040951454e4" and .conclusion=="success"' "$out/v738-parent-run.json"
+          mv "$qi_stage/v738.zip" "$RUNNER_TEMP/v738.zip"
+          echo "4ba1f2a9a7f611f4ec147c1ea927cffcb569ea7d9159afc772f06968ceb2420c  $RUNNER_TEMP/v738.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v738.zip"
+          unzip -p "$RUNNER_TEMP/v738.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60GenuineFaceConesV7_38.lean"
+          unzip -p "$RUNNER_TEMP/v738.zip" locked-dependencies.json > "$out/v738-pins.json"
+          unzip -p "$RUNNER_TEMP/v738.zip" independent-receipt.json > "$out/v738-receipt.json"
+          jq -e '.status=="QI_V738_INDEPENDENT_GREEN" and .receipt_digest=="b7f4b3ea6d06c91a91d7f0763e32c19f145dd1b276b307f614a991489f5ed169"' "$out/v738-receipt.json"
+          unzip -p "$RUNNER_TEMP/v738.zip" candidate.olean > "$RUNNER_TEMP/v738.olean"
+          git diff --name-only 26043b455ae16ec48e3d584a787d16c8badf6214 6cd2b78cd26dc4187f8aef892ad83c1f955f1b3a > "$out/delta739.txt"
+          test "$(cat "$out/delta739.txt")" = formal/KUOS/Architecture/QiC60FlagwiseEntranceV7_39.lean
+          git diff --name-only 6cd2b78cd26dc4187f8aef892ad83c1f955f1b3a 02595b35ad1cffdfc42fe1d1be27b8feebb11093 > "$out/delta-eta18.txt"
+          test "$(cat "$out/delta-eta18.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV18.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50490043813" > "$out/v739-parent-run.json"
+          jq -e '.head_sha=="b0b1ab96de1382fc64477c8ac142803c59811fd3" and .conclusion=="success"' "$out/v739-parent-run.json"
+          mv "$qi_stage/v739.zip" "$RUNNER_TEMP/v739.zip"
+          echo "e173c4eeebb79afecfcacd07dd230e0c1e7be62ece4f31e20addb7854dbcd3d7  $RUNNER_TEMP/v739.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v739.zip"
+          unzip -p "$RUNNER_TEMP/v739.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60FlagwiseEntranceV7_39.lean"
+          unzip -p "$RUNNER_TEMP/v739.zip" locked-dependencies.json > "$out/v739-pins.json"
+          unzip -p "$RUNNER_TEMP/v739.zip" independent-receipt.json > "$out/v739-receipt.json"
+          jq -e '.status=="QI_V739_INDEPENDENT_GREEN" and .receipt_digest=="7c9abc91f7bf79b1b13fa5ec96ecbf55862db8dee6a1fc559edbd3e439c63a7d"' "$out/v739-receipt.json"
+          unzip -p "$RUNNER_TEMP/v739.zip" candidate.olean > "$RUNNER_TEMP/v739.olean"
+          git diff --name-only 02595b35ad1cffdfc42fe1d1be27b8feebb11093 2ff9d404fd022514a4345abf0ef660918bd15992 > "$out/delta-eta19.txt"
+          test "$(cat "$out/delta-eta19.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV19.lean
+          git diff --name-only 2ff9d404fd022514a4345abf0ef660918bd15992 9be6e638a0c5e7ef05ef24e5755136bb9affa13c > "$out/delta740.txt"
+          test "$(cat "$out/delta740.txt")" = formal/KUOS/Architecture/QiC60StrictBudgetGapV7_40.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50529719846" > "$out/v740-parent-run.json"
+          jq -e '.head_sha=="c090643bca54e0fddce30dff909435538b17b1db" and .conclusion=="success"' "$out/v740-parent-run.json"
+          mv "$qi_stage/v740.zip" "$RUNNER_TEMP/v740.zip"
+          echo "6760298b076903889ebd22b8e94c5e8dfcb401d5b855d04e63fa7f197b0efa52  $RUNNER_TEMP/v740.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v740.zip"
+          unzip -p "$RUNNER_TEMP/v740.zip" candidate.lean | cmp - "formal/KUOS/Architecture/QiC60StrictBudgetGapV7_40.lean"
+          unzip -p "$RUNNER_TEMP/v740.zip" locked-dependencies.json > "$out/v740-pins.json"
+          unzip -p "$RUNNER_TEMP/v740.zip" independent-receipt.json > "$out/v740-receipt.json"
+          jq -e '.status=="QI_V740_INDEPENDENT_GREEN" and .receipt_digest=="3f76609500dee1296caf510ad3851e4da3495b5d449ebe1fc64bdbfa5e643fbe"' "$out/v740-receipt.json"
+          unzip -p "$RUNNER_TEMP/v740.zip" candidate.olean > "$RUNNER_TEMP/v740.olean"
+          git diff --name-only 9be6e638a0c5e7ef05ef24e5755136bb9affa13c a372dcea73760004b10bcf113c0bcab994fb10f4 > "$out/delta741-0.txt"
+          printf '%s\n' 'formal/KUOS/Architecture/QiC60FactorBudgetV7_41.lean' | cmp - "$out/delta741-0.txt"
+          git diff --name-only a372dcea73760004b10bcf113c0bcab994fb10f4 3577a4742797e139deac61549cdf7caa57663837 > "$out/delta741-1.txt"
+          printf '%s\n' 'formal/KUOS/Architecture/DependentOriginationEtaV20.lean' | cmp - "$out/delta741-1.txt"
+          git diff --name-only 3577a4742797e139deac61549cdf7caa57663837 0625a214eceb9000d92fd3e8640b3711d752fde8 > "$out/delta741-2.txt"
+          printf '%s\n' '.github/workflows/lean-certified-project-cache-v1.yml' | cmp - "$out/delta741-2.txt"
+          git diff --name-only 0625a214eceb9000d92fd3e8640b3711d752fde8 c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c > "$out/delta741-3.txt"
+          printf '%s\n' '.github/workflows/lean-certified-project-cache-v1.yml' 'scripts/ci_render_qi_prefetch.py' 'tests/test_ci_render_qi_prefetch.py' 'tests/test_ci_verified_lean_project_cache_v1.py' | cmp - "$out/delta741-3.txt"
+          git diff --name-only c1b3e3dfdeabcc1b0d760d4d31161df1244c7c8c 5c6d29a8bd815d2401290b6dd138a2c0975172e3 > "$out/delta741-4.txt"
+          printf '%s\n' 'scripts/ci_render_do_eta.py' 'tests/test_ci_render_do_eta.py' | cmp - "$out/delta741-4.txt"
+          git diff --name-only 5c6d29a8bd815d2401290b6dd138a2c0975172e3 52000765fec0a3ca647a4fe2547cf812575e5b0b > "$out/delta741-5.txt"
+          printf '%s\n' '.github/workflows/ci-completion-inbox.yml' 'scripts/ci_render_do_eta.py' 'scripts/ci_render_qi_prefetch.py' 'tests/test_ci_render_do_eta.py' 'tests/test_ci_render_qi_prefetch.py' | cmp - "$out/delta741-5.txt"
+          git diff --name-only 52000765fec0a3ca647a4fe2547cf812575e5b0b 05c0f02d67d8a979422f3e57a53aef8c96221700 > "$out/delta741-6.txt"
+          printf '%s\n' 'formal/KUOS/Architecture/DependentOriginationEtaV21.lean' | cmp - "$out/delta741-6.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50543931581" > "$out/v741-parent-run.json"
+          jq -e '.head_sha=="fc0514450d983eae42e0123022bda8a398ab8238" and .conclusion=="success"' "$out/v741-parent-run.json"
+          mv "$qi_stage/v741.zip" "$RUNNER_TEMP/v741.zip"
+          echo "6bebda56c781097bd5dbfd7231930039f2b5c8e5ecbee6aadbfb364ed6d0cad0  $RUNNER_TEMP/v741.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v741.zip"
+          unzip -p "$RUNNER_TEMP/v741.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FactorBudgetV7_41.lean
+          unzip -p "$RUNNER_TEMP/v741.zip" locked-dependencies.json > "$out/v741-pins.json"
+          unzip -p "$RUNNER_TEMP/v741.zip" independent-receipt.json > "$out/v741-receipt.json"
+          jq -e '.status=="QI_V741_INDEPENDENT_GREEN" and .receipt_digest=="1dac5c9867d4c6c75cf35cab153c240eb8b8be578d78d8e0591930ab2ca99973"' "$out/v741-receipt.json"
+          unzip -p "$RUNNER_TEMP/v741.zip" candidate.olean > "$RUNNER_TEMP/v741.olean"
+          git diff --name-only 05c0f02d67d8a979422f3e57a53aef8c96221700 7d584b79196aa4372098dd8b558adf6cb316d8c8 > "$out/delta742.txt"
+          test "$(cat "$out/delta742.txt")" = formal/KUOS/Architecture/QiC60FilteredEntrancesV7_42.lean
+          git diff --name-only 7d584b79196aa4372098dd8b558adf6cb316d8c8 a7b433aa7c211ca48bdc0ccefaee8ff1925ec708 > "$out/delta742-eta.txt"
+          test "$(cat "$out/delta742-eta.txt")" = formal/KUOS/Architecture/DependentOriginationEtaV22.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50566279527" > "$out/v742-parent-run.json"
+          jq -e '.head_sha=="a0d41136445d7ee44f46928a6245ede695c9437f" and .conclusion=="success"' "$out/v742-parent-run.json"
+          mv "$qi_stage/v742.zip" "$RUNNER_TEMP/v742.zip"
+          echo "c50aaa71188424bf3b1b2b8326ced350c31115e3b8d015a2c1c49b46a7b40cc8  $RUNNER_TEMP/v742.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v742.zip"
+          unzip -p "$RUNNER_TEMP/v742.zip" candidate.lean | cmp - formal/KUOS/Architecture/QiC60FilteredEntrancesV7_42.lean
+          unzip -p "$RUNNER_TEMP/v742.zip" locked-dependencies.json > "$out/v742-pins.json"
+          unzip -p "$RUNNER_TEMP/v742.zip" independent-receipt.json > "$out/v742-receipt.json"
+          jq -e '.status=="QI_V742_INDEPENDENT_GREEN" and .receipt_digest=="5901bec66504dc78398ce2bc0e8f1b179dbd47fafce68a7ebe7f7b475dc2b86a"' "$out/v742-receipt.json"
+          unzip -p "$RUNNER_TEMP/v742.zip" candidate.olean > "$RUNNER_TEMP/v742.olean"
+          git diff --name-only a7b433aa7c211ca48bdc0ccefaee8ff1925ec708 a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012 > "$out/delta743.txt"
+          test "$(cat "$out/delta743.txt")" = formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50569612030" > "$out/v743-parent-run.json"
+          jq -e '.head_sha=="ea2ae59667704bf1446512d5104ac0f4327965cc" and .conclusion=="success"' "$out/v743-parent-run.json"
+          mv "$qi_stage/v743.zip" "$RUNNER_TEMP/v743.zip"
+          echo "9c3eb02bf8b7d324831d35391dcba05733c2316ac22c142baa5ae1dae990eb26  $RUNNER_TEMP/v743.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v743.zip"
+          unzip -p "$RUNNER_TEMP/v743.zip" candidate.lean | cmp - "$out/parent.lean"
+          unzip -p "$RUNNER_TEMP/v743.zip" locked-dependencies.json > "$out/v743-pins.json"
+          unzip -p "$RUNNER_TEMP/v743.zip" independent-receipt.json > "$out/v743-receipt.json"
+          jq -e '.status=="QI_V743_INDEPENDENT_GREEN" and .receipt_digest=="701e691d1bc6b93ab948cf7a4524bf2a44421a4dd0b88f7d687b67af1acc1227"' "$out/v743-receipt.json"
+          unzip -p "$RUNNER_TEMP/v743.zip" candidate.olean > "$RUNNER_TEMP/v743.olean"
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v744"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          cmp "$out/v732-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v733-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v734-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v735-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v736-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v737-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v738-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v739-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v740-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v741-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v742-pins.json" "$out/locked-dependencies.json"
+          cmp "$out/v743-pins.json" "$out/locked-dependencies.json"
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60AtomicEntrancesV7_43' > "$out/ImportProbe.lean"
+          # Canonical source publication does not imply every internal leaf is cached.
+          # Record the actual import result; materialize only the missing target
+          # using the pinned Lean build and then require the same import to pass.
+          test "$(git rev-parse HEAD:formal/KUOS/DependentOriginationCoherentBiadjunctionActualLiftV5_101.lean)" = f4909ca283f23f6b25c515f6cd119ce43ba202a1
+          echo "import KUOS.DependentOriginationCoherentBiadjunctionActualLiftV5_101" > "$out/DO101.lean"
+          if ! lake env lean "$out/DO101.lean" > "$out/do101-before.log" 2>&1; then
+            lake build KUOS.DependentOriginationCoherentBiadjunctionActualLiftV5_101 2>&1 | tee "$out/do101-build.log"
+          fi
+          lake env lean "$out/DO101.lean" 2>&1 | tee "$out/do101.log"
+          if lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            printf '%s\n' 'restored_cache_import_success' > "$out/parent-materialization-mode.txt"
+          else
+            cat "$out/import-before.log"
+            grep -F 'QiC60AtomicEntrancesV7_43.olean' "$out/import-before.log"
+            grep -F 'does not exist' "$out/import-before.log"
+            test ! -e .lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean
+            printf '%s\n' 'targeted_pinned_parent_build' > "$out/parent-materialization-mode.txt"
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60AtomicEntrancesV7_43 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean > "$out/parent-olean.sha256"
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/DependentOriginationStrongTransModificationPostcompositionV5_62.lean)" = 738d31e14dc4194ab933f5a926e798819b5d9cad
+          echo "import KUOS.DependentOriginationStrongTransModificationPostcompositionV5_62" > "$out/DOProbe.lean"
+          if ! lake env lean "$out/DOProbe.lean" > "$out/do-before.log" 2>&1; then
+            lake build KUOS.DependentOriginationStrongTransModificationPostcompositionV5_62 2>&1 | tee "$out/do-build.log"
+          fi
+          lake env lean "$out/DOProbe.lean" 2>&1 | tee "$out/do-import.log"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean)" = 1636b5d72c638560f81bde6aeab3a621a60b0a63
+          git diff --exit-code
+      - name: Evaluate binary path and flag decompositions in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          target="formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v744"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names) == len(set(names)) == 18
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60SharedEdgeV744."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V744_R6_DIRECT_LEAN_GREEN","base":"a30c3d28d2362fd5b8bad0ff3e60ec19db4e8012","candidate_blob":"69b9311a68f9baf7617134581b4c56f372a2e875","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":18,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"coherent_descent_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.QiC60BinaryEntranceDecompositionV7_44
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Middle, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744First, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Second, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Comp, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Iso, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744AtomicSplit, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Underlying, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Exchange, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Path, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744PathWeight, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FibreExchange, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagMid, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagFirst, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagSecond, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagComp, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagEval, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744Flag, `KUOS.Architecture.QiC60SharedEdgeV744.selectedV744FlagWeight]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Verify 11 actual theorems with pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v744-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v744-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v744-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/qi-v744-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v744"
+          target=root/"formal/KUOS/Architecture/QiC60BinaryEntranceDecompositionV7_44.lean"
+          parent=root/"formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean"
+          olean=root/".lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean"
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p):return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f:json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r=raw["result"];assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,parent,olean,root/"formal/KUOS/Architecture/QiC60FilteredEntrancesV7_42.lean",root/".lake/build/lib/lean/KUOS/Architecture/QiC60FilteredEntrancesV7_42.olean",root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          before=inputs();save("mcp-inputs-before.json",before)
+          expected=read(out/"direct-axioms.json")
+          names=re.findall(r"(?m)^theorem (selectedV744\w+)",target.read_text())
+          assert names==["selectedV744Comp","selectedV744Iso","selectedV744AtomicSplit","selectedV744Underlying","selectedV744Exchange","selectedV744Path","selectedV744PathWeight","selectedV744FibreExchange","selectedV744FlagComp","selectedV744Flag","selectedV744FlagWeight"]
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"Qi-v744-independent","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              available=c.request("tools/list");save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(available))
+              rel=str(target.relative_to(root))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.QiC60SharedEdgeV744."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw);v=structured(raw)
+                  assert axes(v["axioms"])==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes(v["axioms"])
+          finally:c.close()
+          assert inputs()==before
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v744"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v744"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==11 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="QI_V744_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v744-r6-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v744/
+          if-no-files-found: error
+          retention-days: 30
