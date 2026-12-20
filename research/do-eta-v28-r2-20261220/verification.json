@@ -1,0 +1,510 @@
+{
+  "runs": [
+    {
+      "id": 50591043717,
+      "name": "DO eta v28 R2 Cat-valued universality on the admissible systems",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50591043717/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50591043717/logs",
+      "workflow_id": 461083003
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156104840079,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50591043717,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify the Cat-valued universal property for the admissible systems in Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156105739146,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50591043717,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify the Cat-valued universal property for the admissible systems in Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify 21 actual theorems with pinned Lean MCP",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Bind distinct runner and compare independent records",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17352295241,
+      "name": "do-eta-v28-r2-20261220-independent-50591043717-1",
+      "size_in_bytes": 695582,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17352295241",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17352295241/zip",
+      "expired": false,
+      "created_at": "2026-12-20T06:34:26Z",
+      "expires_at": "2027-01-19T06:34:24Z",
+      "updated_at": "2026-12-20T06:34:26Z",
+      "digest": "sha256:6843c51f592838b73a3953b4b3d4422abeaf9aed9a48fd32e7b139eb51c285dd",
+      "workflow_run": {
+        "id": 50591043717,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v28-r2-20261220",
+        "head_sha": "bcf664a8f7170a60d7fe621bfd5653c0a90f80bd"
+      }
+    },
+    {
+      "id": 17351763071,
+      "name": "do-eta-v28-r2-20261220-sandbox-50591043717-1",
+      "size_in_bytes": 277778,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17351763071",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17351763071/zip",
+      "expired": false,
+      "created_at": "2026-12-20T06:29:16Z",
+      "expires_at": "2027-01-19T06:29:15Z",
+      "updated_at": "2026-12-20T06:29:16Z",
+      "digest": "sha256:1ef27a56ad3118538b68ed4db3d9ca667bda36e082898dc14f012f433796b674",
+      "workflow_run": {
+        "id": 50591043717,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v28-r2-20261220",
+        "head_sha": "bcf664a8f7170a60d7fe621bfd5653c0a90f80bd"
+      }
+    }
+  ],
+  "validation_base": "2d2899283862b2158a970e386b0f41cb78236c8b",
+  "parallel_main": "529477e5ebbaa255143a4ca51398b766ff8f1183",
+  "candidate_blob": "57d823833315b2d9579066076e781c9b3d310086",
+  "parents": {
+    "formal/KUOS/Architecture/DependentOriginationEtaV27.lean": "4ea635b9ec7bdd7662ab936b8a54c23b70ad2dd6",
+    "formal/KUOS/Architecture/DependentOriginationEtaV26.lean": "f9915e383b66223dba270d1e2c62836da7a5e971"
+  },
+  "catalog": {
+    "catalog_digest": "ae8e5d0778d0983e50d2ce5343db89911682df56737a36591008791ea23c7012",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 2988,
+    "named_declaration_preview_count": 37209,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 2990,
+    "source_head_as_observed_by_caller": "529477e5ebbaa255143a4ca51398b766ff8f1183",
+    "source_subtrees": {
+      "formal": "cabcfad62b483b21416abf1dcb576f100de3276e",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "1d79075fa7ff4249b2afee5184b14f548cfbf03d"
+  },
+  "prior_unchanged": 2987,
+  "parallel_delta": [
+    "formal/KUOS/Architecture/QiC60EdgeConfluenceV7_48.lean"
+  ],
+  "sha256_size_crc": {
+    "17351763071.zip": {
+      "sha256": "1ef27a56ad3118538b68ed4db3d9ca667bda36e082898dc14f012f433796b674",
+      "size": 277778,
+      "crc": true,
+      "blob": "695788c743851c6a0588c535026a029a478d9a4f"
+    },
+    "17352295241.zip": {
+      "sha256": "6843c51f592838b73a3953b4b3d4422abeaf9aed9a48fd32e7b139eb51c285dd",
+      "size": 695582,
+      "crc": true,
+      "blob": "ba2323f94f4fa893922fb769f30f6a6da9db9219"
+    }
+  },
+  "matched_members": 11,
+  "closure": 11137,
+  "closure_sha256": "bb3c9100af81763f55e4216f4e91ff60e33cda5bee1d9a33e6b09b4d8c2b76a3",
+  "forbidden": 0,
+  "history": [
+    {
+      "candidate": "65a7206aa7869ff83f63d22bbb1dc4673e28c458",
+      "blob": "eee0b37149984c82711ed2227a6adf4db83c134d",
+      "tree": "7d1754be46c7acc8cec4d813c2f7f1e346084b38",
+      "run": 50590474100,
+      "status": "failure",
+      "artifacts": [
+        17351019866
+      ],
+      "repair_commit": "bcf664a8f7170a60d7fe621bfd5653c0a90f80bd",
+      "repair_path": "research/do-eta-v28-r2-20261220/r1/",
+      "repair": "R1 attempted a type that does not elaborate. The v4.50 named IsHigherDependentOriginationAdmissible requires the chart index universe to agree with the value object universe in this application. R2 uses w = u for that interface only. For independent w, use the existing v4.50 HasExactHigherDependentOriginationPresentation, prove presentationUniversal in that full scope and connect both predicates in their common scope. Keep the common withMembership transport and the C60 and obstruction statements. The 15 original explicit statement texts must be distinguished from their corrected section binders."
+    },
+    {
+      "candidate": "bcf664a8f7170a60d7fe621bfd5653c0a90f80bd",
+      "blob": "57d823833315b2d9579066076e781c9b3d310086",
+      "tree": "512d1ce0d5601366a2b27f46ea5d8c232bcc89f4",
+      "run": 50591043717,
+      "status": "success",
+      "artifacts": [
+        17352295241,
+        17351763071
+      ]
+    }
+  ],
+  "completion_inbox": [
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7881828937",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7881969623"
+  ],
+  "primary_import": {
+    "path": "https://github.com/itakura-hidetoshi/KuuOS/blob/2d2899283862b2158a970e386b0f41cb78236c8b/formal/KUOS/DependentOriginationExactHigherAdmissibleV4_50.lean",
+    "blob": "caba209d1a9c42c617dd52635f5fc3d09dda2c21"
+  },
+  "reuse_search": {
+    "base": "2d2899283862b2158a970e386b0f41cb78236c8b",
+    "sources": 2987,
+    "declarations": 37196,
+    "catalog": 17350214482,
+    "coverage": {
+      "HasHigherLocalizationFactorization|IsHigherWAdmissible|HolonomyAdmissible|AdmissibleContextualSystems|GeneratedHolonomyTrivial": [
+        45,
+        94
+      ],
+      "physicalCondition|physicalKernelCriterion|flatChoiceIndependent|factorizationCriterion|PathIndependent|physicalImage|extensionFlat": [
+        22,
+        63
+      ],
+      "InducedBicategory\\.(forget|map|congr|induced|mkHom)|[Rr]eindex.*([Ww]hitehead|[Bb]icategory)|[Pp]redicate.*[Tt]ransport|[Tt]ransport.*([Ii]nduced|[Ww]hitehead)|[cC]hange.*[Pp]redicate": [
+        2,
+        7
+      ],
+      "[Cc]ounterSystem.*([Ff]actor|[Aa]dmissib)|[Oo]ctahedralWitness|nonfactorizationIffWitness|[Hh]olonomy.*[Ii]ff": [
+        25,
+        43
+      ]
+    }
+  },
+  "sources_at_validation_base": {
+    "formal/KUOS/DependentOriginationHigherLocalizationInterfaceV2_10.lean": {
+      "path": "formal/KUOS/DependentOriginationHigherLocalizationInterfaceV2_10.lean",
+      "blob": "76d924bb9af69f25b6b94e86a79f4e3547d3d603"
+    },
+    "formal/KUOS/DependentOriginationPointwiseWAdjointEquivalenceV2_56.lean": {
+      "path": "formal/KUOS/DependentOriginationPointwiseWAdjointEquivalenceV2_56.lean",
+      "blob": "ed7ea415e17c4c342fcb1a09d3d6335f1fdb61c9"
+    },
+    "formal/KUOS/DependentOriginationGeneratedLocalizationHolonomyV2_68.lean": {
+      "path": "formal/KUOS/DependentOriginationGeneratedLocalizationHolonomyV2_68.lean",
+      "blob": "97d94135669f53d8237511b2aa730322f4be0add"
+    },
+    "formal/KUOS/DependentOriginationAdmissibleNonfactorizationV4_01.lean": {
+      "path": "formal/KUOS/DependentOriginationAdmissibleNonfactorizationV4_01.lean",
+      "blob": "19c8d25aa4f95e05d208a29de58c56be450b2a43"
+    },
+    "formal/KUOS/DependentOriginationExactHigherAdmissibleV4_50.lean": {
+      "path": "formal/KUOS/DependentOriginationExactHigherAdmissibleV4_50.lean",
+      "blob": "caba209d1a9c42c617dd52635f5fc3d09dda2c21"
+    },
+    "formal/KUOS/DependentOriginationExactHigherPresentationSectorV4_50.lean": {
+      "path": "formal/KUOS/DependentOriginationExactHigherPresentationSectorV4_50.lean",
+      "blob": "df292abbed99b71baeaff06cf923b807ad29ae4f"
+    },
+    "formal/KUOS/DependentOriginationExactLiftabilityCriterionV5_18.lean": {
+      "path": "formal/KUOS/DependentOriginationExactLiftabilityCriterionV5_18.lean",
+      "blob": "2df3d34ce3fb9c1457461107d87c506270ab91a9"
+    },
+    "formal/KUOS/DependentOriginationHigherStackCarrierV2_9.lean": {
+      "path": "formal/KUOS/DependentOriginationHigherStackCarrierV2_9.lean",
+      "blob": "4e8a77e22e71f78651296ee0eb32893a213fd357"
+    },
+    "formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean": {
+      "path": "formal/KUOS/Architecture/QiC60CoherentZeroBiadjunctionV7_35.lean",
+      "blob": "b3ab0337c2da07ab9a2bf1eaad8817eb567235dc"
+    },
+    "v3": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV3.lean",
+      "blob": "6200c3ee7e954e0ae90af0193122c1a9e600bfbe"
+    },
+    "v4": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV4.lean",
+      "blob": "1e67d789a2259b3b587985b3020db0a810cc79a3"
+    },
+    "v5": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV5.lean",
+      "blob": "96c81250a2e08d57523c373555b91ceb50fa4790"
+    },
+    "v20": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV20.lean",
+      "blob": "5b37e5af314ed036eddbd8460a472614d46152bc"
+    },
+    "v22": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV22.lean",
+      "blob": "b39dda289b377fab08a01223990134ab5da43f87"
+    },
+    "v23": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV23.lean",
+      "blob": "7b67cbea63b832a2b8c97641c6327c3682df7bf9"
+    },
+    "v24": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV24.lean",
+      "blob": "8f63075dfa3d2ff16f0a549fe9e09a4b65a0ebdd"
+    },
+    "v25": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV25.lean",
+      "blob": "4a64156109e3d78d8ab81895380f6ef8e27b1b8e"
+    },
+    "v26": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV26.lean",
+      "blob": "f9915e383b66223dba270d1e2c62836da7a5e971"
+    },
+    "v27": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV27.lean",
+      "blob": "4ea635b9ec7bdd7662ab936b8a54c23b70ad2dd6"
+    },
+    "mInd": {
+      "path": "https://github.com/leanprover-community/mathlib4/blob/5450b53e5ddc75d46418fabb605edbf36bd0beb6/Mathlib/CategoryTheory/Bicategory/InducedBicategory.lean",
+      "blob": "687fd8e8373703c34b474d32220e8ee38e94b07f"
+    },
+    "mBic": {
+      "path": "https://github.com/leanprover-community/mathlib4/blob/5450b53e5ddc75d46418fabb605edbf36bd0beb6/Mathlib/CategoryTheory/Bicategory/FunctorBicategory/Pseudo.lean",
+      "blob": "2c5eac390613ce97c755d04507d77214ef0287f9"
+    },
+    "mMod": {
+      "path": "https://github.com/leanprover-community/mathlib4/blob/5450b53e5ddc75d46418fabb605edbf36bd0beb6/Mathlib/CategoryTheory/Bicategory/Modification/Pseudo.lean",
+      "blob": "fe16ab520f6ac33918198b405479cd1c857dc79a"
+    }
+  },
+  "supplementary_checks": {
+    "explicit_statement_counts_and_hashes_excluding_section_context": [
+      [
+        15,
+        "c9fc05adc64189f4135b240c7130634620aef5319c784b4c1b2cbb6dda15cccb"
+      ],
+      [
+        21,
+        "e9814982d469ef7f343ee2aa1920b44bd041f78d3eaf966d54a6a37fe7a1c9d9"
+      ]
+    ],
+    "universe_correction": "The R1 named admissibility interface failed to elaborate for independent w. From R2 its section uses w = u. Independent w retained in presentationUniversal using the exact presentation interface. Explicit statement text inclusion does not imply unchanged section parameters.",
+    "exact_reused_names_in_closure": [
+      "KUOS.Architecture.DependentOriginationEtaV4.physicalIso",
+      "KUOS.Architecture.DependentOriginationEtaV4.physicalNonempty",
+      "KUOS.Architecture.DependentOriginationEtaV22.etaRestriction",
+      "KUOS.Architecture.DependentOriginationEtaV23.etaWhiteheadBiequivalence",
+      "KUOS.Architecture.DependentOriginationEtaV28.physicalAdmissibleWhitehead",
+      "KUOS.Architecture.DependentOriginationEtaV28.physicalAdmissibleIff",
+      "KUOS.Architecture.DependentOriginationEtaV28.physicalAdmissibleLegs",
+      "KUOS.Architecture.DependentOriginationEtaV3.physicalMarks",
+      "KUOS.Architecture.DependentOriginationEtaV24.reversePseudo",
+      "KUOS.Architecture.DependentOriginationEtaV24.reflectSquare",
+      "KUOS.Architecture.DependentOriginationEtaV25.forwardModification",
+      "KUOS.Architecture.DependentOriginationEtaV25.reverseModification",
+      "KUOS.Architecture.DependentOriginationEtaV25.contractionSquare",
+      "KUOS.Architecture.DependentOriginationEtaV25.unitSquare",
+      "KUOS.DependentOriginationForwardConjugationFourCellCoherenceV5_92.conjugationForwardFourCell_cancelled",
+      "KUOS.DependentOriginationReverseConjugationFourCellTriangleV5_99.reverseConjugationFourCell_cancelled",
+      "KUOS.DependentOriginationCoherentBiadjunctionActualLiftV5_101.Generic.CoherentBiadjunctionDatum",
+      "KUOS.Architecture.DependentOriginationEtaV26.coherent",
+      "KUOS.Architecture.DependentOriginationEtaV24.sourceCover",
+      "KUOS.Architecture.DependentOriginationEtaV24.cover",
+      "KUOS.DependentOriginationCoherentBiadjunctionMathlibAdjunctionBridgeV5_102.Generic.nativeAdjunctionOfEquivalence",
+      "KUOS.DependentOriginationCoherentBiadjunctionNativeMatesTwoCellNaturalityV5_108.Generic.rightMate_naturality_of_leftSquare",
+      "CategoryTheory.Bicategory.mateEquiv_vcomp",
+      "KUOS.Architecture.DependentOriginationEtaV27.actualRoundtrips",
+      "KUOS.Architecture.DependentOriginationEtaV27.mateEquivalence",
+      "KUOS.Architecture.DependentOriginationEtaV28.catUniversal",
+      "KUOS.Architecture.DependentOriginationEtaV28.presentationUniversal",
+      "KUOS.Architecture.DependentOriginationEtaV28.presentationRestriction_forget",
+      "KUOS.Architecture.DependentOriginationEtaV28.admissibleRestriction_forget",
+      "KUOS.Architecture.DependentOriginationEtaV28.admissibleIffPresentation",
+      "KUOS.Architecture.DependentOriginationEtaV28.physicalAdmissibleByEta",
+      "KUOS.Architecture.DependentOriginationEtaV28.obstruction",
+      "KUOS.Architecture.DependentOriginationEtaV28.weakBoundary",
+      "KUOS.DependentOriginationExactHigherAdmissibleV4_50.IsHigherDependentOriginationAdmissible",
+      "KUOS.DependentOriginationExactHigherAdmissibleV4_50.isHigherDependentOriginationAdmissible_iff_stackFactorization",
+      "KUOS.Architecture.DependentOriginationEtaV4.exactOnGroupoid",
+      "KUOS.Architecture.DependentOriginationEtaV3.factorizationCriterion",
+      "KUOS.Architecture.DependentOriginationEtaV3.octahedralWitness",
+      "KUOS.Architecture.DependentOriginationEtaV3.physicalKernelCriterion"
+    ],
+    "c60_reuse": "Apply v28 admissibleWhitehead to the physical data, via v23 etaWhiteheadBiequivalence. The new target predicate requires transport. The v23 specialization on the old target is not a requirement for the new map.",
+    "direct_olean_matching_both_jobs": "334bc3bf4d4b5921bb35310033a07204f3f70d239dc34bf8f23d984edef68851",
+    "lake_olean": "386c766f6ea9fe9cc1748e6e9f50056895ca18597f2315789f89614114b267f5",
+    "parents_lake_hashes": [
+      "1d9fa6b7135f9b716d4db66b40238a32dd0c699ea971fa543776c235d7cf30fb  .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV27.olean",
+      "899ae01e3d54c2f1ad63daacb9bda32158565ffab8157201c0742d5077a280d1  .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV26.olean"
+    ],
+    "unique_closure_rows": 11137,
+    "distinct_runner_ids": [
+      1000454559,
+      1000454561
+    ]
+  }
+}

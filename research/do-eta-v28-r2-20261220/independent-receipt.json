@@ -1,0 +1,329 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 38,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "admissibleCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffAllChoices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffFactorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffOneChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleRestriction_forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleRestriction_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "catUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleByEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIffAllChoices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIffExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIffOneChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationRestriction_forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationRestriction_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weakBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "withMembership": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "withMembership_forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "2d2899283862b2158a970e386b0f41cb78236c8b",
+  "candidate_blob": "57d823833315b2d9579066076e781c9b3d310086",
+  "candidate_head": "bcf664a8f7170a60d7fe621bfd5653c0a90f80bd",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "b88080e20b74d53d029299c6b0bd07f98dd0253970e33987171150b366f116d0",
+    "candidate-blob.txt": "4d59fedab63525d77828f78498ed69a3342d9c69106081650f8e42601ce2dd4d",
+    "candidate.lean": "ec1a7a410eb5361f8f758d45ecb58268353a4518ab788b33fee3ea4bcab3fb8e",
+    "closure.txt": "bb3c9100af81763f55e4216f4e91ff60e33cda5bee1d9a33e6b09b4d8c2b76a3",
+    "direct-axioms.json": "c3230175c9a81248f3cb50087f665cf3e81888de6f8b5e855cfc93656f637817",
+    "direct-receipt.json": "96173e25f260782eeb6795b078464edc26c644b08dc1c9a8e2bf57b7960bf3ea",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "415357263519af3e53f2ee35a6ea1c77fd492f7b056b1543f9b8a0e379611fc4",
+    "parents.json": "6173dd4a3af60b21a356f15381b577cd6338c9da90983c1669c95199a622f05b",
+    "proposal.txt": "6d775c54a3ac76e058cf68685df0e0ca0fd0ae84b0d472a40a7c38a1a4ec8f0c"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454561,
+  "mcp_axioms": {
+    "admissibleIffAllChoices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffFactorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffOneChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIffPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleRestriction_forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleRestriction_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "catUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleByEta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalAdmissibleLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIffAllChoices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIffExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIffOneChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationRestriction_forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationRestriction_obj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weakBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "withMembership_forget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "0eef317f25570bea715bd3da92bad064910492bb042030b36028e63d21df8695",
+  "sandbox_runner": 1000454559,
+  "sandbox_zip_sha256": "1ef27a56ad3118538b68ed4db3d9ca667bda36e082898dc14f012f433796b674",
+  "source_sha256": "ec1a7a410eb5361f8f758d45ecb58268353a4518ab788b33fee3ea4bcab3fb8e",
+  "status": "DO_ETA_V28_R2_INDEPENDENT_GREEN"
+}
