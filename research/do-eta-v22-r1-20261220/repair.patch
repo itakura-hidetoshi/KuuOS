@@ -1,0 +1,94 @@
+--- before.lean	2026-12-20 01:47:29.828017954 +0000
++++ after.lean	2026-12-20 01:47:29.829664936 +0000
+@@ -63,8 +63,7 @@
+       Bicategory.precomp T E.hom ⋙ probeRestriction K U T := by
+   refine NatIso.ofComponents (fun _ => Iso.refl _) ?_
+   intro f g m
+-  rw [Category.id_comp, Category.comp_id]
+-  rfl
++  exact (Category.comp_id _).trans (Category.id_comp _).symm
+ 
+ include E in
+ theorem transportRestriction (h : (probeRestriction K U T).IsEquivalence) :
+@@ -85,14 +84,13 @@
+ variable {D : Type u} [Bicategory.{t,v} D] (P : D → Prop)
+ 
+ 
+-def forgetHom (X Y : InducedBicategory D (fun x : Subtype P => x.val)) : (X ⟶ Y) ⥤ (X.val ⟶ Y.val) where
+-  obj f := f.hom
+-  map m := m.hom
+-  map_id _ := rfl
+-  map_comp _ _ := rfl
+-
+-theorem forgetHomEquiv (X Y : InducedBicategory D (fun x : Subtype P => x.val)) : (forgetHom P X Y).IsEquivalence := by
+-  let F := forgetHom P X Y
++def forgetHom (X Y : InducedBicategory D (fun x : Subtype P => x.val)) :
++    CategoryTheory.Equivalence (X ⟶ Y) (X.val ⟶ Y.val) := by
++  let F : (X ⟶ Y) ⥤ (X.val ⟶ Y.val) :=
++    { obj := fun f => f.hom
++      map := fun m => m.hom
++      map_id := fun _ => rfl
++      map_comp := fun _ _ => rfl }
+   let ff : F.FullyFaithful :=
+     { preimage := fun m => ⟨m⟩
+       map_preimage := fun _ => rfl
+@@ -100,7 +98,8 @@
+   letI : F.Full := ff.full
+   letI : F.Faithful := ff.faithful
+   letI : F.EssSurj := ⟨fun f => ⟨InducedBicategory.mkHom f, ⟨Iso.refl _⟩⟩⟩
+-  exact (show F.IsEquivalence from {})
++  letI : F.IsEquivalence := {}
++  exact F.asEquivalence
+ 
+ def liftEquivalence {X Y : InducedBicategory D (fun x : Subtype P => x.val)} (E : Bicategory.Equivalence X.val Y.val) :
+     Bicategory.Equivalence X Y := by
+@@ -177,12 +176,14 @@
+   map_comp _ _ := rfl
+ 
+ theorem etaHomEquivalence : (etaHom W A hi hn X Y).IsEquivalence := by
+-  let L := forgetHom (PreservesAllInternal W A) X Y
++  let LE := forgetHom (PreservesAllInternal W A) X Y
++  let L := LE.functor
+   let M := probeRestriction (eta W A hi hn) X.val Y.val
+-  let N := forgetHom (fun R : RawHigherContextualSystem.{u,u,u,u} (Context := C) => HasHigherLocalizationFactorization (W := W) R) (etaOnObjects W A hi hn X) (etaOnObjects W A hi hn Y)
+-  letI : L.IsEquivalence := forgetHomEquiv _ X Y
++  let NE := forgetHom (fun R : RawHigherContextualSystem.{u,u,u,u} (Context := C) => HasHigherLocalizationFactorization (W := W) R) (etaOnObjects W A hi hn X) (etaOnObjects W A hi hn Y)
++  let N := NE.functor
++  letI : L.IsEquivalence := LE.isEquivalence_functor
+   letI : M.IsEquivalence := etaLocal W A X.val Y.val hi hn X.property
+-  letI : N.IsEquivalence := forgetHomEquiv _ _ _
++  letI : N.IsEquivalence := NE.isEquivalence_functor
+   letI : (etaHom W A hi hn X Y ⋙ N).IsEquivalence :=
+     (show (L ⋙ M).IsEquivalence by infer_instance)
+   exact CategoryTheory.Functor.isEquivalence_of_comp_right _ N
+@@ -195,21 +196,20 @@
+   mapComp _ _ := Iso.refl _
+   map₂_id _ := rfl
+   map₂_comp _ _ := rfl
+-  map₂_whisker_left _ _ := by
+-    simp only [Iso.refl_hom, Iso.refl_inv, Category.id_comp, Category.comp_id]
+-    rfl
++  map₂_whisker_left _ {_ _} _ := by
++    simp only [Iso.refl_hom, Iso.refl_inv, Category.id_comp]
++    exact (Category.comp_id _).symm
+   map₂_whisker_right _ _ := by
+-    simp only [Iso.refl_hom, Iso.refl_inv, Category.id_comp, Category.comp_id]
+-    rfl
++    simp only [Iso.refl_hom, Iso.refl_inv, Category.id_comp]
++    exact (Category.comp_id _).symm
+   map₂_associator _ _ _ := by
+-    simp only [Iso.refl_hom, Iso.refl_inv, Bicategory.whiskerLeft_id, Bicategory.id_whiskerRight,
+-      Category.id_comp, Category.comp_id]
+-    rfl
++    simp only [Iso.refl_hom, Iso.refl_inv, Bicategory.id_whiskerRight, Category.id_comp]
++    erw [Bicategory.whiskerLeft_id, Category.id_comp, Category.comp_id]
+   map₂_left_unitor _ := by
+-    simp only [Iso.refl_hom, Bicategory.id_whiskerRight, Category.id_comp, Category.comp_id]
++    simp only [Iso.refl_hom, Bicategory.id_whiskerRight, Category.id_comp]
+     rfl
+   map₂_right_unitor _ := by
+-    simp only [Iso.refl_hom, Bicategory.whiskerLeft_id, Category.id_comp, Category.comp_id]
++    simp only [Iso.refl_hom, Bicategory.whiskerLeft_id, Category.id_comp]
+     rfl
+ 
+ theorem etaEssential (Z : (InducedBicategory _ (fun x : Subtype (fun R : RawHigherContextualSystem.{u,u,u,u} (Context := C) => HasHigherLocalizationFactorization (W := W) R) => x.val))) :
