@@ -1,0 +1,8 @@
+Direct Lean authorship. Main 0c7df1562904761073cc02c40f5a775956021396. Verified v0.3 catalog 17363545871 sha256:6c600301a0ba95641559a223fdafdeec52ab4316b7a687fc95440f27d4502657, 3002 files. Searched declaration previews for sectionEvaluation, sectionStack, evalDetect, evaluateRestrict, existsUnique_gluing, isSheafUniqueGluing, DescentData, effectiveDescent and compatibleFamily. Search misses are not claims of novelty.
+
+* V1 4b746d067f0528e0da8775c73fa8b2dd47e05f6b has the CommRingCat sheaf and evaluation equivalence for each individual open.
+* V2 9c09d6edbb9779fd325b85211c5db4ab0ad08c6d supplies restriction arrows, evaluateRestrict, evalDetect and localTest. jointDetection is specific to the twelve pentagons, and has no existence claim for arbitrary open covers. Use its general local ingredients.
+* The earlier contextual descent comparison V2_1 is about root states and a chart comparison map. The present target is a comparison functor with actual families of modifications. The DO v4 physical stack test has a different base from the opens of the dart space.
+* Pinned Mathlib Topology/Sheaves/SheafCondition/UniqueGluing supplies existsUnique_gluing' and eq_of_locally_eq'. Pi and ObjectProperty.FullSubcategory preserve the actual family morphisms. Remaining work is transport of compatibility, reconstruction, and the proof for the actual functor.
+
+R1 failed before Lean. Its workflow used the previous cache digest for the current artifact. R2 corrected the digest without changing Lean. R2 direct Lean reported missing explicit fields for Functor.IsEquivalence.mk. R3 supplies the three previously constructed instances explicitly, with the same theorem statements.

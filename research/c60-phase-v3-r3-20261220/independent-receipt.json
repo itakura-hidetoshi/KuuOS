@@ -1,0 +1,109 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 9,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descentEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "effective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "matching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "matchingIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictMatching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "0c7df1562904761073cc02c40f5a775956021396",
+  "candidate_blob": "ab81c8c890d72ca6f7a5c121bbf9a60bbd58b17a",
+  "candidate_head": "79a4dcd943372cef4cf83089fa5158265bef0b87",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "eb0b8b27f115b244788b74e1eafe1d812ca3c50f2026336d2e36f27bf34d17d4",
+    "candidate-blob.txt": "c4985dcb1a58f501376270a3b28c2f71f716024893e6a8a8f13c59fe4845e85c",
+    "candidate.lean": "20ac8b69a7e5a8f3cddd1dee18ac16971e26f41d4065b8581d5af19ead4442d5",
+    "closure.txt": "bc57490b7bd6decca3af3b257a1403810c2a97308d9309c2d45950f4f8fed832",
+    "direct-axioms.json": "af2b87a2242e25f0232280f9d2fb8e65f3a1fe68b316894257c58a0f89e613a0",
+    "direct-receipt.json": "3e1c8e37c34913a586b254d515e5c3fb9e5b5dcbe497f23b10c8edb3136c0164",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "60eb11d6cd3bcf7fecf77f08c15f7b813529ac4d715f87f44145d2fce609002d",
+    "parents.json": "a755b47e4376cf09b25c3e74e17e6b786ca333856c186000af6f0119415018f8",
+    "proposal.txt": "e3fd08222dce56cea4f949a7678674ada96aa3be8df32056e0aba8f5c56cda36"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455075,
+  "mcp_axioms": {
+    "descent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "effective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "matchingIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "probeThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictMatching": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "9c300f4ef9872c473b867fb9985238b2a9e8f59bc36e37875cab4aa994b2e7f2",
+  "sandbox_runner": 1000455074,
+  "sandbox_zip_sha256": "5ff9072e748ca344150ae5f0393944b464b25ac8aefbd78c48ea40c4fe4a63fc",
+  "source_sha256": "20ac8b69a7e5a8f3cddd1dee18ac16971e26f41d4065b8581d5af19ead4442d5",
+  "status": "C60_PHASE_V3_R3_INDEPENDENT_GREEN"
+}

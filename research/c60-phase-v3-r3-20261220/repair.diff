@@ -1,0 +1,12 @@
+--- R2
++++ R3
+@@ -116,7 +116,8 @@
+     refine ⟨b, ⟨?_⟩⟩
+     apply ObjectProperty.isoMk
+     exact CategoryTheory.Pi.isoMk (fun i => Classical.choice (hb i))
+-  exact ⟨⟩
++  change F.IsEquivalence
++  exact ⟨inferInstance, inferInstance, inferInstance⟩
+ 
+ def descentEquivalence (h : V ≤ iSup U) :
+     (physicalEta.obj ⟨s⟩ ⟶ sectionStack V) ≌ (matching s U).FullSubcategory := by
