@@ -1,0 +1,20 @@
+--- before.lean	2026-12-20 01:52:29.176259546 +0000
++++ after.lean	2026-12-20 01:52:29.177569969 +0000
+@@ -196,7 +196,8 @@
+   mapComp _ _ := Iso.refl _
+   map₂_id _ := rfl
+   map₂_comp _ _ := rfl
+-  map₂_whisker_left _ {_ _} _ := by
++  map₂_whisker_left _ _ := by
++    intro h' η
+     simp only [Iso.refl_hom, Iso.refl_inv, Category.id_comp]
+     exact (Category.comp_id _).symm
+   map₂_whisker_right _ _ := by
+@@ -205,6 +206,7 @@
+   map₂_associator _ _ _ := by
+     simp only [Iso.refl_hom, Iso.refl_inv, Bicategory.id_whiskerRight, Category.id_comp]
+     erw [Bicategory.whiskerLeft_id, Category.id_comp, Category.comp_id]
++    rfl
+   map₂_left_unitor _ := by
+     simp only [Iso.refl_hom, Bicategory.id_whiskerRight, Category.id_comp]
+     rfl
