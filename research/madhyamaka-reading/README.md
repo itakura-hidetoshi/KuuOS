@@ -404,3 +404,4 @@
 - 梵21.16（漢第十五偈）：[因の非再生と相続の断絶を分ける](readings/21-16.md)・[Lean単体検査](verification/21-16-lean-web-01.md)。
 - 梵21.17（漢第十六偈）：[止息・断滅見・過去の成立を分ける](readings/21-17.md)・[Lean単体検査](verification/21-17-lean-web-01.md)。
 - 梵21.18（漢第十七偈）：[時刻・来歴・継承証拠を分ける](readings/21-18.md)・[Lean単体検査](verification/21-18-lean-web-01.md)。
+- 梵21.19（漢第十八偈）：[同じ境界と二有の共存を分ける](readings/21-19.md)・[Lean単体検査](verification/21-19-lean-web-01.md)。
