@@ -416,3 +416,4 @@
 - 22.4：[他性の基準と二枝の被覆を分ける](readings/22-04.md)・[Lean単体検査](verification/22-04-lean-web-01.md)。
 - 22.5：[先にいる主体と条件によって成立する役割](readings/22-05.md)・[Lean単体検査](verification/22-05-lean-web-01.md)。
 - 22.6：[先行資格が必要な作用と、関係から成立する役割](readings/22-06.md)・[Lean単体検査](verification/22-06-lean-web-01.md)。
+- 22.7：[所受の役割、取る関係、素材の存在を分ける](readings/22-07.md)・[Lean単体検査](verification/22-07-lean-web-01.md)。
