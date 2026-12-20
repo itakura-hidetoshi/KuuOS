@@ -1,0 +1,304 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 33,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "adjusted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adjustedComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adjustedCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adjustedUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherentCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherentUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "datum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCoherent_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCoherent_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaSwallowtails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCellSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardInterchanger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairImageAtUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoherent_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoherent_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalSwallowtails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCellImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseInterchanger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sourceModifications": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetModifications": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "ec4b10a5a55c40ad0edc09fb078f7f92f7afc2ca",
+  "candidate_blob": "f9915e383b66223dba270d1e2c62836da7a5e971",
+  "candidate_head": "08a7db9f38fc22d8ac8f3ee00f6bfb655950c188",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "ba5e4aba1185e7c685628f198f0fa2d61ea83f19839b51e46e62e8a230c68a3f",
+    "candidate-blob.txt": "1560222981ee865881cb95d5cfa17819f2457d53f9611048df0f5c9f37095bc3",
+    "candidate.lean": "1a3743e3e8990a430c47d817e22946a4a5d99146a8d0341fbc57824c3771b806",
+    "closure.txt": "6857885455132f8b13b5bdf24a42f52f8fb2bf6a6a9ae5fdaa49811ed524c4fb",
+    "direct-axioms.json": "82cbf1fd51b54e792a59cda98b6f12cedd8662474de4895aed95d1aca0a1c876",
+    "direct-receipt.json": "443d68a409ad072a1bc439c7b86853ca08076acc3c663a87def59d8c5bbb456c",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "6dd1e378886118f0f6e5d082ad9b1d265f51733cb2e3341f0d9672b9b8381b55",
+    "parents.json": "476205071dfac5d7507adb7733441aacd0fe8be564f60ec77ec3ea255c12bba4",
+    "proposal.txt": "53e2b25ea72b0568ad83fb9c3bb577369551de7a15efee7c22e329552a1553b1"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454426,
+  "mcp_axioms": {
+    "adjustedComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adjustedCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adjustedUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherentCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherentUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCoherent_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCoherent_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaSwallowtails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCellSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoherent_forward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCoherent_reverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalSwallowtails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCellImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "e2066f840718900368981e6217b9196c217ea3d274a2dd11ce1d36445dedcceb",
+  "sandbox_runner": 1000454424,
+  "sandbox_zip_sha256": "9367eaf3560615a67f1d7817ecc1014bc39f4875e58541a3cb8d374dacf1ae15",
+  "source_sha256": "1a3743e3e8990a430c47d817e22946a4a5d99146a8d0341fbc57824c3771b806",
+  "status": "DO_ETA_V26_R3_INDEPENDENT_GREEN"
+}

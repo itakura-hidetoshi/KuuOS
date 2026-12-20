@@ -1,0 +1,496 @@
+{
+  "runs": [
+    {
+      "id": 50585322250,
+      "name": "DO eta v26 R3 Both swallowtail laws for the native Whitehead inverse",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50585322250/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50585322250/logs",
+      "workflow_id": 461045767
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156087205738,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50585322250,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify both swallowtail equations in Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156088552374,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50585322250,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify both swallowtail equations in Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify 21 actual theorems with pinned Lean MCP",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Bind distinct runner and compare independent records",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17350085205,
+      "name": "do-eta-v26-r3-20261220-independent-50585322250-1",
+      "size_in_bytes": 1150185,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17350085205",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17350085205/zip",
+      "expired": false,
+      "created_at": "2026-12-20T05:29:34Z",
+      "expires_at": "2027-01-19T05:29:32Z",
+      "updated_at": "2026-12-20T05:29:34Z",
+      "digest": "sha256:4b67221a08a019a4f45e3ef7999a36c0401f208d67d6742c7467b3a8a28d188b",
+      "workflow_run": {
+        "id": 50585322250,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v26-r3-20261220",
+        "head_sha": "08a7db9f38fc22d8ac8f3ee00f6bfb655950c188"
+      }
+    },
+    {
+      "id": 17349815806,
+      "name": "do-eta-v26-r3-20261220-sandbox-50585322250-1",
+      "size_in_bytes": 417715,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17349815806",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17349815806/zip",
+      "expired": false,
+      "created_at": "2026-12-20T05:24:34Z",
+      "expires_at": "2027-01-19T05:24:33Z",
+      "updated_at": "2026-12-20T05:24:34Z",
+      "digest": "sha256:9367eaf3560615a67f1d7817ecc1014bc39f4875e58541a3cb8d374dacf1ae15",
+      "workflow_run": {
+        "id": 50585322250,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v26-r3-20261220",
+        "head_sha": "08a7db9f38fc22d8ac8f3ee00f6bfb655950c188"
+      }
+    }
+  ],
+  "validation_base": "ec4b10a5a55c40ad0edc09fb078f7f92f7afc2ca",
+  "parallel_main": "99ee8397ff918b3f315704c3ddee536f9861424c",
+  "candidate_blob": "f9915e383b66223dba270d1e2c62836da7a5e971",
+  "parents": {
+    "formal/KUOS/Architecture/DependentOriginationEtaV25.lean": "4a64156109e3d78d8ab81895380f6ef8e27b1b8e",
+    "formal/KUOS/Architecture/DependentOriginationEtaV24.lean": "8f63075dfa3d2ff16f0a549fe9e09a4b65a0ebdd"
+  },
+  "catalog": {
+    "catalog_digest": "c4accb074f643b036b0ab16d8d0c1f309151c3d4063ad700e3bf0fff902f376b",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 2984,
+    "named_declaration_preview_count": 37115,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 2986,
+    "source_head_as_observed_by_caller": "99ee8397ff918b3f315704c3ddee536f9861424c",
+    "source_subtrees": {
+      "formal": "e3a1c31ce284d69b3ed7101b360a406a44a3d6e6",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "af0b8e3846e05e4cdb9bf98427d327b0028215b6"
+  },
+  "prior_unchanged": 2983,
+  "parallel_delta": [
+    "formal/KUOS/Architecture/QiC60TransportedPeaksV7_46.lean"
+  ],
+  "sha256_size_crc": {
+    "17349815806.zip": {
+      "sha256": "9367eaf3560615a67f1d7817ecc1014bc39f4875e58541a3cb8d374dacf1ae15",
+      "size": 417715,
+      "crc": true,
+      "blob": "c3c8e27087ed7c21cc81a78aa44fb4eed165c1e7"
+    },
+    "17350085205.zip": {
+      "sha256": "4b67221a08a019a4f45e3ef7999a36c0401f208d67d6742c7467b3a8a28d188b",
+      "size": 1150185,
+      "crc": true,
+      "blob": "d138422739335a644a33940e3ed6e58682f6f6a9"
+    }
+  },
+  "matched_members": 11,
+  "closure": 8118,
+  "closure_sha256": "6857885455132f8b13b5bdf24a42f52f8fb2bf6a6a9ae5fdaa49811ed524c4fb",
+  "forbidden": 0,
+  "history": [
+    {
+      "candidate": "50a10b6b4d9d6c5262195d5c4925ca4131497de9",
+      "blob": "ee1e2e0c090e79ee671524c5bcbec6e1f646c0cc",
+      "tree": "1151c585fc7074844568bce3e42cf85f55365114",
+      "run": 50584419760,
+      "status": "failure",
+      "artifacts": [
+        17349336394
+      ],
+      "repair_commit": "cb2a097cfaaae1d936b54d2e4109d2e32a695017",
+      "repair_path": "research/do-eta-v26-r2-20261220/r1/",
+      "repair": "Direct Lean resolved both component cores. The global Iso projections and extensionality in R1 lacked the two StrongTrans Hom category instances. Bind the original Mathlib homCategory locally at Id → RF and FR → Id (v5.89, v5.94), audit both definitions, keep all 21 theorem statements and both interchanger formulas unchanged."
+    },
+    {
+      "candidate": "cb2a097cfaaae1d936b54d2e4109d2e32a695017",
+      "blob": "ec88d83e321b92d4e44e7369062dc04282df31e4",
+      "tree": "81ddb9d086d94a71ba91c0db27486f507b437fc6",
+      "run": 50584828478,
+      "status": "failure",
+      "artifacts": [
+        17348823037
+      ],
+      "repair_commit": "08a7db9f38fc22d8ac8f3ee00f6bfb655950c188",
+      "repair_path": "research/do-eta-v26-r3-20261220/r2/",
+      "repair": "The Lean 4.30.0-rc2 class checker requires a reducibility attribute for both aliases of Mathlib's homCategory. Mark only sourceModifications and targetModifications reducible. No change to any proof, declaration body, statement, premise or validation threshold."
+    },
+    {
+      "candidate": "08a7db9f38fc22d8ac8f3ee00f6bfb655950c188",
+      "blob": "f9915e383b66223dba270d1e2c62836da7a5e971",
+      "tree": "57f030dc82ad07298ffd0e7c821e95586b7465e8",
+      "run": 50585322250,
+      "status": "success",
+      "artifacts": [
+        17350085205,
+        17349815806
+      ]
+    }
+  ],
+  "completion_inbox": [
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7881003528",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7881070902",
+    "https://github.com/itakura-hidetoshi/KuuOS/pull/3848#issuecomment-7881195889"
+  ],
+  "primary_import": {
+    "path": "https://github.com/itakura-hidetoshi/KuuOS/blob/ec4b10a5a55c40ad0edc09fb078f7f92f7afc2ca/formal/KUOS/DependentOriginationCoherentBiadjunctionActualLiftV5_101.lean",
+    "blob": "f4909ca283f23f6b25c515f6cd119ce43ba202a1"
+  },
+  "reuse_search": {
+    "base": "ec4b10a5a55c40ad0edc09fb078f7f92f7afc2ca",
+    "sources": 2983,
+    "coverage": {
+      "swallowtail": [
+        19,
+        69
+      ],
+      "interchanger|unitSelfNaturality|counitSelfNaturality": [
+        95,
+        376
+      ],
+      "triangulator|IncoherentBiadjunction|CoherentBiadjunctionDatum": [
+        16,
+        41
+      ],
+      "quasiInverseIso|ForwardTriangle|BackwardTriangle|componentImage|reverseContraction|forwardContraction|modelContraction": [
+        13,
+        36
+      ],
+      "Conjugation(FourCell|Triangle|Counit|Unit)|[fF]aithful.*[sS]quare|whisker.*(cancel|inj)|cancel.*whisker": [
+        13,
+        21
+      ]
+    },
+    "delta": {
+      "formal/KUOS/Architecture/QiC60TransportedPeaksV7_46.lean": "2a48295cf8e59e4db5c4b358914511851abb1345"
+    }
+  },
+  "sources_at_validation_base": {
+    "v5.59": {
+      "path": "formal/KUOS/DependentOriginationExactLiftableActualLiftIncoherentBiadjunctionV5_59.lean",
+      "blob": "0aa48d320444181a09aa8e815de3c194eca17f87"
+    },
+    "v5.64": {
+      "path": "formal/KUOS/DependentOriginationBiadjunctionTriangulatorHorizontalPastesV5_64.lean",
+      "blob": "6f004e7802c70e4bc6805f2bc18e454330b7420d"
+    },
+    "v5.65": {
+      "path": "formal/KUOS/DependentOriginationForwardSwallowtailPredicateV5_65.lean",
+      "blob": "73a367760b4d815d2d3683d93b2c89eb31a5fcd0"
+    },
+    "v5.66": {
+      "path": "formal/KUOS/DependentOriginationReverseSwallowtailPredicateV5_66.lean",
+      "blob": "e656053cd26601f6664570a1b79eda7ef203e23a"
+    },
+    "v5.67": {
+      "path": "formal/KUOS/DependentOriginationUnitSelfNaturalityCoreV5_67.lean",
+      "blob": "7e92fe6351ca2a3cf154d489db82be249b1c7aad"
+    },
+    "v5.68": {
+      "path": "formal/KUOS/DependentOriginationForwardSwallowtailComponentInterchangerV5_68.lean",
+      "blob": "7150c5b7637deb470600f8cbb3f0a5f764e86aeb"
+    },
+    "v5.89": {
+      "path": "formal/KUOS/DependentOriginationForwardSwallowtailContractionExpansionV5_89.lean",
+      "blob": "4de3d3518bd7156842f233729cf0ad12e16b4c6c"
+    },
+    "v5.91": {
+      "path": "formal/KUOS/DependentOriginationForwardReverseContractionCancellationV5_91.lean",
+      "blob": "1f7de92c8a313f4c867c8438db2a947b56bef38d"
+    },
+    "v5.92": {
+      "path": "formal/KUOS/DependentOriginationForwardConjugationFourCellCoherenceV5_92.lean",
+      "blob": "7437fe6efc72583296c5f7adcd9251192b4b3491"
+    },
+    "v5.94": {
+      "path": "formal/KUOS/DependentOriginationReverseSwallowtailTargetPasteExpansionV5_94.lean",
+      "blob": "4d3b3f46247a7ea3f28ed33dab0a585a8a01aeee"
+    },
+    "v5.95": {
+      "path": "formal/KUOS/DependentOriginationReverseSwallowtailCounitFourCellV5_95.lean",
+      "blob": "2b6ef60f7d2a96107b06664c4e30d1231b3ffab4"
+    },
+    "v5.96": {
+      "path": "formal/KUOS/DependentOriginationReverseSwallowtailPointwiseBoundaryV5_96.lean",
+      "blob": "3b2c7f4ecbfe30a47c6a95de27f0dad873947e27"
+    },
+    "v5.98": {
+      "path": "formal/KUOS/DependentOriginationReverseConjugationFourCellV5_98.lean",
+      "blob": "24f281f1a90a2385d0ecc30852dc72930802c1f9"
+    },
+    "v5.99": {
+      "path": "formal/KUOS/DependentOriginationReverseConjugationFourCellTriangleV5_99.lean",
+      "blob": "5df209f522032c47e69aeb8969d2d3ba786586f8"
+    },
+    "v5.101": {
+      "path": "formal/KUOS/DependentOriginationCoherentBiadjunctionActualLiftV5_101.lean",
+      "blob": "f4909ca283f23f6b25c515f6cd119ce43ba202a1"
+    },
+    "v22": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV22.lean",
+      "blob": "b39dda289b377fab08a01223990134ab5da43f87"
+    },
+    "v23": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV23.lean",
+      "blob": "7b67cbea63b832a2b8c97641c6327c3682df7bf9"
+    },
+    "v24": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV24.lean",
+      "blob": "8f63075dfa3d2ff16f0a549fe9e09a4b65a0ebdd"
+    },
+    "v25": {
+      "path": "formal/KUOS/Architecture/DependentOriginationEtaV25.lean",
+      "blob": "4a64156109e3d78d8ab81895380f6ef8e27b1b8e"
+    }
+  },
+  "supplementary_checks": {
+    "theorem_statements_count_and_sha256_per_revision": [
+      [
+        21,
+        "2cbd6776251ba1e01c5912d3507f0f3599f612a017e076a23cc197e39310c949"
+      ],
+      [
+        21,
+        "2cbd6776251ba1e01c5912d3507f0f3599f612a017e076a23cc197e39310c949"
+      ],
+      [
+        21,
+        "2cbd6776251ba1e01c5912d3507f0f3599f612a017e076a23cc197e39310c949"
+      ]
+    ],
+    "exact_reused_names_in_closure": [
+      "KUOS.Architecture.DependentOriginationEtaV4.physicalIso",
+      "KUOS.Architecture.DependentOriginationEtaV4.physicalNonempty",
+      "KUOS.Architecture.DependentOriginationEtaV22.etaRestriction",
+      "KUOS.Architecture.DependentOriginationEtaV23.etaWhiteheadBiequivalence",
+      "KUOS.Architecture.DependentOriginationEtaV23.physicalWhiteheadBiequivalence",
+      "KUOS.Architecture.DependentOriginationEtaV24.reversePseudo",
+      "KUOS.Architecture.DependentOriginationEtaV24.reflectSquare",
+      "KUOS.Architecture.DependentOriginationEtaV25.forwardModification",
+      "KUOS.Architecture.DependentOriginationEtaV25.reverseModification",
+      "KUOS.Architecture.DependentOriginationEtaV25.contractionSquare",
+      "KUOS.Architecture.DependentOriginationEtaV25.unitSquare",
+      "KUOS.DependentOriginationForwardConjugationFourCellCoherenceV5_92.conjugationForwardFourCell_cancelled",
+      "KUOS.DependentOriginationReverseConjugationFourCellTriangleV5_99.reverseConjugationFourCell_cancelled",
+      "KUOS.DependentOriginationCoherentBiadjunctionActualLiftV5_101.Generic.CoherentBiadjunctionDatum",
+      "KUOS.Architecture.DependentOriginationEtaV26.etaSwallowtails",
+      "KUOS.Architecture.DependentOriginationEtaV26.physicalSwallowtails"
+    ],
+    "direct_olean_matching_both_jobs": "3371478c2785e5f425f3eb86b26ead274449c80ecd258b8fa9ebfb174adfb47a",
+    "lake_olean": "899ae01e3d54c2f1ad63daacb9bda32158565ffab8157201c0742d5077a280d1",
+    "parents_lake_hashes": [
+      "ebdb56719980f155d978ec7019f09a5685772b3c6cb24aaf2ffb0418bb051595  .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV25.olean",
+      "bcbd9e6cfc97dc3e9afaf9140a0efd1d7b863a492ec604eb1b5e1784e6b622dc  .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV24.olean"
+    ],
+    "unique_closure_rows": 8118,
+    "distinct_runner_ids": [
+      1000454424,
+      1000454426
+    ]
+  }
+}
