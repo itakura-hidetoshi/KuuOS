@@ -1,0 +1,31 @@
+name: CI inbox delivery test
+on:
+  push:
+    branches: [validation/ci-inbox-readback-20261220]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Record completion without checking out or running source code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=repos/itakura-hidetoshi/KuuOS
+          inbox=3848
+          gh api "$repo/pulls/$inbox" | jq -e '.state=="open" and .draft==true and .head.ref=="ci/completion-inbox" and .head.repo.full_name=="itakura-hidetoshi/KuuOS"' >/dev/null
+          gh api "$repo/actions/runs/50561741806" | jq -e 'select(.id==50561741806 and .head_sha=="a6819ab61aec1027b18b7a0f139489b31e31ec6d" and .status=="completed" and .conclusion=="success") | {workflow_run:.}' > "$RUNNER_TEMP/input"
+          body=$(jq -er '
+            .workflow_run |
+            select(.status=="completed" and (.id|type)=="number" and (.run_attempt|type)=="number"
+              and (.head_sha|test("^[a-f0-9]{40}$")) and (.event|test("^[a-z_]+$"))
+              and (.conclusion|test("^[a-z_]+$"))) |
+            "KUUOS_CI_COMPLETED_V1\n\nrun_id=\(.id) attempt=\(.run_attempt) head_sha=\(.head_sha) event=\(.event) conclusion=\(.conclusion)\n\nhttps://github.com/itakura-hidetoshi/KuuOS/actions/runs/\(.id)/attempts/\(.run_attempt)"
+          ' "$RUNNER_TEMP/input")
+          gh api --paginate "$repo/issues/$inbox/comments?per_page=100" --jq '.[] | select(.user.login=="github-actions[bot]") | .body' > "$RUNNER_TEMP/history"
+          if grep -Fq "$(sed -n '3p' <<< "$body")" "$RUNNER_TEMP/history"; then exit 0; fi
+          gh api --method POST "$repo/issues/$inbox/comments" -f body="$body" --jq .html_url
