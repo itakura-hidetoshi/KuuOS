@@ -1,0 +1,25 @@
+{
+  "run": 50610414030,
+  "candidate": "d9f19cb65713969bb934e870bbb5ca7bc01b4530",
+  "artifact": {
+    "id": 17360215463,
+    "name": "do-eta-v33-r1-20261220-sandbox-50610414030-1",
+    "size_in_bytes": 38943,
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17360215463",
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17360215463/zip",
+    "expired": false,
+    "created_at": "2026-12-20T10:02:36Z",
+    "expires_at": "2027-01-19T10:02:35Z",
+    "updated_at": "2026-12-20T10:02:36Z",
+    "digest": "sha256:1f901bbd569b59bf328daf85568450feaa4142d8aee10d647d77e6e3918c4a0d",
+    "workflow_run": {
+      "id": 50610414030,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "validation/do-eta-v33-r1-20261220",
+      "head_sha": "9783c0218d1e55eade23e970a59d17fe317ea638"
+    },
+    "blob": "c4ead03e77aa0b502d43a23857fc65dced565f3e"
+  },
+  "reason": "Qualify the v32 inclusion to disambiguate CategoryTheory.inclusion. Specify modification hom categories and induced projections explicitly."
+}

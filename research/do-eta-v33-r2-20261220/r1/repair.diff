@@ -1,0 +1,168 @@
+--- R1
++++ R2
+@@ -31,10 +31,10 @@
+ variable {K : Type u} [Category.{v} K] (J : GrothendieckTopology K)
+ variable (hi : ∀ {X Y : K} (g : X ⟶ Y), IsIso g)
+ 
+-def stackPoint (T : InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)) : Bicategory.Equivalence T (((inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)).obj T) :=
++def stackPoint (T : InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)) : Bicategory.Equivalence T (((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)).obj T) :=
+   liftEquivalence (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) (fixed J T.val T.property)
+ 
+-def stackReturn : Pseudofunctor.StrongTrans (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))) ((inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) where
++def stackReturn : Pseudofunctor.StrongTrans (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))) ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) where
+   app T := (stackPoint J hi T).hom
+   naturality {T U} p := {
+     hom := ⟨((unitInto.{u,v,a,b} J hi).naturality p.hom).hom⟩
+@@ -65,9 +65,9 @@
+     rw [(q.hom.app X).toFunctor.map_id y]
+     simp only [Category.id_comp]
+ 
+-def stackEquivalence : Bicategory.Equivalence (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))) ((inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) := by
++def stackEquivalence : Bicategory.Equivalence (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))) ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) := by
+   let t := (stackReturn.{u,v,a,b} J hi)
+-  let r : ∀ T, ((inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)).obj T ⟶ T := fun T => (stackPoint J hi T).inv
++  let r : ∀ T, ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)).obj T ⟶ T := fun T => (stackPoint J hi T).inv
+   let D : ∀ T, Bicategory.Adjunction (t.app T) (r T) :=
+     fun T => nativeAdjunctionOfEquivalence (stackPoint J hi T)
+   letI : ∀ T, IsIso (D T).unit := fun T => by
+@@ -78,7 +78,7 @@
+     infer_instance
+   exact mateEquivalence t r D
+ 
+-def stackCounit : Pseudofunctor.StrongTrans ((inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))) :=
++def stackCounit : Pseudofunctor.StrongTrans ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))) :=
+   (stackEquivalence.{u,v,a,b} J hi).inv
+ 
+ theorem counitApp (T : InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)) :
+@@ -91,15 +91,15 @@
+     (stackEquivalence.{u,v,a,b} J hi).hom.app T ≫ (stackCounit.{u,v,a,b} J hi).app T ≅ 𝟙 T where
+   hom := (stackEquivalence.{u,v,a,b} J hi).unit.inv.as.app T
+   inv := (stackEquivalence.{u,v,a,b} J hi).unit.hom.as.app T
+-  hom_inv_id := congrArg (fun m => m.as.app T) (stackEquivalence.{u,v,a,b} J hi).unit.inv_hom_id
+-  inv_hom_id := congrArg (fun m => m.as.app T) (stackEquivalence.{u,v,a,b} J hi).unit.hom_inv_id
++  hom_inv_id := congrArg (fun m => (Pseudofunctor.StrongTrans.Hom.as m).app T) (stackEquivalence.{u,v,a,b} J hi).unit.inv_hom_id
++  inv_hom_id := congrArg (fun m => (Pseudofunctor.StrongTrans.Hom.as m).app T) (stackEquivalence.{u,v,a,b} J hi).unit.hom_inv_id
+ 
+ /-- The restricted unit followed by the counit, viewed through the full inclusion. -/
+-def rightTriangle : Pseudofunctor.StrongTrans (inclusion.{u,v,a,b} J) (inclusion.{u,v,a,b} J) where
+-  app T := ((stackEquivalence.{u,v,a,b} J hi).hom.app T ≫ (stackCounit.{u,v,a,b} J hi).app T).hom
++def rightTriangle : Pseudofunctor.StrongTrans (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) where
++  app T := (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).map ((stackEquivalence.{u,v,a,b} J hi).hom.app T ≫ (stackCounit.{u,v,a,b} J hi).app T)
+   naturality p := {
+-    hom := (((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality p).hom).hom
+-    inv := (((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality p).inv).hom
++    hom := (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).map₂ ((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality p).hom
++    inv := (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).map₂ ((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality p).inv
+     hom_inv_id := congrArg InducedBicategory.Hom₂.hom ((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality p).hom_inv_id
+     inv_hom_id := congrArg InducedBicategory.Hom₂.hom ((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality p).inv_hom_id }
+   naturality_naturality m := congrArg InducedBicategory.Hom₂.hom ((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality_naturality m)
+@@ -107,16 +107,19 @@
+   naturality_comp p q := congrArg InducedBicategory.Hom₂.hom ((Pseudofunctor.StrongTrans.vcomp (stackEquivalence.{u,v,a,b} J hi).hom (stackEquivalence.{u,v,a,b} J hi).inv).naturality_comp p q)
+ 
+ theorem rightApp (T : InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)) :
+-    (rightTriangle J hi).app T = (unitInto.{u,v,a,b} J hi).app ((inclusion.{u,v,a,b} J).obj T) ≫ (inclusion.{u,v,a,b} J).map ((stackCounit.{u,v,a,b} J hi).app T) := rfl
++    (rightTriangle J hi).app T = (unitInto.{u,v,a,b} J hi).app ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).obj T) ≫ (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).map ((stackCounit.{u,v,a,b} J hi).app T) := rfl
+ 
+-def rightModification : (rightTriangle.{u,v,a,b} J hi) ≅ Pseudofunctor.StrongTrans.id (inclusion.{u,v,a,b} J) := by
+-  refine Pseudofunctor.StrongTrans.isoMk (fun T =>
++def rightModification :
++    @CategoryTheory.Iso (Pseudofunctor.StrongTrans (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J))
++      (Pseudofunctor.StrongTrans.homCategory (F := (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) (G := (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)))
++      (rightTriangle.{u,v,a,b} J hi) (Pseudofunctor.StrongTrans.id (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) := by
++  refine Pseudofunctor.StrongTrans.isoMk (η := (rightTriangle.{u,v,a,b} J hi)) (θ := (Pseudofunctor.StrongTrans.id (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J))) (fun T =>
+     (forgetHom (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) T T).functor.mapIso (contraction J hi T)) ?_
+   intro T U p
+   exact congrArg InducedBicategory.Hom₂.hom ((stackEquivalence.{u,v,a,b} J hi).unit.inv.as.naturality p)
+ 
+ def leftUnitLeg : Pseudofunctor.StrongTrans (reflector.{u,v,a,b} J hi)
+-    (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)) where
++    (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)) where
+   app A := (reflector.{u,v,a,b} J hi).map ((unitInto.{u,v,a,b} J hi).app A)
+   naturality p := StrongTransPostcomposition.naturalityIso (reflector.{u,v,a,b} J hi) (unitInto.{u,v,a,b} J hi) p
+   naturality_naturality m :=
+@@ -139,7 +142,7 @@
+     exact h
+ 
+ def leftCounitLeg : Pseudofunctor.StrongTrans
+-    (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)) (reflector.{u,v,a,b} J hi) where
++    (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)) (reflector.{u,v,a,b} J hi) where
+   app A := (stackCounit.{u,v,a,b} J hi).app ((reflector.{u,v,a,b} J hi).obj A)
+   naturality p := (stackCounit.{u,v,a,b} J hi).naturality ((reflector.{u,v,a,b} J hi).map p)
+   naturality_naturality m := (stackCounit.{u,v,a,b} J hi).naturality_naturality ((reflector.{u,v,a,b} J hi).map₂ m)
+@@ -149,7 +152,7 @@
+         ((reflector.{u,v,a,b} J hi).mapId A).hom := by
+       change ((reflector.{u,v,a,b} J hi).mapId A).hom ≫ 𝟙 _ = _
+       rw [Category.comp_id]
+-    rw [t, ← TripleComparison.mapId_hom (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) A] at h
++    rw [t, ← TripleComparison.mapId_hom (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) A] at h
+     exact h
+   naturality_comp p q := by
+     have h := StrongTransPrecomposition.naturality_comp (reflector.{u,v,a,b} J hi) (stackCounit.{u,v,a,b} J hi) p q
+@@ -157,11 +160,11 @@
+         ((reflector.{u,v,a,b} J hi).mapComp p q).hom := by
+       change ((reflector.{u,v,a,b} J hi).mapComp p q).hom ≫ 𝟙 _ = _
+       rw [Category.comp_id]
+-    rw [t, ← TripleComparison.mapComp_hom (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) p q] at h
++    rw [t, ← TripleComparison.mapComp_hom (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) p q] at h
+     exact h
+ 
+ def leftModelLeg : Pseudofunctor.StrongTrans
+-    (reflector.{u,v,a,b} J hi) (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)) where
++    (reflector.{u,v,a,b} J hi) (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)) where
+   app A := (stackReturn.{u,v,a,b} J hi).app ((reflector.{u,v,a,b} J hi).obj A)
+   naturality p := (stackReturn.{u,v,a,b} J hi).naturality ((reflector.{u,v,a,b} J hi).map p)
+   naturality_naturality m := (stackReturn.{u,v,a,b} J hi).naturality_naturality ((reflector.{u,v,a,b} J hi).map₂ m)
+@@ -171,7 +174,7 @@
+         ((reflector.{u,v,a,b} J hi).mapId A).hom := by
+       change ((reflector.{u,v,a,b} J hi).mapId A).hom ≫ 𝟙 _ = _
+       rw [Category.comp_id]
+-    rw [t, ← TripleComparison.mapId_hom (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) A] at h
++    rw [t, ← TripleComparison.mapId_hom (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) A] at h
+     exact h
+   naturality_comp p q := by
+     have h := StrongTransPrecomposition.naturality_comp (reflector.{u,v,a,b} J hi) (stackReturn.{u,v,a,b} J hi) p q
+@@ -179,7 +182,7 @@
+         ((reflector.{u,v,a,b} J hi).mapComp p q).hom := by
+       change ((reflector.{u,v,a,b} J hi).mapComp p q).hom ≫ 𝟙 _ = _
+       rw [Category.comp_id]
+-    rw [t, ← TripleComparison.mapComp_hom (reflector.{u,v,a,b} J hi) (inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) p q] at h
++    rw [t, ← TripleComparison.mapComp_hom (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) p q] at h
+     exact h
+ 
+ def diagonalExchange (A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) :
+@@ -199,8 +202,11 @@
+   hom_inv_id := by apply InducedBicategory.hom₂_ext; exact (diagonalExchange J A).hom_inv_id
+   inv_hom_id := by apply InducedBicategory.hom₂_ext; exact (diagonalExchange J A).inv_hom_id
+ 
+-def exchangeModification : (leftUnitLeg.{u,v,a,b} J hi) ≅ (leftModelLeg J hi) := by
+-  refine Pseudofunctor.StrongTrans.isoMk (exchange J hi) ?_
++def exchangeModification :
++    @CategoryTheory.Iso (Pseudofunctor.StrongTrans (reflector.{u,v,a,b} J hi) (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi)))
++      (Pseudofunctor.StrongTrans.homCategory (F := (reflector.{u,v,a,b} J hi)) (G := (Pseudofunctor.comp (Pseudofunctor.comp (reflector.{u,v,a,b} J hi) (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) (reflector.{u,v,a,b} J hi))))
++      (leftUnitLeg.{u,v,a,b} J hi) (leftModelLeg J hi) := by
++  refine Pseudofunctor.StrongTrans.isoMk (η := (leftUnitLeg.{u,v,a,b} J hi)) (θ := (leftModelLeg J hi)) (exchange J hi) ?_
+   intro A B p
+   apply InducedBicategory.hom₂_ext
+   apply Pseudofunctor.StrongTrans.homCategory.ext
+@@ -219,13 +225,17 @@
+     (leftTriangle J hi).app A = (reflector.{u,v,a,b} J hi).map ((unitInto.{u,v,a,b} J hi).app A) ≫ (stackCounit.{u,v,a,b} J hi).app ((reflector.{u,v,a,b} J hi).obj A) := rfl
+ 
+ def modelModification :
+-    Pseudofunctor.StrongTrans.vcomp (leftModelLeg.{u,v,a,b} J hi) (leftCounitLeg J hi) ≅
+-      Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi) := by
+-  refine Pseudofunctor.StrongTrans.isoMk (fun A => contraction J hi ((reflector.{u,v,a,b} J hi).obj A)) ?_
++    @CategoryTheory.Iso (Pseudofunctor.StrongTrans (reflector.{u,v,a,b} J hi) (reflector.{u,v,a,b} J hi))
++      (Pseudofunctor.StrongTrans.homCategory (F := (reflector.{u,v,a,b} J hi)) (G := (reflector.{u,v,a,b} J hi)))
++      (Pseudofunctor.StrongTrans.vcomp (leftModelLeg.{u,v,a,b} J hi) (leftCounitLeg J hi)) (Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi)) := by
++  refine Pseudofunctor.StrongTrans.isoMk (η := (Pseudofunctor.StrongTrans.vcomp (leftModelLeg.{u,v,a,b} J hi) (leftCounitLeg J hi))) (θ := (Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi))) (fun A => contraction J hi ((reflector.{u,v,a,b} J hi).obj A)) ?_
+   intro A B p
+   exact (stackEquivalence.{u,v,a,b} J hi).unit.inv.as.naturality ((reflector.{u,v,a,b} J hi).map p)
+ 
+-def leftModification : (leftTriangle.{u,v,a,b} J hi) ≅ Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi) :=
++def leftModification :
++    @CategoryTheory.Iso (Pseudofunctor.StrongTrans (reflector.{u,v,a,b} J hi) (reflector.{u,v,a,b} J hi))
++      (Pseudofunctor.StrongTrans.homCategory (F := (reflector.{u,v,a,b} J hi)) (G := (reflector.{u,v,a,b} J hi)))
++      (leftTriangle.{u,v,a,b} J hi) (Pseudofunctor.StrongTrans.id (reflector.{u,v,a,b} J hi)) :=
+   (Bicategory.postcomp (reflector.{u,v,a,b} J hi) (leftCounitLeg J hi)).mapIso (exchangeModification J hi) ≪≫
+     modelModification J hi
+ 
