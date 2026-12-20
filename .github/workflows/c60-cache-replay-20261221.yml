@@ -1,0 +1,49 @@
+name: C60 verified cache replay measurement
+on:
+  push:
+    branches: [validation/c60-cache-replay-20261221]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 94c75f66aaa0eafca444a2d3e95b373acc4850f1
+          persist-credentials: false
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-94c75f66aaa0eafca444a2d3e95b373acc4850f1
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 94c75f66aaa0eafca444a2d3e95b373acc4850f1
+          rm -rf .lake/build
+          bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Require verified main overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_BASE_PIN: 94c75f66aaa0eafca444a2d3e95b373acc4850f1
+        run: |
+          set -euo pipefail
+          GITHUB_SHA="$GITHUB_BASE_PIN" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$GITHUB_BASE_PIN" | tee "$RUNNER_TEMP/restore.log"
+          grep '^KUUOS_VERIFIED_LEAN_PROJECT_RESTORED ' "$RUNNER_TEMP/restore.log"
+      - name: Check all cached leaves and replay strict commands
+        run: |
+          set -euo pipefail
+          cd .lake/build/lib/lean/KUOS/Architecture
+          stat -c '%n %y %s' C60PhaseObservationV{1..8}.{olean,trace} > "$RUNNER_TEMP/before"
+          cd "$GITHUB_WORKSPACE"
+          start=$SECONDS
+          lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaV11 KUOS.Architecture.C60PhaseObservationV8 KUOS.DependentOriginationExactHigherAdmissibleV4_50 > "$RUNNER_TEMP/log" 2>&1 || { tail -80 "$RUNNER_TEMP/log"; exit 1; }
+          echo "STRICT_PARENT_REPLAY_SECONDS=$((SECONDS-start))"
+          grep 'C60PhaseObservationV[0-9]* (' "$RUNNER_TEMP/log" | tail -10 || true
+          tail -1 "$RUNNER_TEMP/log"
+          cd .lake/build/lib/lean/KUOS/Architecture
+          stat -c '%n %y %s' C60PhaseObservationV{1..8}.{olean,trace} > "$RUNNER_TEMP/after"
+          diff -u "$RUNNER_TEMP/before" "$RUNNER_TEMP/after"
