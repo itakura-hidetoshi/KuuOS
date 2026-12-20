@@ -607,3 +607,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 22.11（第310回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2686-L2693) L2686途中の対論からL2693末。根本L2688–2689（30b22–23）、青目L2690–2693、L2694は次偈。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L697–698、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L895–896、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4178–4209（根本4179・4183、L4181内とL4206の頁標識を除く、4211は次偈）。
+
+### 22.12（第311回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2694-L2707) L2694導入、根本L2695・2697（30b29・30c01、間のL2696は頁標識）、青目L2698〜2707途中「世間非有邊非無邊。」まで。直後の問は次偈。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L699–700、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L897–898、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4211–4215（根本4213–4214、4216次）。

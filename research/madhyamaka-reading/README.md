@@ -421,3 +421,4 @@
 - 22.9：[条件による成立と、他性を独立の根拠とする主張を分ける](readings/22-09.md)・[Lean単体検査](verification/22-09-lean-web-01.md)。
 - 22.10：[空なる所受に依拠して施設することの難](readings/22-10.md)・[Lean単体検査](verification/22-10-lean-web-01.md)。
 - 22.11：[空を語ることと空を固定すること](readings/22-11.md)・[Lean単体検査](verification/22-11-lean-web-01.md)。
+- 22.12：[答えを選ぶ前に問いの適用条件を確かめる](readings/22-12.md)・[Lean単体検査](verification/22-12-lean-web-01.md)。
