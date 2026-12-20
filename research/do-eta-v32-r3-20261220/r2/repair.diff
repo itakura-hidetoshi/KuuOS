@@ -1,0 +1,21 @@
+--- R2
++++ R3
+@@ -36,7 +36,8 @@
+   apply Cat.Hom₂.ext
+   apply NatTrans.ext
+   funext x i
+-  let t := ((𝟙 F).naturality f).hom.toNatTrans.app (x (back J f i))
++  let e : Pseudofunctor.StrongTrans F F := 𝟙 F
++  let t := (e.naturality f).hom.toNatTrans.app (x (back J f i))
+   change 𝟙 _ ≫ t = t ≫ (F.map f).toFunctor.map (𝟙 (x (back J f i)))
+   rw [(F.map f).toFunctor.map_id (x (back J f i)), Category.id_comp]
+   exact (Category.comp_id t).symm
+@@ -158,7 +159,7 @@
+     inv_hom_id := by apply InducedBicategory.hom₂_ext; exact ((reflection J).mapComp p q).inv_hom_id }
+   map₂_id p := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_id p
+   map₂_comp m n := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_comp m n
+-  map₂_whisker_left p m := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_whisker_left p m
++  map₂_whisker_left {A B C} p {q r} m := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_whisker_left p m
+   map₂_whisker_right m p := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_whisker_right m p
+   map₂_associator p q r := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_associator p q r
+   map₂_left_unitor p := by apply InducedBicategory.hom₂_ext; exact (reflection J).map₂_left_unitor p
