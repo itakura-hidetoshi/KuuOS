@@ -57,6 +57,16 @@ TIME = r"""          printf 'build_and_import_seconds=%s\n' "$((SECONDS-start))"
 """
 
 
+
+def stable_title(source):
+    # The completion listener matches workflow names. Keep the version in the run title.
+    if not source.startswith("name: "):
+        return source
+    title, sep, rest = source.partition("\n")
+    if re.search(r"(?m)^run-name:", rest):
+        raise ValueError("existing run title requires review")
+    return "name: KuuOS DO eta validation\nrun-name: " + title[6:] + sep + rest
+
 def render(text):
     parts = re.split(r"(?m)^(?=  (?:sandbox|independent):$)", text)
     if (len(parts) != 3 or not parts[1].startswith("  sandbox:\n")
@@ -90,7 +100,7 @@ def render(text):
                 raise ValueError("ambiguous step: " + before.splitlines()[0])
             job = job.replace(before, after)
         result += job
-    return result
+    return stable_title(result)
 
 
 if __name__ == "__main__":

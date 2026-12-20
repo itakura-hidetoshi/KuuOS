@@ -46,3 +46,18 @@ class PrefetchTests(unittest.TestCase):
     def test_dynamic_download_is_unchanged(self):
         src = self.fixture().replace("/12/zip", "/$id/zip")
         self.assertEqual(render(src), src)
+
+    def test_shared_history_and_stable_listener_name(self):
+        from scripts.ci_render_do_eta import CHECKOUT
+        base = "a" * 40
+        pair = CHECKOUT.format(base=base)
+        src = "name: Qi example\njobs:\n  sandbox:\n" + pair + "  independent:\n" + pair
+        out = render(src)
+        self.assertTrue(out.startswith("name: KuuOS Qi validation\nrun-name: Qi example\n"))
+        self.assertEqual(out.count("actions/checkout@v6"), 2)
+        self.assertEqual(out.count("fetch-depth: 0"), 2)
+        self.assertEqual(out.count("worktree add --detach"), 2)
+        self.assertEqual(out.count("merge-base --is-ancestor " + base), 2)
+        for bad in (src.replace(base, "b" * 40, 1), src.replace("fetch-depth: 0", "fetch-depth: 1", 1)):
+            with self.assertRaises(ValueError):
+                render(bad)

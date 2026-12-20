@@ -38,9 +38,58 @@ def batch(step):
         lambda m: f'          mv "$qi_stage/{m[2]}" "$RUNNER_TEMP/{m[2]}"', step[pos:])
 
 
+
+def stable_title(source):
+    # The completion listener matches workflow names. Keep the version in the run title.
+    if not source.startswith("name: "):
+        return source
+    title, sep, rest = source.partition("\n")
+    if re.search(r"(?m)^run-name:", rest):
+        raise ValueError("existing run title requires review")
+    return "name: KuuOS Qi validation\nrun-name: " + title[6:] + sep + rest
+
+
+def shared_history(source):
+    # Both runners still fetch their own full history for the historical git diffs.
+    if "path: canonical" not in source:
+        return source
+    pins = re.findall(r"(?m)^          ref: ([0-9a-f]{40})$", source)
+    if len(pins) != 2 or pins[0] != pins[1]:
+        raise ValueError("expected identical literal Qi bases")
+    base = pins[0]
+    pair = f"""      - uses: actions/checkout@v6
+        with:
+          ref: {base}
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+"""
+    one = f"""      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Materialize pinned canonical worktree from full history
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor {base} HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" {base}
+          test "$(git -C canonical rev-parse HEAD)" = {base}
+"""
+    if source.count(pair) != 2:
+        raise ValueError("unexpected Qi checkout layout")
+    return source.replace(pair, one)
+
+
 def render(source):
     if "qi-prefetch." in source:
         raise ValueError("already optimized")
+    source = stable_title(shared_history(source))
     return "\n      - name: ".join(batch(s) for s in source.split("\n      - name: "))
 
 

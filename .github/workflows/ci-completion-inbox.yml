@@ -1,0 +1,45 @@
+name: KuuOS CI completion relay
+on:
+  workflow_run:
+    workflows:
+      - KuuOS PR Governance Gate
+      - Lean CI Cache Routing Regression
+      - KuuOS Lean Formal Validation
+      - KuuOS canonical certified Lean project cache v1
+      - KuuOS Runtime Full Check
+      - CodeAI repository-wide prior-proof library index v0.3
+      - Sharded Full Governance Audit v0.2
+      - Qi Process Tensor Review Checks
+      - KuuOS Qi validation
+      - KuuOS DO eta validation
+    types: [completed]
+permissions:
+  pull-requests: write
+concurrency:
+  group: completion-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+jobs:
+  record:
+    if: github.repository == 'itakura-hidetoshi/KuuOS' && github.event.workflow_run.head_repository.id == github.event.repository.id
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Record completion without checking out or running source code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=repos/itakura-hidetoshi/KuuOS
+          inbox=3848
+          gh api "$repo/pulls/$inbox" | jq -e '.state=="open" and .draft==true and .head.ref=="ci/completion-inbox" and .head.repo.full_name=="itakura-hidetoshi/KuuOS"' >/dev/null
+          body=$(jq -er '
+            .workflow_run |
+            select(.status=="completed" and (.id|type)=="number" and (.run_attempt|type)=="number"
+              and (.head_sha|test("^[a-f0-9]{40}$")) and (.event|test("^[a-z_]+$"))
+              and (.conclusion|test("^[a-z_]+$"))) |
+            "KUUOS_CI_COMPLETED_V1\n\nrun_id=\(.id) attempt=\(.run_attempt) head_sha=\(.head_sha) event=\(.event) conclusion=\(.conclusion)\n\nhttps://github.com/itakura-hidetoshi/KuuOS/actions/runs/\(.id)/attempts/\(.run_attempt)"
+          ' "$GITHUB_EVENT_PATH")
+          since=$(jq -er '.workflow_run.run_started_at // .workflow_run.created_at | @uri' "$GITHUB_EVENT_PATH")
+          gh api --paginate "$repo/issues/$inbox/comments?per_page=100&since=$since" --jq '.[] | select(.user.login=="github-actions[bot]") | .body' > "$RUNNER_TEMP/history"
+          if grep -Fq "$(sed -n '3p' <<< "$body")" "$RUNNER_TEMP/history"; then exit 0; fi
+          gh api --method POST "$repo/issues/$inbox/comments" -f body="$body" --jq .html_url

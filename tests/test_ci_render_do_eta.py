@@ -22,6 +22,10 @@ def draft(base):
 
 
 class EtaRendererTests(unittest.TestCase):
+    def test_completion_listener_keeps_version(self):
+        out = ci.render("name: DO eta example\n" + draft("a" * 40))
+        self.assertTrue(out.startswith("name: KuuOS DO eta validation\nrun-name: DO eta example\n"))
+
     def test_both_jobs_and_checks(self):
         base = "a" * 40
         out = ci.render(draft(base))
