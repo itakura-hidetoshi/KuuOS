@@ -1,0 +1,26 @@
+--- previous
++++ candidate
+@@ -128,6 +128,7 @@
+       (F.map g).toFunctor.map (𝟙 ((F.map f).toFunctor.obj x)) ≫ 𝟙 _
+     rw [(F.map g).toFunctor.map_id ((F.map f).toFunctor.obj x)]
+     simp only [Category.id_comp, Category.comp_id]
++    exact (Category.comp_id t).symm
+ 
+ theorem liveEquivalence (X : Site) (i : Live J X) :
+     ((diagonal J F).app X).toFunctor.IsEquivalence := by
+@@ -224,6 +225,7 @@
+   rw [(T.app Y).toFunctor.map_id ((F.map f).toFunctor.obj x),
+     (G.map f).toFunctor.map_id ((T.app X).toFunctor.obj x)]
+   simp only [Category.id_comp, Category.comp_id]
++  exact (Category.comp_id t).symm
+ 
+ def reflectedSquare (T : reflectSystem J F ⟶ G) :
+     onStrong J F G (diagonal J F ≫ T) ≅ T ≫ diagonal J G := by
+@@ -239,6 +241,7 @@
+   rw [(T.app Y).toFunctor.map_id (((reflectSystem J F).map f).toFunctor.obj x),
+     (G.map f).toFunctor.map_id ((T.app X).toFunctor.obj x)]
+   simp only [Category.id_comp, Category.comp_id]
++  exact (Category.comp_id t).symm
+ 
+ def diagonalComparison :
+     onHom J F G ⋙ Bicategory.precomp (reflectSystem J G) (diagonal J F) ≅
