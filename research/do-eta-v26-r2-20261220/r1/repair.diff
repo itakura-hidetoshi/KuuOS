@@ -1,0 +1,32 @@
+--- v26r1.lean	2026-12-20 05:09:11.530163205 +0000
++++ v26r2.lean	2026-12-20 05:13:39.699231667 +0000
+@@ -258,6 +258,20 @@
+     ← comp_whiskerRight, n]
+   rfl
+ 
++/-- Use Mathlib's modification categories at these two universe boundaries,
++as in the generic v5.89 and v5.94 expansions. -/
++def sourceModifications :
++    Category (Pseudofunctor.StrongTrans (Pseudofunctor.id L) (sourceRoundtrip (datum E))) :=
++  Pseudofunctor.StrongTrans.homCategory (B := L) (C := L)
++    (F := Pseudofunctor.id L) (G := sourceRoundtrip (datum E))
++
++def targetModifications :
++    Category (Pseudofunctor.StrongTrans (targetRoundtrip (datum E)) (Pseudofunctor.id M)) :=
++  Pseudofunctor.StrongTrans.homCategory (B := M) (C := M)
++    (F := targetRoundtrip (datum E)) (G := Pseudofunctor.id M)
++
++attribute [local instance] sourceModifications targetModifications
++
+ theorem forwardPoint (A : L) :
+     (forwardCell E A).hom = (forwardTriangulatorPaste (datum E)).hom.as.app A := by
+   rw [forwardTriangulatorPaste_hom_app]
+@@ -370,6 +384,8 @@
+ #print axioms reverseCell
+ #print axioms reverseCellImage
+ #print axioms reverseCore
++#print axioms sourceModifications
++#print axioms targetModifications
+ #print axioms forwardPoint
+ #print axioms reversePoint
+ #print axioms forwardInterchanger
