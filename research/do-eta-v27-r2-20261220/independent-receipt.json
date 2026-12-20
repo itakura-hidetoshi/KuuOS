@@ -1,0 +1,309 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 33,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "actualRoundtrips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitFrames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitInverse_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitInverse_mate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaCounitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEquivalenceLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRoundtrips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaUnitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateCounitLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateCounit_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateReturn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateReturn_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateReturn_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateUnitLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateUnit_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalCounitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalEquivalenceLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRoundtrips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalUnitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitFrames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitInverse_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitInverse_mate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "59b648b6b9adbc61f57883ce868a48351aac3477",
+  "candidate_blob": "4ea635b9ec7bdd7662ab936b8a54c23b70ad2dd6",
+  "candidate_head": "4400693c32ab67634916d76db9d50e3faaa64f78",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "ff2829e6d90e5c46a0d33fd90968c8a91f97c5dab11aeb950e0deffaf40689a1",
+    "candidate-blob.txt": "eccaf00cab6fd05296ef61b13345e5dade60f2ce165deb3886eef4509dad1d40",
+    "candidate.lean": "415357263519af3e53f2ee35a6ea1c77fd492f7b056b1543f9b8a0e379611fc4",
+    "closure.txt": "4c5ff3a9622781e0ca185a99ca633ceac402c49a95d783d74eed1d5fc91fc68f",
+    "direct-axioms.json": "0f650371f936a3b9c433fa87450f3192c375e66a6ff3d4d6ee860bba0d8dcbd2",
+    "direct-receipt.json": "1420ba1b1ac5f4633daf07ff4db8cc47643b3707aac0595f770a629745651c11",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "1a3743e3e8990a430c47d817e22946a4a5d99146a8d0341fbc57824c3771b806",
+    "parents.json": "2b28f29363197efaddd6efb632baa20de8395eb5a345dac345341487b43b52ce",
+    "proposal.txt": "fa19359fc62c800804ceb1ab871df5074dcb03117091532166f33073ab0bd269"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000454503,
+  "mcp_axioms": {
+    "actualRoundtrips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitFrames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitInverse_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "counitInverse_mate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaEquivalenceLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaRoundtrips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateCounitLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateCounit_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateNatural": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateReturn_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateReturn_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateUnitLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mateUnit_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalEquivalenceLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalRoundtrips": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitEquivalence_hom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitFrames": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitInverse_app": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitInverse_mate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "c736229d739d255b17b10a44f3048a00d6c49402aabfe84d2b42d8ef895a37dd",
+  "sandbox_runner": 1000454501,
+  "sandbox_zip_sha256": "65149c0df62c17239fbf054024509c154f2cf9648c0ea0693f6f2f41a0d66e3d",
+  "source_sha256": "415357263519af3e53f2ee35a6ea1c77fd492f7b056b1543f9b8a0e379611fc4",
+  "status": "DO_ETA_V27_R2_INDEPENDENT_GREEN"
+}
