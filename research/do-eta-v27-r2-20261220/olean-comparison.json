@@ -1,0 +1,50 @@
+[
+  {
+    "version": 24,
+    "sandbox": 17346430204,
+    "independent": 17346242607,
+    "readback": 17347217186,
+    "independent_source": "9b4e72a37acbf44f989b8bca0ab0b7393e9424a90f8ffa7b1a58d98e35a693d3",
+    "direct_both_runners": "b6439e4daac06f19a0aea146550cce0cbbeb13886fb2377d239ba85a523abdcf",
+    "lake_independent": "bcbd9e6cfc97dc3e9afaf9140a0efd1d7b863a492ec604eb1b5e1784e6b622dc",
+    "lake_canonical_readback": "bcbd9e6cfc97dc3e9afaf9140a0efd1d7b863a492ec604eb1b5e1784e6b622dc",
+    "comparison": "Direct output compared between runners. Lake output compared to the restored canonical module. The two build modes have distinct binary outputs.",
+    "direct_equals_lake": false
+  },
+  {
+    "version": 25,
+    "sandbox": 17347107972,
+    "independent": 17346978861,
+    "readback": 17347983046,
+    "independent_source": "6dd1e378886118f0f6e5d082ad9b1d265f51733cb2e3341f0d9672b9b8381b55",
+    "direct_both_runners": "26f6f4b44e34490caebffc06f14ed3687650c1c906da00c7483d811eeee98ff7",
+    "lake_independent": "ebdb56719980f155d978ec7019f09a5685772b3c6cb24aaf2ffb0418bb051595",
+    "lake_canonical_readback": "ebdb56719980f155d978ec7019f09a5685772b3c6cb24aaf2ffb0418bb051595",
+    "comparison": "Direct output compared between runners. Lake output compared to the restored canonical module. The two build modes have distinct binary outputs.",
+    "direct_equals_lake": false
+  },
+  {
+    "version": 26,
+    "sandbox": 17349815806,
+    "independent": 17350085205,
+    "readback": 17349644668,
+    "independent_source": "1a3743e3e8990a430c47d817e22946a4a5d99146a8d0341fbc57824c3771b806",
+    "direct_both_runners": "3371478c2785e5f425f3eb86b26ead274449c80ecd258b8fa9ebfb174adfb47a",
+    "lake_independent": "899ae01e3d54c2f1ad63daacb9bda32158565ffab8157201c0742d5077a280d1",
+    "lake_canonical_readback": "899ae01e3d54c2f1ad63daacb9bda32158565ffab8157201c0742d5077a280d1",
+    "comparison": "Direct output compared between runners. Lake output compared to the restored canonical module. Comparisons are scoped by build mode.",
+    "direct_equals_lake": false
+  },
+  {
+    "version": 27,
+    "sandbox": 17351140809,
+    "independent": 17351295839,
+    "readback": 17350938586,
+    "independent_source": "415357263519af3e53f2ee35a6ea1c77fd492f7b056b1543f9b8a0e379611fc4",
+    "direct_both_runners": "01c20e590137995c60e90a4767de9f29f637a19acdb6dd222da3bbd3c44d1b95",
+    "lake_independent": "1d9fa6b7135f9b716d4db66b40238a32dd0c699ea971fa543776c235d7cf30fb",
+    "lake_canonical_readback": "1d9fa6b7135f9b716d4db66b40238a32dd0c699ea971fa543776c235d7cf30fb",
+    "comparison": "Direct output compared between runners. Lake output compared to the restored canonical module. Comparisons are scoped by build mode.",
+    "direct_equals_lake": false
+  }
+]
