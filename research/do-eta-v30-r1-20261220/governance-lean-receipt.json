@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "check_id": "lean-formal",
+  "status": "passed",
+  "return_code": 0,
+  "command": [
+    "lake",
+    "-KleanArgs=-DwarningAsError=true",
+    "-KleanArgs=-DsorryAsError=true",
+    "build",
+    "KUOS.Architecture.DependentOriginationEtaV30"
+  ],
+  "duration_seconds": 24.556,
+  "started_at": "2026-12-20T07:35:47.140619+00:00",
+  "finished_at": "2026-12-20T07:36:11.696621+00:00",
+  "git_sha": "2d9e56236a0436ca472ad287510a79700a034e65",
+  "run_id": "50596759017",
+  "run_attempt": "1",
+  "input_digest": "012b4431b2878d6e2570320be7f883314201dfcd8b15345b3c2c79143e89319b",
+  "selection_digest": "5513384562a5e7c70b6e5f560914f5eaa4f777fd6d16936fd133d5b087a7aa74",
+  "validator_digest": null,
+  "full_workflow_scan": false,
+  "log": "artifacts/checks/lean-formal/check.log",
+  "launch_error": null,
+  "authority_boundary": "validation != truth; CI pass != theorem authority"
+}
