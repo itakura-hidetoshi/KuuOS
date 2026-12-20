@@ -102,6 +102,41 @@ jobs:
           done
           printf 'DO_ETA_CACHE targets=%s last=%s seconds=%s\n' "${#targets[@]}" "${targets[-1]}" "$((SECONDS-start))" | tee -a certified-strict.log
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
+      # Keep the public root and DO eta checks intact. Include the latest
+      # internal Qi build graph for downstream strict incremental builds.
+      - name: Warm strict Qi dependencies for downstream builds
+        if: success() && steps.strict.outcome == 'success'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/frontiers"
+          import re
+          import subprocess
+
+          paths = subprocess.check_output(
+              ["git", "ls-files", "-z", "formal/KUOS/Architecture/"]
+          ).decode().split("\0")
+          pattern = r"QiC60[A-Za-z0-9_]*V(\d+)_(\d+)"
+          targets = {}
+          for path in paths:
+              m = re.fullmatch(r"formal/KUOS/Architecture/(" + pattern + r")\.lean", path)
+              if m:
+                  version = tuple(map(int, m.groups()[1:]))
+                  targets.setdefault(version, []).append("KUOS.Architecture." + m[1])
+          if not targets:
+              raise SystemExit(f"No tracked frontier for {pattern}")
+          for target in sorted(targets[max(targets)]):
+              print(target)
+          PY
+          while IFS= read -r target; do
+            start=$SECONDS
+            bash scripts/build_lean4.sh --no-update --no-cache --target "$target" \
+              2>&1 | tee -a certified-frontiers.log
+            stem=".lake/build/lib/lean/${target//./\/}"
+            test -s "$stem.olean"
+            test -s "$stem.trace"
+            echo "$target $((SECONDS-start))s" | tee -a "$GITHUB_STEP_SUMMARY"
+          done < "$RUNNER_TEMP/frontiers"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
       - name: Preserve main-only resumable checkpoint
         if: always() && !cancelled() && steps.strict.outcome == 'failure' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v5
@@ -127,6 +162,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: certified-lean-main-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
-          path: certified-strict.log
+          path: |
+            certified-strict.log
+            certified-frontiers.log
           if-no-files-found: warn
           retention-days: 14
