@@ -623,3 +623,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 22.15（第314回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2725-L2730) 根本 L2725・2727（30c29・31a01、頁標識 L2726 除外）、青目 L2728〜2730途中「不能見如來法身。」。同じ行の章末導入は次へ。[梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L705–706、[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L906–907、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4231–4241（根本 L4232–4233、引用 L4235–4236・4238–4239）。
+
+### 22.16（第315回・章末）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2730-L2736) L2730途中「此〈如來品〉中」〜2736末「世間無性。」、根本 L2732–2733（31a06–07）。[独立梵旧版](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/3_phil/buddh/nagmmk_u.htm) L707–708、[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L908–909、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4243–4261（根本 L4245・4248、頁標識 L4256 除外）。

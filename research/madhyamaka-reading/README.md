@@ -425,3 +425,4 @@
 - 22.13：[有への把捉と後の無の分別](readings/22-13.md)・[Lean単体検査](verification/22-13-lean-web-01.md)。
 - 22.14：[終了と指示不能を分ける](readings/22-14.md)・[Lean単体検査](verification/22-14-lean-web-01.md)。
 - 22.15：[対象を語ることと捉えたと固定すること](readings/22-15.md)・[Lean単体検査](verification/22-15-lean-web-01.md)。
+- 22.16：[共通の否定と対象・作用の差異](readings/22-16.md)・[Lean単体検査](verification/22-16-lean-web-01.md)。
