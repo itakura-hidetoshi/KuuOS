@@ -137,6 +137,29 @@ jobs:
             echo "$target $((SECONDS-start))s" | tee -a "$GITHUB_STEP_SUMMARY"
           done < "$RUNNER_TEMP/frontiers"
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
+      # These additive leaves are outside KuuOSFormal. Cache only main products;
+      # consumers still run Lake against their own source and strict flags.
+      - name: Warm strict C60 phase observation dependencies
+        if: success() && steps.strict.outcome == 'success'
+        run: |
+          set -euo pipefail
+          git ls-files 'formal/KUOS/Architecture/C60PhaseObservationV*.lean' | sort -V > "$RUNNER_TEMP/c60-phase-files"
+          targets=()
+          while IFS= read -r path; do
+            if [[ "$path" =~ ^formal/KUOS/Architecture/(C60PhaseObservationV[1-9][0-9]*)\.lean$ ]]; then
+              targets+=("KUOS.Architecture.${BASH_REMATCH[1]}")
+            fi
+          done < "$RUNNER_TEMP/c60-phase-files"
+          (( ${#targets[@]} > 0 )) || { echo 'No C60 phase targets found' >&2; exit 1; }
+          start=$SECONDS
+          lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build "${targets[@]}" 2>&1 | tee -a certified-strict.log
+          for target in "${targets[@]}"; do
+            stem=".lake/build/lib/lean/${target//./\/}"
+            test -s "$stem.olean"
+            test -s "$stem.trace"
+          done
+          printf 'C60_PHASE_CACHE targets=%s last=%s seconds=%s\n' "${#targets[@]}" "${targets[-1]}" "$((SECONDS-start))" | tee -a certified-strict.log "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
       - name: Preserve main-only resumable checkpoint
         if: always() && !cancelled() && steps.strict.outcome == 'failure' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v5
