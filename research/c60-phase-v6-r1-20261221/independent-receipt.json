@@ -1,0 +1,124 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 12,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "families": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "familyCellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "familyThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullCompatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "represented": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representedAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representedHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "e0127ffeda71cc57105703813794de20e85eb412",
+  "candidate_blob": "623a9cc92c2e0a022715dccbb30f8d394ff6e89a",
+  "candidate_head": "67539a3ea382d1ba9be0287479976e1347498f46",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "0efbbf637429a97aafed07eff1580c6bd3c43be9f12d1dae0b1f3084154701d3",
+    "candidate-blob.txt": "c97963932475e06f2d5bacad7bf61f51cd7ffe49e4ff4a5d6c8babb01f6bad7d",
+    "candidate.lean": "73e6c2d5add69ca5516ccc41067890525721b4de4f844892142fc3b2c361116a",
+    "closure.txt": "f908e3e2f13fcc1f451c7a4524a4e3f79471c159c5bbf8f20d11580e563f2967",
+    "direct-axioms.json": "98059a0b8d8cd48c876264130651ab382d26e3c9ca5430a8771c2867323d05d3",
+    "direct-receipt.json": "1ff4ca4a6342ee489e2e960bd03d2778c7d02e20462be8af403e57d96f668258",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "7b4f971efb50384b67ca57b547f60848772462e3c083c9c98c1677318d57dcf5",
+    "proposal.txt": "1f8f693fabe39bb3ea7e1390ac7d0a879aab114846052bd770ad3dbde5fba9c1"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455182,
+  "mcp_axioms": {
+    "comparisonEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "familyCellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "familyThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullCompatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representedAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "representedHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "e761178184877fd926da69dc6685edbd5e5466b98aedb213ed02d621a16f127e",
+  "sandbox_runner": 1000455180,
+  "sandbox_zip_sha256": "2523ad1d398e01725d78581cf2644739d340cf505e482c061ac7c0d500a664fe",
+  "source_sha256": "73e6c2d5add69ca5516ccc41067890525721b4de4f844892142fc3b2c361116a",
+  "status": "C60_PHASE_V6_R1_INDEPENDENT_GREEN"
+}
