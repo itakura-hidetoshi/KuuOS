@@ -1,0 +1,46 @@
+--- before.lean	2026-12-20 01:11:53.263860263 +0000
++++ after.lean	2026-12-20 01:11:53.265225294 +0000
+@@ -87,6 +87,7 @@
+       (u ▷ T.hom ≫ (α_ (repMap q) (repMap p) T.hom).hom) ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫
+         ((legs (underlying W A h) (higherStackObjectVal (W := W) A X)).map g).toFunctor.map (𝟙 (repMap p ≫ T.hom)) ≫ 𝟙 _
+     simp only [e, Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_id]
++    exact (Category.comp_id _).symm
+ 
+ def nerveLegEquivalence : Bicategory.Equivalence (localizedNerve W A h X)
+     (legs (underlying W A h) (higherStackObjectVal (W := W) A X)) :=
+@@ -151,7 +152,7 @@
+       ((indexedDiagram W (restricted W A h V)).mapComp f g).hom.toNatTrans.app y ≫
+         𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ ≫ (V.map ((stackYoneda W A h).map g)).toFunctor.map (𝟙 _) ≫ 𝟙 _
+     simp only [Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_id]
+-    exact congrArg (fun m => m.toNatTrans.app y) (indexedPair W A h V f g).symm
++    exact (congrArg (fun m => m.toNatTrans.app y) (indexedPair W A h V f g).symm).trans (Category.comp_id _).symm
+ 
+ def generatorComparison :
+     (stackYoneda W A h).comp (stackExtension W A (restricted W A h V)) ⟶
+@@ -170,7 +171,7 @@
+ 
+ def nerveImage := nerveLegs W A h X ≫ actualLegs W A (generators W A h) V X
+ 
+-def matchAt (a : LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) :
++def matchAt (m : b ≅ restrictionBridge W A h V) (a : LocallyDiscrete ((LocalizedContext W)ᵒᵖ)ᵒᵖ) :
+     (legCone W A h (restricted W A h V) V b X).app a ≅ (nerveImage W A h V X).app a := by
+   let i := LocallyDiscrete.mk a.as.unop
+   let d := Cat.Hom.toNatIso (modificationAt m i)
+@@ -179,7 +180,7 @@
+   intro p q s
+   apply NatTrans.ext
+   funext y
+-  exact (V.map₂ s).toNatTrans.naturality (d.hom.app y)
++  exact ((V.map₂ s).toNatTrans.naturality (d.hom.app y)).symm
+ 
+ include m in
+ theorem reverseBridge {i j : LocallyDiscrete (LocalizedContext W)ᵒᵖ} (f : i ⟶ j)
+@@ -195,7 +196,7 @@
+       ← Category.assoc, ← m.hom.as.naturality f, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+   exact (congrArg (fun t => t.toNatTrans.app y) k).trans (Category.comp_id _)
+ 
+-def matchCone : legCone W A h (restricted W A h V) V b X ≅ nerveImage W A h V X := by
++def matchCone (m : b ≅ restrictionBridge W A h V) : legCone W A h (restricted W A h V) V b X ≅ nerveImage W A h V X := by
+   refine Pseudofunctor.StrongTrans.isoMk (matchAt W A h V X b m) ?_
+   intro a c f
+   apply Cat.Hom₂.ext

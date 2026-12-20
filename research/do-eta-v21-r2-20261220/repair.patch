@@ -1,0 +1,13 @@
+--- before.lean	2026-12-20 01:15:36.727756433 +0000
++++ after.lean	2026-12-20 01:15:36.728923349 +0000
+@@ -226,7 +226,9 @@
+   simp only [idc, Category.id_comp, Category.comp_id, CategoryTheory.Functor.map_id]
+   have e : r ≫ k = (V.map g).toFunctor.map d := reverseBridge W A h V b m u t
+   rw [Category.assoc, ← (V.map q).toFunctor.map_comp, e]
+-  exact n.naturality d
++  refine Eq.trans (b := (V.map (g ≫ q)).toFunctor.map d ≫ n.app t) ?_ (n.naturality d)
++  exact congrArg (fun l => (V.map (g ≫ q)).toFunctor.map d ≫ l)
++    ((Category.id_comp (n.app t ≫ 𝟙 _)).trans (Category.comp_id (n.app t)))
+ 
+ def StandardPreservation : Prop :=
+   ∀ B : DependentOriginationCompletion2.{u,u,w,u,u} (W := W) A,

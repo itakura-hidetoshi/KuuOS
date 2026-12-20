@@ -1,0 +1,136 @@
+{
+  "run": [
+    {
+      "id": 50563540683,
+      "name": "DO eta v21 R2 recovery from generators",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50563540683/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50563540683/logs",
+      "workflow_id": 460916122
+    }
+  ],
+  "candidate": "a1002af6857b83b7ec35b5b4240371ab38793b28",
+  "artifacts": [
+    {
+      "id": 17339842985,
+      "name": "do-eta-v21-r2-20261220-sandbox-50563540683-1",
+      "size_in_bytes": 33439,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17339842985",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17339842985/zip",
+      "expired": false,
+      "created_at": "2026-12-20T01:15:16Z",
+      "expires_at": "2027-01-19T01:15:16Z",
+      "updated_at": "2026-12-20T01:15:16Z",
+      "digest": "sha256:3c0f779aa98009fe7d5bb61aafded3434fc51b75831c289df57fb0989a4af6cf",
+      "workflow_run": {
+        "id": 50563540683,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v21-r2-20261220",
+        "head_sha": "a1002af6857b83b7ec35b5b4240371ab38793b28"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156019282342,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 50563540683,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Evaluate the tensor assembly in actual Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 156020264204,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 50563540683,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "diagnosis": "Eliminate the remaining left and right identity around the component of the compositor by explicit congruence."
+}
