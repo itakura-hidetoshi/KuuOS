@@ -1,0 +1,250 @@
+{
+  "pr": 3910,
+  "validation": "56c903e37c4d5ede5869febd95c8b97d372b9871",
+  "formal": "9a52a538c06bc285c5e15ca612271f422c5f476a",
+  "merge": "6fd90b876c1d83ff7db0c661edfb48caf0d736a5",
+  "tree": "63500c41d16866dfbcd7d31819a300afee89cf09",
+  "blob": "2e79f7b99a6c19f225ba461f56c4d2e0112ead94",
+  "evidence": "ae508d1c13888b6230db7562e4b7f762730c95b6",
+  "main_runs": [
+    [
+      50913500401,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      50913500457,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      50913500353,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      50913500405,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      50913500364,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "readback_history": [
+    {
+      "sha": "840bd188e9cd4822b25269424959f7fcfe5e6a69",
+      "run": 50914515177,
+      "error": "Expected value selected from declaration count 42 rather than independent Lake digest. Actual restored hash matched independent build."
+    },
+    {
+      "sha": "ae1ff4a6523284ce3b439217aeb611f032d83bc6",
+      "error": "Branch filter mismatch, no run."
+    }
+  ],
+  "readback_run": 50915658484,
+  "readback_sha": "a74d48145b59d54a97625ab7950d04bcdb487403",
+  "lake_olean_sha256": "b883c051f93a7aae45ad38335c9b9a41437b132a7ced03c0859929797daa6500",
+  "catalog_declarations": 42,
+  "measurements": {
+    "head": "6fd90b876c1d83ff7db0c661edfb48caf0d736a5",
+    "mode": "additive",
+    "roots": [
+      "KuuOSFormal",
+      "KUOS",
+      "KuuOSModularEvolutionMeshV0_1",
+      "KuuOSObserveOSV0_7",
+      "KuuOSVerifyOSV0_13",
+      "KuuOSVerifyOSV0_14",
+      "KuuOSVerifyOSV0_15",
+      "KuuOSCodeAIV0_1",
+      "KuuOSCodeAICandidatePatchV0_1",
+      "KuuOSCodeAIAutonomousUnifiedDiffCandidatesV0_1",
+      "KuuOSCodeAIAutonomousStructuredEditSynthesisV0_1",
+      "KuuOSCodeAIAutonomousCandidateRegenerationV0_1",
+      "KuuOSCodeAIAutonomousCandidatePortfolioSelectionV0_1",
+      "KuuOSCodeAIAutonomousIsolatedCandidateApplicationV0_1",
+      "KuuOSCodeAIAutonomousVerificationExecutionV0_1",
+      "KuuOSCodeAIVerificationGuidedCandidateRepairRegenerationV0_1",
+      "KuuOSCodeAIBoundedRepairCycleOrchestrationV0_1",
+      "KuuOSCodeAIRepairCycleContinuationAdmissionV0_1",
+      "KuuOSCodeAIRepairCycleAdmissionConsumptionV0_1",
+      "KuuOSCodeAIAdmissionGatedBoundedRepairCycleExecutionV0_1",
+      "KuuOSCodeAIIndependentVerificationV0_1",
+      "KuuOSCodeAIIndependentVerifierEnsembleV0_2",
+      "KuuOSCodeAISubtaskLevelVersionBoundMemoryV0_1",
+      "KuuOSCodeAITrajectoryGroundedSpecialistRouterAdmissionV0_1",
+      "KuuOSCodeAIEnvironmentCapsuleLivelockEfficiencyGateV0_1",
+      "KuuOSCodeAIReobservationBoundedContinuationProposalGateV0_1",
+      "KuuOSCodeAIExternalGeneralBenchmarkSWEBenchVerifiedAdapterV0_1",
+      "KuuOSCodeAIExternalCorpusAcquisitionFreezeReceiptV0_1",
+      "KuuOSCodeAIGoldPatchEnvironmentSmokeValidationV0_1",
+      "KuuOSCodeAIBoundedOfficialHarnessExecutionV0_1",
+      "KuuOSCodeAIExternalResultProcessEvidenceIngestionV0_1",
+      "KuuOSCodeAIBaselineVersusCodeAIAblationComparisonV0_1",
+      "KuuOSCodeAIAutonomousTrajectorySynthesisV0_1",
+      "KuuOSCodeAIAutonomousGitLifecycleV0_1",
+      "KuuOSCodeAIAutonomousGitEffectExecutionV0_1",
+      "KuuOSCodeAIAutonomousGitEffectReobservationV0_1",
+      "KuuOSCodeAIReobservationGatedGitLifecycleContinuationV0_1",
+      "KuuOSCodeAIBoundedAutonomousGitLifecycleLoopOrchestrationV0_1",
+      "KuuOSCodeAIDurableGitLifecycleLoopCheckpointPersistenceV0_1",
+      "KuuOSCodeAIDurableGitLifecycleLoopResumptionAdmissionV0_1",
+      "KuuOSCodeAIDurableGitLifecycleLoopResumptionConsumptionV0_1",
+      "KuuOSCodeAIDurableGitLifecycleLoopResumptionExecutionV0_1",
+      "KuuOSCodeAIGeneratedPatchErrorBaselineReplayEvaluationV0_1",
+      "KuuOSCodeAISelectiveRepositorySemanticContextPackV0_1",
+      "KuuOSCodeAIIntentAlignedDataflowContextPackV0_2",
+      "KuuOSCodeAITypedStructuredEditIRV0_1",
+      "KuuOSCodeAICandidateStaticAdmissibilityPreflightV0_1",
+      "KuuOSCodeAIEvidenceBearingCandidatePortfolioV0_1",
+      "KuuOSCodeAITypedErrorClassificationV0_1",
+      "KuuOSCodeAIIndependentTestStrengtheningV0_1",
+      "KuuOSCodeAIEvidenceWeightedSelectionAbstentionV0_1",
+      "KuuOSCodeAIVersionBoundRepairMemoryV0_1",
+      "KuuOSCodeAIMaintainabilityTrajectoryGateV0_1",
+      "KuuOSCodeAIGeneratedPatchErrorReductionComparativeReplayEvaluationV0_1",
+      "KuuOSCodeAITemporalHoldoutReplayCorpusV0_1",
+      "KuuOSCodeAIMinimalExternalAuthorityDependencyV0_1",
+      "KuuOSFormalV0_41",
+      "KuuOSFormalV0_42",
+      "KuuOSFormalV0_43",
+      "KuuOSFormalV0_44",
+      "KuuOSFormalV0_45",
+      "KuuOSFormalV0_46",
+      "KuuOSFormalV0_47",
+      "KuuOSFormalV0_48",
+      "KuuOSFormalV0_49",
+      "KuuOSFormalV0_50",
+      "KuuOSFormalV0_51",
+      "KuuOSFormalV0_52",
+      "KuuOSFormalV0_53",
+      "KuuOSFormalV0_54",
+      "KuuOSFormalV0_55",
+      "KuuOSFormalV0_56",
+      "KuuOSArakiCalculusV0_56",
+      "KuuOSFormalV0_57",
+      "KuuOSFormalV0_58",
+      "KuuOSFourGreatCoreV0_59",
+      "KuuOSFormalV0_59",
+      "KuuOSFormalV0_60",
+      "KuuOSFormalV0_61",
+      "KuuOSFormalV0_62",
+      "KuuOSFormalV0_69",
+      "KuuOSFormalV0_70",
+      "KuuOSFormalV0_71",
+      "KuuOSFormalV0_72",
+      "KuuOSMemoryEvaluationV0_73",
+      "KuuOSMemoryReviewV0_74",
+      "KuuOSMemoryApplicationV0_75",
+      "KuuOSMemoryRollbackV0_76",
+      "KuuOSSelfOrganizationV0_78",
+      "KuuOSRepositoryAlignmentV0_79",
+      "KuuOSRepositoryNormalFormV0_80",
+      "KuuOSRepositoryIncrementalV0_81",
+      "KuuOSRepositoryCertificateChainV0_82",
+      "KuuOSRepositoryGitRevisionV0_83",
+      "KuuOSRepositoryMergeCertificateV0_84",
+      "KuuOSRepositoryRevisionDagV0_85",
+      "KuuOSRepositoryFrontierCertificateV0_86",
+      "KuuOSRepositorySelfEvolutionPortfolioV0_87",
+      "KuuOSRepositorySelfEvolutionShadowV0_88",
+      "KuuOSRepositoryEvolutionAdmissionV0_89",
+      "KuuOSRepositoryExternalApprovalV0_90",
+      "KuuOSRepositoryApplicationAuthorizationV0_91",
+      "KuuOSRepositoryAtomicApplicationV0_92",
+      "KuuOSRepositoryCommitCandidateV0_93",
+      "KuuOSRepositoryObjectMaterializationAuthorizationV0_94",
+      "KuuOSRepositoryObjectMaterializationReceiptV0_95",
+      "KuuOSGitHubMCPServerBridgeV0_1"
+    ],
+    "seconds": {
+      "dependencies": 0,
+      "frontier": 5,
+      "restore_and_checks": 95,
+      "strict": 19
+    },
+    "tree": "63500c41d16866dfbcd7d31819a300afee89cf09"
+  },
+  "artifacts": [
+    {
+      "name": "audit-summary-50912073950-1",
+      "id": 17486007540,
+      "digest": "sha256:72bb53c4f42a4f67a65172f12ca98b1f874c738f940e8e76a62beee6ceea4443",
+      "size_in_bytes": 7252,
+      "archived": true
+    },
+    {
+      "name": "audit-check-workflow-integrity-50912073950-1",
+      "id": 17485856206,
+      "digest": "sha256:3d0c1cdd606d9b3068fbf2cd05393b09fc9af72a996eae8d273908d87077d3d8",
+      "size_in_bytes": 919,
+      "archived": true
+    },
+    {
+      "name": "audit-check-lean-formal-50912073950-1",
+      "id": 17485849302,
+      "digest": "sha256:ac6f84a8a4d420f9f7ffa73f6c79ee70406e568fb766403eea92473882ed82fe",
+      "size_in_bytes": 28914,
+      "archived": true
+    },
+    {
+      "name": "audit-selection-50912073950-1",
+      "id": 17485486902,
+      "digest": "sha256:aae7adf5856f12f9cb7c2d06f91075b75077ab7d7edaba357966fcd579ac4d38",
+      "size_in_bytes": 5148,
+      "archived": true
+    },
+    {
+      "name": "audit-check-kuu-independent-foundation-50912073950-1",
+      "id": 17483834567,
+      "digest": "sha256:93567a3cde2108bf9712576304c77579f647d6db512376188886d4ab327ad797",
+      "size_in_bytes": 25000,
+      "archived": true
+    },
+    {
+      "name": "prior-proof-library-v03-6fd90b876c1d83ff7db0c661edfb48caf0d736a5",
+      "id": 17486610995,
+      "digest": "sha256:5cc47ff5c666ac8ba3aa5e8ba54a56533ff4d215410cfebf5ac62e0452cfa060",
+      "size_in_bytes": 5511863,
+      "archived": true
+    },
+    {
+      "name": "certified-lean-main-diagnostics-50913500405-1",
+      "id": 17486996022,
+      "digest": "sha256:0fe78c731dd56927b9decbf61a013257a7ec1e3aad063c6559f51383a55f164f",
+      "size_in_bytes": 496561,
+      "archived": true
+    },
+    {
+      "name": "kuuos-verified-lean-project-v1-3f9740994d6f333af3d953d021b8130e78f0c766bed2150c7f3f191aef39ae0f",
+      "id": 17484684714,
+      "digest": "sha256:51d99e537264588464a97be711d09ebd27e93e0a0a7498ead06054f26e8d0c16",
+      "size_in_bytes": 1059867091,
+      "archived": false
+    },
+    {
+      "name": "kuuos-lean-formal-validation-log-50913500364-1",
+      "id": 17486192364,
+      "digest": "sha256:8dbf026c9f4a9e7011f2498a8879983677ebd72abcd251d9cc40bec1de168b23",
+      "size_in_bytes": 301640,
+      "archived": true
+    },
+    {
+      "name": "main-validation-measurements-50913500364-1",
+      "id": 17484689713,
+      "digest": "sha256:4bb48edf6d3a2626ef447941f042e6b85bbc8551a3ff31fb08b2e8ba7f7835b4",
+      "size_in_bytes": 4535,
+      "archived": true
+    },
+    {
+      "name": "do-eta-v38-readback",
+      "id": 17485489456,
+      "digest": "sha256:e912e8cb5f36168c48e60380052dfab5975ef97c97425ecc95f194b4ca169ed8",
+      "size_in_bytes": 2975,
+      "archived": true
+    }
+  ]
+}
