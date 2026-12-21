@@ -1,0 +1,464 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 57,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Copy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gbl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Probe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Sec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxCoord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxNeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxNum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxPlus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxTimes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryAdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryMul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "constArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copied": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyCat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyCoord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copySquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "embedCopy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exampleRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "failsActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forgetAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hidden": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hiddenIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isoTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lawsC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moveCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moveCopy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulAssocAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulCommAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulDistAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "negC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "notAutomatic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nullC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "numC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstructionRealized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "packAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plusC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readsAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "separates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "timesC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unaryC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "valAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visNeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visNum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visPlus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visTimes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "9502bd28002d556c9124ef55bbdddc0c7e16a4b1",
+  "candidate_blob": "bb101233e9e4b31c4e078b2061d22ec4542c7dc4",
+  "candidate_head": "de602ddd30b2a15e47928482554a82daf5c6c62f",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5d317715c2e8766f6f9a0f531fc84dd2f70460e91a3d54940d61bc8022df46df",
+    "candidate-blob.txt": "ae389a424f3474f6c4afb8b707b9583e0bf0c5f1e3902708d06acb248024a78c",
+    "candidate.lean": "900001da7be70f045da3ffb3c9c0232d24ce3a04d1454160348a85fb982e3626",
+    "closure.txt": "61338408db73d0d8c0f74c46457244afd1d79f1e36203f12e204c8df8a2ddeb9",
+    "direct-axioms.json": "e3723108b69126ecb6e6989986d8b89563e493d4e0e5c3b6609d960529306b17",
+    "direct-receipt.json": "8bc050296e682b530a830d38a9543cd08a7081a283f11cdc4f757d688de5c328",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "4031fdc07e93200285fe43663f4f7b1e9ac8742c5b4dfce050e317df4b7c18c4",
+    "proposal.txt": "f10d95dbbc0f3fb73a60d3eb0d6e5d619e8ddc9da394c96cf306bd9d5196f906"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455718,
+  "mcp_axioms": {
+    "auxCoord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxNeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxNum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxPlus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxTimes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryAdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryMul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyParallel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copySquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "copyThin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decoded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "failsActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hiddenIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isoTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lawsC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulAssocAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulCommAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulDistAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "notAutomatic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nullC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstructionRealized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "separates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unaryC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visNeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visNum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visPlus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visTimes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "978f071e05d061002f4cae3d3a31528721cdb7dd6bc2d0976b5ac14e5a21f58e",
+  "sandbox_runner": 1000455717,
+  "sandbox_zip_sha256": "fe88190b76ed27fc9f406ab5c9cf680ac04b980d857d98975827d0dc8d77acd6",
+  "source_sha256": "900001da7be70f045da3ffb3c9c0232d24ce3a04d1454160348a85fb982e3626",
+  "status": "C60_PHASE_V15_R9_INDEPENDENT_GREEN"
+}

@@ -1,0 +1,528 @@
+{
+  "base": "9502bd28002d556c9124ef55bbdddc0c7e16a4b1",
+  "r1": {
+    "run": 50727218271,
+    "diagnostic": {
+      "run": 50727218271,
+      "head": "d4f3431d55e153ae48b2c4f334096ea3c194d39b",
+      "job": 156532706080,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ],
+      "diagnostics": [
+        "2026-12-21T06:19:31.3428623Z ##[error]The operation was canceled."
+      ]
+    },
+    "sha": "d4f3431d55e153ae48b2c4f334096ea3c194d39b",
+    "tree": "6f35a500a646115ba90a0bc5a4b495a2341c5d0c",
+    "branch": "validation/c60-phase-v15-r1-20261221",
+    "elements": [
+      {
+        "sha": "1032f3a96206afb8d9fe33db0387cbd10a7cc723"
+      }
+    ]
+  },
+  "r2": {
+    "run": 50731061130,
+    "diagnostic": {
+      "run": 50731061130,
+      "head": "3151d6402bea347beed4c669678164e8a7bef8ef",
+      "job": 156544819874,
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ],
+      "diagnostics": [
+        "2026-12-21T05:13:02.2220474Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+        "2026-12-21T05:13:02.2230182Z ##[error]Process completed with exit code 143."
+      ]
+    },
+    "sha": "3151d6402bea347beed4c669678164e8a7bef8ef",
+    "tree": "eff75a3359874c2024d2c2f589930d0cdcbf163c",
+    "branch": "validation/c60-phase-v15-r2-20261221",
+    "elements": [
+      {
+        "sha": "ff200808da08c594998d792e6cfe9ec3b4b2bdac"
+      }
+    ]
+  },
+  "r3": {
+    "run": 50733619554,
+    "diagnostic": {
+      "run": 50733619554,
+      "head": "23c5d81a4c2e46ca22f25cc0dbef7c3a73a17c1b",
+      "job": 156552932995,
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ],
+      "diagnostics": [
+        "2026-12-21T05:23:43.2400166Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+        "2026-12-21T05:23:43.2404497Z ##[error]Process completed with exit code 143."
+      ]
+    },
+    "sha": "23c5d81a4c2e46ca22f25cc0dbef7c3a73a17c1b",
+    "tree": "16abaa9a7c35a646db7d8d11134a58d75ed2cd6b",
+    "branch": "validation/c60-phase-v15-r3-20261221",
+    "elements": [
+      {
+        "sha": "e988cdc3e339deb0cba26ab686dcb43156fe27f0"
+      }
+    ]
+  },
+  "r4": {
+    "run": 50735647349,
+    "sha": "dd1dc54bdd4a32e25251484b6d494dca892bdeeb",
+    "tree": "c2ecf74390808ac96ae1997e1127903a1c0f5d89",
+    "branch": "validation/c60-phase-v15-r4-20261221",
+    "elements": [
+      {
+        "sha": "6f59c865c2c706a6002aa7caeecb8ff04637e645"
+      }
+    ]
+  },
+  "r5": {
+    "run": 50736437358,
+    "sha": "ff5ea83350369b435b38839449b41b9a3fa0673a",
+    "tree": "7c4b77eeed28a02f027040a5131590e85ef8d899",
+    "branch": "validation/c60-phase-v15-r5-20261221",
+    "elements": [
+      {
+        "sha": "0f81775330e2a5a52d25dd6c302fc79a4890a8a2"
+      }
+    ]
+  },
+  "r6": {
+    "run": 50737515165,
+    "sha": "ea2eb6b0044925f9ef83c44e18c3efcac7c3ba5e",
+    "tree": "8186d5e522408dbfc7a0d9fcc04ff0d3871aa047",
+    "branch": "validation/c60-phase-v15-r6-20261221",
+    "elements": [
+      {
+        "sha": "418ded36f0982e19e35d86f8a235a50c724c800e"
+      }
+    ]
+  },
+  "r7": {
+    "run": 50738560360,
+    "sha": "37eaa8a4ff4684c5fdf5ef42d7021bf45415ba67",
+    "tree": "86bf75f6c99d87f6b9ad18c7a17bc4500d0cce6a",
+    "branch": "validation/c60-phase-v15-r7-20261221",
+    "elements": [
+      {
+        "sha": "bf77fd932251bba7a9a3f9108ab13174047e1fe9"
+      }
+    ]
+  },
+  "r8": {
+    "run": 50739949822,
+    "sha": "eddb870737ef63be812bf70c27d4c38cf8e3a612",
+    "tree": "af2b2168d856141b48472fcd77327607d29ac909",
+    "branch": "validation/c60-phase-v15-r8-20261221",
+    "elements": [
+      {
+        "sha": "20476f218a020e117ac54f352535a54c7a324493"
+      }
+    ]
+  },
+  "r9": {
+    "run": 50740853656,
+    "sha": "de602ddd30b2a15e47928482554a82daf5c6c62f",
+    "tree": "f75d855946c06ed11462f8aa19eb692088070a28",
+    "branch": "validation/c60-phase-v15-r9-20261221",
+    "elements": [
+      {
+        "sha": "bb101233e9e4b31c4e078b2061d22ec4542c7dc4"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17413350139,
+      "name": "c60-phase-v15-r1-20261221-sandbox-50727218271-1",
+      "size_in_bytes": 119998,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17413350139",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17413350139/zip",
+      "expired": false,
+      "created_at": "2026-12-21T06:19:32Z",
+      "expires_at": "2027-01-20T06:19:31Z",
+      "updated_at": "2026-12-21T06:19:32Z",
+      "digest": "sha256:7801f7be3347917e3b72ed1e33cd939480498036610df5f06186f4c4a955448e",
+      "workflow_run": {
+        "id": 50727218271,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r1-20261221",
+        "head_sha": "d4f3431d55e153ae48b2c4f334096ea3c194d39b"
+      }
+    },
+    {
+      "id": 17410143059,
+      "name": "c60-phase-v15-r4-20261221-sandbox-50735647349-1",
+      "size_in_bytes": 121203,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17410143059",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17410143059/zip",
+      "expired": false,
+      "created_at": "2026-12-21T05:35:04Z",
+      "expires_at": "2027-01-20T05:35:03Z",
+      "updated_at": "2026-12-21T05:35:04Z",
+      "digest": "sha256:e4116836966b5775b62f102e5d121f1fa6b7a69130347a9b15b60da81eab2e37",
+      "workflow_run": {
+        "id": 50735647349,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r4-20261221",
+        "head_sha": "dd1dc54bdd4a32e25251484b6d494dca892bdeeb"
+      }
+    },
+    {
+      "id": 17410613689,
+      "name": "c60-phase-v15-r5-20261221-sandbox-50736437358-1",
+      "size_in_bytes": 122735,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17410613689",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17410613689/zip",
+      "expired": false,
+      "created_at": "2026-12-21T05:43:14Z",
+      "expires_at": "2027-01-20T05:43:13Z",
+      "updated_at": "2026-12-21T05:43:14Z",
+      "digest": "sha256:7e6a96d29cbbb4d8909dc6febfeb9a42d7e7c63d229275e6007c975d6d1f7c3e",
+      "workflow_run": {
+        "id": 50736437358,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r5-20261221",
+        "head_sha": "ff5ea83350369b435b38839449b41b9a3fa0673a"
+      }
+    },
+    {
+      "id": 17411371439,
+      "name": "c60-phase-v15-r6-20261221-sandbox-50737515165-1",
+      "size_in_bytes": 122790,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17411371439",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17411371439/zip",
+      "expired": false,
+      "created_at": "2026-12-21T05:52:00Z",
+      "expires_at": "2027-01-20T05:51:59Z",
+      "updated_at": "2026-12-21T05:52:00Z",
+      "digest": "sha256:5ee20fa036127cd4516c7ed45433c45434b237054fc1b3cc14c51b19268b429a",
+      "workflow_run": {
+        "id": 50737515165,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r6-20261221",
+        "head_sha": "ea2eb6b0044925f9ef83c44e18c3efcac7c3ba5e"
+      }
+    },
+    {
+      "id": 17411821631,
+      "name": "c60-phase-v15-r7-20261221-sandbox-50738560360-1",
+      "size_in_bytes": 121534,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17411821631",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17411821631/zip",
+      "expired": false,
+      "created_at": "2026-12-21T06:03:02Z",
+      "expires_at": "2027-01-20T06:03:00Z",
+      "updated_at": "2026-12-21T06:03:02Z",
+      "digest": "sha256:c3e114cf972bb65cc75e540b339c1c1ae1a4d711f59b61e6ce869fb941f579e1",
+      "workflow_run": {
+        "id": 50738560360,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r7-20261221",
+        "head_sha": "37eaa8a4ff4684c5fdf5ef42d7021bf45415ba67"
+      }
+    },
+    {
+      "id": 17412392544,
+      "name": "c60-phase-v15-r8-20261221-sandbox-50739949822-1",
+      "size_in_bytes": 124997,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17412392544",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17412392544/zip",
+      "expired": false,
+      "created_at": "2026-12-21T06:09:59Z",
+      "expires_at": "2027-01-20T06:09:58Z",
+      "updated_at": "2026-12-21T06:09:59Z",
+      "digest": "sha256:49799b319b57bc4997e0cc065466bea38e01726ba7f77f1d59b68e1be576d96d",
+      "workflow_run": {
+        "id": 50739949822,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r8-20261221",
+        "head_sha": "eddb870737ef63be812bf70c27d4c38cf8e3a612"
+      }
+    },
+    {
+      "id": 17412309363,
+      "name": "c60-phase-v15-r9-20261221-independent-50740853656-1",
+      "size_in_bytes": 1402730,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17412309363",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17412309363/zip",
+      "expired": false,
+      "created_at": "2026-12-21T06:22:46Z",
+      "expires_at": "2027-01-20T06:22:44Z",
+      "updated_at": "2026-12-21T06:22:46Z",
+      "digest": "sha256:e3f0a2c7e1720198844fba51d3026b9d81a48ddc6f8cc4d1280f23bbbc8dae20",
+      "workflow_run": {
+        "id": 50740853656,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r9-20261221",
+        "head_sha": "de602ddd30b2a15e47928482554a82daf5c6c62f"
+      }
+    },
+    {
+      "id": 17412183172,
+      "name": "c60-phase-v15-r9-20261221-sandbox-50740853656-1",
+      "size_in_bytes": 504792,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17412183172",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17412183172/zip",
+      "expired": false,
+      "created_at": "2026-12-21T06:16:12Z",
+      "expires_at": "2027-01-20T06:16:11Z",
+      "updated_at": "2026-12-21T06:16:12Z",
+      "digest": "sha256:fe88190b76ed27fc9f406ab5c9cf680ac04b980d857d98975827d0dc8d77acd6",
+      "workflow_run": {
+        "id": 50740853656,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v15-r9-20261221",
+        "head_sha": "de602ddd30b2a15e47928482554a82daf5c6c62f"
+      }
+    }
+  ]
+}
