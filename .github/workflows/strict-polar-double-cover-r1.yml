@@ -1,0 +1,58 @@
+name: Strict C60 polar double cover Lean R1
+on:
+  push:
+    branches: [validation/c60-strict-polar-double-cover-r1-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind source and pins
+        run: |
+          mkdir evidence
+          test "$(git rev-parse HEAD^)" = 8ca177d7ec13bf5b3135de9e8e5515499adcb9d8
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/C60PolarDoubleCover.lean)" = fda411a48bbf464c120d82c9bc67b00b28068e12
+          git rev-parse HEAD HEAD^ > evidence/revisions
+          cp formal/KUOS/Architecture/C60PolarDoubleCover.lean lean-toolchain lake-manifest.json evidence/
+          echo "$RUNNER_NAME $(cat /proc/sys/kernel/random/boot_id)" > evidence/runner
+          bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-8ca177d7ec13bf5b3135de9e8e5515499adcb9d8
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Build dependency and check candidate
+        run: |
+          set -euo pipefail
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          lake env lean --version | tee evidence/version
+          lake build KUOS.Architecture.C60PolarEquivariance 2>&1 | tee evidence/build.log
+          lake env lean -DwarningAsError=true -o evidence/C60PolarDoubleCover.olean formal/KUOS/Architecture/C60PolarDoubleCover.lean 2>&1 | tee evidence/lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log=Path('evidence/lean.log').read_text()
+          for n in ["size","onto","twoSheets","kernelPair","centralSign","relations","normal","reflectionSquare","nonsplit","parityMul","signs","transportSign","runOne","runMul","movingTurn","residual","signAction","faithfulRun","componentSign","signedEquivariance","imageRep","imageFibres","imageEquivariant","imageKernel","fourCycle","quarter","oppositeFlags","physicalFlags","orbitRead","bridge"]:
+              q='KUOS.Architecture.C60PolarDoubleCover.'+n
+              m=re.search(re.escape(q)+r"'.*?depends on axioms: \[([^\]]*)\]",log)
+              if m:
+                  assert set(''.join(m[1].split()).split(',')) <= {'propext','Quot.sound','Classical.choice'},m[0]
+              else:
+                  assert q+"' does not depend on any axioms" in log,q
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: polar-double-cover-r1-${{ matrix.stage }}
+          path: evidence
