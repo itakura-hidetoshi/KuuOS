@@ -1,0 +1,295 @@
+{
+  "pr": 3899,
+  "governance": [
+    "f38256d993ab40a00698439c1ae01c03a8b2539b",
+    "dbc2203c585ce39b193eeab3590e8c058f7cbd93",
+    "3ab2bd6ab2f94ea3c66ab808d0a471ecd4d7891e",
+    [
+      "formal/KUOS/Architecture/C60PhaseObservationV18.lean"
+    ]
+  ],
+  "pr_runs": [
+    [
+      50765670907,
+      "KuuOS PR Governance Gate",
+      "completed",
+      "success"
+    ]
+  ],
+  "merge": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9",
+  "main_runs": [
+    [
+      50766848348,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      50766848326,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      50766848308,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ],
+    [
+      50766848537,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      50766848324,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ]
+  ],
+  "source_blob": "bb68e0eed247482b079d655861c13291df717ab3",
+  "artifacts": [
+    {
+      "id": 17423575149,
+      "name": "audit-check-workflow-integrity-50765670907-1",
+      "size_in_bytes": 919,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423575149",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423575149/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:03:09Z",
+      "expires_at": "2027-01-04T09:03:09Z",
+      "updated_at": "2026-12-21T09:03:09Z",
+      "digest": "sha256:9558fb4204cdab3c7f52bf6e99e91c639b0722d2e735abfcc39772c5118ebbe3",
+      "workflow_run": {
+        "id": 50765670907,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v18-r1-20261221",
+        "head_sha": "f38256d993ab40a00698439c1ae01c03a8b2539b"
+      }
+    },
+    {
+      "id": 17423036205,
+      "name": "audit-check-kuu-independent-foundation-50765670907-1",
+      "size_in_bytes": 25000,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423036205",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423036205/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:03:22Z",
+      "expires_at": "2027-01-04T09:03:21Z",
+      "updated_at": "2026-12-21T09:03:22Z",
+      "digest": "sha256:0972b8c953c497eebecd34427126e1afe61c090de80e1c7d3dc5d6b18e381a70",
+      "workflow_run": {
+        "id": 50765670907,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v18-r1-20261221",
+        "head_sha": "f38256d993ab40a00698439c1ae01c03a8b2539b"
+      }
+    },
+    {
+      "id": 17422627712,
+      "name": "audit-selection-50765670907-1",
+      "size_in_bytes": 5145,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422627712",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422627712/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:02:56Z",
+      "expires_at": "2027-01-04T09:02:55Z",
+      "updated_at": "2026-12-21T09:02:56Z",
+      "digest": "sha256:7a38865e08355e450ecb7f28cd3b812ed49df0a1eebbecd3ca6f9f6682d61da3",
+      "workflow_run": {
+        "id": 50765670907,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v18-r1-20261221",
+        "head_sha": "f38256d993ab40a00698439c1ae01c03a8b2539b"
+      }
+    },
+    {
+      "id": 17421828685,
+      "name": "audit-check-lean-formal-50765670907-1",
+      "size_in_bytes": 110473,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17421828685",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17421828685/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:08:31Z",
+      "expires_at": "2027-01-04T09:08:31Z",
+      "updated_at": "2026-12-21T09:08:31Z",
+      "digest": "sha256:8a3417cff92b47d23f9d47d38efe087962c44930e95b08704381ae3e31d1cbcf",
+      "workflow_run": {
+        "id": 50765670907,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v18-r1-20261221",
+        "head_sha": "f38256d993ab40a00698439c1ae01c03a8b2539b"
+      }
+    },
+    {
+      "id": 17421754590,
+      "name": "audit-summary-50765670907-1",
+      "size_in_bytes": 7249,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17421754590",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17421754590/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:08:46Z",
+      "expires_at": "2027-01-20T09:08:45Z",
+      "updated_at": "2026-12-21T09:08:46Z",
+      "digest": "sha256:a752dfda66e0037fe889c8e0f1250e0c18bf3c7c8e18b264266cc9650814d585",
+      "workflow_run": {
+        "id": 50765670907,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v18-r1-20261221",
+        "head_sha": "f38256d993ab40a00698439c1ae01c03a8b2539b"
+      }
+    },
+    {
+      "id": 17422537942,
+      "name": "prior-proof-library-v03-0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9",
+      "size_in_bytes": 5483352,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422537942",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422537942/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:09:48Z",
+      "expires_at": "2027-01-20T09:09:47Z",
+      "updated_at": "2026-12-21T09:09:48Z",
+      "digest": "sha256:8753a5936c8210d50ab3d1c174c3b6e67b26e0609659a458856a35d07f1785ba",
+      "workflow_run": {
+        "id": 50766848348,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9"
+      }
+    },
+    {
+      "id": 17423321428,
+      "name": "kuuos-lean-formal-validation-log-50766848308-1",
+      "size_in_bytes": 301522,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423321428",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423321428/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:13:31Z",
+      "expires_at": "2027-01-04T09:13:30Z",
+      "updated_at": "2026-12-21T09:13:31Z",
+      "digest": "sha256:f967d552e3a2d77063a9407cbaecfa2469e7e9989e8a0ee75f32b281c25d95b9",
+      "workflow_run": {
+        "id": 50766848308,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9"
+      }
+    },
+    {
+      "id": 17422968942,
+      "name": "main-validation-measurements-50766848308-1",
+      "size_in_bytes": 4524,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422968942",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422968942/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:13:30Z",
+      "expires_at": "2027-01-04T09:13:29Z",
+      "updated_at": "2026-12-21T09:13:30Z",
+      "digest": "sha256:b7e174ba2928829e76526e2c2094682181c82a91e80500604e19ff1eb22232b8",
+      "workflow_run": {
+        "id": 50766848308,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9"
+      }
+    },
+    {
+      "id": 17423665889,
+      "name": "certified-lean-main-diagnostics-50766848324-1",
+      "size_in_bytes": 494142,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423665889",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423665889/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:15:59Z",
+      "expires_at": "2027-01-04T09:15:58Z",
+      "updated_at": "2026-12-21T09:15:59Z",
+      "digest": "sha256:2525d848c4fcb3d53ba5c336e8e00041e074f52d8c53fb3cbe53fc51580c29dd",
+      "workflow_run": {
+        "id": 50766848324,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9"
+      }
+    }
+  ],
+  "cache": {
+    "id": 17423211739,
+    "name": "kuuos-verified-lean-project-v1-e373a1031a408dd6478fea3b08015dfc7be2e84ae28bd3bb28f24b11e91d4a04",
+    "size_in_bytes": 1055633292,
+    "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423211739",
+    "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423211739/zip",
+    "expired": false,
+    "created_at": "2026-12-21T09:15:58Z",
+    "expires_at": "2027-01-20T09:15:44Z",
+    "updated_at": "2026-12-21T09:15:58Z",
+    "digest": "sha256:2b49033301a7f31dd6e51b3f93d299c44e5500e6d77b4aa00dc3305a90672fa1",
+    "workflow_run": {
+      "id": 50766848324,
+      "repository_id": 1235298309,
+      "head_repository_id": 1235298309,
+      "head_branch": "main",
+      "head_sha": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9"
+    }
+  },
+  "cache_verification": "GitHub metadata and certified build diagnostics only. Large cache archive not re-downloaded.",
+  "catalog": {
+    "catalog_digest": "73f2ab997978aa6788dee042ef36db3af6f254a61de1e88a6e6c194867c7cc4a",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 3023,
+    "named_declaration_preview_count": 37962,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 3025,
+    "source_head_as_observed_by_caller": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9",
+    "source_subtrees": {
+      "formal": "5eef1e4123e50ee4e8c3cff354849857bfd66e25",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "ce1545ebb1bb082e6605c437727636d61eed93a0"
+  },
+  "catalog_declarations": [
+    "LeftUnit",
+    "chosenLeft",
+    "unitComparison",
+    "uniqueComparison",
+    "leftIff",
+    "Point",
+    "RepresentsOne",
+    "atPoint",
+    "arrowIff",
+    "replaceOne",
+    "replaceActs",
+    "FitsProduct",
+    "fitsLeft",
+    "fitsIff",
+    "repairUnique",
+    "repairable",
+    "oldFitsIff",
+    "oldValuesIff",
+    "oldArrowIff",
+    "repairWith",
+    "repairWithActs",
+    "repairArrowUnique",
+    "repairedOperations",
+    "repairBoundary"
+  ]
+}
