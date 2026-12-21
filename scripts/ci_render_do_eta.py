@@ -103,7 +103,87 @@ def render(text):
     return stable_title(result)
 
 
+def bounded_jobs(text):
+    """Keep separate runners and every proof check. Overlap only disjoint restores."""
+    parts = re.split(r"(?m)^(?=  (?:sandbox|independent):$)", text)
+    if (len(parts) != 3 or not parts[2].startswith("  independent:\n    needs: sandbox\n")
+            or re.findall(r"(?m)^  ([\w-]+):$", text.partition("jobs:\n")[2])
+            != ["sandbox", "independent"]):
+        raise ValueError("two ordered jobs required")
+    parents = re.findall(r'git -C proposal rev-parse HEAD\^\)" = ([a-f0-9]{40})', text)
+    if len(set(parents)) != 1:
+        raise ValueError("parent mismatch")
+    out = parts[0]
+    for i, job in enumerate(parts[1:]):
+        dep = "      - name: Restore dependency workspace\n"
+        cache = "      - name: Restore verified current canonical cache\n"
+        check = "      - name: Verify pins, materialize missing parent target, and check actual import\n"
+        direct = '          lake env lean -DwarningAsError=true -o "$out/candidate.olean"'
+        probe = '          lake env lean "$out/Probe.lean"'
+        for marker in (FAST.format(base=parents[0]), dep, PACKAGES, INSTALL, cache, check, direct, probe,
+                       '    timeout-minutes: 120\n', '          test "$RESTORED" = true',
+                       '      - name: Preserve actual success or failure evidence\n'):
+            if job.count(marker) != 1:
+                raise ValueError("unrecognized DO eta step: " + marker.splitlines()[0])
+        a,b,c = map(job.index,(dep,cache,check))
+        if not a < job.index(PACKAGES) < job.index(INSTALL) < b < c < job.index(direct) < job.index(probe):
+            raise ValueError("unsafe job order")
+        if "          path: .lake\n" not in job[a:b] or "        id: cache\n" not in job[b:c]:
+            raise ValueError("unexpected cache destinations")
+        header, body = job[b:c].split("        run: |\n",1)
+        if ("working-directory: canonical" not in header or
+                f"GITHUB_SHA={parents[0]} python3 scripts/ci_verified_lean_project_cache_v1.py restore --base {parents[0]} " not in body
+                or "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED" not in body):
+            raise ValueError("missing verified parent restore")
+        # The verified project lives in canonical/.lake/build. The Actions cache
+        # restores into .lake and contributes only packages. Never reuse a step's
+        # GITHUB_OUTPUT after it exits or trust output from the workspace cache.
+        start = header.replace("        id: cache\n","") + """        run: |
+          set -euo pipefail
+          gate="$(mktemp -d "$RUNNER_TEMP/eta-restore.XXXXXXXX")"
+          echo "ETA_RESTORE_GATE=$gate" >> "$GITHUB_ENV"
+          (
+            export GITHUB_OUTPUT="$gate/output"
+            trap 'echo "$?" > "$gate/status.tmp"; mv "$gate/status.tmp" "$gate/status"' EXIT
+""" + "".join("  "+line for line in body.splitlines(keepends=True)) + """          ) </dev/null >"$gate/restore.log" 2>&1 &
+"""
+        join = """      - name: Require verified cache before parent build
+        id: cache
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          gate="$ETA_RESTORE_GATE"
+          until test -f "$gate/status"; do sleep 1; done
+          cat "$gate/restore.log"
+          test "$(cat "$gate/status")" = 0
+          grep -Fxq 'restored=true' "$gate/output"
+          echo 'restored=true' >> "$GITHUB_OUTPUT"
+"""
+        job = job[:a]+start+job[a:b]+join+job[c:]
+        job = job.replace("    timeout-minutes: 120\n", f"    timeout-minutes: {40 if i else 30}\n")
+        job = job.replace(dep, dep+"        timeout-minutes: 8\n")
+        job = job.replace(check, check+"        timeout-minutes: 10\n")
+        # GNU timeout returns a failing status under the existing pipefail.
+        # Leave the always() evidence upload outside all command deadlines.
+        if "set -euo pipefail" not in job[job.rindex("      - name:",0,job.index(direct)):job.index(direct)]:
+            raise ValueError("missing pipefail")
+        for command, limit in ((direct,180),(probe,120)):
+            job = job.replace(command, "          timeout -k 15s "+str(limit)+"s "+command.strip())
+        job = re.sub(r"(?m)^(      - name: Verify .* with pinned Lean MCP)$",
+                     r"\1\n        timeout-minutes: 10",job)
+        job = job.replace('          lake -KleanArgs=', '          timeout -k 15s 480s lake -KleanArgs=')
+        out += job
+    return out
+
+
+def prepare(text):
+    """Accept either the original draft or an already pinned two-checkout conversion."""
+    if "      - name: Materialize exact first parent" not in text:
+        text = render(text)
+    return bounded_jobs(text)
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("usage: ci_render_do_eta.py draft.yml > new.yml")
-    sys.stdout.write(render(Path(sys.argv[1]).read_text(encoding="utf-8")))
+    sys.stdout.write(prepare(Path(sys.argv[1]).read_text(encoding="utf-8")))

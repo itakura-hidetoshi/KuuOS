@@ -280,12 +280,13 @@ def pack_payload(build, out, scope, head, run_id, attempt, log):
     (out/"manifest.json").write_text(json.dumps(m,sort_keys=True)+"\n")
 
 
-def safe_members(t):
-    rows = t.getmembers()
-    need(0 < len(rows) <= 150000, "invalid archive inventory")
+def checked_members(t):
+    """Validate in archive order. Only extract into an unpublished staging tree."""
+
     seen = set()
     total = 0
-    for m in rows:
+    for m in t:
+        need(len(seen) < 150000 and m.size >= 0, "invalid archive inventory")
         p = m.name
         need(p and not PurePosixPath(p).is_absolute() and "\\" not in p
              and all(x not in ("", ".", "..") for x in p.split("/")), "unsafe archive path")
@@ -294,7 +295,13 @@ def safe_members(t):
         seen.add(p)
         total += m.size
         need(total <= MAX_TAR, "oversized expanded archive")
-    return rows
+        yield m
+    need(seen, "invalid archive inventory")
+
+
+def safe_members(t):
+    """Inventory-only callers require eager validation."""
+    return list(checked_members(t))
 
 
 def verify_payload(payload, dest, scope, e):
@@ -313,8 +320,10 @@ def verify_payload(payload, dest, scope, e):
          "strict log digest mismatch")
     strict_log_ok(log)
     dest.mkdir()
-    with tarfile.open(archive,"r:gz") as t:
-        t.extractall(dest,members=safe_members(t),filter="data")
+    # Iterating the validated members avoids rewinding and decompressing
+    # the entire build a second time. restore() publishes only after EOF.
+    with tarfile.open(archive,"r:gz",copybufsize=1024**2) as t:
+        t.extractall(dest,members=checked_members(t),filter="data")
     need((dest/SENTINEL).is_file(), "missing restored project root")
 
 
@@ -327,7 +336,7 @@ def unpack_zip(archive,payload):
             cap={"manifest.json":256*1024,"strict.log":MAX_LOG,"build.tar.gz":MAX_ZIP}[i.filename]
             need(0<i.file_size<=cap and not i.is_dir(),"invalid ZIP member")
             with z.open(i) as src,(payload/i.filename).open("xb") as dst:
-                shutil.copyfileobj(src,dst)
+                shutil.copyfileobj(src,dst,length=1024**2)
 
 
 def restore(root,scope,e):
