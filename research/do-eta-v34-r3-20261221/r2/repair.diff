@@ -1,0 +1,20 @@
+--- R2
++++ R3
+@@ -143,12 +143,14 @@
+   change 𝟙 _ ≫ e.inv ≫ 𝟙 _ ≫ H.map (𝟙 (D.obj (H.obj x))) =
+     H.map ((G.map (𝟙 z) ≫ c.hom) ≫ 𝟙 _ ≫ D.map d.inv)
+   rw [G.map_id z, H.map_id (D.obj (H.obj x))]
+-  simp only [Category.id_comp, Category.comp_id]
++  simp only [Category.id_comp]
++  refine (Category.comp_id e.inv).trans ?_
+   rw [H.map_comp]
+   rw [diagonalLaw J hi T X y]
+   apply (cancel_epi e.hom).mp
+-  rw [e.hom_inv_id, ← Category.assoc, ← n]
+-  exact (fibre J (contraction J hi T) X (H.obj x)).hom_inv_id.symm
++  let t := fibre J (contraction J hi T) X (H.obj x)
++  exact e.hom_inv_id.trans (t.hom_inv_id.symm.trans
++    ((congrArg (fun k => k ≫ t.inv) n).trans (Category.assoc e.hom (H.map c.hom) t.inv)))
+ 
+ def forwardInterchanger :
+     @CategoryTheory.Iso (Pseudofunctor.StrongTrans (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})) ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)))
