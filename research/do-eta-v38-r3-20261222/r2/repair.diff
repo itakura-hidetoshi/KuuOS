@@ -1,0 +1,11 @@
+--- /dev/fd/63	2026-12-21 22:14:34.192997294 +0000
++++ /dev/fd/62	2026-12-21 22:14:34.192997294 +0000
+@@ -204,7 +204,7 @@
+ theorem innerCellEq :
+     (innerDirect.{u,v,a,b} J hi).hom.as.app A = (innerCell J hi A).hom := by
+   let m := (multiply.{u,v,a,b} J hi).app A
+-  change (endo.{u,v,a,b} J hi).map₂ (globalInner.{u,v,a,b} J hi).hom.as.app A ▷ m ≫
++  change (endo.{u,v,a,b} J hi).map₂ ((globalInner.{u,v,a,b} J hi).hom.as.app A) ▷ m ≫
+     ((endo.{u,v,a,b} J hi).mapId ((endo.{u,v,a,b} J hi).obj A)).hom ▷ m ≫ (λ_ m).hom ≫ (ρ_ m).inv = _
+   rw [innerComponent]
+   exact innerCoherence J hi A

@@ -1,0 +1,309 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 42,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "central": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "endApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fourEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fourStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalLong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalPentagon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalShort": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerCellEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerDirect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerPasted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innermost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "longApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mappedGlobal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleCellEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleDirect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middlePasted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerCellEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerDirect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerPasted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outermost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shiftedGlobal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shiftedInner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shortApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "startApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "f077b479363b30d7229903b2a3089b6cd6092f7b",
+  "candidate_blob": "2e79f7b99a6c19f225ba461f56c4d2e0112ead94",
+  "candidate_head": "56c903e37c4d5ede5869febd95c8b97d372b9871",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "ee852885de6bcc1bc40c2ddd614dfdd00feaf4b4880708d0c591f592980686d4",
+    "candidate-blob.txt": "8f9727d4e86d77000f9386a83c8db30a06d9f97df1171fa0434ea7da30fdee09",
+    "candidate.lean": "f02fc54befde959424ba3399ba91a3e7e4c9a4408302dd960e35a5e5b757c71a",
+    "closure.txt": "93237ddd8107b2179905095a2ec470ffa452d0fc67c95220b68b098685c27648",
+    "direct-axioms.json": "dd2d37dadd7fac64e5b46edc4f922bce2c23045421374047f3173cad762d1521",
+    "direct-receipt.json": "747725c81e9624173c5393d76631888146068c6161fa9089945ac72fa1828e02",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "b93b4e0f1d1782df3c738dad70ab3aead333d402bca7db33ad90831021f01e5b",
+    "parents.json": "b3ec8766e510e215c367435a226e7a3b54b8663bd905adea34fb30f43295e70e",
+    "proposal.txt": "bd603f582fee121e4668959098c7da0d0bea36ec2f4da2459124f320dfac729d"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456616,
+  "mcp_axioms": {
+    "coherence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "endApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalPentagon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerCellEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "longApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleCellEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerCellEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shortApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "startApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "f4f6d0153bd73fa8d949ccf931048451edf8ac9edf78c594ab398aae4a0e472e",
+  "sandbox_runner": 1000456613,
+  "sandbox_zip_sha256": "c954e5d229c0a48a3c8840b77c2b9bb388e2a5a1c18ac83c9a27e4f80a68417d",
+  "source_sha256": "f02fc54befde959424ba3399ba91a3e7e4c9a4408302dd960e35a5e5b757c71a",
+  "status": "DO_ETA_V38_R3_INDEPENDENT_GREEN"
+}

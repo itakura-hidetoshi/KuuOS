@@ -1,0 +1,23 @@
+--- /dev/fd/63	2026-12-21 22:14:33.992997524 +0000
++++ /dev/fd/62	2026-12-21 22:14:33.992997524 +0000
+@@ -30,7 +30,7 @@
+ set_option warningAsError true
+ set_option backward.isDefEq.respectTransparency false
+ set_option maxRecDepth 32768
+-set_option maxHeartbeats 16000000
++set_option maxHeartbeats 1500000
+ noncomputable section
+ universe u v a b
+ variable {K : Type u} [Category.{v} K] (J : GrothendieckTopology K)
+@@ -38,8 +38,11 @@
+ 
+ variable (A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})
+ 
++@[reducible]
+ def twice := (endo.{u,v,a,b} J hi).comp (endo.{u,v,a,b} J hi)
++@[reducible]
+ def thrice := (twice.{u,v,a,b} J hi).comp (endo.{u,v,a,b} J hi)
++@[reducible]
+ def four := (thrice.{u,v,a,b} J hi).comp (endo.{u,v,a,b} J hi)
+ 
+ def innermost : (four.{u,v,a,b} J hi) ⟶ (thrice.{u,v,a,b} J hi) :=
