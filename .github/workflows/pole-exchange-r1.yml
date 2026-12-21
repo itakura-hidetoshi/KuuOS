@@ -1,0 +1,58 @@
+name: Pole exchange Lean R1
+on:
+  push:
+    branches: [validation/c60-pole-exchange-r1-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind source and pins
+        run: |
+          mkdir evidence
+          test "$(git rev-parse HEAD^)" = 9502bd28002d556c9124ef55bbdddc0c7e16a4b1
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/C60PoleExchange.lean)" = 652ae7b7dc2969bcf5e82886de695acca3cd94ec
+          git rev-parse HEAD HEAD^ > evidence/revisions
+          cp formal/KUOS/Architecture/C60PoleExchange.lean lean-toolchain lake-manifest.json evidence/
+          echo "$RUNNER_NAME $(cat /proc/sys/kernel/random/boot_id)" > evidence/runner
+          bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-9502bd28002d556c9124ef55bbdddc0c7e16a4b1
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Build dependency and check candidate
+        run: |
+          set -euo pipefail
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          lake env lean --version | tee evidence/version
+          lake build KUOS.Architecture.QiWuxingNativeC60GaugeV3_4 2>&1 | tee evidence/build.log
+          lake env lean -DwarningAsError=true -o evidence/C60PoleExchange.olean formal/KUOS/Architecture/C60PoleExchange.lean 2>&1 | tee evidence/lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log=Path('evidence/lean.log').read_text()
+          for n in ["exchanges","poleTwice","dartTwice","endpoint","slotReflection","edgeTwice","faceTwice","triangleBoundary","aroundReflection","crossReflection","roleExchange","physicalExchange","yinTwice","shengKe","orderTen","actionLaw","actionOne","faithfulPair","faithful","generators","dihedral","normalForm"]:
+              q='KUOS.Architecture.C60PoleExchange.'+n
+              m=re.search(re.escape(q)+r"'.*?depends on axioms: \[([^\]]*)\]",log)
+              if m:
+                  assert set(m[1].replace(' ','').split(',')) <= {'propext','Quot.sound','Classical.choice'},m[0]
+              else:
+                  assert q+"' does not depend on any axioms" in log,q
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pole-r1-${{ matrix.stage }}
+          path: evidence
