@@ -1,0 +1,154 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 19,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "OpenAtlas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allCovers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allMaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allRingCovers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allRingTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assemble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atAtlas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atlasCategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changePick": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "descentDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pickCocycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pickDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pickHorizontal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportFamily": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "91fb5c24bc06392d3e1674f594653e6d348bfece",
+  "candidate_blob": "1137cc7d26c65f9fe942a9336b81231a48328e08",
+  "candidate_head": "b78d678c09fc284b2d315a741bfffb8e8e3e6eb7",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "fc83aa5c83e89611d1c40cd351fa493882371c9c57e154ecddce41eea5fd0a88",
+    "candidate-blob.txt": "d5edc999c4fce1627bfbd8769c8c01741007c14b6af1ba735986f6dca54ae7fb",
+    "candidate.lean": "e1f8fd31d677a13e9f3451e45cc7a740deb31a78e175e72534a127e230f9ba37",
+    "closure.txt": "aa370345fc2c5079d967b4c726da0c98142ad1dc0fea6e0c859540b9161fb396",
+    "direct-axioms.json": "34e060e15dc8f1259d866147deb55dbfb4d2e9d4d0c80a9273d9dba42b9a32dc",
+    "direct-receipt.json": "a204300de769cfa5d2eb10c99a1952950e9d6f4f7e3fcc42f82fe9f4aa8b5d92",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "f77f56870090c583b5af72fd79a9c61609ef51d8986e62e22baf909de643bd94",
+    "proposal.txt": "49565d26392e4f6d4f52c6a6e2f96468e1d908ef71d4a3ddf0d052c2b4e10e1c"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455564,
+  "mcp_axioms": {
+    "allMaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allRingTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pickCocycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pickDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pickHorizontal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "ca15222937e707d7584ba7321800cdcedae260238ce7ff1fdc537eb1443d5d3f",
+  "sandbox_runner": 1000455562,
+  "sandbox_zip_sha256": "566362577ace7aba78e00abe8f42181c5be69df2e16480bbe4fc3d912c2e3276",
+  "source_sha256": "e1f8fd31d677a13e9f3451e45cc7a740deb31a78e175e72534a127e230f9ba37",
+  "status": "C60_PHASE_V11_R1_INDEPENDENT_GREEN"
+}

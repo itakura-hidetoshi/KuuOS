@@ -1,0 +1,53 @@
+{
+  "base": "91fb5c24bc06392d3e1674f594653e6d348bfece",
+  "r1": {
+    "sha": "b78d678c09fc284b2d315a741bfffb8e8e3e6eb7",
+    "tree": "8d31fd8395a7ce1079a33b27669310e07b0c47d6",
+    "branch": "validation/c60-phase-v11-r1-20261221",
+    "elements": [
+      {
+        "sha": "1137cc7d26c65f9fe942a9336b81231a48328e08"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17396425176,
+      "name": "c60-phase-v11-r1-20261221-sandbox-50699786716-1",
+      "size_in_bytes": 366311,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17396425176",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17396425176/zip",
+      "expired": false,
+      "created_at": "2026-12-21T00:23:37Z",
+      "expires_at": "2027-01-20T00:23:36Z",
+      "updated_at": "2026-12-21T00:23:37Z",
+      "digest": "sha256:566362577ace7aba78e00abe8f42181c5be69df2e16480bbe4fc3d912c2e3276",
+      "workflow_run": {
+        "id": 50699786716,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v11-r1-20261221",
+        "head_sha": "b78d678c09fc284b2d315a741bfffb8e8e3e6eb7"
+      }
+    },
+    {
+      "id": 17395779578,
+      "name": "c60-phase-v11-r1-20261221-independent-50699786716-1",
+      "size_in_bytes": 984583,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17395779578",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17395779578/zip",
+      "expired": false,
+      "created_at": "2026-12-21T00:29:33Z",
+      "expires_at": "2027-01-20T00:29:31Z",
+      "updated_at": "2026-12-21T00:29:33Z",
+      "digest": "sha256:917f3d3e33f89a41badae081ce58b480952e0a1686b4f7f62192577b2811a1b8",
+      "workflow_run": {
+        "id": 50699786716,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v11-r1-20261221",
+        "head_sha": "b78d678c09fc284b2d315a741bfffb8e8e3e6eb7"
+      }
+    }
+  ]
+}
