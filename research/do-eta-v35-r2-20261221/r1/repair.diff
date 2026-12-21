@@ -1,0 +1,48 @@
+--- /dev/fd/63	2026-12-21 14:25:17.407480000 +0000
++++ /dev/fd/62	2026-12-21 14:25:17.407480000 +0000
+@@ -30,9 +30,26 @@
+ def endo := (reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion J)
+ 
+ def expansion : Pseudofunctor.StrongTrans (endo.{u,v,a,b} J hi)
+-    ((endo J hi).comp (endo J hi)) :=
+-  StrongTransPostcomposition.strongTrans (KUOS.Architecture.DependentOriginationEtaV32.inclusion J)
+-    (leftModelLeg.{u,v,a,b} J hi)
++    ((endo J hi).comp (endo J hi)) where
++  app A := (unitInto.{u,v,a,b} J hi).app ((endo.{u,v,a,b} J hi).obj A)
++  naturality p := (unitInto.{u,v,a,b} J hi).naturality ((endo.{u,v,a,b} J hi).map p)
++  naturality_naturality m := (unitInto.{u,v,a,b} J hi).naturality_naturality ((endo.{u,v,a,b} J hi).map₂ m)
++  naturality_id A := by
++    have h := StrongTransPrecomposition.naturality_id (endo.{u,v,a,b} J hi) (unitInto.{u,v,a,b} J hi) A
++    have t : ((Pseudofunctor.comp (endo.{u,v,a,b} J hi) (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}))).mapId A).hom =
++        ((endo.{u,v,a,b} J hi).mapId A).hom := by
++      change ((endo.{u,v,a,b} J hi).mapId A).hom ≫ 𝟙 _ = _
++      rw [Category.comp_id]
++    rw [t] at h
++    exact h
++  naturality_comp p q := by
++    have h := StrongTransPrecomposition.naturality_comp (endo.{u,v,a,b} J hi) (unitInto.{u,v,a,b} J hi) p q
++    have t : ((Pseudofunctor.comp (endo.{u,v,a,b} J hi) (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}))).mapComp p q).hom =
++        ((endo.{u,v,a,b} J hi).mapComp p q).hom := by
++      change ((endo.{u,v,a,b} J hi).mapComp p q).hom ≫ 𝟙 _ = _
++      rw [Category.comp_id]
++    rw [t] at h
++    exact h
+ 
+ def doubling : Bicategory.Equivalence (endo.{u,v,a,b} J hi)
+     ((endo J hi).comp (endo J hi)) := by
+@@ -82,11 +99,13 @@
+   let e := stackCounit.{u,v,a,b} J hi
+   let h := e.app ((reflector J hi).obj A)
+   let c := e.naturality h
++  have h₁ := congrArg InducedBicategory.Hom₂.hom c.hom_inv_id
++  have h₂ := congrArg InducedBicategory.Hom₂.hom c.inv_hom_id
+   exact {
+     hom := c.hom.hom
+     inv := c.inv.hom
+-    hom_inv_id := congrArg InducedBicategory.Hom₂.hom c.hom_inv_id
+-    inv_hom_id := congrArg InducedBicategory.Hom₂.hom c.inv_hom_id }
++    hom_inv_id := h₁
++    inv_hom_id := h₂ }
+ 
+ theorem unitComponent :
+     (doubling J hi).unit.hom.as.app A = (outerUnit J hi A).inv := rfl
