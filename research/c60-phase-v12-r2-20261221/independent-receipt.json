@@ -1,0 +1,209 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 30,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PreservesAcross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "along": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "baseOp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "basePreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coveredCategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fiberEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "locComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "locMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "locPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "locRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixedChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixedIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullAtlas": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullbackSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameRegion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "varyingAssembly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "varyingDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "varyingEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "varyingGlobal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "varyingLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "varyingRingEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "cd8219a9fbd909c3b62c3611c893486638bf4374",
+  "candidate_blob": "f39393059bc3cdbea6c70262efb1e31248cb4d21",
+  "candidate_head": "2cbb921a3e5a4cb6ac7429362c9075e4b679c239",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "b7df8ccca2976f3288e1aa73df66b3740f097690dca2b320748ddc5d089124b8",
+    "candidate-blob.txt": "8c074e0030d42e50d73659dd8c8e354ee9c557ae8a4ed35d5b8f7c3477cb314a",
+    "candidate.lean": "75183e6dfd35c966a3caf47553e4d8e649c4f3719376f79e9956fe30d9ae8d58",
+    "closure.txt": "58008a594273052fac3c8486a9226e2b0760d00949e86fed3a5b99dbd20aef5f",
+    "direct-axioms.json": "71643cc397a7b9f0379ba6d852408d4d89e4a9a6c52f315e8bc8bbc8a3d3be10",
+    "direct-receipt.json": "696072a5ee8f49749d74005b3e29de868d71eed2041584ab0d8983fe9d7d01cd",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "fb1b2b6c12edeba70c8ca24ccfa1e484a2470ddadf9afae01161df7bc5e582c4",
+    "proposal.txt": "63768a3f7275bfcc4f33858252539fa649829628c10725d36fb882c40e7acf6f"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455599,
+  "mcp_axioms": {
+    "basePreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "locPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixedChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullbackSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameRegion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "326409dc4e1a5d9c85dcc3710ed0aff61a7755b90063403ddb1f96b41a54b8a2",
+  "sandbox_runner": 1000455598,
+  "sandbox_zip_sha256": "635aa506d1952d1de21a5d124529e632e8d229b2189a08ffd6c13501723ad215",
+  "source_sha256": "75183e6dfd35c966a3caf47553e4d8e649c4f3719376f79e9956fe30d9ae8d58",
+  "status": "C60_PHASE_V12_R2_INDEPENDENT_GREEN"
+}

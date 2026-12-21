@@ -1,0 +1,82 @@
+{
+  "base": "cd8219a9fbd909c3b62c3611c893486638bf4374",
+  "r1": {
+    "sha": "f96c4606eccaa2bf6b862e6357701f43786515c9",
+    "tree": "656ea172c89304b2064ea736557131f2b71e313f",
+    "branch": "validation/c60-phase-v12-r1-20261221",
+    "elements": [
+      {
+        "sha": "f4e7134a90defeb6240d5997aebcb7a399fbdec8"
+      }
+    ]
+  },
+  "r2": {
+    "sha": "2cbb921a3e5a4cb6ac7429362c9075e4b679c239",
+    "tree": "f9a892b5f2b5b9af9fee28a868eef4635ebfbb5a",
+    "branch": "validation/c60-phase-v12-r2-20261221",
+    "elements": [
+      {
+        "sha": "f39393059bc3cdbea6c70262efb1e31248cb4d21"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17396764650,
+      "name": "c60-phase-v12-r1-20261221-sandbox-50703022431-1",
+      "size_in_bytes": 118824,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17396764650",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17396764650/zip",
+      "expired": false,
+      "created_at": "2026-12-21T00:54:40Z",
+      "expires_at": "2027-01-20T00:54:39Z",
+      "updated_at": "2026-12-21T00:54:40Z",
+      "digest": "sha256:b83126e14d03dcc328acf1330736cfb8ce4149a8cd65244444fb203aa42cf39a",
+      "workflow_run": {
+        "id": 50703022431,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v12-r1-20261221",
+        "head_sha": "f96c4606eccaa2bf6b862e6357701f43786515c9"
+      }
+    },
+    {
+      "id": 17398240774,
+      "name": "c60-phase-v12-r2-20261221-sandbox-50703975962-1",
+      "size_in_bytes": 577266,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17398240774",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17398240774/zip",
+      "expired": false,
+      "created_at": "2026-12-21T01:02:51Z",
+      "expires_at": "2027-01-20T01:02:50Z",
+      "updated_at": "2026-12-21T01:02:51Z",
+      "digest": "sha256:635aa506d1952d1de21a5d124529e632e8d229b2189a08ffd6c13501723ad215",
+      "workflow_run": {
+        "id": 50703975962,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v12-r2-20261221",
+        "head_sha": "2cbb921a3e5a4cb6ac7429362c9075e4b679c239"
+      }
+    },
+    {
+      "id": 17397818631,
+      "name": "c60-phase-v12-r2-20261221-independent-50703975962-1",
+      "size_in_bytes": 1612768,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17397818631",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17397818631/zip",
+      "expired": false,
+      "created_at": "2026-12-21T01:18:37Z",
+      "expires_at": "2027-01-20T01:18:37Z",
+      "updated_at": "2026-12-21T01:18:37Z",
+      "digest": "sha256:56bbf0200314ff59eabb2f6a6b53f86d35c5eb09d4113f4657ee9a88e22121c2",
+      "workflow_run": {
+        "id": 50703975962,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v12-r2-20261221",
+        "head_sha": "2cbb921a3e5a4cb6ac7429362c9075e4b679c239"
+      }
+    }
+  ]
+}
