@@ -1,0 +1,39 @@
+name: PR 3905 verified readback
+on:
+  push:
+    branches: [validation/cache-readback-3905]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: aeb23736c81e7203731a1eb600f6a0c2f599fac5
+          persist-credentials: false
+      - name: Restore certified main and verify producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = aeb23736c81e7203731a1eb600f6a0c2f599fac5
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV34.lean)" = f1cb5f27e2e514f49de6c551a31cee5dbba84303
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50823149179" > run.json
+          jq -e '.head_sha == "aeb23736c81e7203731a1eb600f6a0c2f599fac5" and .conclusion == "success" and .head_branch == "main"' run.json
+          GITHUB_SHA=aeb23736c81e7203731a1eb600f6a0c2f599fac5 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base aeb23736c81e7203731a1eb600f6a0c2f599fac5 | tee restore.log
+          sed -n 's/^KUUOS_VERIFIED_LEAN_PROJECT_RESTORED //p' restore.log > result.json
+          test -s result.json
+          jq -e '.source_head == "aeb23736c81e7203731a1eb600f6a0c2f599fac5" and .artifact_id == 17447207700 and .artifact_digest == "f7cd33a686de37737e982ace772e615b13bb8b919888079655a566d239aba835" and .artifact_size == 1057910049 and .run_id == 50823149179' result.json
+          echo '5263b08b68da071e947d1384e1ff1e0625e2e9a3295d56790feb6825fe4a80e1  .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV34.olean' | sha256sum -c - | tee module.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cache-readback-3905
+          path: |
+            restore.log
+            run.json
+            result.json
+            module.log
