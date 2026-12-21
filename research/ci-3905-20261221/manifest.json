@@ -1,0 +1,74 @@
+{
+  "pr": 3905,
+  "base": "a6bf5ef71574e687b6c7a4aa37002f67750db2a8",
+  "head": "5ab72a5248674f63b7d79c6e644b96a14baa2f1b",
+  "merge": "aeb23736c81e7203731a1eb600f6a0c2f599fac5",
+  "governance": 50819836985,
+  "cacheRouting": 50819837161,
+  "main": [
+    50823149036,
+    50823149179,
+    50823149104
+  ],
+  "readback": 50824271628,
+  "cache": 17447207700,
+  "sha256": "sha256:f7cd33a686de37737e982ace772e615b13bb8b919888079655a566d239aba835",
+  "artifacts": [
+    {
+      "id": 17443999572,
+      "digest": "sha256:7d3e54c905d1a232dd8ed2041d6a076eb30d007eab15e5f73f4f98bd733fe24e",
+      "name": "kuuos-runtime-full-check-diagnostics-50819493212-1",
+      "size_in_bytes": 1052,
+      "blob": "fb24d593d936745b1d92b26f94d37c3560774336"
+    },
+    {
+      "id": 17445007590,
+      "digest": "sha256:778ecabe305618f00f2f141042fc7039ea2d9f817b19289c73d4c3f1e00052c6",
+      "name": "audit-check-runtime-full-50819586351-1",
+      "size_in_bytes": 1330,
+      "blob": "0d7966690c57a43a58828dff4a7f6edb77d68907"
+    },
+    {
+      "id": 17444039052,
+      "digest": "sha256:a11cff9930eb34abafc9a8bc38dc3c27eaa878e93b23d98ead40188d8af92633",
+      "name": "do-eta-v34-ci-timing-20261221-sandbox-50818517851-1",
+      "size_in_bytes": 285505,
+      "blob": "9c012dc4687d0bb602acdf0a1305f1675b258fc5"
+    },
+    {
+      "id": 17446187573,
+      "digest": "sha256:55d98131f74da8749e638ea7aedc51cf389879d53bafeb69a2ca0bb27662c197",
+      "name": "do-eta-v34-ci-timing-20261221-independent-50818517851-1",
+      "size_in_bytes": 804454,
+      "blob": "bf743bc1b0901389722ee520837f00b04b2bc693"
+    },
+    {
+      "id": 17445946587,
+      "digest": "sha256:ede06f73da7e33cd3e687ad1d9c634f40be61e9bbede234bfa316f7c4b384176",
+      "name": "kuuos-runtime-full-check-diagnostics-50819706068-1",
+      "size_in_bytes": 78299,
+      "blob": "77b4a083c4044ec3841a63f214222a4065227dc4"
+    },
+    {
+      "id": 17448115844,
+      "digest": "sha256:6ce4272785e3582696b45153b8e82a5c20015ab64ff50daaf580934f4e7dbf61",
+      "name": "certified-lean-main-diagnostics-50823149179-1",
+      "size_in_bytes": 495738,
+      "blob": "77753f81048a123e749aee79515c401bdd746a8d"
+    },
+    {
+      "id": 17446389223,
+      "digest": "sha256:ebca0866f99944c9cce26a7f080ebc4e42d7d3773170e8ac716696e7ac61112e",
+      "name": "kuuos-runtime-full-check-diagnostics-50823149036-1",
+      "size_in_bytes": 78198,
+      "blob": "c007fe61e09813da05b8a3a197db7c087b986872"
+    },
+    {
+      "id": 17447504147,
+      "digest": "sha256:4648d68cffdeea131438c7a8571038cc4e363c0e5c84b8bc0bb4895ad25e3fdd",
+      "name": "cache-readback-3905",
+      "size_in_bytes": 2637,
+      "blob": "146d4f6888b610d5fe3c6b3f64a5a218f4fcd5b7"
+    }
+  ]
+}
