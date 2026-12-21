@@ -1,0 +1,91 @@
+--- /dev/fd/63	2026-12-21 15:51:11.384735018 +0000
++++ /dev/fd/62	2026-12-21 15:51:11.384735018 +0000
+@@ -44,9 +44,10 @@
+     (α_ (F.map p) (e.app Y) q).inv ≫
+     (e.naturality p).hom ▷ q ≫ (α_ (e.app X) p q).hom := by
+   have h := e.naturality_comp p q
+-  have t : ((Pseudofunctor.id B).mapComp p q).hom = 𝟙 (p ≫ q) := rfl
+-  rw [t, Bicategory.whiskerLeft_id, Category.comp_id] at h
+-  exact h
++  have t₁ : e.app X ◁ ((Pseudofunctor.id B).mapComp p q).hom = 𝟙 (e.app X ≫ (p ≫ q)) := by
++    exact Bicategory.whiskerLeft_id (e.app X) (p ≫ q)
++  rw [t₁] at h
++  exact (Category.comp_id (e.naturality (p ≫ q)).hom).symm.trans h
+ 
+ theorem selfSquare {X Y : B} (p : X ⟶ Y) :
+     F.map (F.map p) ◁ (e.naturality (e.app Y)).hom ≫
+@@ -62,18 +63,21 @@
+     F.map (e.app X) ◁ (e.naturality p).hom ≫
+     (α_ (F.map (e.app X)) (e.app X) p).inv ≫
+     (e.naturality (e.app X)).hom ▷ p := by
+-  have h := e.naturality_naturality (e.naturality p).hom
++  have h : F.map₂ (e.naturality p).hom ▷ e.app Y ≫ (e.naturality (e.app X ≫ p)).hom =
++      (e.naturality (F.map p ≫ e.app Y)).hom ≫ e.app (F.obj X) ◁ (e.naturality p).hom :=
++    e.naturality_naturality (e.naturality p).hom
+   rw [expandSquare F e, expandSquare F e] at h
+   let i := whiskerRightIso (F.mapComp (F.map p) (e.app Y)) (e.app Y)
+   let j := α_ (F.map (F.map p)) (F.map (e.app Y)) (e.app Y)
+   let k := α_ (e.app (F.obj X)) (e.app X) p
+   have z := congrArg (fun t => j.inv ≫ i.inv ≫ t ≫ k.inv) h.symm
+   dsimp only at z
+-  simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id] at z
++  simp only [Category.assoc] at z
+   have hi' : i.inv ≫ (F.mapComp (F.map p) (e.app Y)).hom ▷ e.app Y = 𝟙 _ := i.inv_hom_id
+   rw [← Category.assoc i.inv, hi', Category.id_comp] at z
+   simp only [Bicategory.comp_whiskerRight, Category.assoc]
+-  simpa only [j, k, Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id, Category.comp_id] using z
++  simp only [j, k, Iso.inv_hom_id_assoc, Iso.hom_inv_id, Category.comp_id] at z
++  exact z
+ 
+ end General
+ 
+@@ -129,8 +133,10 @@
+   letI := Pseudofunctor.StrongTrans.homCategory (F := (endo.{u,v,a,b} J hi)) (G := (endo.{u,v,a,b} J hi))
+   exact (Bicategory.postcomp (endo.{u,v,a,b} J hi) (multiply J hi)).mapIso (exchangeGlobal J hi) ≪≫ globalOuter J hi
+ 
++attribute [local instance] Pseudofunctor.StrongTrans.homCategory
++
+ theorem innerComponent (A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) :
+-    (globalInner J hi).hom.as.app A = (innerUnit J hi A).hom := by
++    (globalInner.{u,v,a,b} J hi).hom.as.app A = (innerUnit J hi A).hom := by
+   have h : (doubling J hi).unit.inv.as.app A = (outerUnit J hi A).hom := by
+     apply (cancel_epi (outerUnit J hi A).inv).mp
+     rw [Iso.inv_hom_id]
+@@ -159,11 +165,23 @@
+ theorem multiplySquare {A B : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}} (p : A ⟶ B) :
+     ((multiply J hi).naturality p).hom =
+       ((stackCounit J hi).naturality ((reflector J hi).map p)).hom.hom := by
+-  apply (cancel_epi ((multiply J hi).naturality p).inv).mp
+-  rw [Iso.inv_hom_id]
+-  have h := congrArg InducedBicategory.Hom₂.hom
+-    ((stackCounit J hi).naturality ((reflector J hi).map p)).inv_hom_id
+-  exact h.symm
++  let L := (reflector.{u,v,a,b} J hi)
++  let T := (endo.{u,v,a,b} J hi)
++  let d := expansion.{u,v,a,b} J hi
++  let r := multiply.{u,v,a,b} J hi
++  let g := T.map p
++  let f := T.map g
++  letI := universal J (T.obj A) (T.obj B) (stackResult J B hi)
++  apply (Bicategory.precomp (T.obj B) (diagonal J (T.obj A))).map_injective
++  apply (cancel_mono (α_ (d.app A) (r.app A) g).inv).mp
++  apply (cancel_epi (α_ (d.app A) f (r.app B)).hom).mp
++  apply (cancel_epi (whiskerRightIso (d.naturality p) (r.app B)).hom).mp
++  apply (cancel_epi (α_ g (d.app B) (r.app B)).inv).mp
++  apply (cancel_epi (whiskerLeftIso g (outerUnit J hi B)).inv).mp
++  have n := (doubling.{u,v,a,b} J hi).unit.hom.as.naturality p
++  have m := congrArg InducedBicategory.Hom₂.hom
++    ((stackEquivalence.{u,v,a,b} J hi).unit.hom.as.naturality (L.map p))
++  exact n.trans m.symm
+ 
+ theorem firstSquare {A B : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}} (p : A ⟶ B) :
+     ((firstLeg J hi).naturality p).hom =
+@@ -206,7 +224,7 @@
+   exact h
+ 
+ theorem associativityComponent (A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) :
+-    (globalAssociativity J hi).hom.as.app A = (associativity J hi A).hom := rfl
++    (globalAssociativity.{u,v,a,b} J hi).hom.as.app A = (associativity J hi A).hom := rfl
+ 
+ end
+ #print axioms expandSquare

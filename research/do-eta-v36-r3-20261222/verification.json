@@ -1,0 +1,33 @@
+{
+  "base": "a977bc3c7fd6d60397d2a132286f98afa389fa68",
+  "validation": "07f80043203cc3cff907f78a4338e72dca8560a3",
+  "blob": "a451e7eff14678ee9c15be7a5ff16e54b4e08dca",
+  "closure": 4070,
+  "receipt_digest": "3b5087f04e50710eaba3da25afb61fd94ec5a97198a49109d4a9a4e061a9f546",
+  "artifacts": [
+    {
+      "name": "do-eta-v36-r1-20261222-sandbox-50834769933-1",
+      "id": 17451683931,
+      "size_in_bytes": 38771,
+      "digest": "sha256:89cd1b1c35da56c5cc91b61c2cc6235f7006f0cfe03ce0683e7b38d5530e1a44"
+    },
+    {
+      "name": "do-eta-v36-r2-20261222-sandbox-50835926838-1",
+      "id": 17452722258,
+      "size_in_bytes": 38390,
+      "digest": "sha256:0760e131155218625ca55036406222e38822b509cb546e1a9672af4649c34ee4"
+    },
+    {
+      "name": "do-eta-v36-r3-20261222-independent-50836931590-1",
+      "id": 17454472237,
+      "size_in_bytes": 1132924,
+      "digest": "sha256:3475364e3630fec16e2d4b4deda65bf8d2d575efd6d3bcaa6d752ab03ae6706e"
+    },
+    {
+      "name": "do-eta-v36-r3-20261222-sandbox-50836931590-1",
+      "id": 17454425204,
+      "size_in_bytes": 394913,
+      "digest": "sha256:e21eb4d3bead856d7077d9e7c366e024b3d3959d370aca94224e8fa0a25d2082"
+    }
+  ]
+}

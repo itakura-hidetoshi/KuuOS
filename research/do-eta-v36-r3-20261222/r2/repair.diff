@@ -1,0 +1,60 @@
+--- /dev/fd/63	2026-12-21 15:51:11.704732255 +0000
++++ /dev/fd/62	2026-12-21 15:51:11.704732255 +0000
+@@ -66,7 +66,8 @@
+   have h : F.map₂ (e.naturality p).hom ▷ e.app Y ≫ (e.naturality (e.app X ≫ p)).hom =
+       (e.naturality (F.map p ≫ e.app Y)).hom ≫ e.app (F.obj X) ◁ (e.naturality p).hom :=
+     e.naturality_naturality (e.naturality p).hom
+-  rw [expandSquare F e, expandSquare F e] at h
++  rw [expandSquare F e (X := F.obj X) (Y := X) (Z := Y) (e.app X) p,
++      expandSquare F e (X := F.obj X) (Y := F.obj Y) (Z := Y) (F.map p) (e.app Y)] at h
+   let i := whiskerRightIso (F.mapComp (F.map p) (e.app Y)) (e.app Y)
+   let j := α_ (F.map (F.map p)) (F.map (e.app Y)) (e.app Y)
+   let k := α_ (e.app (F.obj X)) (e.app X) p
+@@ -74,9 +75,9 @@
+   dsimp only at z
+   simp only [Category.assoc] at z
+   have hi' : i.inv ≫ (F.mapComp (F.map p) (e.app Y)).hom ▷ e.app Y = 𝟙 _ := i.inv_hom_id
+-  rw [← Category.assoc i.inv, hi', Category.id_comp] at z
++  erw [← Category.assoc i.inv, hi', Category.id_comp] at z
+   simp only [Bicategory.comp_whiskerRight, Category.assoc]
+-  simp only [j, k, Iso.inv_hom_id_assoc, Iso.hom_inv_id, Category.comp_id] at z
++  erw [j.inv_hom_id_assoc, k.hom_inv_id, Category.comp_id] at z
+   exact z
+ 
+ end General
+@@ -133,7 +134,15 @@
+   letI := Pseudofunctor.StrongTrans.homCategory (F := (endo.{u,v,a,b} J hi)) (G := (endo.{u,v,a,b} J hi))
+   exact (Bicategory.postcomp (endo.{u,v,a,b} J hi) (multiply J hi)).mapIso (exchangeGlobal J hi) ≪≫ globalOuter J hi
+ 
+-attribute [local instance] Pseudofunctor.StrongTrans.homCategory
++@[reducible]
++def unitCategory : Category (Pseudofunctor.StrongTrans (endo.{u,v,a,b} J hi) (endo.{u,v,a,b} J hi)) :=
++  Pseudofunctor.StrongTrans.homCategory (F := (endo.{u,v,a,b} J hi)) (G := (endo.{u,v,a,b} J hi))
++
++@[reducible]
++def productCategory : Category (Pseudofunctor.StrongTrans (((endo.{u,v,a,b} J hi).comp (endo.{u,v,a,b} J hi)).comp (endo.{u,v,a,b} J hi)) (endo.{u,v,a,b} J hi)) :=
++  Pseudofunctor.StrongTrans.homCategory (F := (((endo.{u,v,a,b} J hi).comp (endo.{u,v,a,b} J hi)).comp (endo.{u,v,a,b} J hi))) (G := (endo.{u,v,a,b} J hi))
++
++attribute [local instance] unitCategory productCategory
+ 
+ theorem innerComponent (A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) :
+     (globalInner.{u,v,a,b} J hi).hom.as.app A = (innerUnit J hi A).hom := by
+@@ -144,8 +153,7 @@
+       (doubling J hi).unit.hom_inv_id
+   change (diagonalExchange J A).hom ▷ (multiply J hi).app A ≫
+     (doubling J hi).unit.inv.as.app A = _
+-  rw [h]
+-  rfl
++  exact congrArg (fun t => (diagonalExchange J A).hom ▷ (multiply J hi).app A ≫ t) h
+ 
+ def firstLeg := StrongTransPostcomposition.strongTrans (endo.{u,v,a,b} J hi) (multiply.{u,v,a,b} J hi)
+ 
+@@ -233,6 +241,8 @@
+ #print axioms exchangeGlobal
+ #print axioms globalOuter
+ #print axioms globalInner
++#print axioms unitCategory
++#print axioms productCategory
+ #print axioms innerComponent
+ #print axioms firstLeg
+ #print axioms secondLeg
