@@ -1,0 +1,72 @@
+--- r1.lean	2026-12-21 11:24:08.241202929 +0000
++++ r2.lean	2026-12-21 11:30:39.395565269 +0000
+@@ -98,7 +98,9 @@
+       rw [Nat.cast_zero, mul_zero]
+       exact (add_left_cancel ((add_zero (f 0)).trans e)).symm
+     | succ n ih => rw [Nat.cast_succ, h, ih, mul_add, mul_one]
+-  simpa only [ZMod.natCast_zmod_val] using hn x.val
++  have lift : ∃ n : ℕ, (n : ZMod 5) = x := ⟨x.val, ZMod.natCast_zmod_val x⟩
++  rw [← Classical.choose_spec lift]
++  exact hn (Classical.choose lift)
+ 
+ def constSec (x : ZMod 5) : Sec := fun _ => x
+ 
+@@ -279,6 +281,50 @@
+     simp only [AssocLaw, DistLaw, FirstDist, tableProduct]
+     exact ⟨ha, hd, hf⟩
+ 
++def fiber (p : Pt) (x : ZMod 5) : ZMod 5 := product w (constSec x) 1 p
++
++theorem readFiber (hl : OpenLocal w) (hd : DistLaw w) (p : Pt) (a b : Sec) :
++    product w a b p = fiber w p (a p) * b p := by
++  have hp := (pointCriterion w).mp hl
++  have e := hp p a 1 (constSec (a p)) 1 rfl rfl
++  unfold fiber product
++  rw [oneSide w hp hd a b]
++  change a p * b p + w a 1 p * b p = (a p * 1 + w (constSec (a p)) 1 p) * b p
++  rw [e, mul_one, add_mul]
++
++theorem fiberClass :
++    OpenLocal w ∧ AssocLaw w ∧ DistLaw w ↔
++      ∃! f : Pt → ZMod 5 → ZMod 5,
++        (∀ (p : Pt) (a b : Sec), product w a b p = f p (a p) * b p) ∧
++        ∀ p x y, f p (f p x * y) = f p x * f p y := by
++  constructor
++  · rintro ⟨hl, ha, hd⟩
++    have h := readFiber w hl hd
++    refine ⟨fiber w, ⟨h, ?_⟩, ?_⟩
++    · intro p x y
++      have e := congrFun (ha (constSec x) (constSec y) 1) p
++      rw [h p (product w (constSec x) (constSec y)) 1, h p (constSec x) (constSec y),
++        h p (constSec x) (product w (constSec y) 1)] at e
++      change fiber w p (fiber w p x * y) * 1 = fiber w p x * fiber w p y at e
++      exact (mul_one _).symm.trans e
++    · intro f hf
++      funext p x
++      exact (mul_one _).symm.trans (hf.1 p (constSec x) 1).symm
++  · rintro ⟨f, ⟨h, he⟩, _⟩
++    refine ⟨(pointCriterion w).mpr ?_, ?_, ?_⟩
++    · intro p a b c d ha hb
++      rw [← recoverInput w a b, ← recoverInput w c d]
++      change product w a b p - a p * b p = product w c d p - c p * d p
++      rw [h, h, ha, hb]
++    · intro a b c
++      funext p
++      rw [h, h, h, h, he, mul_assoc]
++    · intro a b c
++      funext p
++      change product w a (b+c) p = product w a b p + product w a c p
++      rw [h, h, h]
++      exact mul_add _ (b p) (c p)
++
+ end
+ #print axioms Pt
+ #print axioms LocalAtPoints
+@@ -307,4 +353,7 @@
+ #print axioms tableDefect
+ #print axioms tableProduct
+ #print axioms generalClass
++#print axioms fiber
++#print axioms readFiber
++#print axioms fiberClass
+ end KUOS.Architecture.C60PhaseObservationV22
