@@ -47,11 +47,13 @@ def run(runner):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] != ["python3", str(RUNNER.relative_to(ROOT))]:
+        raise SystemExit("expected the canonical python3 runtime command")
     data = RUNNER.read_bytes()
     blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
     if blob != PIN or os.cpu_count() == 1:
         print("Using serial runtime entrypoint", flush=True)
-        os.execv(sys.executable, [sys.executable, str(RUNNER)])
+        os.execvp(sys.argv[1], sys.argv[1:])
     sys.path.insert(0, str(ROOT))
     from scripts import run_kuuos_runtime_full_check_v0_55 as runtime
     raise SystemExit(run(runtime))

@@ -58,7 +58,7 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: |
           set -euo pipefail
-          python3 scripts/ci_runtime_frontier_parallel.py \
+          python3 scripts/ci_runtime_frontier_parallel.py python3 scripts/run_kuuos_runtime_full_check_v0_55.py \
             2>&1 | tee artifacts/diagnostics/kuuos-runtime-full-check.log
 
       - name: Record run context
