@@ -83,3 +83,65 @@ class EtaRendererTests(unittest.TestCase):
                 self.assertEqual(run.returncode == 0, pin == base, run.stderr)
             self.assertEqual((root / "canonical/input").read_text(), "base")
             self.assertEqual((root / "proposal/input").read_text(), "candidate")
+
+
+class BoundedEtaTests(unittest.TestCase):
+    def fixture(self):
+        base = "a" * 40
+        job = ("    timeout-minutes: 120\n    steps:\n" + ci.FAST.format(base=base)
+               + ci.DEP.replace("canonical/.lake", ".lake") + ci.PACKAGES + ci.INSTALL
+               + """        run: true
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          GITHUB_SHA=BASE python3 scripts/ci_verified_lean_project_cache_v1.py restore --base BASE 2>&1
+          echo KUUOS_VERIFIED_LEAN_PROJECT_RESTORED
+      - name: Verify pins, materialize missing parent target, and check actual import
+        run: |
+          test "$RESTORED" = true
+      - name: Direct
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" | tee "$out/log"
+          lake env lean "$out/Probe.lean"
+      - name: Preserve actual success or failure evidence
+        if: always()
+""".replace("BASE",base))
+        return "jobs:\n  sandbox:\n"+job+"  independent:\n    needs: sandbox\n"+job
+
+    def test_limits_and_order(self):
+        template = self.fixture()
+        fast = ci.prepare(template)
+        self.assertEqual(fast.count("timeout -k 15s 180s lake env lean"),2)
+        self.assertEqual(fast.count("timeout -k 15s 120s lake env lean"),2)
+        self.assertEqual(fast.count("if: always()"),2)
+        for job in fast.split("    needs: sandbox"):
+            self.assertLess(job.index("Restore verified"),job.index("Restore dependency"))
+            self.assertLess(job.index("Restore dependency"),job.index("Require verified"))
+            self.assertLess(job.index("Require verified"),job.index("Verify pins"))
+        for bad in (fast,template.replace("needs: sandbox","needs: other"),
+                    template.replace("path: .lake","path: canonical/.lake"),
+                    template.replace("set -euo pipefail","true"),
+                    template.replace("KUUOS_VERIFIED_LEAN_PROJECT_RESTORED","skip")):
+            with self.assertRaises(ValueError):
+                ci.prepare(bad)
+
+    def test_background_failure_or_missing_output_blocks_build(self):
+        fast = ci.prepare(self.fixture())
+        start = fast.split("working-directory: canonical\n        run: |\n",1)[1].split("      - name:",1)[0]
+        join = fast.split("Require verified cache before parent build",1)[1].split("run: |\n",1)[1].split("      - name:",1)[0]
+        for command,ok in (("echo restored=true >> \"$GITHUB_OUTPUT\"",True),
+                           ("echo restored=false >> \"$GITHUB_OUTPUT\"",False),
+                           ("echo restored=true >> \"$GITHUB_OUTPUT\"; exit 5",False)):
+            with self.subTest(command=command),tempfile.TemporaryDirectory() as root:
+                shell = "set -euo pipefail\n"+textwrap.dedent(start)+"\nsource \"$GITHUB_ENV\"\n"+textwrap.dedent(join)
+                env = dict(os.environ, RUNNER_TEMP=root, GITHUB_ENV=root+"/env", GITHUB_OUTPUT=root+"/out")
+                script = Path(root)/"scripts"
+                script.mkdir()
+                (script/"ci_verified_lean_project_cache_v1.py").write_text(
+                    "import subprocess,sys\nsys.exit(subprocess.call("+repr(command)+",shell=True))\n")
+                run = subprocess.run(["bash","-c",shell],env=env,cwd=root,timeout=8,capture_output=True)
+                self.assertEqual(run.returncode==0,ok,run.stderr)
+                self.assertEqual(Path(root,"out").exists(),ok)

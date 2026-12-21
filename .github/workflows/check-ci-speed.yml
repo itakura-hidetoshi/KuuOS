@@ -1,0 +1,65 @@
+name: Validate runtime and cache changes
+on:
+  push:
+    branches: [validation/ci-parallel-check-20261221]
+permissions:
+  contents: read
+jobs:
+  full-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Prepare diagnostics
+        shell: bash
+        run: mkdir -p artifacts/diagnostics
+
+      - name: Compile runtime validation surfaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m compileall -q scripts runtime tests examples \
+            2>&1 | tee artifacts/diagnostics/compileall.log
+
+      - name: Run cache and scheduler regression tests
+        run: python3 -m unittest tests.test_ci_render_do_eta tests.test_ci_runtime_frontier_parallel tests.test_ci_verified_lean_project_cache_v1
+      - name: Run cumulative runtime full check
+        shell: bash
+        env:
+          PYTHONPATH: .
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          python3 scripts/ci_runtime_frontier_parallel.py \
+            2>&1 | tee artifacts/diagnostics/kuuos-runtime-full-check.log
+
+      - name: Record run context
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p artifacts/diagnostics
+          {
+            echo "workflow=${GITHUB_WORKFLOW}"
+            echo "run_id=${GITHUB_RUN_ID}"
+            echo "run_attempt=${GITHUB_RUN_ATTEMPT}"
+            echo "event=${GITHUB_EVENT_NAME}"
+            echo "ref=${GITHUB_REF}"
+            echo "sha=${GITHUB_SHA}"
+            python3 --version
+          } > artifacts/diagnostics/context.txt
+
+      - name: Upload runtime diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kuuos-runtime-full-check-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/diagnostics/
+          if-no-files-found: error
+          retention-days: 14
