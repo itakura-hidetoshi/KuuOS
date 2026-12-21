@@ -1,0 +1,144 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 12,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "UnitFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "failedComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffEmpty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffEquivalent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedPointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedPrecomp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackIffFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackOfEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "a87958347319c92e25919140ac88aa5600fd1649",
+  "candidate_blob": "27452264979f6896d5cd960b36e4362abe5c4c3f",
+  "candidate_head": "51cf648f186303231cb514f06ed5905f12c9e45f",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "6566e52bbe5804ccbe38ad77415f61a27cdfe11271cdd0a53ab7229b625f9d4d",
+    "candidate-blob.txt": "5f7d99f999cb193105438600cb11ee29e7c973a336015cf9385eb2f880862d4c",
+    "candidate.lean": "677cca4f8216b05f8c789038e228114a66d62c7b55258e4e8b945b746887cc2a",
+    "closure.txt": "d914f28bd9fad09fe2e019afb54d5b3fa634afd1d34607d79ebf31b3cc527fa3",
+    "direct-axioms.json": "9567f37abd84188497029d99a65263dac0df17f6aa0202712d680f14a524429c",
+    "direct-receipt.json": "43572d8b0ae1790cb07bae7950362336fc0a202f500cc4552f5414dec0b4808c",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "29f8d0e2fef9409e63b314adc90afc81e44ba473311fe3e0499be86e0771653b",
+    "parents.json": "e484961ef4c9368ab3e3fbc5ba4464de7da9855a695ebaa73924cf1ec484915c",
+    "proposal.txt": "aed1ad9269d7ff7e7046fa33594b64e95176e8b003c8b18be5f02f67b9c5da68"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456712,
+  "mcp_axioms": {
+    "failedComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffEmpty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffEquivalent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedPointwise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedPrecomp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackIffFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackOfEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "04f07494c0a7ae8d709cf5f95612e7f600c635c5b7acc8f119c21422848db10c",
+  "sandbox_runner": 1000456709,
+  "sandbox_zip_sha256": "2b29cc786d1fde3b0ac78658bf48f0f541e5a4eec5666309de73d38044bb0ba4",
+  "source_sha256": "677cca4f8216b05f8c789038e228114a66d62c7b55258e4e8b945b746887cc2a",
+  "status": "DO_ETA_V40_R3_INDEPENDENT_GREEN"
+}

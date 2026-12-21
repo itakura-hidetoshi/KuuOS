@@ -1,0 +1,21 @@
+--- /dev/fd/63	2026-12-21 23:56:20.887560232 +0000
++++ /dev/fd/62	2026-12-21 23:56:20.887560232 +0000
+@@ -21,8 +21,7 @@
+ universe u v a b
+ variable {K : Type u} [Category.{v} K] (J : GrothendieckTopology K)
+ variable (hi : ∀ {X Y : K} (g : X ⟶ Y), IsIso g)
+-local notation "Sys" => Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}
+-variable (F G : Sys)
++variable (F G : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})
+ 
+ def UnitFixed : Prop :=
+   ∃ e : Bicategory.Equivalence F ((stackMonad J hi).data.T.obj F),
+@@ -53,7 +52,7 @@
+       (stackOfEquivalence J F _ e (stackResult J F hi))
+ 
+ theorem fixedIffImage :
+-    UnitFixed J hi F ↔ ∃ A : Sys,
++    UnitFixed J hi F ↔ ∃ A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b},
+       Nonempty (Bicategory.Equivalence F ((stackMonad J hi).data.T.obj A)) := by
+   constructor
+   · intro h

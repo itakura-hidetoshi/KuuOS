@@ -1,0 +1,17 @@
+--- /dev/fd/63	2026-12-21 23:56:21.107559959 +0000
++++ /dev/fd/62	2026-12-21 23:56:21.107559959 +0000
+@@ -73,7 +73,13 @@
+     ¬ UnitFixed J hi F ↔ ∃ X : K, (⊥ : Sieve X) ∈ J X ∧
+       ¬ Nonempty (F.obj (.mk (op X)) ≌ Discrete Unit) := by
+   rw [fixedIffEmpty]
+-  simp only [not_forall, Classical.not_imp]
++  constructor
++  · intro h
++    obtain ⟨X, hx⟩ := not_forall.mp h
++    obtain ⟨hc, hn⟩ := not_forall.mp hx
++    exact ⟨X, hc, hn⟩
++  · rintro ⟨X, hc, hn⟩ h
++    exact hn (h X hc)
+ 
+ theorem failedComponent :
+     ¬ UnitFixed J hi F ↔ ∃ X : LocallyDiscrete Kᵒᵖ,
