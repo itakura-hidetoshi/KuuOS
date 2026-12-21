@@ -1,0 +1,54 @@
+{
+  "base": "1b4a17488a60f9cd008976d59eefb70a2df62c1f",
+  "artifacts": [
+    {
+      "id": 17432140744,
+      "name": "c60-phase-v21-r1-20261221-independent-50784972406-1",
+      "size_in_bytes": 956552,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17432140744",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17432140744/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:04:56Z",
+      "expires_at": "2027-01-20T11:04:56Z",
+      "updated_at": "2026-12-21T11:04:56Z",
+      "digest": "sha256:da873ed6ffd3e85e972d487086c26384e531d226a477abc1e66c1e8d141f82ed",
+      "workflow_run": {
+        "id": 50784972406,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v21-r1-20261221",
+        "head_sha": "31d368ac2b94ff55b5860b12fe80671a941336ae"
+      }
+    },
+    {
+      "id": 17429479999,
+      "name": "c60-phase-v21-r1-20261221-sandbox-50784972406-1",
+      "size_in_bytes": 356683,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17429479999",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17429479999/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:00:26Z",
+      "expires_at": "2027-01-20T11:00:25Z",
+      "updated_at": "2026-12-21T11:00:26Z",
+      "digest": "sha256:67e0a02a5a1be85f45413096da9c3f2d86cfea78308abb8625db40ceeecc87ec",
+      "workflow_run": {
+        "id": 50784972406,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v21-r1-20261221",
+        "head_sha": "31d368ac2b94ff55b5860b12fe80671a941336ae"
+      }
+    }
+  ],
+  "r1": {
+    "sha": "31d368ac2b94ff55b5860b12fe80671a941336ae",
+    "elements": [
+      {
+        "path": "formal/KUOS/Architecture/C60PhaseObservationV21.lean",
+        "type": "blob",
+        "mode": "100644",
+        "sha": "e6d918de9b3283f2a731b9f9e5386084c25bf676"
+      }
+    ]
+  }
+}
