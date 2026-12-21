@@ -1,0 +1,159 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 20,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "diagonalLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardInterchanger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseInterchanger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sourceCategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetCategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "54f0a1971f0eb842a9226dbf933637100b4139bb",
+  "candidate_blob": "f1cb5f27e2e514f49de6c551a31cee5dbba84303",
+  "candidate_head": "a982e9cc15bb873bf5053ad74bf5eea0fe0a6f02",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5588a364d85a59a5e9ee5936451e062f4717e1b5c600ecef3795c2e97fee610d",
+    "candidate-blob.txt": "647bbd16bb669a5d0c5bcd4be415d3718f9ce77891e94b883ba5ebb361397ce5",
+    "candidate.lean": "4892fe4a162e2d4a162a4ff3d397d224a2182a8aab8687e23178ac0dc86827ef",
+    "closure.txt": "b254f3c14ff6be874a82627786cbfedd8fb836d17fc5b8607bc408731ea458d1",
+    "direct-axioms.json": "b2130c4e4c5ff14a65e52d365d20ea06991dd5f46244b3baa7fb291e7bcf9d49",
+    "direct-receipt.json": "b301ea7036ddd9d93c572ff71e6f59c2b3cba51ae1bd8734c3826919e1720336",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "3c6e360fbaf8fbc91dbf1542f9fbc476a53c44bf0c639b3cd3fcc62485758baf",
+    "parents.json": "8800ef94a2488869a0185eb52e25c5954226edbd6ee1341866eddcda10930507",
+    "proposal.txt": "87a4d8431861f296dd01f510aab9df57f4e1bc105967776cf8a11a30f9c90888"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456150,
+  "mcp_axioms": {
+    "diagonalLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forwardSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseSwallowtail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "1c13849a14be5412d8fd1732dd5069692cc9eec081d8ab1fa998e023cf85b6c7",
+  "sandbox_runner": 1000456149,
+  "sandbox_zip_sha256": "c9b4d99613679e1db5d0de0f22edddd44d5210888875239368cf43f363a305d5",
+  "source_sha256": "4892fe4a162e2d4a162a4ff3d397d224a2182a8aab8687e23178ac0dc86827ef",
+  "status": "DO_ETA_V34_R3_INDEPENDENT_GREEN"
+}

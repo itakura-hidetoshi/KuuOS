@@ -1,0 +1,60 @@
+--- r1.lean	2026-12-21 12:39:03.431657772 +0000
++++ r2.lean	2026-12-21 12:39:03.432350028 +0000
+@@ -17,7 +17,7 @@
+ set_option warningAsError true
+ set_option backward.isDefEq.respectTransparency false
+ set_option maxRecDepth 32768
+-set_option maxHeartbeats 64000000
++set_option maxHeartbeats 3000000
+ noncomputable section
+ universe u v a b
+ variable {K : Type u} [Category.{v} K] (J : GrothendieckTopology K)
+@@ -34,12 +34,23 @@
+ def tf := StrongTransPrecomposition.triangulator (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (triL J hi)
+ def tr := StrongTransPostcomposition.triangulator (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J) (reflector.{u,v,a,b} J hi) (triR J hi)
+ 
++@[reducible]
++def sourceCategory : Category (Pseudofunctor.StrongTrans (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})) ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J))) :=
++  Pseudofunctor.StrongTrans.homCategory (F := Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})) (G := (reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J))
++
++@[reducible]
++def targetCategory : Category (Pseudofunctor.StrongTrans ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)))) :=
++  Pseudofunctor.StrongTrans.homCategory (F := (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) (G := Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val)))
++
++attribute [local instance] sourceCategory targetCategory
++
+ def forwardPaste :
+     @CategoryTheory.Iso (Pseudofunctor.StrongTrans (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b})) ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)))
+       (Pseudofunctor.StrongTrans.homCategory (F := (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}))) (G := ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J))))
+       (Pseudofunctor.StrongTrans.vcomp (unitInto.{u,v,a,b} J hi) (sf.{u,v,a,b} J hi).triangle) (Pseudofunctor.StrongTrans.vcomp (unitInto.{u,v,a,b} J hi) (sr.{u,v,a,b} J hi).triangle) := by
+   letI := Pseudofunctor.StrongTrans.homCategory (F := ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J))) (G := ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)))
+-  exact whiskerLeftIso (unitInto.{u,v,a,b} J hi) ((sf.{u,v,a,b} J hi).contraction ≪≫ (sr.{u,v,a,b} J hi).contraction.symm)
++  let u : Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b}) ⟶ ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) := (unitInto.{u,v,a,b} J hi)
++  exact (Bicategory.precomp ((reflector.{u,v,a,b} J hi).comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J)) u).mapIso ((sf.{u,v,a,b} J hi).contraction ≪≫ (sr.{u,v,a,b} J hi).contraction.symm)
+ 
+ def reversePaste :
+     @CategoryTheory.Iso (Pseudofunctor.StrongTrans ((KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J).comp (reflector.{u,v,a,b} J hi)) (Pseudofunctor.id (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{a,b} => A.IsStack J) => x.val))))
+@@ -129,10 +140,11 @@
+     (𝟙 _ ≫ H.map (𝟙 (D.obj (H.obj x))) ≫ 𝟙 _ ≫ e.hom ≫ 𝟙 _) ≫ H.map c.hom at n
+   rw [H.map_id (D.obj (H.obj x))] at n
+   simp only [Category.id_comp, Category.comp_id] at n
+-  change 𝟙 _ ≫ e.inv ≫ 𝟙 _ ≫ H.map (𝟙 x) =
++  change 𝟙 _ ≫ e.inv ≫ 𝟙 _ ≫ H.map (𝟙 (D.obj (H.obj x))) =
+     H.map ((G.map (𝟙 z) ≫ c.hom) ≫ 𝟙 _ ≫ D.map d.inv)
+-  rw [G.map_id z, H.map_id x, Category.id_comp, Category.id_comp, Category.id_comp,
+-    Category.id_comp, Category.comp_id, H.map_comp]
++  rw [G.map_id z, H.map_id (D.obj (H.obj x))]
++  simp only [Category.id_comp, Category.comp_id]
++  rw [H.map_comp]
+   rw [diagonalLaw J hi T X y]
+   apply (cancel_epi e.hom).mp
+   rw [e.hom_inv_id, ← Category.assoc, ← n]
+@@ -181,6 +193,8 @@
+ #print axioms sr
+ #print axioms tf
+ #print axioms tr
++#print axioms sourceCategory
++#print axioms targetCategory
+ #print axioms forwardPaste
+ #print axioms reversePaste
+ #print axioms forwardCell
