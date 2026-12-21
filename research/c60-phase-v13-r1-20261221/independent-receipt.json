@@ -1,0 +1,189 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 24,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Acts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ambient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Presentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RingCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RingMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "composePreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalRingDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inputIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftCellIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftedDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localPresentation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localRingDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationBicategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringAssemblyMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringDescentMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringHomCategory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ringId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "underlyingDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "eb8ac73b020dce58496ef83bbf5668d175b932ce",
+  "candidate_blob": "86a89faf0947a6574bfdfa066c77f3d68512ef70",
+  "candidate_head": "3357c99aa3a99e89b9b977fc34132427841c4598",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "b255b2ff98b19d56e975bfe17e00b5f64e040e33656ae7a7c3b9c6f92024250e",
+    "candidate-blob.txt": "2d5cca758926ddbefb1fde5a6bdacacd45d1e991c16b30fc85ec4b3c329a428e",
+    "candidate.lean": "d39ff363d19962e75ea61411d4c300169d27c1568723421548a27d0a515b3736",
+    "closure.txt": "899950259ec5833b33cfade86324fa0b70c5713f435dff05cec7ce0da073ce39",
+    "direct-axioms.json": "ea46621de41b1d0f6b1d1591a3d3833df4d102dd53a404e856bf3cceeaa49ef3",
+    "direct-receipt.json": "789e166e26a1edbc3e4ac1543b3ae0ee26581be68abae9bb433822803cf9c30e",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "28394a8a8f55c48aab0b4a70a053d3da7a43fd78f2ba8391c9a406d21c579b45",
+    "proposal.txt": "dc89eff6f36e4cab6e19f1c13b81799958a78e2e70720f9ef44350d11936ad15"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455635,
+  "mcp_axioms": {
+    "cellExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "composePreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "globalActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inputIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "underlyingDescent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "c6d52384f79864e9668476ab187b2769277cbedde70a329c191e56222de68efd",
+  "sandbox_runner": 1000455634,
+  "sandbox_zip_sha256": "f07ee3a71c5919a08e96cfd9df9412f5e48f69fe81c67fb33cbddfd7afd41a9e",
+  "source_sha256": "d39ff363d19962e75ea61411d4c300169d27c1568723421548a27d0a515b3736",
+  "status": "C60_PHASE_V13_R1_INDEPENDENT_GREEN"
+}
