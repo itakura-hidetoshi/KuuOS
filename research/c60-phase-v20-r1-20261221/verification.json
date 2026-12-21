@@ -1,0 +1,138 @@
+{
+  "base": "ead6692525cad38c0fe096909a5ad6cd4a7f8a54",
+  "r1": {
+    "run": 50779804491,
+    "diagnostic": {
+      "job": 156666857009,
+      "status": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    "branch": "validation/c60-phase-v20-r1-20261221",
+    "sha": "eaaab2f62e41a3cc02a72ef7e473133e49e53a36",
+    "tree": "e18377ecb821f514d0e1b283d7387011e7a5b651",
+    "elements": [
+      {
+        "sha": "87e96e62fa7bf822956e190eb767683d889bf2af"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17429555646,
+      "name": "c60-phase-v20-r1-20261221-sandbox-50779804491-1",
+      "size_in_bytes": 408700,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17429555646",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17429555646/zip",
+      "expired": false,
+      "created_at": "2026-12-21T10:28:47Z",
+      "expires_at": "2027-01-20T10:28:47Z",
+      "updated_at": "2026-12-21T10:28:47Z",
+      "digest": "sha256:e0d07cad8c61a7cd5621edd47335b0e287fa5b38f78b0c1f4f19e8dd097dd958",
+      "workflow_run": {
+        "id": 50779804491,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v20-r1-20261221",
+        "head_sha": "eaaab2f62e41a3cc02a72ef7e473133e49e53a36"
+      }
+    },
+    {
+      "id": 17427729606,
+      "name": "c60-phase-v20-r1-20261221-independent-50779804491-1",
+      "size_in_bytes": 1111387,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17427729606",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17427729606/zip",
+      "expired": false,
+      "created_at": "2026-12-21T10:34:24Z",
+      "expires_at": "2027-01-20T10:34:23Z",
+      "updated_at": "2026-12-21T10:34:24Z",
+      "digest": "sha256:fe0231b4435ade85a877ffd889cc17944e9cb68fa5d4cada70c70c09182b9d03",
+      "workflow_run": {
+        "id": 50779804491,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v20-r1-20261221",
+        "head_sha": "eaaab2f62e41a3cc02a72ef7e473133e49e53a36"
+      }
+    }
+  ]
+}
