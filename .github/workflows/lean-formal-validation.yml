@@ -17,6 +17,7 @@ on:
     paths:
       - "formal/**"
       - "scripts/build_lean4.sh"
+      - "tests/test_ci_main_restore_race.py"
       - "docs/LEAN4_BUILD.md"
       - "lean-toolchain"
       - "lakefile.toml"
@@ -47,6 +48,9 @@ jobs:
           persist-credentials: false
       - name: Check build entrypoint syntax
         run: bash -n scripts/build_lean4.sh
+      - name: Test verified main restore routing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: python3 tests/test_ci_main_restore_race.py
       - name: Set up pinned Lean and Lake
         uses: leanprover/lean-action@v1
         with:
@@ -96,21 +100,63 @@ jobs:
           test ! -L .lake/build
           # Never use unverified project outputs from the prefix workspace.
           rm -rf -- .lake/build
-          if timeout 360 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$tip" > "$out/exact.log" 2>&1 &&
-             grep -q '^KUUOS_VERIFIED_LEAN_PROJECT_RESTORED ' "$out/exact.log" &&
-             test -s .lake/build/lib/lean/KuuOSFormal.olean; then
+          restore_exact() {
+            rm -rf -- .lake/build || exit 1
+            timeout 360 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$tip" > "$out/exact.log" 2>&1 &&
+              grep -q '^KUUOS_VERIFIED_LEAN_PROJECT_RESTORED ' "$out/exact.log" &&
+              test -s .lake/build/lib/lean/KuuOSFormal.olean
+          }
+          restore_parent() {
+            rm -rf -- .lake/build || exit 1
+            test -n "$parent" &&
+              timeout 360 python3 scripts/ci_verified_additive_lineage_overlay_v1.py --root "$PWD" --anchor "$parent" --tip "$tip" --max-hops 1 --report "$out/parent.json" > "$out/parent.log" 2>&1 &&
+              jq -e --arg tip "$tip" --arg parent "$parent" --arg tree "$(cat "$out/tree")" '.status=="VERIFIED_ADDITIVE_LINEAGE_OVERLAY_RESTORED" and .tip==$tip and .anchor==$parent and .tip_tree==$tree and .strict_lean_still_required==true and .proof_authority==false and .ci_authority==false' "$out/parent.json" &&
+              test -s .lake/build/lib/lean/KuuOSFormal.olean
+          }
+          parent=$(git rev-parse --verify HEAD^1 || true)
+          mode=cold
+          if restore_exact; then
             mode=exact
+          elif restore_parent; then
+            mode=additive
           else
-            rm -rf -- .lake/build
-            if parent=$(git rev-parse --verify HEAD^1) &&
-               timeout 360 python3 scripts/ci_verified_additive_lineage_overlay_v1.py --root "$PWD" --anchor "$parent" --tip "$tip" --max-hops 1 --report "$out/parent.json" > "$out/parent.log" 2>&1 &&
-               jq -e --arg tip "$tip" --arg parent "$parent" --arg tree "$(cat "$out/tree")" '.status=="VERIFIED_ADDITIVE_LINEAGE_OVERLAY_RESTORED" and .tip==$tip and .anchor==$parent and .tip_tree==$tree and .strict_lean_still_required==true and .proof_authority==false and .ci_authority==false' "$out/parent.json" &&
-               test -s .lake/build/lib/lean/KuuOSFormal.olean; then
-              mode=additive
-            else
-              rm -rf -- .lake/build
-              mode=cold
+            # A main push can race both publishers. Status only schedules a
+            # retry. Neither a run conclusion nor a prefix cache admits files.
+            cp "$out/exact.log" "$out/initial-exact.log"
+            if test -f "$out/parent.log"; then cp "$out/parent.log" "$out/initial-parent.log"; fi
+            deadline=$((SECONDS+720))
+            watch_parent=false
+            if test -n "$parent" && python3 -c 'import sys; from pathlib import Path; from scripts.ci_verified_additive_lineage_overlay_v1 import lineage; lineage(Path.cwd(),sys.argv[1],sys.argv[2],1)' "$parent" "$tip" 2>"$out/lineage.log"; then
+              watch_parent=true
             fi
+            watch_tip=true
+            while (( SECONDS < deadline )); do
+              if ! timeout 15 gh api "repos/$GITHUB_REPOSITORY/actions/workflows/lean-certified-project-cache-v1.yml/runs?branch=main&event=push&per_page=30" > "$out/publishers.tmp"; then break; fi
+              for which in tip parent; do
+                if [[ "$which" == tip ]]; then
+                  [[ "$watch_tip" == true ]] || continue
+                  sha=$tip
+                else
+                  [[ "$watch_parent" == true ]] || continue
+                  sha=$parent
+                fi
+                state=$(jq -r --arg sha "$sha" '[.workflow_runs[] | select(.head_sha==$sha and .head_branch=="main" and .event=="push")] | max_by(.id) | (.conclusion // .status // "missing")' "$out/publishers.tmp") || state=invalid
+                printf '%s %s %s\n' "$SECONDS" "$which" "$state" | tee -a "$out/publisher-wait.log"
+                case "$state" in
+                  queued|pending|in_progress|waiting|requested) continue ;;
+                  success)
+                    if [[ "$which" == tip ]]; then
+                      if restore_exact; then mode=exact; break 2; fi
+                    elif restore_parent; then mode=additive; break 2
+                    fi ;;
+                esac
+                if [[ "$which" == tip ]]; then watch_tip=false; else watch_parent=false; fi
+              done
+              [[ "$watch_tip" == true || "$watch_parent" == true ]] || break
+              sleep 20
+            done
+            rm -f -- "$out/publishers.tmp"
+            if [[ "$mode" == cold ]]; then rm -rf -- .lake/build; fi
           fi
           echo "$mode" | tee "$out/mode"
           date +%s > "$out/restored"
