@@ -1,0 +1,110 @@
+--- /dev/fd/63	2026-12-21 21:24:17.847638094 +0000
++++ /dev/fd/62	2026-12-21 21:24:17.847638094 +0000
+@@ -113,6 +113,21 @@
+   apply Iso.ext
+   exact pentagonHom J hi A
+ 
++theorem outerComparison :
++    ((contraction J hi ((reflector J hi).obj A)).hom).hom = (outerUnit J hi A).hom := by
++  apply (cancel_epi (outerUnit J hi A).inv).mp
++  rw [Iso.inv_hom_id]
++  have h := congrArg InducedBicategory.Hom₂.hom
++    (contraction J hi ((reflector J hi).obj A)).inv_hom_id
++  exact h
++
++theorem innerComparison :
++    ((leftModification.{u,v,a,b} J hi).hom.as.app A).hom = (innerUnit J hi A).hom := by
++  change (diagonalExchange J A).hom ▷ (multiply J hi).app A ≫
++    (contraction J hi ((reflector J hi).obj A)).hom.hom = _
++  exact congrArg (fun t => (diagonalExchange J A).hom ▷ (multiply J hi).app A ≫ t)
++    (outerComparison J hi A)
++
+ theorem outerCoherence :
+     let T := endo.{u,v,a,b} J hi
+     let m := (multiply J hi).app A
+@@ -128,6 +143,7 @@
+   let e := stackCounit.{u,v,a,b} J hi
+   have h := congrArg InducedBicategory.Hom₂.hom
+     ((stackEquivalence.{u,v,a,b} J hi).unit.inv.as.naturality (e.app (L.obj A)))
++  rw [← outerComparison J hi A, ← outerComparison J hi (T.obj A)]
+   exact h
+ 
+ theorem middleCoherence :
+@@ -145,6 +161,66 @@
+   change _ ≫ _ ≫ _ ≫ (𝟙 _ ≫ (L.mapComp u m).inv.hom) ▷ m =
+     (_ ≫ (𝟙 _ ≫ (L.mapId (T.obj A)).inv.hom) ≫ _) ▷ m
+   rw [Category.id_comp, Category.id_comp]
++  rw [← innerComparison J hi (T.obj A)]
++  exact h
++
++section General
++universe w x y
++variable {B : Type w} [Bicategory.{x,y} B] (F : Pseudofunctor B B)
++variable (e : Pseudofunctor.StrongTrans F (Pseudofunctor.id B))
++
++theorem unitSquare {X : B} (g : X ⟶ F.obj X) (d : g ≫ e.app X ⟶ 𝟙 X) :
++    F.map₂ d ▷ e.app X ≫ (F.mapId X).hom ▷ e.app X ≫
++      (λ_ (e.app X)).hom ≫ (ρ_ (e.app X)).inv =
++    ((F.mapComp g (e.app X)).hom ▷ e.app X ≫
++      (α_ (F.map g) (F.map (e.app X)) (e.app X)).hom ≫
++      F.map g ◁ (e.naturality (e.app X)).hom ≫
++      (α_ (F.map g) (e.app (F.obj X)) (e.app X)).inv ≫
++      (e.naturality g).hom ▷ e.app X ≫ (α_ (e.app X) g (e.app X)).hom) ≫
++      e.app X ◁ d := by
++  have h : F.map₂ d ▷ e.app X ≫ (e.naturality (𝟙 X)).hom =
++      (e.naturality (g ≫ e.app X)).hom ≫ e.app X ◁ d :=
++    e.naturality_naturality d
++  have q : (e.naturality (𝟙 X)).hom ≫ e.app X ◁ 𝟙 (𝟙 X) =
++      (F.mapId X).hom ▷ e.app X ≫ (λ_ (e.app X)).hom ≫ (ρ_ (e.app X)).inv :=
++    e.naturality_id X
++  rw [Bicategory.whiskerLeft_id, Category.comp_id] at q
++  rw [q, expandSquare F e g (e.app X)] at h
++  exact h
++
++end General
++
++theorem innerCoherence :
++    let T := endo.{u,v,a,b} J hi
++    let m := (multiply J hi).app A
++    let n := (multiply J hi).app (T.obj A)
++    let u := (unitInto J hi).app A
++    let g := T.map u
++    let d := (innerUnit J hi A).hom
++    T.map₂ d ▷ m ≫ (T.mapId (T.obj A)).hom ▷ m ≫ (λ_ m).hom ≫ (ρ_ m).inv =
++    ((T.mapComp g m).hom ▷ m ≫ (α_ (T.map g) (T.map m) m).hom ≫
++      T.map g ◁ (associativity J hi A).hom ≫
++      (α_ (T.map g) n m).inv ≫ ((multiply J hi).naturality u).hom ▷ m ≫
++      (α_ m g m).hom) ≫ m ◁ d := by
++  intro T m n u g d
++  let L := (reflector.{u,v,a,b} J hi)
++  let R := KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,v,a,b} J
++  let e := stackCounit.{u,v,a,b} J hi
++  have h := congrArg InducedBicategory.Hom₂.hom
++    (unitSquare (R.comp L) e (X := L.obj A) (L.map u) ((leftModification.{u,v,a,b} J hi).hom.as.app A))
++  dsimp only [d]
++  rw [multiplySquare, ← innerComparison J hi A]
++  have hc : ((R.comp L).mapComp (L.map u) (e.app (L.obj A))).hom =
++      (L.mapComp g m).hom := by
++    change L.map₂ (𝟙 (g ≫ m)) ≫ (L.mapComp g m).hom = _
++    rw [PrelaxFunctor.map₂_id, Category.id_comp]
++  have hi' : ((R.comp L).mapId (L.obj A)).hom = (L.mapId (T.obj A)).hom := by
++    change L.map₂ (𝟙 (𝟙 (T.obj A))) ≫ (L.mapId (T.obj A)).hom = _
++    rw [PrelaxFunctor.map₂_id, Category.id_comp]
++  rw [hc, hi'] at h
++  change _ ≫ ((L.mapId (T.obj A)).hom.hom ≫ 𝟙 _) ▷ m ≫ _ ≫ _ =
++    (((L.mapComp g m).hom.hom ≫ 𝟙 _) ▷ m ≫ _ ≫ _ ≫ _ ≫ _ ≫ _) ≫ _
++  rw [Category.comp_id, Category.comp_id]
+   exact h
+ 
+ end
+@@ -156,6 +232,10 @@
+ #print axioms longPath
+ #print axioms pentagonHom
+ #print axioms pentagon
++#print axioms outerComparison
++#print axioms innerComparison
+ #print axioms outerCoherence
+ #print axioms middleCoherence
++#print axioms unitSquare
++#print axioms innerCoherence
+ end KUOS.Architecture.DependentOriginationEtaV37

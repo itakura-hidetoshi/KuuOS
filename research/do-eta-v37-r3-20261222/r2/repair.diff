@@ -1,0 +1,38 @@
+--- /dev/fd/63	2026-12-21 21:24:18.083637843 +0000
++++ /dev/fd/62	2026-12-21 21:24:18.083637843 +0000
+@@ -121,6 +121,13 @@
+     (contraction J hi ((reflector J hi).obj A)).inv_hom_id
+   exact h
+ 
++@[reducible]
++def reflectorCategory : Category (Pseudofunctor.StrongTrans
++    (reflector.{u,v,a,b} J hi) (reflector.{u,v,a,b} J hi)) :=
++  Pseudofunctor.StrongTrans.homCategory (F := (reflector.{u,v,a,b} J hi)) (G := (reflector.{u,v,a,b} J hi))
++
++attribute [local instance] reflectorCategory
++
+ theorem innerComparison :
+     ((leftModification.{u,v,a,b} J hi).hom.as.app A).hom = (innerUnit J hi A).hom := by
+   change (diagonalExchange J A).hom ▷ (multiply J hi).app A ≫
+@@ -184,8 +191,11 @@
+   have q : (e.naturality (𝟙 X)).hom ≫ e.app X ◁ 𝟙 (𝟙 X) =
+       (F.mapId X).hom ▷ e.app X ≫ (λ_ (e.app X)).hom ≫ (ρ_ (e.app X)).inv :=
+     e.naturality_id X
+-  rw [Bicategory.whiskerLeft_id, Category.comp_id] at q
+-  rw [q, expandSquare F e g (e.app X)] at h
++  have t : e.app X ◁ 𝟙 (𝟙 X) = 𝟙 (e.app X ≫ 𝟙 X) :=
++    Bicategory.whiskerLeft_id (e.app X) (𝟙 X)
++  rw [t] at q
++  have q' := (Category.comp_id (e.naturality (𝟙 X)).hom).symm.trans q
++  rw [q', expandSquare F e g (e.app X)] at h
+   exact h
+ 
+ end General
+@@ -233,6 +243,7 @@
+ #print axioms pentagonHom
+ #print axioms pentagon
+ #print axioms outerComparison
++#print axioms reflectorCategory
+ #print axioms innerComparison
+ #print axioms outerCoherence
+ #print axioms middleCoherence
