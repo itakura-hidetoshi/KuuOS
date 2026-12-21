@@ -1,0 +1,20 @@
+name: PR 3905 job times
+on:
+  push:
+    branches: [validation/ci-job-times-3905]
+permissions:
+  actions: read
+jobs:
+  timings:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Summarize all job pages for this audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/50819836985/jobs?per_page=100" --jq '.jobs[] | [.id,.name,.status,.conclusion,.started_at,.completed_at]' > "$RUNNER_TEMP/times"
+          jq -s 'group_by(.[3] // .[2])|map({state:(.[0][3] // .[0][2]),count:length})' "$RUNNER_TEMP/times"
+          jq -c 'select(.[3]!="success" and .[3]!="skipped")' "$RUNNER_TEMP/times"
+          jq -sc 'map(select(.[5]!=null))|sort_by((.[5]|fromdateiso8601)-(.[4]|fromdateiso8601))|reverse|.[:8][]' "$RUNNER_TEMP/times"
