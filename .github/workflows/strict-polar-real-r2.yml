@@ -1,0 +1,58 @@
+name: Strict C60 polar real Lean R2
+on:
+  push:
+    branches: [validation/c60-strict-polar-real-r2-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind source and pins
+        run: |
+          mkdir evidence
+          test "$(git rev-parse HEAD^)" = 99528c43f32dab3327a48c31c1b70ba6fd0aa9ff
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/C60StrictPolarReal.lean)" = b2341a13bce55edf0767f95ed936594d07c33cdb
+          git rev-parse HEAD HEAD^ > evidence/revisions
+          cp formal/KUOS/Architecture/C60StrictPolarReal.lean lean-toolchain lake-manifest.json evidence/
+          echo "$RUNNER_NAME $(cat /proc/sys/kernel/random/boot_id)" > evidence/runner
+          bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-99528c43f32dab3327a48c31c1b70ba6fd0aa9ff
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Build dependency and check candidate
+        run: |
+          set -euo pipefail
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          lake env lean --version | tee evidence/version
+          lake build KUOS.Architecture.C60PoleExchange KUOS.Architecture.QiProcessTensorLocalRealYinYangGeometryV2_4 2>&1 | tee evidence/build.log
+          lake env lean -DwarningAsError=true -o evidence/C60StrictPolarReal.olean formal/KUOS/Architecture/C60StrictPolarReal.lean 2>&1 | tee evidence/lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log=Path('evidence/lean.log').read_text()
+          for n in ["c60PolarOpposite_involutive","center_exchange","c60PolarPentagons_distinct","polarDart","c60PolarComplexConjugation_involutive","c60PolarFlip_changesConjugation","c60PolarProjections_reconstruct","c60PolarFlip_exchangesProjections","c60PolarFlip_exchangesOtherProjection","chartAndPole","conjugateScalar","conjugationAdd","polarEigen","polarIdempotents","c60FourImageOfFlags_bijective","corner_incident","corner_injective","c60FourImageActualFlag_incident","c60FourImageActualFlag_injective","c60FourImage_card","physicalCount"]:
+              q='KUOS.Architecture.C60StrictPolarReal.'+n
+              m=re.search(re.escape(q)+r"'.*?depends on axioms: \[([^\]]*)\]",log)
+              if m:
+                  assert set(''.join(m[1].split()).split(',')) <= {'propext','Quot.sound','Classical.choice'},m[0]
+              else:
+                  assert q+"' does not depend on any axioms" in log,q
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: polar-real-r2-${{ matrix.stage }}
+          path: evidence
