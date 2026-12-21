@@ -101,6 +101,40 @@ class Transport(unittest.TestCase):
             c.verify_payload(out,p/"restored",SCOPE,e)
             self.assertEqual((p/"restored"/c.SENTINEL).read_bytes(),b"fixture only")
             self.assertFalse(json.loads((out/"manifest.json").read_text())["proof_authority"])
+    def test_restore_does_not_scan_or_rewind_gzip(self):
+        import gzip
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            out,e=self.payload(p)
+            with patch.object(tarfile.TarFile,"getmembers",side_effect=AssertionError("rescan")), \
+                    patch.object(gzip.GzipFile,"rewind",side_effect=AssertionError("rewind")):
+                c.verify_payload(out,p/"restored",SCOPE,e)
+            self.assertEqual((p/"restored"/c.SENTINEL).read_bytes(),b"fixture only")
+
+    def test_late_duplicate_cannot_publish_partially_extracted_tree(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            old=root/".lake/build"
+            old.mkdir(parents=True)
+            (old/"keep").write_bytes(b"original")
+            out,e=self.payload(root)
+            archive=out/"build.tar.gz"
+            with tarfile.open(archive,"w:gz") as tar:
+                for _ in range(2):
+                    tar.add(root/"build"/c.SENTINEL,arcname=str(c.SENTINEL))
+            manifest=json.loads((out/"manifest.json").read_text())
+            manifest.update(archive_size=archive.stat().st_size,archive_sha256=c.sha_file(archive))
+            (out/"manifest.json").write_text(json.dumps(manifest))
+            def copy_payload(_,dest):
+                import shutil
+                shutil.copytree(out,dest)
+            with patch.object(c,"download_zip"),patch.object(c,"unpack_zip",copy_payload):
+                with self.assertRaisesRegex(c.Miss,"duplicate"):
+                    c.restore(root,SCOPE,e)
+            self.assertEqual((old/"keep").read_bytes(),b"original")
+            self.assertFalse((old/c.SENTINEL).exists())
+            self.assertEqual(list((root/".lake").iterdir()),[old])
+
     def test_digest_and_authority_tamper(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)
