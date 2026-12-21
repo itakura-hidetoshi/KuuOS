@@ -1,0 +1,333 @@
+{
+  "pr": 3903,
+  "base": "c1efe4c6bec36d2af3d9557d8d14fad9f8d3241c",
+  "validation": "ab4a0299b6508ee4f2320b20d2726555c6c9f08d",
+  "formal": "9cb8eb233680f8e1646c2724a7c131b95e087728",
+  "merge": "54f0a1971f0eb842a9226dbf933637100b4139bb",
+  "verified_main_leaf": {
+    "path": "formal/KUOS/Architecture/C60PhaseObservationV22.lean",
+    "type": "blob",
+    "mode": "100644",
+    "sha": "59ff4e923fcb9c62422dde51257c798384f69054"
+  },
+  "pr_run": [
+    {
+      "id": 50792824035,
+      "name": "KuuOS PR Governance Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 9479,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50792824035/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50792824035/logs",
+      "workflow_id": 303399309
+    }
+  ],
+  "main_runs": [
+    {
+      "id": 50793855567,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 3782,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855567/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855567/logs",
+      "workflow_id": 298015464
+    },
+    {
+      "id": 50793855579,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 215,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855579/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855579/logs",
+      "workflow_id": 428635024
+    },
+    {
+      "id": 50793855598,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2620,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855598/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855598/logs",
+      "workflow_id": 303408970
+    },
+    {
+      "id": 50793855545,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4359,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855545/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855545/logs",
+      "workflow_id": 280942338
+    },
+    {
+      "id": 50793855519,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 256,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855519/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/50793855519/logs",
+      "workflow_id": 430313810
+    }
+  ],
+  "catalog_job_summary": {
+    "catalog_digest": "9d5935a2c6185ba81177bef7511630146ff936a3d3ae18812eb5c66b5f67fee9",
+    "coverage": "verified formal/ and lean/ Git subtrees; lexical named declaration previews only",
+    "lean_source_file_count": 3027,
+    "named_declaration_preview_count": 38083,
+    "novelty_certified": false,
+    "observation_scope": "canonical_main",
+    "parse_gap_count": 0,
+    "pins": {
+      "lean": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+    },
+    "proof_authority": false,
+    "repository": "itakura-hidetoshi/KuuOS",
+    "schema": "kuuos.codeai.prior_proof_library_index.v0.3",
+    "source_blob_count": 3029,
+    "source_head_as_observed_by_caller": "54f0a1971f0eb842a9226dbf933637100b4139bb",
+    "source_subtrees": {
+      "formal": "0b24fd932f4db9cd214eea0fe4f2bd18df010dbb",
+      "lean": "e96df2a7e90a22bdfbea790e46bef4bad4d3eede"
+    },
+    "source_tree": "9798212005302f4f62c90f04a04067914c7e55a9"
+  },
+  "pr_lean_excerpt": [
+    "2026-12-21T11:45:43.0333422Z KUUOS_VERIFIED_BASE_OVERLAY_RESTORED {\"base\": \"c1efe4c6bec36d2af3d9557d8d14fad9f8d3241c\", \"ci_authority\": false, \"evidence\": {\"artifact_digest\": \"bd8cbee1ca914379022c2a23105b25b38017564ab1cb7c3593b0560a253ed964\", \"artifact_id\": 17432785631, \"artifact_size\": 1057021320, \"job_id\": 156730521336, \"run_attempt\": 1, \"run_id\":",
+    "2026-12-21T11:46:01.7824138Z Lean command: lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.C60PhaseObservationV22",
+    "2026-12-21T11:46:36.5496906Z ℹ [9290/9290] Built KUOS.Architecture.C60PhaseObservationV22 (23s)",
+    "2026-12-21T11:46:36.5497347Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:329:0: 'KUOS.Architecture.C60PhaseObservationV22.Pt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5497965Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:330:0: 'KUOS.Architecture.C60PhaseObservationV22.LocalAtPoints' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5498598Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:331:0: 'KUOS.Architecture.C60PhaseObservationV22.OpenLocal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5499223Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:332:0: 'KUOS.Architecture.C60PhaseObservationV22.pointCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5499867Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:333:0: 'KUOS.Architecture.C60PhaseObservationV22.FirstDist' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5500492Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:334:0: 'KUOS.Architecture.C60PhaseObservationV22.firstCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5501122Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:335:0: 'KUOS.Architecture.C60PhaseObservationV22.primeAdd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5501905Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:336:0: 'KUOS.Architecture.C60PhaseObservationV22.constSec' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5502742Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:337:0: 'KUOS.Architecture.C60PhaseObservationV22.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5503471Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:338:0: 'KUOS.Architecture.C60PhaseObservationV22.row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5504089Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:339:0: 'KUOS.Architecture.C60PhaseObservationV22.rowProduct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5504717Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:340:0: 'KUOS.Architecture.C60PhaseObservationV22.rowCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5505352Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:341:0: 'KUOS.Architecture.C60PhaseObservationV22.oneSidedClass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5505978Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:342:0: 'KUOS.Architecture.C60PhaseObservationV22.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5506610Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:343:0: 'KUOS.Architecture.C60PhaseObservationV22.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5507233Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:344:0: 'KUOS.Architecture.C60PhaseObservationV22.scaledLaws' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5507856Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:345:0: 'KUOS.Architecture.C60PhaseObservationV22.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5508475Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:346:0: 'KUOS.Architecture.C60PhaseObservationV22.fullClass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5509104Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:347:0: 'KUOS.Architecture.C60PhaseObservationV22.forcedAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5509726Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:348:0: 'KUOS.Architecture.C60PhaseObservationV22.unitTest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5510399Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:349:0: 'KUOS.Architecture.C60PhaseObservationV22.scaledRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5511075Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:350:0: 'KUOS.Architecture.C60PhaseObservationV22.probeClass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5511798Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:351:0: 'KUOS.Architecture.C60PhaseObservationV22.chartClass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5512438Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:352:0: 'KUOS.Architecture.C60PhaseObservationV22.nonlocalExample' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5513094Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:353:0: 'KUOS.Architecture.C60PhaseObservationV22.tableDefect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5513754Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:354:0: 'KUOS.Architecture.C60PhaseObservationV22.tableProduct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5514414Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:355:0: 'KUOS.Architecture.C60PhaseObservationV22.generalClass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5515048Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:356:0: 'KUOS.Architecture.C60PhaseObservationV22.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5515782Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:357:0: 'KUOS.Architecture.C60PhaseObservationV22.readFiber' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5516496Z info: formal/KUOS/Architecture/C60PhaseObservationV22.lean:358:0: 'KUOS.Architecture.C60PhaseObservationV22.fiberClass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-21T11:46:36.5516894Z Build completed successfully (9290 jobs).",
+    "2026-12-21T11:46:36.5518346Z     \"KUOS.Architecture.C60PhaseObservationV22\""
+  ],
+  "main_lean_excerpt": [
+    "2026-12-21T11:52:14.0388760Z Build completed successfully (10435 jobs).",
+    "2026-12-21T11:52:19.0250190Z Build completed successfully (9077 jobs)."
+  ],
+  "artifacts_metadata_only_no_zip_recheck": [
+    {
+      "id": 17435250072,
+      "name": "audit-check-lean-formal-50792824035-1",
+      "size_in_bytes": 111808,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17435250072",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17435250072/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:47:03Z",
+      "expires_at": "2027-01-04T11:47:02Z",
+      "updated_at": "2026-12-21T11:47:03Z",
+      "digest": "sha256:56421c9b27c194ec00a684b09146b5cd3586069eb3cf278540ef0b3344adee1c",
+      "workflow_run": {
+        "id": 50792824035,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v22-r2-20261221",
+        "head_sha": "9cb8eb233680f8e1646c2724a7c131b95e087728"
+      }
+    },
+    {
+      "id": 17434685550,
+      "name": "audit-selection-50792824035-1",
+      "size_in_bytes": 5148,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434685550",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434685550/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:42:04Z",
+      "expires_at": "2027-01-04T11:42:03Z",
+      "updated_at": "2026-12-21T11:42:04Z",
+      "digest": "sha256:e2a221f3ee7bf3bb231562dcdd61adc359d7172ffa018e9b136ebe3639a86cdc",
+      "workflow_run": {
+        "id": 50792824035,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v22-r2-20261221",
+        "head_sha": "9cb8eb233680f8e1646c2724a7c131b95e087728"
+      }
+    },
+    {
+      "id": 17434347462,
+      "name": "audit-check-workflow-integrity-50792824035-1",
+      "size_in_bytes": 919,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434347462",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434347462/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:42:17Z",
+      "expires_at": "2027-01-04T11:42:16Z",
+      "updated_at": "2026-12-21T11:42:17Z",
+      "digest": "sha256:4a47f6a4bd53d80bce3a25950d140610fc044df60eaf604b7aca6bc605fa8ee5",
+      "workflow_run": {
+        "id": 50792824035,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v22-r2-20261221",
+        "head_sha": "9cb8eb233680f8e1646c2724a7c131b95e087728"
+      }
+    },
+    {
+      "id": 17434006580,
+      "name": "audit-check-kuu-independent-foundation-50792824035-1",
+      "size_in_bytes": 25001,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434006580",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434006580/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:42:22Z",
+      "expires_at": "2027-01-04T11:42:21Z",
+      "updated_at": "2026-12-21T11:42:22Z",
+      "digest": "sha256:fd90b15a5e6b791183b03ed92b6c29ce3a97a0203d8feec93308d9f036278fe4",
+      "workflow_run": {
+        "id": 50792824035,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v22-r2-20261221",
+        "head_sha": "9cb8eb233680f8e1646c2724a7c131b95e087728"
+      }
+    },
+    {
+      "id": 17433952549,
+      "name": "audit-summary-50792824035-1",
+      "size_in_bytes": 7248,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17433952549",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17433952549/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:47:13Z",
+      "expires_at": "2027-01-20T11:47:13Z",
+      "updated_at": "2026-12-21T11:47:13Z",
+      "digest": "sha256:97ffca2b3064ee1d2f9963698d6d837623767152caa55a0b81f0ed57adb4f00b",
+      "workflow_run": {
+        "id": 50792824035,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "formal/c60-phase-v22-r2-20261221",
+        "head_sha": "9cb8eb233680f8e1646c2724a7c131b95e087728"
+      }
+    },
+    {
+      "id": 17435805355,
+      "name": "kuuos-lean-formal-validation-log-50793855567-1",
+      "size_in_bytes": 301034,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17435805355",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17435805355/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:54:12Z",
+      "expires_at": "2027-01-04T11:54:11Z",
+      "updated_at": "2026-12-21T11:54:12Z",
+      "digest": "sha256:d8cc7993fef46119fc639705afbdfc8e245e5f2dc29efbef3547536da2184848",
+      "workflow_run": {
+        "id": 50793855567,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "54f0a1971f0eb842a9226dbf933637100b4139bb"
+      }
+    },
+    {
+      "id": 17434847017,
+      "name": "main-validation-measurements-50793855567-1",
+      "size_in_bytes": 4539,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434847017",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434847017/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:54:11Z",
+      "expires_at": "2027-01-04T11:54:10Z",
+      "updated_at": "2026-12-21T11:54:11Z",
+      "digest": "sha256:be4f45ec133eda81f15e8ab8b17630ac61de3f7eed4e3c41731e3a11b8e59029",
+      "workflow_run": {
+        "id": 50793855567,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "54f0a1971f0eb842a9226dbf933637100b4139bb"
+      }
+    },
+    {
+      "id": 17434843417,
+      "name": "certified-lean-main-diagnostics-50793855519-1",
+      "size_in_bytes": 494793,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434843417",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434843417/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:53:34Z",
+      "expires_at": "2027-01-04T11:53:33Z",
+      "updated_at": "2026-12-21T11:53:34Z",
+      "digest": "sha256:e7d37de24f97bcc515854a764cf47fb3698d5225812f11bb67567e0edd9f3028",
+      "workflow_run": {
+        "id": 50793855519,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "54f0a1971f0eb842a9226dbf933637100b4139bb"
+      }
+    },
+    {
+      "id": 17434594538,
+      "name": "kuuos-verified-lean-project-v1-5255889ace5d652eaa99427e0f80d07f0a396ff5aaf4b0a29cacb70dc3bad8cf",
+      "size_in_bytes": 1057437221,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434594538",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434594538/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:53:33Z",
+      "expires_at": "2027-01-20T11:53:23Z",
+      "updated_at": "2026-12-21T11:53:33Z",
+      "digest": "sha256:6a6292408551bf4c2ba9494773fc83300ecdcb05e92d9ffa6c12e009320db6b5",
+      "workflow_run": {
+        "id": 50793855519,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "54f0a1971f0eb842a9226dbf933637100b4139bb"
+      }
+    },
+    {
+      "id": 17434486692,
+      "name": "prior-proof-library-v03-54f0a1971f0eb842a9226dbf933637100b4139bb",
+      "size_in_bytes": 5498900,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434486692",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17434486692/zip",
+      "expired": false,
+      "created_at": "2026-12-21T11:48:16Z",
+      "expires_at": "2027-01-20T11:48:15Z",
+      "updated_at": "2026-12-21T11:48:16Z",
+      "digest": "sha256:4552846a33ca085f48d3248f1f1118d53f954e5b0ec91b0e1945046c94b13750",
+      "workflow_run": {
+        "id": 50793855579,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "main",
+        "head_sha": "54f0a1971f0eb842a9226dbf933637100b4139bb"
+      }
+    }
+  ]
+}
