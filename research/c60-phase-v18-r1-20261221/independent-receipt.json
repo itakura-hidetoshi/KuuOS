@@ -1,0 +1,244 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 24,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "FitsProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LeftUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "RepresentsOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arrowIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chosenLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fitsIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fitsLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oldArrowIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oldFitsIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oldValuesIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairArrowUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairWith": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairWithActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairedOperations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "replaceActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "replaceOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uniqueComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "dbc2203c585ce39b193eeab3590e8c058f7cbd93",
+  "candidate_blob": "bb68e0eed247482b079d655861c13291df717ab3",
+  "candidate_head": "436ea878c21060c7be1f330c94344198e2d0c431",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "3739efad92f8d5d7b1989cfb378f7a56a50f038b9f2f9d81fbc50b800c2d1785",
+    "candidate-blob.txt": "17e3089c8ff4827a62a60fcf4e8401585f740860ea6bb6a99888a273a7d74401",
+    "candidate.lean": "7cd964306ab4cb469ad0bbbf4fcf5656224307ff7b9ef3442a84e490038c879e",
+    "closure.txt": "3cfb2a51e7e0a73dc715864fca1e38a0b390f5dda573cc337f470f4c13d09ce2",
+    "direct-axioms.json": "2fcf58b1ca2c531b808c2c74a442b48baa4ffd26ab38db59420feeb6c26be393",
+    "direct-receipt.json": "bf40144d21d9317aafd439ae619e2713fd6e190f5222c8c2a9f5beff7b716fda",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "18888f241c3990ab51614b05f0c93c9bdbc340060d1a4813067cd049a0c23270",
+    "proposal.txt": "178eb3c8b418b35f2e609136863acf6f7e3cf3d99ab7f1271c8e864f9a3d1d96"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455984,
+  "mcp_axioms": {
+    "arrowIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "atPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chosenLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fitsIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fitsLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oldArrowIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oldFitsIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "oldValuesIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairArrowUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairWithActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairedOperations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "replaceActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uniqueComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "bea72cc0b6a9085bd6ba9705721fdecc6e729605599cc48dea272eb8c3c23fdd",
+  "sandbox_runner": 1000455983,
+  "sandbox_zip_sha256": "11bf2a717c37a9af9c6eea43b62d379f25daa4f48e50c9cc2b4e7b45444829b1",
+  "source_sha256": "7cd964306ab4cb469ad0bbbf4fcf5656224307ff7b9ef3442a84e490038c879e",
+  "status": "C60_PHASE_V18_R1_INDEPENDENT_GREEN"
+}

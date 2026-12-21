@@ -1,0 +1,54 @@
+{
+  "base": "dbc2203c585ce39b193eeab3590e8c058f7cbd93",
+  "r1": {
+    "run": 50763962896,
+    "branch": "validation/c60-phase-v18-r1-20261221",
+    "sha": "436ea878c21060c7be1f330c94344198e2d0c431",
+    "tree": "335485a5f5b8b5826cffb91ad6aae4eebf8ae601",
+    "elements": [
+      {
+        "sha": "bb68e0eed247482b079d655861c13291df717ab3"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17422890439,
+      "name": "c60-phase-v18-r1-20261221-independent-50763962896-1",
+      "size_in_bytes": 784238,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422890439",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422890439/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:01:20Z",
+      "expires_at": "2027-01-20T09:01:19Z",
+      "updated_at": "2026-12-21T09:01:20Z",
+      "digest": "sha256:3ab4797f0d435f400ce95392f101931f314443919046d8b5842fb1935d5721cd",
+      "workflow_run": {
+        "id": 50763962896,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v18-r1-20261221",
+        "head_sha": "436ea878c21060c7be1f330c94344198e2d0c431"
+      }
+    },
+    {
+      "id": 17422071056,
+      "name": "c60-phase-v18-r1-20261221-sandbox-50763962896-1",
+      "size_in_bytes": 297741,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422071056",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17422071056/zip",
+      "expired": false,
+      "created_at": "2026-12-21T08:54:48Z",
+      "expires_at": "2027-01-20T08:54:48Z",
+      "updated_at": "2026-12-21T08:54:48Z",
+      "digest": "sha256:11bf2a717c37a9af9c6eea43b62d379f25daa4f48e50c9cc2b4e7b45444829b1",
+      "workflow_run": {
+        "id": 50763962896,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v18-r1-20261221",
+        "head_sha": "436ea878c21060c7be1f330c94344198e2d0c431"
+      }
+    }
+  ]
+}
