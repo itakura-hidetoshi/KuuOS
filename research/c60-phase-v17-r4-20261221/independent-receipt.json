@@ -1,0 +1,294 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 29,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "UnitTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxUnitT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lawsT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalIffUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalIffZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "notUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nullT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readUnitProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "samePair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scalarUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shifted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "timesT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistComm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistDist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistOnAxes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twisted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitIffZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visUnitT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "8ca177d7ec13bf5b3135de9e8e5515499adcb9d8",
+  "candidate_blob": "e919931fdffa44a2f2e17b6c80d7924b2419e465",
+  "candidate_head": "10a61656a5f1b87920eb792abeb50800ce2f0c73",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "eaccc216ff094c57032427d7f67409d444f681397e7d384aebf00efcd985d733",
+    "candidate-blob.txt": "3e252197250101ca0d2ee5f5854bf14a928b1bc4a6aee62af051118710b07f2a",
+    "candidate.lean": "5c6759f53999528ddd1d8691235eb40bca4ffe2725aafd5f6f680ea2d3c8bd1d",
+    "closure.txt": "6e8c7df26c97455c80c2df797d21be5a5b63d21dd9b339ec6f34ce61c0cebcf8",
+    "direct-axioms.json": "083948c2062f5ded99e77e6ade686ef24f1c3ab7bfc56b4cd77b10ca5559355a",
+    "direct-receipt.json": "7c47e211f659ea92e8d1a9f3e01e75b240d98477af91c586dc10979be3101e8a",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "ad23fa5eb70169cd07e710c4716d8a293eada357a1b688fcc831a0c03f78f08c",
+    "proposal.txt": "0bcd56414286ebdbd78089637a5f77a5770443d5924065709f81b907a2ad0fa4"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455948,
+  "mcp_axioms": {
+    "auxT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "auxUnitT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "binaryT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lawsT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalIffUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalIffZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "notUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nullT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readUnitProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "samePair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sameSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "scalarUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistComm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistDist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistOnAxes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twistUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitIffZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "visUnitT": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "3da23f17bdfcf7c935cfa9cd8a5d38742e717a32f160accc94cb29a2abb689e5",
+  "sandbox_runner": 1000455927,
+  "sandbox_zip_sha256": "9087c10f80cb3a19e70adb3ea0368a5a21527909a4bdebf958bfcba59d8ee439",
+  "source_sha256": "5c6759f53999528ddd1d8691235eb40bca4ffe2725aafd5f6f680ea2d3c8bd1d",
+  "status": "C60_PHASE_V17_R4_INDEPENDENT_GREEN"
+}

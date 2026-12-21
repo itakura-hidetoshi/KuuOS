@@ -1,0 +1,369 @@
+{
+  "base": "8ca177d7ec13bf5b3135de9e8e5515499adcb9d8",
+  "r1": {
+    "run": 50754055449,
+    "diagnostic": {
+      "job": 156617353002,
+      "status": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ],
+      "diagnostics": [
+        "2026-12-21T07:57:17.4111897Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+        "2026-12-21T07:57:17.4118065Z ##[error]Process completed with exit code 143."
+      ]
+    },
+    "branch": "validation/c60-phase-v17-r1-20261221",
+    "sha": "0eadc8b477348efb3affaa8fde92e625af602275",
+    "tree": "9e07d034d56d94e9d47797634ceea9d63217b09a",
+    "elements": [
+      {
+        "sha": "88e076289ccbb5d7130ad6162a16f467cf37806a"
+      }
+    ]
+  },
+  "r2": {
+    "run": 50755726583,
+    "diagnostic": {
+      "job": 156622749499,
+      "status": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ],
+      "diagnostics": [
+        "2026-12-21T08:05:29.2998020Z ##[error]Process completed with exit code 143.",
+        "2026-12-21T08:05:29.3019534Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+      ]
+    },
+    "branch": "validation/c60-phase-v17-r2-20261221",
+    "sha": "e2219edf15d500d0d469608dd63db7ebc9d52df2",
+    "tree": "559af07e7a37ac9fbac88cd8af5b582b24fc6d7e",
+    "elements": [
+      {
+        "sha": "cea63fe6c5eb625fced67da391df11157115e02b"
+      }
+    ]
+  },
+  "r3": {
+    "run": 50756928133,
+    "diagnostic": {
+      "job": 156626674573,
+      "status": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ],
+      "diagnostics": [
+        "2026-12-21T08:12:22.4887707Z ##[error]Process completed with exit code 124."
+      ]
+    },
+    "branch": "validation/c60-phase-v17-r3-20261221",
+    "sha": "9dfee49919617a85602b8a41dc51d21156301b73",
+    "tree": "b17c3929e935a55fc3548d33b4a9338d81b61436",
+    "elements": [
+      {
+        "sha": "cea63fe6c5eb625fced67da391df11157115e02b"
+      }
+    ]
+  },
+  "r4": {
+    "run": 50757977773,
+    "branch": "validation/c60-phase-v17-r4-20261221",
+    "sha": "10a61656a5f1b87920eb792abeb50800ce2f0c73",
+    "tree": "c8c398aa8ce3ae22fe4bee5ef91d42460ac625cc",
+    "elements": [
+      {
+        "sha": "e919931fdffa44a2f2e17b6c80d7924b2419e465"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17419446993,
+      "name": "c60-phase-v17-r3-20261221-sandbox-50756928133-1",
+      "size_in_bytes": 122243,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17419446993",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17419446993/zip",
+      "expired": false,
+      "created_at": "2026-12-21T08:12:23Z",
+      "expires_at": "2027-01-20T08:12:22Z",
+      "updated_at": "2026-12-21T08:12:23Z",
+      "digest": "sha256:5d060a26242dffcf341a5aa4927be9f71eb12e253072bca207b74a9ede1f6529",
+      "workflow_run": {
+        "id": 50756928133,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v17-r3-20261221",
+        "head_sha": "9dfee49919617a85602b8a41dc51d21156301b73"
+      }
+    },
+    {
+      "id": 17420336335,
+      "name": "c60-phase-v17-r4-20261221-independent-50757977773-1",
+      "size_in_bytes": 1220226,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17420336335",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17420336335/zip",
+      "expired": false,
+      "created_at": "2026-12-21T08:24:29Z",
+      "expires_at": "2027-01-20T08:24:29Z",
+      "updated_at": "2026-12-21T08:24:29Z",
+      "digest": "sha256:d1eb9f3d8b044738e22b2b1191d7c366864cd7156dc924003a5c1d7dff1357d4",
+      "workflow_run": {
+        "id": 50757977773,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v17-r4-20261221",
+        "head_sha": "10a61656a5f1b87920eb792abeb50800ce2f0c73"
+      }
+    },
+    {
+      "id": 17420185275,
+      "name": "c60-phase-v17-r4-20261221-sandbox-50757977773-1",
+      "size_in_bytes": 444672,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17420185275",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17420185275/zip",
+      "expired": false,
+      "created_at": "2026-12-21T08:18:52Z",
+      "expires_at": "2027-01-20T08:18:50Z",
+      "updated_at": "2026-12-21T08:18:52Z",
+      "digest": "sha256:9087c10f80cb3a19e70adb3ea0368a5a21527909a4bdebf958bfcba59d8ee439",
+      "workflow_run": {
+        "id": 50757977773,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v17-r4-20261221",
+        "head_sha": "10a61656a5f1b87920eb792abeb50800ce2f0c73"
+      }
+    }
+  ]
+}
