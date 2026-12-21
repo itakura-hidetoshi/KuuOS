@@ -1,0 +1,43 @@
+name: Measure isolated verified extraction
+on:
+  push:
+    branches: [validation/ci-cache-measure-20261221]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Compare staged trees without installing or publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git show a6bf5ef71574e687b6c7a4aa37002f67750db2a8:scripts/ci_verified_lean_project_cache_v1.py > old_cache.py
+          python3 -u - <<'PY'
+          from scripts import ci_verified_lean_project_cache_v1 as new
+          import old_cache as old, tempfile, time, json, shutil, hashlib, pathlib
+          e={"artifact_digest":"6a6292408551bf4c2ba9494773fc83300ecdcb05e92d9ffa6c12e009320db6b5","artifact_id":17434594538,"artifact_size":1057437221,"job_id":156750601485,"run_attempt":1,"run_id":50793855519,"scope_digest":"5255889ace5d652eaa99427e0f80d07f0a396ff5aaf4b0a29cacb70dc3bad8cf","source_head":"54f0a1971f0eb842a9226dbf933637100b4139bb"}
+          with tempfile.TemporaryDirectory() as temp:
+              root=pathlib.Path(temp)
+              new.download_zip(e,root/'input.zip')
+              results=[]
+              for mod in (old,new):
+                  start=time.monotonic()
+                  mod.unpack_zip(root/'input.zip',root/'payload')
+                  scope=json.loads((root/'payload/manifest.json').read_text())['scope']
+                  mod.verify_payload(root/'payload',root/'out',scope,e)
+                  print(mod.__name__,time.monotonic()-start)
+                  tree={str(p.relative_to(root/'out')):mod.sha_file(p) for p in (root/'out').rglob('*') if p.is_file()}
+                  results.append(tree)
+                  print(len(tree),mod.digest(tree))
+                  shutil.rmtree(root/'payload')
+                  shutil.rmtree(root/'out')
+              assert results[0] == results[1]
+          PY
