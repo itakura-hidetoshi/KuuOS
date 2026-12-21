@@ -1,0 +1,58 @@
+name: Strict C60 polar semidirect Lean R1
+on:
+  push:
+    branches: [validation/c60-strict-polar-semidirect-r1-20261221]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind source and pins
+        run: |
+          mkdir evidence
+          test "$(git rev-parse HEAD^)" = 3176d5670d895faab4a8089a930efc4368205546
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/C60PolarSemidirect.lean)" = d30c465690227774738d52fa7beeb57454aebe72
+          git rev-parse HEAD HEAD^ > evidence/revisions
+          cp formal/KUOS/Architecture/C60PolarSemidirect.lean lean-toolchain lake-manifest.json evidence/
+          echo "$RUNNER_NAME $(cat /proc/sys/kernel/random/boot_id)" > evidence/runner
+          bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-3176d5670d895faab4a8089a930efc4368205546
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Build dependency and check candidate
+        run: |
+          set -euo pipefail
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          lake env lean --version | tee evidence/version
+          lake build KUOS.Architecture.C60PolarDoubleCover Mathlib.GroupTheory.SemidirectProduct 2>&1 | tee evidence/build.log
+          lake env lean -DwarningAsError=true -o evidence/C60PolarSemidirect.olean formal/KUOS/Architecture/C60PolarSemidirect.lean 2>&1 | tee evidence/lean.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log=Path('evidence/lean.log').read_text()
+          for n in ["indexBits","indexAdd","phaseLaw","composeSigns","inversion","actionKernel","unpack","packIndex","factors","powers","uniqueNormal","splitting","distinctExtensions","forgetSign","readImage","imageTranslation","phaseKernel","signedReturn"]:
+              q='KUOS.Architecture.C60PolarSemidirect.'+n
+              m=re.search(re.escape(q)+r"'.*?depends on axioms: \[([^\]]*)\]",log)
+              if m:
+                  assert set(''.join(m[1].split()).split(',')) <= {'propext','Quot.sound','Classical.choice'},m[0]
+              else:
+                  assert q+"' does not depend on any axioms" in log,q
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: polar-semidirect-r1-${{ matrix.stage }}
+          path: evidence
