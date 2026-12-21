@@ -1,0 +1,258 @@
+{
+  "base": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9",
+  "r1": {
+    "run": 50769040530,
+    "diagnostic": {
+      "job": 156666857009,
+      "status": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Materialize exact first parent without a second network checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Bind exact candidate, catalog source scope and certified parent",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Restore dependency workspace",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Reuse dependencies only from the workspace cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Install exact Lean",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Restore verified current canonical cache",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Verify pins, materialize missing parent target, and check actual import",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9
+        },
+        {
+          "name": "Verify torsor, sheaf and DO evaluation in Lean",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Preserve actual success or failure evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    "branch": "validation/c60-phase-v19-r1-20261221",
+    "sha": "92fd3bb2d63edfe4a1000f4168a1037135cc02fd",
+    "tree": "5d0293e68bdf03e9200645b53c9e7bd5079f2485",
+    "elements": [
+      {
+        "sha": "5d1e8893ed8ed993aceab443c829b1559c9a73dc"
+      }
+    ]
+  },
+  "r2": {
+    "run": 50769154509,
+    "branch": "validation/c60-phase-v19-r2-20261221",
+    "sha": "d7f5e39ced27a664ddd844fbfdc5b6cebec6bceb",
+    "tree": "746f76a78bd48fb9d677d72c9e2aae2ff6f8e4c4",
+    "elements": [
+      {
+        "sha": "5d1e8893ed8ed993aceab443c829b1559c9a73dc"
+      }
+    ]
+  },
+  "r3": {
+    "run": 50771073757,
+    "branch": "validation/c60-phase-v19-r3-20261221",
+    "sha": "7d976e53ea4ad7068315ae73065c32962a9942be",
+    "tree": "1c786b973ac6379fdf4a8ada57c8444005bafc45",
+    "elements": [
+      {
+        "sha": "5d1e8893ed8ed993aceab443c829b1559c9a73dc"
+      }
+    ]
+  },
+  "r4": {
+    "run": 50772192498,
+    "branch": "validation/c60-phase-v19-r4-20261221",
+    "sha": "2e885b0dfca172e12fb5cbe747e5b446f483d740",
+    "tree": "4ee369a49b2d4f315dce765c9578dc4f7384f638",
+    "elements": [
+      {
+        "sha": "96745d7170bd4d99e60987517395ec7331373634"
+      }
+    ]
+  },
+  "r5": {
+    "run": 50773737801,
+    "branch": "validation/c60-phase-v19-r5-20261221",
+    "sha": "c78919c2898ee6422f40777fde217ce17cdfd2d0",
+    "tree": "26191d0109e4e29cbd32b8133791624fce7c01d3",
+    "elements": [
+      {
+        "sha": "d20b3b65acba4018dfbb9a751ee907b595596476"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17423067974,
+      "name": "c60-phase-v19-r1-20261221-sandbox-50769040530-1",
+      "size_in_bytes": 496,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423067974",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423067974/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:22:20Z",
+      "expires_at": "2027-01-20T09:22:20Z",
+      "updated_at": "2026-12-21T09:22:20Z",
+      "digest": "sha256:fad196ed270ebab5e9c2715df715ae9a3bf3aaad862ce3d7a4747d70fb94443a",
+      "workflow_run": {
+        "id": 50769040530,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v19-r1-20261221",
+        "head_sha": "92fd3bb2d63edfe4a1000f4168a1037135cc02fd"
+      }
+    },
+    {
+      "id": 17423289101,
+      "name": "c60-phase-v19-r2-20261221-sandbox-50769154509-1",
+      "size_in_bytes": 121934,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423289101",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17423289101/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:33:51Z",
+      "expires_at": "2027-01-20T09:33:49Z",
+      "updated_at": "2026-12-21T09:33:51Z",
+      "digest": "sha256:2d490ef584ceba64c10a686118443e6226bfee345b37ea7d220c6401ba91eaf6",
+      "workflow_run": {
+        "id": 50769154509,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v19-r2-20261221",
+        "head_sha": "d7f5e39ced27a664ddd844fbfdc5b6cebec6bceb"
+      }
+    },
+    {
+      "id": 17424034629,
+      "name": "c60-phase-v19-r3-20261221-sandbox-50771073757-1",
+      "size_in_bytes": 122825,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17424034629",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17424034629/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:39:26Z",
+      "expires_at": "2027-01-20T09:39:26Z",
+      "updated_at": "2026-12-21T09:39:26Z",
+      "digest": "sha256:513b68ecdf1464a2087d8841313933bcc6276aba7d65471488c9ec0ae6e7ccbe",
+      "workflow_run": {
+        "id": 50771073757,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v19-r3-20261221",
+        "head_sha": "7d976e53ea4ad7068315ae73065c32962a9942be"
+      }
+    },
+    {
+      "id": 17426060949,
+      "name": "c60-phase-v19-r4-20261221-sandbox-50772192498-1",
+      "size_in_bytes": 123409,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17426060949",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17426060949/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:48:24Z",
+      "expires_at": "2027-01-20T09:48:23Z",
+      "updated_at": "2026-12-21T09:48:24Z",
+      "digest": "sha256:0e16141ac8f79f1ed3e07355e786549523ab4c37c235b38a7c4abc23e1694a93",
+      "workflow_run": {
+        "id": 50772192498,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v19-r4-20261221",
+        "head_sha": "2e885b0dfca172e12fb5cbe747e5b446f483d740"
+      }
+    },
+    {
+      "id": 17427370981,
+      "name": "c60-phase-v19-r5-20261221-independent-50773737801-1",
+      "size_in_bytes": 1265548,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17427370981",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17427370981/zip",
+      "expired": false,
+      "created_at": "2026-12-21T10:06:28Z",
+      "expires_at": "2027-01-20T10:06:27Z",
+      "updated_at": "2026-12-21T10:06:28Z",
+      "digest": "sha256:dfea83f7e672b8a6aac7f8b2ab920d0f4b65c332acf75cab69af5d6332a82761",
+      "workflow_run": {
+        "id": 50773737801,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v19-r5-20261221",
+        "head_sha": "c78919c2898ee6422f40777fde217ce17cdfd2d0"
+      }
+    },
+    {
+      "id": 17425314771,
+      "name": "c60-phase-v19-r5-20261221-sandbox-50773737801-1",
+      "size_in_bytes": 460908,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17425314771",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17425314771/zip",
+      "expired": false,
+      "created_at": "2026-12-21T09:58:31Z",
+      "expires_at": "2027-01-20T09:58:30Z",
+      "updated_at": "2026-12-21T09:58:31Z",
+      "digest": "sha256:1cb3b0a2c3c01d8bdc3ef29feeb4db2fa9111be0e8c0be2bb457cd6b11687720",
+      "workflow_run": {
+        "id": 50773737801,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/c60-phase-v19-r5-20261221",
+        "head_sha": "c78919c2898ee6422f40777fde217ce17cdfd2d0"
+      }
+    }
+  ]
+}

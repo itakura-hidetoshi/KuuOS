@@ -1,0 +1,304 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 32,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "AssocTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CanRepair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DistTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HasUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assocIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bareAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "beyondUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "canOfNormal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelDouble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coordIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "distIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetAdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetBinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetCoord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetMul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetProdRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetSumRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "packIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plainLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plainProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "previousRepair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tagAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "0b02f2bb13b574bb7a3e5e3a02ede07fabe7e4f9",
+  "candidate_blob": "d20b3b65acba4018dfbb9a751ee907b595596476",
+  "candidate_head": "c78919c2898ee6422f40777fde217ce17cdfd2d0",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "1836d5a211904da292a469a13a8f31930b93f4f4f5464b2b00d448328ec447b4",
+    "candidate-blob.txt": "08cd90c93c9e81385aac5d3c42dadfd10e02c41fb120ab22ce006225a8f6b90b",
+    "candidate.lean": "810695b49a3a72ea30a3d4d5e79eb45c93acd9446437fd835f7e9af48e583264",
+    "closure.txt": "1aa77e5c5bb52150895b3a3dd400c7354698c13f6dff2aa16c8aa710f2db668e",
+    "direct-axioms.json": "c231ac5692c805d4a706ea7622cfe85ba78389fbb92779e9b3f8b2a56acc05ba",
+    "direct-receipt.json": "a41a232ca243e7386b5c98aed02c4915f313823352e02945f236d08cbe52f262",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "4494fd03182d96f9f2be4ae10d7b5670cc8b8a8e9a69b58c5e4e06dcd2559d92",
+    "proposal.txt": "5e55f299aa96055dc60de1f7c1694c200b089ed8dd72d9a85f16488ed4c6f284"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456020,
+  "mcp_axioms": {
+    "assocIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bareAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "beyondUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "canOfNormal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelDouble": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coordIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "distIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mulRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetAdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetAux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetBinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetProdRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "offsetSumRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "packIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plainLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plainProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "previousRepair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "010a1465586097cff501f5cc8bc78c4a3217b89fe568d317ec05f6aefd34eef5",
+  "sandbox_runner": 1000456018,
+  "sandbox_zip_sha256": "1cb3b0a2c3c01d8bdc3ef29feeb4db2fa9111be0e8c0be2bb457cd6b11687720",
+  "source_sha256": "810695b49a3a72ea30a3d4d5e79eb45c93acd9446437fd835f7e9af48e583264",
+  "status": "C60_PHASE_V19_R5_INDEPENDENT_GREEN"
+}
