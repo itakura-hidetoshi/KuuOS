@@ -1,0 +1,189 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 18,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "NormalLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "genuineLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idempotentRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalOfActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalizeRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prodN": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prodPreservedIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repaired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairedActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairedLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sumN": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sumPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unchangedIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "99528c43f32dab3327a48c31c1b70ba6fd0aa9ff",
+  "candidate_blob": "db5dcaddaf7fb056eda4abbba25e3ed4914cbd3d",
+  "candidate_head": "6e6db98ffb6e693229db45dd7b33678f3a3be06e",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5dd0cf1b24e6b6d64ee20823dc80bf5457bbec93a95e308565b5751f472fe7a3",
+    "candidate-blob.txt": "2fdc63949a96b0109cacd9a379366a330f229ce0d56db6e5a1340424723f90fc",
+    "candidate.lean": "5ca3fdabc2079f4b0c552a5d99143bbd6691614de8f64e68977cc52c7a8485ba",
+    "closure.txt": "8dfa40c0e2214f441a6b617352d149634f7acffe15102fbc8061078ae5dbfcd4",
+    "direct-axioms.json": "6ca47aa36497319b37eb72430994fdd4f1202e7ddb5b10e84411737e7ea5227a",
+    "direct-receipt.json": "c88be1cf528c4ea5b2646b11428dd59022e32d7bf36274443eb371a464875f89",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "168abae998c5448cef8f3297de9655b8af8a0251d79e29ab194974fc1a35d08a",
+    "parents.json": "4c14d779ffd5c787d4a63ca978ea24c4d979a54aa888ad5cf82b3beb38afd52d",
+    "proposal.txt": "607af3cbc06ce37f1c31d20218d823bcb21f7548abec6b2d17fcd6898951dc9f"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000455796,
+  "mcp_axioms": {
+    "genuineLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idempotentRing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalOfActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "onPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "prodPreservedIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readProd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "readSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairedActs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repairedLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sumPreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unchangedIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "c82994f89947dda263c2616fbe51d633fb7cb7f49210a564fee59bb70cbe54e9",
+  "sandbox_runner": 1000455789,
+  "sandbox_zip_sha256": "75366ff71a4987ef4158aa8907119a1192bf40d5165d1a17141b1237f55bc22a",
+  "source_sha256": "5ca3fdabc2079f4b0c552a5d99143bbd6691614de8f64e68977cc52c7a8485ba",
+  "status": "C60_PHASE_V16_R2_INDEPENDENT_GREEN"
+}
