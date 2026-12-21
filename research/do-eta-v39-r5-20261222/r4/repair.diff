@@ -1,0 +1,33 @@
+--- /dev/fd/63	2026-12-21 23:12:23.668936962 +0000
++++ /dev/fd/62	2026-12-21 23:12:23.672936950 +0000
+@@ -96,8 +96,6 @@
+     rw [← TripleComparison.mapComp_hom T T T p q] at h
+     exact h
+ 
+-attribute [local instance] Pseudofunctor.StrongTrans.homCategory
+-
+ structure MonadData (C : Type w) [Bicategory.{x,y} C] where
+   T : Pseudofunctor C C
+   η : Pseudofunctor.StrongTrans (Pseudofunctor.id C) T
+@@ -115,9 +113,18 @@
+   l : ∀ A, η.app (T.obj A) ≫ μ.app A ≅ 𝟙 (T.obj A)
+   r : ∀ A, T.map (η.app A) ≫ μ.app A ≅ 𝟙 (T.obj A)
+   a : ∀ A, T.map (μ.app A) ≫ μ.app A ≅ μ.app (T.obj A) ≫ μ.app A
+-  l_spec : ∀ A, outer.hom.as.app A = (l A).hom
+-  r_spec : ∀ A, inner.hom.as.app A = (r A).hom
+-  a_spec : ∀ A, assoc.hom.as.app A = (a A).hom
++  l_spec : ∀ A,
++    (Pseudofunctor.StrongTrans.Hom.as
++      (@CategoryTheory.Iso.hom _ (Pseudofunctor.StrongTrans.homCategory
++        (F := T) (G := T)) _ _ outer)).app A = (l A).hom
++  r_spec : ∀ A,
++    (Pseudofunctor.StrongTrans.Hom.as
++      (@CategoryTheory.Iso.hom _ (Pseudofunctor.StrongTrans.homCategory
++        (F := T) (G := T)) _ _ inner)).app A = (r A).hom
++  a_spec : ∀ A,
++    (Pseudofunctor.StrongTrans.Hom.as
++      (@CategoryTheory.Iso.hom _ (Pseudofunctor.StrongTrans.homCategory
++        (F := (T.comp T).comp T) (G := T)) _ _ assoc)).app A = (a A).hom
+ 
+ structure GlobalLaw {P Q : Pseudofunctor B B} (s t : P ⟶ Q)
+     (p q : ∀ X, s.app X ⟶ t.app X) where

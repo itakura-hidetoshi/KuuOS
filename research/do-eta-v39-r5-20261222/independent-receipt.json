@@ -1,0 +1,234 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 36,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "GlobalLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "IdempotentPseudomonad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "MonadData": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "central": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fourEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fourStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerRoute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innerStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "innermost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "insertInner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "insertOuter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "longPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mappedAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleRoute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "middleStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerEnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerRoute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outerStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outermost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pentagonAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shiftProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "shortPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackData": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackMonad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackPaths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "thrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitsAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6fd90b876c1d83ff7db0c661edfb48caf0d736a5",
+  "candidate_blob": "9de054f13bb79bf287c7dc5aff556b8a660740ff",
+  "candidate_head": "1085ea45db0b426b185e02351caa28a80ab322ae",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "dfb629e057d0f5b3c0b01fcf4a645353d494d9ebe2d5456e9b2c6328607b70c4",
+    "candidate-blob.txt": "e3f4fa599edc20243b421f6dcbca04b609f0bc511c7f4993fb83e77e128e5e5a",
+    "candidate.lean": "29f8d0e2fef9409e63b314adc90afc81e44ba473311fe3e0499be86e0771653b",
+    "closure.txt": "636a1165afffc81b0443c5d28b27bcbb11fe29c15d223cede230c18f51c1f7fb",
+    "direct-axioms.json": "c3f3b88b7fa9efa0374906f6bdb1340bbb681830511144f03ecf760a02074c76",
+    "direct-receipt.json": "7e866a4c1a0ad93c8433a19767129757477c20f01c0715d65d032f5fe49dc3f7",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "f02fc54befde959424ba3399ba91a3e7e4c9a4408302dd960e35a5e5b757c71a",
+    "parents.json": "d3fd0b7f4186948ea1aa8b573004b798878e2d324fa3b52ee6643d0c6c5ea527",
+    "proposal.txt": "cf923bbd6c009f9b90cd0950eaf8d243339c62b8bd563db49fcd5db0ff0848ef"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456664,
+  "mcp_axioms": {
+    "componentLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pentagonAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackPaths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitsAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "15de6ee8f21e9eff9d0268ea3a24bfd826ff3d065755c432a275c57ec693907d",
+  "sandbox_runner": 1000456663,
+  "sandbox_zip_sha256": "6a472faa11a78e37c2394d34d1f5b393b299ba88f6eb177fbe664e78e6470c30",
+  "source_sha256": "29f8d0e2fef9409e63b314adc90afc81e44ba473311fe3e0499be86e0771653b",
+  "status": "DO_ETA_V39_R5_INDEPENDENT_GREEN"
+}

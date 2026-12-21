@@ -1,0 +1,11 @@
+--- /dev/fd/63	2026-12-21 23:12:23.468937604 +0000
++++ /dev/fd/62	2026-12-21 23:12:23.468937604 +0000
+@@ -96,6 +96,8 @@
+     rw [← TripleComparison.mapComp_hom T T T p q] at h
+     exact h
+ 
++attribute [local instance] Pseudofunctor.StrongTrans.homCategory
++
+ structure MonadData (C : Type w) [Bicategory.{x,y} C] where
+   T : Pseudofunctor C C
+   η : Pseudofunctor.StrongTrans (Pseudofunctor.id C) T

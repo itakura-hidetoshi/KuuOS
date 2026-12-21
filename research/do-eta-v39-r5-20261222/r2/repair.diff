@@ -1,0 +1,84 @@
+--- /dev/fd/63	2026-12-21 23:12:23.244938324 +0000
++++ /dev/fd/62	2026-12-21 23:12:23.248938310 +0000
+@@ -100,10 +100,16 @@
+   T : Pseudofunctor C C
+   η : Pseudofunctor.StrongTrans (Pseudofunctor.id C) T
+   μ : Pseudofunctor.StrongTrans (T.comp T) T
+-  outer : ((insertOuter T η : T ⟶ T.comp T) ≫ (μ : T.comp T ⟶ T)) ≅ 𝟙 T
+-  inner : ((insertInner T η : T ⟶ T.comp T) ≫ (μ : T.comp T ⟶ T)) ≅ 𝟙 T
+-  assoc : ((StrongTransPostcomposition.strongTrans T μ : (T.comp T).comp T ⟶ T.comp T) ≫ (μ : T.comp T ⟶ T)) ≅
+-    ((shiftProduct T μ : (T.comp T).comp T ⟶ T.comp T) ≫ (μ : T.comp T ⟶ T))
++  outer : @CategoryTheory.Iso (Pseudofunctor.StrongTrans T T)
++    (Pseudofunctor.StrongTrans.homCategory (F := T) (G := T))
++    (Pseudofunctor.StrongTrans.vcomp (insertOuter T η) μ) (Pseudofunctor.StrongTrans.id T)
++  inner : @CategoryTheory.Iso (Pseudofunctor.StrongTrans T T)
++    (Pseudofunctor.StrongTrans.homCategory (F := T) (G := T))
++    (Pseudofunctor.StrongTrans.vcomp (insertInner T η) μ) (Pseudofunctor.StrongTrans.id T)
++  assoc : @CategoryTheory.Iso (Pseudofunctor.StrongTrans ((T.comp T).comp T) T)
++    (Pseudofunctor.StrongTrans.homCategory (F := (T.comp T).comp T) (G := T))
++    (Pseudofunctor.StrongTrans.vcomp (StrongTransPostcomposition.strongTrans T μ) μ)
++    (Pseudofunctor.StrongTrans.vcomp (shiftProduct T μ) μ)
+   l : ∀ A, η.app (T.obj A) ≫ μ.app A ≅ 𝟙 (T.obj A)
+   r : ∀ A, T.map (η.app A) ≫ μ.app A ≅ 𝟙 (T.obj A)
+   a : ∀ A, T.map (μ.app A) ≫ μ.app A ≅ μ.app (T.obj A) ≫ μ.app A
+@@ -151,14 +157,20 @@
+     rw [← TripleComparison.mapComp_hom (twice D) (D.T) (D.T) p q] at h
+     exact h
+ 
+-def fourStart : (four D) ⟶ (D.T) :=
+-  (innermost D) ≫ ((StrongTransPostcomposition.strongTrans D.T D.μ) : (thrice D) ⟶ (twice D)) ≫ (D.μ : twice D ⟶ D.T)
++def fourStart : four D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp (innermost D)
++    (Pseudofunctor.StrongTrans.vcomp (StrongTransPostcomposition.strongTrans D.T D.μ) D.μ)
++
++def fourEnd : four D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp
++    (Pseudofunctor.StrongTrans.vcomp (outermost D) (shiftProduct D.T D.μ)) D.μ
++
++def outerStart : twice D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp D.μ
++    (Pseudofunctor.StrongTrans.vcomp (insertOuter D.T D.η) D.μ)
+ 
+-def fourEnd : (four D) ⟶ (D.T) :=
+-  (((outermost D) : (four D) ⟶ (thrice D)) ≫ (shiftProduct D.T D.μ : thrice D ⟶ twice D)) ≫ (D.μ : twice D ⟶ D.T)
+-
+-def outerStart : (twice D) ⟶ (D.T) := ((D.μ) : (twice D) ⟶ (D.T)) ≫ ((insertOuter D.T D.η) : (D.T) ⟶ (twice D)) ≫ (D.μ : twice D ⟶ D.T)
+-def outerEnd : (twice D) ⟶ (D.T) := 𝟙 (twice D) ≫ (D.μ : twice D ⟶ D.T)
++def outerEnd : twice D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp (Pseudofunctor.StrongTrans.id (twice D)) D.μ
+ 
+ def outerCell : (outerStart D).app A ≅ (outerEnd D).app A := by
+   let m := (D.μ).app A
+@@ -171,9 +183,13 @@
+ 
+ def middleLeg : (twice D) ⟶ (thrice D) := StrongTransPostcomposition.strongTrans (D.T) (insertOuter D.T D.η)
+ 
+-def middleStart : (twice D) ⟶ (D.T) := ((middleLeg D) ≫ (shiftProduct D.T D.μ : thrice D ⟶ twice D)) ≫ (D.μ : twice D ⟶ D.T)
+-def middleEnd : (twice D) ⟶ (D.T) :=
+-  (StrongTransPostcomposition.strongTrans (D.T) (Pseudofunctor.StrongTrans.vcomp (insertOuter D.T D.η) (D.μ)) : (twice D) ⟶ (twice D)) ≫ (D.μ : twice D ⟶ D.T)
++def middleStart : twice D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp
++    (Pseudofunctor.StrongTrans.vcomp (middleLeg D) (shiftProduct D.T D.μ)) D.μ
++
++def middleEnd : twice D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp (StrongTransPostcomposition.strongTrans D.T
++    (Pseudofunctor.StrongTrans.vcomp (insertOuter D.T D.η) D.μ)) D.μ
+ 
+ def middleCell : (middleStart D).app A ≅ (middleEnd D).app A := by
+   let m := (D.μ).app A
+@@ -182,9 +198,12 @@
+   exact (α_ ((D.T).map u) n m) ≪≫ whiskerLeftIso ((D.T).map u) (D.a A).symm ≪≫
+     (α_ ((D.T).map u) ((D.T).map m) m).symm ≪≫ whiskerRightIso ((D.T).mapComp u m).symm m
+ 
+-def innerStart : (twice D) ⟶ (D.T) :=
+-  (StrongTransPostcomposition.strongTrans (D.T) (Pseudofunctor.StrongTrans.vcomp (insertInner D.T D.η) (D.μ)) : (twice D) ⟶ (twice D)) ≫ (D.μ : twice D ⟶ D.T)
+-def innerEnd : (twice D) ⟶ (D.T) := ((D.μ) : (twice D) ⟶ (D.T)) ≫ 𝟙 (D.T)
++def innerStart : twice D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp (StrongTransPostcomposition.strongTrans D.T
++    (Pseudofunctor.StrongTrans.vcomp (insertInner D.T D.η) D.μ)) D.μ
++
++def innerEnd : twice D ⟶ D.T :=
++  Pseudofunctor.StrongTrans.vcomp D.μ (Pseudofunctor.StrongTrans.id D.T)
+ 
+ def innerCell : (innerStart D).app A ≅ (innerEnd D).app A := by
+   let m := (D.μ).app A
