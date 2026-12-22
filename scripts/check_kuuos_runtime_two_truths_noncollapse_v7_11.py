@@ -595,7 +595,143 @@ def test_invalid_stable_carrier_blocks_comparison() -> None:
             assert "source_subject_0_stable_carrier_missing" in result.blockers
 
 
+def descent_source(case: str, *, refreshed: bool) -> dict[str, Any]:
+    from runtime.kuuos_runtime_invariant_projection_choice_independence_v7_10 import (
+        _diagnose_subject,
+    )
+    source = source_packet()
+    charts = [
+        dict(projection_id=k, projection_schema_digest=sha(k),
+             comparison_certificate_digest=sha(["certificate", k]))
+        for k in ("north", "south")
+    ]
+    source["projection_presentations"] = charts
+    for i, sid in enumerate(("subject-A", "subject-B", "subject-C")):
+        projections = []
+        for index, chart in enumerate(charts):
+            state = "observed"
+            if i == 0 and index and not refreshed and case not in (
+                "world", "world_swap", "stable_only", "obstruction_only",
+            ):
+                state = "held"
+            value = "other" if i == 2 or (i == 0 and case == "distinct") else "shared"
+            if index and ((i == 0 and case == "obstructed" and refreshed)
+                          or (i == 1 and case in ("obstruction_only", "mixed"))):
+                value = "conflict"
+            row = dict(invariant_state=state,
+                       local_invariant_digest=sha([sid, index]) if state == "observed" else "",
+                       normalized_observable_digest=sha(value) if state == "observed" else "")
+            projections.append(dict(chart, subjects={sid: row}))
+        subject, _ = _diagnose_subject(
+            sid, projections, normalized_observable_id=source["normalized_observable_id"],
+            normalized_schema_digest=source["normalized_schema_digest"],
+        )
+        source["semantic_subjects"][i] = subject
+    if case == "empty_cover":
+        source["projection_presentations"] = []
+    return source
+
+
+def test_automatic_reobservation() -> None:
+    from unittest.mock import patch
+
+    rejected = {
+        "empty_cover": "missing_cover", "forged": "global_reconstruction_mismatch",
+        "drift": "temporal_overlap_conflict", "disagree": "overlap_conflict",
+        "missing": "incomplete_cover", "duplicate": "invalid_restriction",
+        "wrong_chart": "chart_binding_mismatch", "peer": "global_reconstruction_mismatch",
+    }
+    for case in ("same", "distinct", "obstructed", "unchanged", "world", "world_swap",
+                 "stale", "schema", "policy", "other_subject", "denied",
+                 "stable_only", "obstruction_only", "mixed", *rejected):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            source = descent_source(case, refreshed=False)
+            rows = [world("subject-" + k, k, "private-value") for k in "ABC"]
+            if case in ("world", "world_swap"):
+                rows[0] = world("subject-A", "A", state="held")
+            write_case(root, source, samvrti_packet(source, rows))
+            initial_digest = sha(source)
+
+            def publish_update(delay: float) -> None:
+                assert 0 < delay <= 1
+                if case == "unchanged":
+                    return
+                source.update(descent_source(case, refreshed=True))
+                a, b, c = source["semantic_subjects"]
+                local = a["projection_presentations"]
+                if case == "forged":
+                    a["choice_independent_carrier_element_id"] = "forged"
+                elif case == "peer":
+                    b["normalized_observable_digest"] = sha("fake")
+                elif case == "drift":
+                    local[0]["normalized_observable_digest"] = sha("revised")
+                elif case == "disagree":
+                    local[1]["normalized_observable_digest"] = sha("different")
+                elif case == "missing":
+                    local.pop()
+                elif case == "duplicate":
+                    local[1] = local[0]
+                elif case == "wrong_chart":
+                    local[1]["comparison_certificate_digest"] = sha("wrong")
+                elif case == "same":
+                    local.reverse()
+                elif case in ("world", "world_swap"):
+                    rows[0] = world("subject-A", "A" if case == "world" else "Z", "private-value")
+                elif case == "schema":
+                    source["normalized_schema_digest"] = "f" * 64
+                elif case == "other_subject":
+                    c["choice_independent_carrier_element_id"] = "paramartha-shared"
+                updated = plan(source)
+                if case == "policy":
+                    updated["max_samvrti_value_bytes"] = 4096
+                if case == "stale":
+                    updated["source_choice_packet_digest"] = initial_digest
+                write_case(root, source, samvrti_packet(source, rows), override_plan=updated)
+
+            permissions = authority()
+            if case == "denied":
+                permissions["source_choice_packet_read_allowed"] = False
+            with patch("time.sleep", side_effect=publish_update) as wait:
+                result = build_two_truths_noncollapse(
+                    runtime_context=ctx(root), authority_packet=permissions,
+                )
+            expected = int(case not in ("stable_only", "obstruction_only", "denied"))
+            assert wait.call_count == expected, case
+            audit = pathlib.Path(result.audit_path).read_text().splitlines()
+            assert len(audit) == 1 and "private-value" not in audit[0]
+            trace = json.loads(audit[0])["reobservation"]
+            assert trace["attempts"] == expected
+            if expected:
+                assert trace["initial_source_digest"] == initial_digest
+                assert trace["final_source_digest"] == sha(source)
+            if case in rejected:
+                assert trace["descent"] == rejected[case], case
+                assert result.status == BLOCKED and not (root / OUTPUT).exists()
+                continue
+            if case in ("same", "distinct", "world", "mixed"):
+                assert trace["descent"] == "verified", case
+            if case in ("denied", "world_swap", "stale", "schema", "other_subject", "policy"):
+                assert result.status == BLOCKED and not (root / OUTPUT).exists(), case
+                continue
+            out = json.loads((root / OUTPUT).read_text())
+            assert out["source_choice_packet_digest"] == sha(source)
+            pair = out["two_truths_relations"][0]
+            if case in ("mixed", "obstruction_only", "obstructed"):
+                relation = PARAMARTHA_OBSTRUCTED
+            elif case == "unchanged":
+                relation = PARAMARTHA_HELD
+            elif case == "distinct":
+                relation = DISTINCT_PARAMARTHA
+            else:
+                relation = SAME_PARAMARTHA_SAME_SAMVRTI
+            assert pair["two_truths_relation"] == relation, case
+            assert pair["conventional_substitution_allowed"] is (relation == SAME_PARAMARTHA_SAME_SAMVRTI)
+            assert result.status == (PARTIAL if relation in (PARAMARTHA_OBSTRUCTED, PARAMARTHA_HELD) else READY)
+
+
 def main() -> int:
+    test_automatic_reobservation()
     test_invalid_stable_carrier_blocks_comparison()
     test_pair_evidence_and_substitution()
     test_same_paramartha_distinct_samvrti_is_valid_noncollapse()
