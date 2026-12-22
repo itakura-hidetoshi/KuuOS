@@ -1,0 +1,51 @@
+--- R55r-1.lean	2026-12-22 12:07:29.923339461 +0000
++++ R55r-2.lean	2026-12-22 12:11:59.239911895 +0000
+@@ -20,11 +20,10 @@
+   (P Q : Pseudofunctor (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u}) E)
+   (hc : PresheafCocont P)
+ local notation "resY" => probeRestriction (diagram Kᵒᵖ) P Q
+-local notation "genHom" => ((diagram Kᵒᵖ).comp P ⟶ (diagram Kᵒᵖ).comp Q)
+ local notation "extY" => restore P Q hc
+ local notation "cmpY" => restoreIso P Q hc
+ 
+-variable {α β : P ⟶ Q} {γ δ τ : genHom}
++variable {α β : P ⟶ Q} {γ δ τ : ((diagram Kᵒᵖ).comp P ⟶ (diagram Kᵒᵖ).comp Q)}
+ 
+ /-- Lift a specified modification, without assuming it invertible. -/
+ def liftModification (m : (resY).obj α ⟶ (resY).obj β) : α ⟶ β :=
+@@ -59,7 +58,7 @@
+   apply modificationExt P Q hc
+   exact (cancel_mono (cmpY δ).hom).mp (e.trans (restoreMap_square P Q hc m).symm)
+ 
+-theorem restoreMap_id (γ : genHom) : restoreMap P Q hc (𝟙 γ) = 𝟙 (extY γ) := by
++theorem restoreMap_id (γ : ((diagram Kᵒᵖ).comp P ⟶ (diagram Kᵒᵖ).comp Q)) : restoreMap P Q hc (𝟙 γ) = 𝟙 (extY γ) := by
+   symm
+   apply restoreMap_unique P Q hc
+   rw [CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id]
+@@ -71,7 +70,7 @@
+   rw [CategoryTheory.Functor.map_comp, Category.assoc, restoreMap_square,
+     ← Category.assoc, restoreMap_square, Category.assoc]
+ 
+-def restoreFunctor : genHom ⥤ (P ⟶ Q) where
++def restoreFunctor : ((diagram Kᵒᵖ).comp P ⟶ (diagram Kᵒᵖ).comp Q) ⥤ (P ⟶ Q) where
+   obj := extY
+   map := restoreMap P Q hc
+   map_id := restoreMap_id P Q hc
+@@ -107,7 +106,7 @@
+   change (resY).map (recoveryUnitAt P Q hc α).hom ≫ (cmpY ((resY).obj α)).hom = _
+   rw [unitImage, Iso.inv_hom_id]
+ 
+-theorem restoreTriangle (γ : genHom) :
++theorem restoreTriangle (γ : ((diagram Kᵒᵖ).comp P ⟶ (diagram Kᵒᵖ).comp Q)) :
+     (recoveryUnit P Q hc).hom.app ((backY).obj γ) ≫
+       (backY).map ((recoveryCounit P Q hc).hom.app γ) = 𝟙 ((backY).obj γ) := by
+   change (recoveryUnitAt P Q hc (extY γ)).hom ≫ restoreMap P Q hc (cmpY γ).hom = 𝟙 (extY γ)
+@@ -115,7 +114,7 @@
+   rw [CategoryTheory.Functor.map_comp, unitImage, restoreMap_image,
+     Iso.inv_hom_id_assoc, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
+ 
+-def explicitEquivalence : (P ⟶ Q) ≌ genHom where
++def explicitEquivalence : (P ⟶ Q) ≌ ((diagram Kᵒᵖ).comp P ⟶ (diagram Kᵒᵖ).comp Q) where
+   functor := resY
+   inverse := backY
+   unitIso := recoveryUnit P Q hc

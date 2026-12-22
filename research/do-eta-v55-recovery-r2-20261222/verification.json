@@ -1,0 +1,139 @@
+{
+  "base": "6406f99f37f36813ef604a6a2d363983497130f6",
+  "tree": "6fc1b5c7a981139eeefac9c925b13d6e4727ec9f",
+  "source": "formal/KUOS/Architecture/DependentOriginationEtaV55Recovery.lean",
+  "blob": "c49185f54bc11992074167e34539085c4b80087a",
+  "rounds": [
+    {
+      "id": 51053379721,
+      "sha": "ac565122352b3d168461e9f1928f7e8cf96b024c",
+      "jobs": [
+        [
+          157630870568,
+          "sandbox",
+          "failure"
+        ],
+        [
+          157633620873,
+          "independent",
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "id": 51054248685,
+      "sha": "af7598fcbf5d1e7eb1fcee27fe3cffc1c5008b14",
+      "jobs": [
+        [
+          157633870075,
+          "sandbox",
+          "success"
+        ],
+        [
+          157637533906,
+          "independent",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "audit": {
+    "digest": "8def4783d7ed82a38bfd6ca4c0b139cd29bf6132b15fd0cdf6490c20585a995f",
+    "decls": 23,
+    "theorems": 15,
+    "deps": 2058,
+    "runners": [
+      1000457702,
+      1000457722
+    ],
+    "direct_olean": "9e6ad304ab4bfcb68f64d8cb8d91be88d6917d6cc14765c938642013b291ad2d",
+    "olean": "25d135f02a061cafdfc9266a5bbdb93606b0654048a0b565b494966357cd9e9c",
+    "names": [
+      "liftModification",
+      "restrictLift",
+      "liftRestrict",
+      "modificationExt",
+      "restoreMap",
+      "restoreMap_image",
+      "restoreMap_square",
+      "restoreMap_unique",
+      "restoreMap_id",
+      "restoreMap_comp",
+      "restoreFunctor",
+      "recoveryCounit",
+      "recoveryUnitAt",
+      "unitImage",
+      "unitNaturality",
+      "recoveryUnit",
+      "restrictionTriangle",
+      "restoreTriangle",
+      "explicitEquivalence",
+      "explicitForward",
+      "explicitInverse",
+      "inverseComparison",
+      "invertibleIff"
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17545955025,
+      "name": "do-eta-v55-recovery-r1-20261222-sandbox-51053379721-1",
+      "size_in_bytes": 49527,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17545955025",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17545955025/zip",
+      "expired": false,
+      "created_at": "2026-12-22T12:11:35Z",
+      "expires_at": "2027-01-21T12:11:34Z",
+      "updated_at": "2026-12-22T12:11:35Z",
+      "digest": "sha256:ea8d3a3aa707b8bf75c0ff178380224788a03ccb08c0d9c06584bacca3d89b09",
+      "workflow_run": {
+        "id": 51053379721,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v55-recovery-r1-20261222",
+        "head_sha": "ac565122352b3d168461e9f1928f7e8cf96b024c"
+      },
+      "git_blob": "8fda7cfb504ccd475ee2e63b3f47f512af55c035"
+    },
+    {
+      "id": 17545641862,
+      "name": "do-eta-v55-recovery-r2-20261222-independent-51054248685-1",
+      "size_in_bytes": 643881,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17545641862",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17545641862/zip",
+      "expired": false,
+      "created_at": "2026-12-22T12:21:34Z",
+      "expires_at": "2027-01-21T12:21:34Z",
+      "updated_at": "2026-12-22T12:21:34Z",
+      "digest": "sha256:138a6c1dcebcec7e1b673fa6eace78b9bb4e685b1d14f9e0c3d74467f27e068d",
+      "workflow_run": {
+        "id": 51054248685,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v55-recovery-r2-20261222",
+        "head_sha": "af7598fcbf5d1e7eb1fcee27fe3cffc1c5008b14"
+      },
+      "git_blob": "edb9076163cb34d3840b0e413bff61e3a5fe6d15"
+    },
+    {
+      "id": 17545366780,
+      "name": "do-eta-v55-recovery-r2-20261222-sandbox-51054248685-1",
+      "size_in_bytes": 224192,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17545366780",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17545366780/zip",
+      "expired": false,
+      "created_at": "2026-12-22T12:17:24Z",
+      "expires_at": "2027-01-21T12:17:22Z",
+      "updated_at": "2026-12-22T12:17:24Z",
+      "digest": "sha256:d6b66406f1b7eac3d3ad12c78c9905afeee6d3a13b7d7525952a7c5c8a28ed3a",
+      "workflow_run": {
+        "id": 51054248685,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v55-recovery-r2-20261222",
+        "head_sha": "af7598fcbf5d1e7eb1fcee27fe3cffc1c5008b14"
+      },
+      "git_blob": "8089f931ce8d73027b19f6d73d779e08cab4a37a"
+    }
+  ]
+}

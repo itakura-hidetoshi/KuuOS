@@ -1,0 +1,224 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 23,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "explicitEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "explicitForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "explicitInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invertibleIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftRestrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryUnitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreFunctor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitNaturality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6406f99f37f36813ef604a6a2d363983497130f6",
+  "candidate_blob": "c49185f54bc11992074167e34539085c4b80087a",
+  "candidate_head": "af7598fcbf5d1e7eb1fcee27fe3cffc1c5008b14",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "00a111dd4bbd2c60bceeb6bebc35db9efb581f1313a8f1f66b889a48bc5aa7d6",
+    "candidate-blob.txt": "884c9d96b100690ed52782a317d396e42fd55352ecbbf32d8f5995522f99a582",
+    "candidate.lean": "02f510dac6d68032b103c78ebcad5f9122d71ac091d9a17ed7c046052e58d846",
+    "closure.txt": "5c9cc60d5c7242ea955bd727cfd4344830ee4a507dea9f7affab7f2bed205ead",
+    "direct-axioms.json": "b25dd9aa389fa07233f93d9c5983249e3fdc689a4fb119c35df63c609a72a837",
+    "direct-receipt.json": "10666a1ebbf659dfe6cb2f77b154c710fe46f49f668948c9e1ace4f6f2f199ca",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "c2c42a1f2a7651d6427e85e1d9c0577c00b75d16613bb34cb646befea1816aaa",
+    "parents.json": "549cb12f303c0601e217bfb5f7806a473c5a2df4667f906eb1d2359c4fa5aa34",
+    "proposal.txt": "d630713a4c5440d5379d8f27baa8a6bb13d5a1ee068c29b99afb2ece771b53c5"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457722,
+  "mcp_axioms": {
+    "explicitForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "explicitInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invertibleIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftRestrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreMap_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitNaturality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "8def4783d7ed82a38bfd6ca4c0b139cd29bf6132b15fd0cdf6490c20585a995f",
+  "sandbox_runner": 1000457702,
+  "sandbox_zip_sha256": "d6b66406f1b7eac3d3ad12c78c9905afeee6d3a13b7d7525952a7c5c8a28ed3a",
+  "source_sha256": "02f510dac6d68032b103c78ebcad5f9122d71ac091d9a17ed7c046052e58d846",
+  "status": "DO_ETA_V55Recovery_R2_INDEPENDENT_GREEN"
+}
