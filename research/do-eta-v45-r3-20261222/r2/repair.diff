@@ -1,0 +1,29 @@
+--- R2.yml
++++ R3.yml
+@@ -2 +2 @@
+-run-name: DO eta v45 R2 Local equivalence of stackification
++run-name: DO eta v45 R3 Local equivalence of stackification
+@@ -6 +6 @@
+-      - validation/do-eta-v45-r2-20261222
++      - validation/do-eta-v45-r3-20261222
+@@ -181 +181 @@
+-          rec={"status":"DO_ETA_V45_R2_DIRECT_LEAN_GREEN","base":"12d002018262a9b767870713f04d679f5819d863","candidate_blob":"55813de6e9ea3aa67fdfe8e6ef6dc915014b0608","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":11,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V45_R3_DIRECT_LEAN_GREEN","base":"12d002018262a9b767870713f04d679f5819d863","candidate_blob":"55813de6e9ea3aa67fdfe8e6ef6dc915014b0608","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":11,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+@@ -229 +229 @@
+-          name: do-eta-v45-r2-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v45-r3-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -401 +401 @@
+-          rec={"status":"DO_ETA_V45_R2_DIRECT_LEAN_GREEN","base":"12d002018262a9b767870713f04d679f5819d863","candidate_blob":"55813de6e9ea3aa67fdfe8e6ef6dc915014b0608","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":11,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V45_R3_DIRECT_LEAN_GREEN","base":"12d002018262a9b767870713f04d679f5819d863","candidate_blob":"55813de6e9ea3aa67fdfe8e6ef6dc915014b0608","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":11,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+@@ -447 +447 @@
+-      - name: Verify 6 actual theorems with pinned Lean MCP
++      - name: Verify 7 actual theorems with pinned Lean MCP
+@@ -511 +511 @@
+-              assert pk["success"] and not pk["failed_dependencies"] and not pk["timed_out"] and not pk["partial"] and any("canonicalApp" in t['message'] for t in pk["items"]) and not any(t["severity"] in ("warning","error") for t in pk["items"])
++              assert pk["success"] and not pk["failed_dependencies"] and not pk["timed_out"] and not pk["partial"] and any("forward" in t['message'] for t in pk["items"]) and not any(t["severity"] in ("warning","error") for t in pk["items"])
+@@ -554 +554 @@
+-          rec.update(status="DO_ETA_V45_R2_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
++          rec.update(status="DO_ETA_V45_R3_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+@@ -562 +562 @@
+-          name: do-eta-v45-r2-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v45-r3-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
