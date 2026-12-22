@@ -595,20 +595,58 @@ def test_invalid_stable_carrier_blocks_comparison() -> None:
             assert "source_subject_0_stable_carrier_missing" in result.blockers
 
 
+def descent_source(case: str, *, refreshed: bool) -> dict[str, Any]:
+    from runtime.kuuos_runtime_invariant_projection_choice_independence_v7_10 import (
+        _diagnose_subject,
+    )
+    source = source_packet()
+    charts = [
+        dict(projection_id=k, projection_schema_digest=sha(k),
+             comparison_certificate_digest=sha(["certificate", k]))
+        for k in ("north", "south")
+    ]
+    source["projection_presentations"] = charts
+    for i, sid in enumerate(("subject-A", "subject-B", "subject-C")):
+        projections = []
+        for index, chart in enumerate(charts):
+            state = "observed"
+            if i == 0 and index and not refreshed and case not in (
+                "world", "world_swap", "stable_only", "obstruction_only",
+            ):
+                state = "held"
+            value = "other" if i == 2 or (i == 0 and case == "distinct") else "shared"
+            if index and ((i == 0 and case == "obstructed" and refreshed)
+                          or (i == 1 and case in ("obstruction_only", "mixed"))):
+                value = "conflict"
+            row = dict(invariant_state=state,
+                       local_invariant_digest=sha([sid, index]) if state == "observed" else "",
+                       normalized_observable_digest=sha(value) if state == "observed" else "")
+            projections.append(dict(chart, subjects={sid: row}))
+        subject, _ = _diagnose_subject(
+            sid, projections, normalized_observable_id=source["normalized_observable_id"],
+            normalized_schema_digest=source["normalized_schema_digest"],
+        )
+        source["semantic_subjects"][i] = subject
+    if case == "empty_cover":
+        source["projection_presentations"] = []
+    return source
+
+
 def test_automatic_reobservation() -> None:
     from unittest.mock import patch
 
+    rejected = {
+        "empty_cover": "missing_cover", "forged": "global_reconstruction_mismatch",
+        "drift": "temporal_overlap_conflict", "disagree": "overlap_conflict",
+        "missing": "incomplete_cover", "duplicate": "invalid_restriction",
+        "wrong_chart": "chart_binding_mismatch", "peer": "global_reconstruction_mismatch",
+    }
     for case in ("same", "distinct", "obstructed", "unchanged", "world", "world_swap",
                  "stale", "schema", "policy", "other_subject", "denied",
-                 "stable_only", "obstruction_only", "mixed"):
+                 "stable_only", "obstruction_only", "mixed", *rejected):
         with tempfile.TemporaryDirectory() as td:
             root = pathlib.Path(td)
-            source = source_packet()
-            a, b, c = source["semantic_subjects"]
-            if case not in ("world", "stable_only", "obstruction_only"):
-                a["projection_choice_status"] = SOURCE_CHOICE_HELD
-            if case in ("obstruction_only", "mixed"):
-                b["projection_choice_status"] = SOURCE_CHOICE_OBSTRUCTED
+            source = descent_source(case, refreshed=False)
             rows = [world("subject-" + k, k, "private-value") for k in "ABC"]
             if case in ("world", "world_swap"):
                 rows[0] = world("subject-A", "A", state="held")
@@ -619,11 +657,25 @@ def test_automatic_reobservation() -> None:
                 assert 0 < delay <= 1
                 if case == "unchanged":
                     return
-                a["projection_choice_status"] = SOURCE_CHOICE_INVARIANT
-                if case == "distinct":
-                    a["choice_independent_carrier_element_id"] = "paramartha-other"
-                elif case == "obstructed":
-                    a["projection_choice_status"] = SOURCE_CHOICE_OBSTRUCTED
+                source.update(descent_source(case, refreshed=True))
+                a, b, c = source["semantic_subjects"]
+                local = a["projection_presentations"]
+                if case == "forged":
+                    a["choice_independent_carrier_element_id"] = "forged"
+                elif case == "peer":
+                    b["normalized_observable_digest"] = sha("fake")
+                elif case == "drift":
+                    local[0]["normalized_observable_digest"] = sha("revised")
+                elif case == "disagree":
+                    local[1]["normalized_observable_digest"] = sha("different")
+                elif case == "missing":
+                    local.pop()
+                elif case == "duplicate":
+                    local[1] = local[0]
+                elif case == "wrong_chart":
+                    local[1]["comparison_certificate_digest"] = sha("wrong")
+                elif case == "same":
+                    local.reverse()
                 elif case in ("world", "world_swap"):
                     rows[0] = world("subject-A", "A" if case == "world" else "Z", "private-value")
                 elif case == "schema":
@@ -653,6 +705,12 @@ def test_automatic_reobservation() -> None:
             if expected:
                 assert trace["initial_source_digest"] == initial_digest
                 assert trace["final_source_digest"] == sha(source)
+            if case in rejected:
+                assert trace["descent"] == rejected[case], case
+                assert result.status == BLOCKED and not (root / OUTPUT).exists()
+                continue
+            if case in ("same", "distinct", "world", "mixed"):
+                assert trace["descent"] == "verified", case
             if case in ("denied", "world_swap", "stale", "schema", "other_subject", "policy"):
                 assert result.status == BLOCKED and not (root / OUTPUT).exists(), case
                 continue

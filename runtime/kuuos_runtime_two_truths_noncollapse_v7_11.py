@@ -173,7 +173,8 @@ def _source_subjects(
             blockers.append(f"source_subject_{index}_not_object")
             continue
 
-        subject_id = str(item.get("semantic_subject_id", "")).strip()
+        raw_subject = item.get("semantic_subject_id")
+        subject_id = raw_subject.strip() if isinstance(raw_subject, str) else ""
         if not subject_id:
             blockers.append(f"source_subject_{index}_id_missing")
             continue
@@ -226,7 +227,8 @@ def _samvrti_rows(
             blockers.append(f"samvrti_world_{index}_not_object")
             continue
 
-        subject_id = str(item.get("semantic_subject_id", "")).strip()
+        raw_subject = item.get("semantic_subject_id")
+        subject_id = raw_subject.strip() if isinstance(raw_subject, str) else ""
         world_id = str(item.get("samvrti_world_id", "")).strip()
         state = str(item.get("samvrti_state", "")).strip()
 
@@ -403,6 +405,91 @@ def _pair_records(subjects: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return pairs
 
 
+def _descent_check(
+    initial: Mapping[str, Any], current: Mapping[str, Any], targets: set[str],
+) -> str:
+    """Finite discrete descent for re-entry, not a Lean certification.
+
+    DO eta v4/v31: restrict to charts, compare on overlaps, then check
+    the diagonal against every chart. Transport is identity on the common
+    normalized schema only. Local representatives need not coincide.
+    """
+    from runtime.kuuos_runtime_invariant_projection_choice_independence_v7_10 import (
+        _diagnose_subject,
+    )
+
+    if not targets:
+        return "not_required"
+    charts = current.get("projection_presentations")
+    observable = current.get("normalized_observable_id")
+    schema = current.get("normalized_schema_digest")
+    if not isinstance(charts, list) or len(charts) < 2 or not observable or not schema:
+        return "missing_cover"
+    keys = ("projection_id", "projection_schema_digest", "comparison_certificate_digest")
+    cover = {}
+    for chart in charts:
+        if not isinstance(chart, dict) or any(
+            not isinstance(chart.get(k), str) or not chart[k].strip() for k in keys
+        ):
+            return "invalid_chart"
+        pid = chart["projection_id"]
+        if pid in cover:
+            return "duplicate_chart"
+        cover[pid] = chart
+
+    before = {row["semantic_subject_id"].strip(): row for row in initial["semantic_subjects"]}
+    for item in current["semantic_subjects"]:
+        sid = item["semantic_subject_id"].strip()
+        if sid not in targets:
+            continue
+        restrictions = []
+        for snapshot in (before[sid], item):
+            rows = snapshot.get("projection_presentations")
+            if not isinstance(rows, list) or len(rows) != len(cover):
+                return "incomplete_cover"
+            family = {}
+            for row in rows:
+                if not isinstance(row, dict):
+                    return "invalid_restriction"
+                pid = row.get("projection_id")
+                if not isinstance(pid, str) or pid not in cover or pid in family:
+                    return "invalid_restriction"
+                if any(row.get(k) != cover[pid][k] for k in keys):
+                    return "chart_binding_mismatch"
+                if row.get("invariant_state") == "observed":
+                    for field in ("normalized_observable_digest", "local_invariant_digest"):
+                        digest = row.get(field)
+                        if not isinstance(digest, str) or len(digest) != 64 or any(
+                            c not in "0123456789abcdef" for c in digest
+                        ):
+                            return "invalid_local_digest"
+                elif row.get("invariant_state") not in ("missing", "held", "unavailable"):
+                    return "invalid_local_state"
+                family[pid] = row
+            restrictions.append(family)
+        old, new = restrictions
+        for pid, row in old.items():
+            if row["invariant_state"] == "observed" and (
+                new[pid]["invariant_state"] != "observed"
+                or new[pid]["normalized_observable_digest"] != row["normalized_observable_digest"]
+            ):
+                return "temporal_overlap_conflict"
+        if any(row["invariant_state"] != "observed" for row in new.values()):
+            return "incomplete_cover"
+        if len({row["normalized_observable_digest"] for row in new.values()}) != 1:
+            return "overlap_conflict"
+        derived, _ = _diagnose_subject(
+            sid, [dict(chart, subjects={sid: new[pid]}) for pid, chart in cover.items()],
+            normalized_observable_id=observable, normalized_schema_digest=schema,
+        )
+        if any(derived[k] != item.get(k) for k in (
+            "projection_choice_status", "normalized_observable_digest",
+            "choice_independent_carrier_element_id",
+        )):
+            return "global_reconstruction_mismatch"
+    return "verified"
+
+
 def _retry_scope(
     plan: Mapping[str, Any],
     source: Mapping[str, Any],
@@ -535,6 +622,29 @@ def build_two_truths_noncollapse(
             if any(s["samvrti_world_id"] != world_ids[s["semantic_subject_id"]]
                    for s in subjects if world_ids.get(s["semantic_subject_id"])):
                 blockers.append("reobservation_world_changed")
+            if not blockers:
+                # Reconstruct both sides of every newly decidable comparison.
+                targets = {
+                    s["semantic_subject_id"] for s in subjects
+                    if s["paramartha_state"] == PARAMARTHA_STABLE and (
+                        s["semantic_subject_id"] in held_ids or
+                        (s["semantic_subject_id"] in world_ids
+                         and s["samvrti_state"] == SAMVRTI_OBSERVED)
+                    )
+                }
+                endpoints = set(targets)
+                for pair in pairs:
+                    left = pair["left_semantic_subject_id"]
+                    right = pair["right_semantic_subject_id"]
+                    if pair["same_paramartha_meaning"] is not None and (
+                        left in targets or right in targets
+                    ):
+                        endpoints.update((left, right))
+                descent = _descent_check(initial_source, source, endpoints)
+                trace["descent"] = descent
+                trace["descent_subject_count"] = len(endpoints)
+                if descent not in ("not_required", "verified"):
+                    blockers.append("reobservation_descent_" + descent)
             break
 
         held_ids = {s["semantic_subject_id"] for s in subjects
@@ -553,6 +663,7 @@ def build_two_truths_noncollapse(
         if not held_ids and not world_ids:
             break
 
+        initial_source = source
         scope = _retry_scope(plan, source, subjects, held_ids, world_ids)
         trace.update({
             "attempts": 1,
