@@ -1,0 +1,99 @@
+name: KuuOS DO eta validation
+run-name: DO eta v55-recovery parent cache readback and verified supplement
+on:
+  push:
+    branches: [validation/do-eta-v55-recovery-cache-readback-r2-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 94475c2c926ed4d3b0ab6cc90ff17b3c48384b93
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore dependency workspace
+        timeout-minutes: 8
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-94475c2c926ed4d3b0ab6cc90ff17b3c48384b93
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Reuse dependencies only from the workspace cache
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/.lake
+          if [[ -d .lake/packages && ! -L .lake/packages ]]; then
+            test ! -e canonical/.lake/packages
+            mv .lake/packages canonical/.lake/packages
+          fi
+          # The project build is supplied only by the verified main artifact.
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD^{tree})" = 2b4805779a65cfd48939eef33fe64ea16947ea97
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV55Recovery.lean)" = c49185f54bc11992074167e34539085c4b80087a
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51057368131" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17547550362" > "$out/cache-artifact.json"
+          jq -e '.id == 51057368131 and .head_sha == "94475c2c926ed4d3b0ab6cc90ff17b3c48384b93" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17547550362 and .size_in_bytes == 1071585754 and .digest == "sha256:c1b99bd2871391d0b642838a059c4e8c3eb35e41749de248b2827247f3c24cde" and .workflow_run.id == 51057368131 and .workflow_run.head_sha == "94475c2c926ed4d3b0ab6cc90ff17b3c48384b93" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=94475c2c926ed4d3b0ab6cc90ff17b3c48384b93 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 94475c2c926ed4d3b0ab6cc90ff17b3c48384b93 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17547550362
+          p=.lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV55Recovery.olean
+          test ! -e "$p"
+          echo 'V55Recovery absent from numeric main cache' | tee "$out/scope.txt"
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV55.olean | tee "$out/parent-olean.txt"
+          test "$(cut -d' ' -f1 "$out/parent-olean.txt")" = 7f5e071aca456e2c46b41710281315414aca02092a5b365b58cbcd671425a46e
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          timeout -k 15s 480s lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaV55Recovery > "$out/supplement-build.log" 2>&1 || { tail -80 "$out/supplement-build.log"; exit 1; }
+          test -s "$p"
+          cp "$p" "$out/DependentOriginationEtaV55Recovery.olean"
+          sha256sum "$p" | tee "$out/v55-recovery-olean.txt"
+          test "$(cut -d' ' -f1 "$out/v55-recovery-olean.txt")" = 25d135f02a061cafdfc9266a5bbdb93606b0654048a0b565b494966357cd9e9c
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: do-eta-v55-recovery-readback
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
+
+  verify-supplement:
+    runs-on: ubuntu-24.04
+    needs: readback
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: do-eta-v55-recovery-readback
+      - run: echo '25d135f02a061cafdfc9266a5bbdb93606b0654048a0b565b494966357cd9e9c  DependentOriginationEtaV55Recovery.olean' | sha256sum -c -
