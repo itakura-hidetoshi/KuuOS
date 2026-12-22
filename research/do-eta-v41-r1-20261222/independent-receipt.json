@@ -1,0 +1,154 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 15,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "IdentityLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UniversalTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionFromIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedIffIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedOfIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityIffSelf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityOfPrecomp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "returnImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "returnIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackIffIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackIffUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalIffIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "6e2fd9bb93d611f62a663524e957339ab1175670",
+  "candidate_blob": "dda916646659ed6f85b370305249e492f5636f19",
+  "candidate_head": "65bb0206f142236878dd4cc91b3d13215d1d5275",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "5900ec410cc9bcac8fd7927e0c8681dd011e066b5d6cb22f02c65d9012cacd03",
+    "candidate-blob.txt": "6e26d2206f5c6c447e034b9fba23e163bfa1f726c537eaa5ae13cb03ef691d34",
+    "candidate.lean": "84211929756c37bb6e57689f9f7ecdc399eedf5899b1c72a356efc3bcd1bc91e",
+    "closure.txt": "1e15d6bfdaf2a9c0de286c9252a071c79d606e1d5c8677e81f9d15cf4b603ae3",
+    "direct-axioms.json": "3d891b86437a289ce73498916d1609fe129339e30e817244e90ad7412d021965",
+    "direct-receipt.json": "dcbd7fc987b6e90e4bf41a4ddd6714f264e7ea5572ce6e3dc41bd6e53933b3fc",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "677cca4f8216b05f8c789038e228114a66d62c7b55258e4e8b945b746887cc2a",
+    "parents.json": "7d9a6cb0ef4edf81f4512a1f525a6fa532f97f119e176061a5fc6ad18003a15c",
+    "proposal.txt": "323067deadf4b2731a6d029cbf575d183d7146321d235306e11b15ac6be42e57"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456750,
+  "mcp_axioms": {
+    "fixedIffIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fixedOfIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityIffSelf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identityOfPrecomp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackIffIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackIffUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalIffIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "1ad880b9eea4d3f408e01338b2367594a79876db353a56088056dab45119f7ba",
+  "sandbox_runner": 1000456748,
+  "sandbox_zip_sha256": "35892a6e09d7f7b7407fc1f7fc92b80abe3c9dab56efc321a1aa8414c6147912",
+  "source_sha256": "84211929756c37bb6e57689f9f7ecdc399eedf5899b1c72a356efc3bcd1bc91e",
+  "status": "DO_ETA_V41_R1_INDEPENDENT_GREEN"
+}

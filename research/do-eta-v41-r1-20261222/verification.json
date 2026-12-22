@@ -1,0 +1,21 @@
+{
+  "base": "6e2fd9bb93d611f62a663524e957339ab1175670",
+  "validation": "65bb0206f142236878dd4cc91b3d13215d1d5275",
+  "blob": "dda916646659ed6f85b370305249e492f5636f19",
+  "closure": 4351,
+  "receipt_digest": "1ad880b9eea4d3f408e01338b2367594a79876db353a56088056dab45119f7ba",
+  "artifacts": [
+    {
+      "name": "do-eta-v41-r1-20261222-independent-50932927145-1",
+      "id": 17495770174,
+      "size_in_bytes": 374924,
+      "digest": "sha256:3988b9b861a8775c57e847eceaa272fcfd4a2a9cf73deb1d657432f06c0f75f5"
+    },
+    {
+      "name": "do-eta-v41-r1-20261222-sandbox-50932927145-1",
+      "id": 17493868830,
+      "size_in_bytes": 141527,
+      "digest": "sha256:35892a6e09d7f7b7407fc1f7fc92b80abe3c9dab56efc321a1aa8414c6147912"
+    }
+  ]
+}
