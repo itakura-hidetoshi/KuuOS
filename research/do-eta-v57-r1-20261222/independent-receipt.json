@@ -1,0 +1,224 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 26,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "carry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "carryHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chainHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inverseComparisonAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localComposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pastedCounitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pastedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pastedReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pastedUnitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionCounitEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackEmptyCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackEssentialImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionObj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "a9cdc2f074f0efed2e6bdfc958591bee1ce69d5e",
+  "candidate_blob": "28343fa9f1878f07a48e0e03edfaa4fc49260a98",
+  "candidate_head": "3f2886e2e8fd9b71ce5d803feb25c08d38210c39",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "230692cbabc96ae3577829ec6d6ff620ae5d3b19e987518133f297ca830edb8b",
+    "candidate-blob.txt": "484a172dedb739578b2b45af5579222ce29f2341987d47b0a969c764562af1b8",
+    "candidate.lean": "be9da7ce3f78e264098917c0ac76e3a428657ec31b062a0a68b861d08a15669d",
+    "closure.txt": "8131c397fd06c99a15c1e90988a01d75a8292b80ed5a1025e5cb8f98ec3045b5",
+    "direct-axioms.json": "3596b486d69dfb3f782dbe027a164d8dc39c965b7a00259e925c2800387611a4",
+    "direct-receipt.json": "35877e11893cb5bea2d57134dd5d5c9c8db19e1a7faa7230f576291e4ed375d2",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "d9b3d38406e833178b523d24ee240b0922d2c8192b0f7115a13d3d869a93efab",
+    "parents.json": "ab58764045d0b080314a8f68079fbf1cbf188fdd91262b7f189df83a372c7842",
+    "proposal.txt": "fb440bd9607087904132f1a48db26f9acb0769d383fad7c0c3dd9dc7978a8c08"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457862,
+  "mcp_axioms": {
+    "carryHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chainHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localComposite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pastedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackEmptyCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackEssentialImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRestrictionObj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "1f2d663b7e40c52aec32a52c8a5402018b9a3ec8c3a6e35d61dcf2f7dcbac686",
+  "sandbox_runner": 1000457843,
+  "sandbox_zip_sha256": "4753addb3eb189f7e71a939008ff0a8b8def08871afaa8454336bd74fc186348",
+  "source_sha256": "be9da7ce3f78e264098917c0ac76e3a428657ec31b062a0a68b861d08a15669d",
+  "status": "DO_ETA_V57_R1_INDEPENDENT_GREEN"
+}
