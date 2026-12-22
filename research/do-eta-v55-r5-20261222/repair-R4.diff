@@ -1,0 +1,28 @@
+--- R55-3.lean	2026-12-22 11:24:41.545190628 +0000
++++ R55-4.lean	2026-12-22 11:29:13.833865275 +0000
+@@ -589,6 +589,7 @@
+       𝟙 _ ≫ ((((𝟙 _ ≫ (α_ r (Q.map s) (Q.map f)).hom) ≫ 𝟙 _) ≫ r ◁ (Q.mapComp s f).inv) ≫ 𝟙 _) ≫ 𝟙 _) =
+     (((α_ (P.map s) (P.map f) v).inv ≫ 𝟙 _) ≫ 𝟙 _ ≫ (P.mapComp s f).inv ▷ v ≫
+       𝟙 _ ≫ ((legIsoAt a (s ≫ f)).hom ≫ 𝟙 _) ≫ 𝟙 _) ≫ r ◁ Q.map₂ (𝟙 (s ≫ f) ≫ 𝟙 _) at e
++  dsimp only [r] at e
+   simp only [Category.comp_id, Category.id_comp, Q.map₂_id, whiskerLeft_id, Category.assoc] at e
+   exact e
+ 
+@@ -613,7 +614,7 @@
+     lhs
+     unfold j
+     rw [Category.assoc, ← linkPost K P Q γ h (a := a) (𝟙 (K.obj a)) f]
+-  simp only [j, recoveryAt, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
++  simp only [j, x, recoveryAt, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+     P.map₂_left_unitor, Q.map₂_left_unitor, Category.assoc,
+     comp_whiskerRight, whiskerLeft_comp, inv_hom_whiskerRight_assoc, whiskerLeft_inv_hom_assoc]
+   calc
+@@ -656,7 +657,7 @@
+             (u ≫ Q.map r) ◁ (Q.mapId x).hom ≫ i ▷ 𝟙 (Q.obj x) ≫
+             (ρ_ (P.map r ≫ v)).hom := by bicategory
+         _ = _ := by
+-          rw [whisker_exchange_assoc i (Q.mapId x).hom]
++          erw [whisker_exchange_assoc i (Q.mapId x).hom]
+           bicategory
+     _ = _ := by
+       dsimp only [i, u, v, r, x]

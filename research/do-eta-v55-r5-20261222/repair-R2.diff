@@ -1,0 +1,180 @@
+--- R55-1.lean	2026-12-22 11:15:50.598506993 +0000
++++ R55-2.lean	2026-12-22 11:19:22.910856040 +0000
+@@ -418,6 +418,7 @@
+   apply Cat.Hom₂.ext
+   apply NatTrans.ext
+   funext s
++  change (W.obj ⟨op i.as⟩ ⟶ Z) at s
+   let p := homOp f
+   let a := t.app ⟨op j.as⟩
+   let b := t.app ⟨op i.as⟩
+@@ -458,8 +459,10 @@
+       (𝟙 _ ≫ a ◁ (Q.mapComp s f).hom ≫ 𝟙 _ ≫ (α_ a (Q.map s) (Q.map f)).inv ≫ 𝟙 _) ≫
+         (a ≫ Q.map s) ◁ Q.map₂ m
+     simp only [Category.id_comp, Category.comp_id]
+-    rw [← Category.assoc, ← whiskerLeft_comp, Q.toOplax.mapComp_naturality_right,
+-      whiskerLeft_comp, Category.assoc, associator_inv_naturality_right]
++    have z : Q.map₂ (s ◁ m) ≫ (Q.mapComp s g).hom =
++        (Q.mapComp s f).hom ≫ Q.map s ◁ Q.map₂ m := Q.toOplax.mapComp_naturality_right s m
++    rw [← Category.assoc, ← whiskerLeft_comp, z, whiskerLeft_comp]
++    bicategory
+   naturality_id X := by
+     apply Pseudofunctor.StrongTrans.homCategory.ext
+     intro i
+@@ -575,7 +578,9 @@
+       (legIsoAt a (s ≫ f)).hom := by
+   have d := liftSquare (nerve K) (nerve (K.comp P)) P (outgoing K P) Q (inputStrong K P Q γ) h f
+   rw [DependentOriginationEtaV54.squareIff] at d
+-  have e := congrArg (fun v => (Pseudofunctor.StrongTrans.Hom.as v).app ⟨a.as.unop⟩ |>.toNatTrans.app s) d
++  have e := congrArg (fun v : nativeLegs K P X ≫ (nerve (K.comp P)).map (P.map f ≫ (realized).app Y) ⟶
++      (𝟙 ((nerve K).obj X) ≫ (nerve K).map f) ≫ input K P Q γ Y =>
++    (v.as.app ⟨a.as.unop⟩).toNatTrans.app s) d
+   let u := (realized).app X
+   let v := (realized).app Y
+   let r := γ.app a
+@@ -587,7 +592,127 @@
+   simp only [Category.comp_id, Category.id_comp, Q.map₂_id, whiskerLeft_id, Category.assoc] at e
+   exact e
+ 
++def recoveryAt (a : LocallyDiscrete Iᵒᵖ) : (realized).app (K.obj a) ≅ γ.app a :=
++  (λ_ _).symm ≪≫ whiskerRightIso (P.mapId (K.obj a)).symm _ ≪≫
++    legIsoAt a (𝟙 (K.obj a)) ≪≫ whiskerLeftIso _ (Q.mapId (K.obj a)) ≪≫ (ρ_ _)
++
++theorem recoveryPost (f : K.obj a ⟶ Y) :
++    ((realized).naturality f).hom ≫ (recoveryAt K P Q γ h a).hom ▷ Q.map f =
++      (legIsoAt a f).hom := by
++  let x := K.obj a
++  let r := γ.app a
++  let t := (realized).app Y
++  let l := (realized).app x
++  let d := (legIsoAt a (𝟙 x)).hom
++  let n := ((realized).naturality f).hom
++  let j := (α_ (P.map (𝟙 x)) (P.map f) t).inv ≫ (P.mapComp (𝟙 x) f).inv ▷ t
++  apply (cancel_epi (j ≫ P.map₂ (λ_ f).hom ▷ t)).mp
++  rw [Category.assoc j, Category.assoc j, linkCell K P Q γ h]
++  conv_rhs => rw [← Category.assoc j, ← linkPost K P Q γ h (a := a)]
++  simp only [j, recoveryAt, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
++    P.map₂_left_unitor, Q.map₂_left_unitor, Category.assoc,
++    comp_whiskerRight, whiskerLeft_comp, inv_hom_whiskerRight_assoc, whiskerLeft_inv_hom_assoc]
++  calc
++    _ = P.map (𝟙 x) ◁ n ≫ (α_ (P.map (𝟙 x)) l (Q.map f)).inv ≫
++        ((P.mapId x).hom ≫ (P.mapId x).inv) ▷ l ▷ Q.map f ≫
++        d ▷ Q.map f ≫ (α_ r (Q.map (𝟙 x)) (Q.map f)).hom ≫
++        r ◁ ((Q.mapId x).hom ▷ Q.map f) ≫ r ◁ (λ_ (Q.map f)).hom := by bicategory
++    _ = _ := by
++      rw [Iso.hom_inv_id, id_whiskerRight, id_whiskerRight, Category.id_comp]
++
++theorem recoveryPre (p : a ⟶ b) :
++    P.map (K.map p) ◁ (recoveryAt K P Q γ h b).hom ≫ (γ.naturality p).hom =
++      (legIsoAt a (K.map p)).hom := by
++  let x := K.obj b
++  let r := K.map p
++  let t := (realized).app x
++  let i := (γ.naturality p).inv
++  let u := γ.app a
++  let v := γ.app b
++  apply (cancel_mono (γ.naturality p).inv).mp
++  rw [Category.assoc, Iso.hom_inv_id, Category.comp_id]
++  symm
++  apply (cancel_epi (P.map₂ (ρ_ r).hom ▷ t)).mp
++  rw [← Category.assoc, linkCell K P Q γ h]
++  calc
++    _ = ((legIsoAt a (r ≫ 𝟙 x)).hom ≫ u ◁ (Q.mapComp r (𝟙 x)).hom ≫
++        (α_ u (Q.map r) (Q.map (𝟙 x))).inv ≫ i ▷ Q.map (𝟙 x) ≫
++        (α_ (P.map r) v (Q.map (𝟙 x))).hom) ≫
++        P.map r ◁ (v ◁ (Q.mapId x).hom ≫ (ρ_ v).hom) := by
++      rw [Q.map₂_right_unitor]
++      bicategory
++    _ = _ := by
++      dsimp only [i, u, v, r, x]
++      rw [linkPre K P Q γ h p, P.map₂_right_unitor]
++      simp only [recoveryAt, Iso.trans_hom, Iso.symm_hom, whiskerRightIso_hom, whiskerLeftIso_hom]
++      calc
++        _ = (P.mapComp (K.map p) (𝟙 (K.obj b))).hom ▷ t ≫
++          (α_ (P.map (K.map p)) (P.map (𝟙 (K.obj b))) t).hom ≫
++          P.map (K.map p) ◁ (((P.mapId (K.obj b)).hom ≫ (P.mapId (K.obj b)).inv) ▷ t ≫
++            (legIsoAt b (𝟙 (K.obj b))).hom ≫ γ.app b ◁ (Q.mapId (K.obj b)).hom ≫
++            (ρ_ (γ.app b)).hom) := by rw [Iso.hom_inv_id]; bicategory
++        _ = _ := by bicategory
++
++def recoverGlobal : (probeRestriction K P Q).obj (realized) ≅ γ := by
++  refine Pseudofunctor.StrongTrans.isoMk (recoveryAt K P Q γ h) ?_
++  intro a b p
++  exact (recoveryPre K P Q γ h p).trans (recoveryPost K P Q γ h (a := a) (K.map p)).symm
++
++include h in
++theorem restrictionEquivalence : (probeRestriction K P Q).IsEquivalence where
++  full := restrictionFull K h Q
++  faithful := restrictionFaithful K h Q
++  essSurj := ⟨fun g => ⟨extendStrong K P Q g h, ⟨recoverGlobal K P Q g h⟩⟩⟩
++
+ end Input
++
++section Yoneda
++variable {K : Type u} [Category.{u} K] {E : Type w} [Bicategory.{u,u} E]
++  (P Q : Pseudofunctor (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u}) E)
++local notation "yK" => diagram Kᵒᵖ
++
++theorem denseComparison (hc : PresheafCocont P)
++    (A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u}) (Y : E) :
++    (detect yK P A Y).IsEquivalence := by
++  let F := (yK).comp P
++  let D := detect yK P A Y
++  let R := Bicategory.precomp (targetLegs F Y) (universalLeg A)
++  letI : R.IsEquivalence := (densityPre (DependentOriginationEtaV19.reverseAdjunction
++    (DependentOriginationEtaV52.evaluationEquivalence A)) (targetLegs F Y)).isEquivalence_functor
++  let e : phi P A Y ≅ D ⋙ R := CategoryTheory.Functor.isoWhiskerLeft
++    (targetAction F (P.obj A) Y)
++    (Bicategory.associatorNatIsoRight (universalLeg A) (nativeLegs yK P A) (targetLegs F Y))
++  letI : (D ⋙ R).IsEquivalence := (CategoryTheory.Functor.isEquivalence_iff_of_iso e).mp (phiEquiv P A Y hc)
++  exact CategoryTheory.Functor.isEquivalence_of_comp_right D R
++
++theorem yonedaRestriction (hc : PresheafCocont P) : (probeRestriction yK P Q).IsEquivalence :=
++  restrictionEquivalence yK P Q (denseComparison P hc)
++
++def homEquivalence (hc : PresheafCocont P) : (P ⟶ Q) ≌ ((yK).comp P ⟶ (yK).comp Q) := by
++  letI := yonedaRestriction P Q hc
++  exact (probeRestriction yK P Q).asEquivalence
++
++theorem homEquivalence_functor (hc : PresheafCocont P) :
++    (homEquivalence P Q hc).functor = probeRestriction yK P Q := rfl
++
++def restore (hc : PresheafCocont P) (γ : (yK).comp P ⟶ (yK).comp Q) : P ⟶ Q :=
++  extendStrong yK P Q γ (denseComparison P hc)
++
++def restoreIso (hc : PresheafCocont P) (γ : (yK).comp P ⟶ (yK).comp Q) :
++    (probeRestriction yK P Q).obj (restore P Q hc γ) ≅ γ :=
++  recoverGlobal yK P Q γ (denseComparison P hc)
++
++theorem modifications (hc : PresheafCocont P) :
++    (probeRestriction yK P Q).Full ∧ (probeRestriction yK P Q).Faithful := by
++  letI := yonedaRestriction P Q hc
++  exact ⟨inferInstance, inferInstance⟩
++
++theorem uniqueModification (hc : PresheafCocont P) {α β : P ⟶ Q}
++    (m : (probeRestriction yK P Q).obj α ⟶ (probeRestriction yK P Q).obj β) :
++    ∃! n : α ⟶ β, (probeRestriction yK P Q).map n = m :=
++  modificationUnique yK (α := α) (β := β) m (denseComparison P hc)
++
++end Yoneda
+ end
+ #print axioms transportedPre
+ #print axioms legUnit
+@@ -623,4 +748,17 @@
+ #print axioms linkCell
+ #print axioms linkPre
+ #print axioms linkPost
++#print axioms recoveryAt
++#print axioms recoveryPost
++#print axioms recoveryPre
++#print axioms recoverGlobal
++#print axioms restrictionEquivalence
++#print axioms denseComparison
++#print axioms yonedaRestriction
++#print axioms homEquivalence
++#print axioms homEquivalence_functor
++#print axioms restore
++#print axioms restoreIso
++#print axioms modifications
++#print axioms uniqueModification
+ end KUOS.Architecture.DependentOriginationEtaV55

@@ -1,0 +1,11 @@
+--- R55-4.lean	2026-12-22 11:29:13.833865275 +0000
++++ R55-5.lean	2026-12-22 11:34:27.235761108 +0000
+@@ -590,7 +590,7 @@
+     (((α_ (P.map s) (P.map f) v).inv ≫ 𝟙 _) ≫ 𝟙 _ ≫ (P.mapComp s f).inv ▷ v ≫
+       𝟙 _ ≫ ((legIsoAt a (s ≫ f)).hom ≫ 𝟙 _) ≫ 𝟙 _) ≫ r ◁ Q.map₂ (𝟙 (s ≫ f) ≫ 𝟙 _) at e
+   dsimp only [r] at e
+-  simp only [Category.comp_id, Category.id_comp, Q.map₂_id, whiskerLeft_id, Category.assoc] at e
++  simp only [Category.comp_id, Category.id_comp, Q.map₂_id, whiskerLeft_id] at e
+   exact e
+ 
+ def recoveryAt (a : LocallyDiscrete Iᵒᵖ) : (realized).app (K.obj a) ≅ γ.app a :=

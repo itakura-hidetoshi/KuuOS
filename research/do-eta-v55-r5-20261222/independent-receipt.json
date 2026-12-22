@@ -1,0 +1,394 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 47,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "arrowCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arrowId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arrowPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "detect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extendStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "input": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inputIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "inputStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "interchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lifted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "link": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linkCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linkPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linkPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modifications": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outgoing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverGlobal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restoreIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportedPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uniqueModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "yonedaRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "e765aeeae6e7fe53ade23c642c58a72d2eef73ba",
+  "candidate_blob": "1b5a50eb2379b3ae4308619aeeeb3b4b6ae7827a",
+  "candidate_head": "8033a906994de9dd980627c88de5ae4591cc2897",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "a461be05b146dc79ad136f881c36ab2c392e053a7b702480f6f2ff160e58d495",
+    "candidate-blob.txt": "f3d717c07c281bb796ce019227d6f39684ab3c0b1875b1d81bd07de24f4cb594",
+    "candidate.lean": "c2c42a1f2a7651d6427e85e1d9c0577c00b75d16613bb34cb646befea1816aaa",
+    "closure.txt": "4ad2095c98ce8906d463be6de193ccb65ebea6b45eeab848b200df237364edac",
+    "direct-axioms.json": "e726e313e3594a4d96671582c2c53e63d1148c677d5efc21f1da5f76e054267c",
+    "direct-receipt.json": "e0e2636223824adf40105405fe09a25dfee4de39c964b9ebae19d8c552c4b657",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "aa4585d914350954b6ff0eedd0150593180b4af7f5d221015912313c49a3840c",
+    "parents.json": "8755755360497c2d8dce25451aba7f400a1d3fc9a1a1c8e410637445ca0db3ef",
+    "proposal.txt": "d29c9bdc4b5725c5bd024ebdb82ddcee05f201f7be9c9340128c61adaa309ac5"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457648,
+  "mcp_axioms": {
+    "arrowCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arrowId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arrowPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "denseComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homEquivalence_functor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legValue_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linkCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linkPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "linkPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modificationUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modifications": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryPost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFaithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionFull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportedPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uniqueModification": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "yonedaRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "d0ed87f089dd2b8de0f0d18abe8a298a2de17c701a2483ebd9c23c2b59c0bdb9",
+  "sandbox_runner": 1000457628,
+  "sandbox_zip_sha256": "25e6ceb32d6c4ecabcd0bf85750eefd75fdb73f2ae5a7040be7baf55c8ae808e",
+  "source_sha256": "c2c42a1f2a7651d6427e85e1d9c0577c00b75d16613bb34cb646befea1816aaa",
+  "status": "DO_ETA_V55_R5_INDEPENDENT_GREEN"
+}
