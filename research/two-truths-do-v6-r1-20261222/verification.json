@@ -1,0 +1,10 @@
+{
+  "base": "56a147967cae3ff2b00cc7c93dd0a2fba0244ead",
+  "validation": "9d13dec4a5f3cc5fe6f6876d9fdc4a0c226bde45",
+  "run": 51029339708,
+  "artifact": 17535395064,
+  "digest": "sha256:2a02d299588acd9b0953d189ae108732d18e57e858c049b58a49fa9843558e31",
+  "priorRun": 51024253849,
+  "priorArtifact": 17533445202,
+  "fixtureSHA256": "c2347fc27f3c6fd90bfd79271eb769dc7d9cdbb71c42a40ee4c90f931136780e"
+}
