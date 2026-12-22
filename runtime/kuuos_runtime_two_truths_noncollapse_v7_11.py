@@ -520,44 +520,23 @@ def _retry_scope(
     })
 
 
-def build_two_truths_noncollapse(
-    *,
-    runtime_context: Mapping[str, Any],
-    authority_packet: Mapping[str, Any],
-) -> TwoTruthsNoncollapseResult:
-    ctx = _m(runtime_context)
-    authority = _m(authority_packet)
-    blockers: list[str] = []
-    warnings: list[str] = []
-
-    root = _root(ctx.get("runtime_root"), blockers)
+def _observe(
+    root: pathlib.Path, blockers: list[str], *,
+    baseline: Mapping[str, Any] | None = None,
+    focus: set[frozenset[str]] | None = None,
+):
+    """Shared read-only v7.11 pass. A focused caller must bind the first snapshot."""
     plan_path = root / "two_truths_noncollapse_plan_v7_11.json"
     source_path = root / "invariant_projection_choice_independence_packet_v7_10.json"
     samvrti_path = root / "two_truths_samvrti_worlds_input_v7_11.json"
-    output_path = root / "two_truths_noncollapse_packet_v7_11.json"
-    receipt_path = root / "two_truths_noncollapse_receipt_v7_11.json"
-    audit_path = root / "two_truths_noncollapse_audit_v7_11.jsonl"
-
-    if ctx.get("two_truths_noncollapse_enabled") is not True:
-        blockers.append("two_truths_noncollapse_enabled_not_true")
-    if ctx.get("apply_two_truths_noncollapse") is not True:
-        blockers.append("apply_two_truths_noncollapse_not_true")
-    if authority.get("authority_status") != "KUUOS_TWO_TRUTHS_NONCOLLAPSE_AUTHORITY_READY":
-        blockers.append("two_truths_noncollapse_authority_not_ready")
-
-    for field in (
-        "plan_read_allowed",
-        "source_choice_packet_read_allowed",
-        "samvrti_input_read_allowed",
-        "output_write_allowed",
-        "receipt_write_allowed",
-        "audit_append_allowed",
-    ):
-        if authority.get(field) is not True:
-            blockers.append(field.replace("_allowed", "_not_allowed"))
-
     trace: dict[str, Any] = {"attempts": 0}
+    if focus is not None and baseline is None:
+        blockers.append("probe_baseline_missing")
     for attempt in range(2):
+        if focus is not None and any(path.is_symlink() for path in (
+            plan_path, source_path, samvrti_path
+        )):
+            blockers.append("probe_input_symlink")
         if blockers:
             plan, source, samvrti_packet = {}, {}, {}
             break
@@ -647,13 +626,29 @@ def build_two_truths_noncollapse(
                     blockers.append("reobservation_descent_" + descent)
             break
 
+        if baseline is not None and (
+            baseline.get("source_choice_packet_digest") != _sha(source)
+            or baseline.get("semantic_subjects") != subjects
+            or baseline.get("two_truths_relations") != pairs
+        ):
+            blockers.append("probe_baseline_changed")
+            break
+
         held_ids = {s["semantic_subject_id"] for s in subjects
                     if s["paramartha_state"] == PARAMARTHA_HELD}
-        unresolved = {
-            p[key] for p in pairs
-            if p["two_truths_relation"] == SAME_PARAMARTHA_SAMVRTI_UNRESOLVED
-            for key in ("left_semantic_subject_id", "right_semantic_subject_id")
-        }
+        # Do not turn an unrelated unresolved comparison into permission
+        # to retry a refuted pair. A singleton requests only its own row.
+        unresolved = set()
+        for pair in pairs:
+            if pair["two_truths_relation"] != SAME_PARAMARTHA_SAMVRTI_UNRESOLVED:
+                continue
+            ids = frozenset((pair["left_semantic_subject_id"], pair["right_semantic_subject_id"]))
+            if focus is None or ids in focus:
+                unresolved.update(ids)
+            else:
+                unresolved.update(s for s in ids if frozenset((s,)) in focus)
+        if focus is not None:
+            held_ids.intersection_update(set().union(*focus))
         eligible = unresolved | held_ids
         world_ids = {
             s["semantic_subject_id"]: s["samvrti_world_id"] for s in subjects
@@ -687,6 +682,44 @@ def build_two_truths_noncollapse(
         })
     if blockers:
         subjects, pairs, samvrti = [], [], {}
+
+    return plan, source, samvrti_packet, subjects, pairs, samvrti, trace
+
+
+def build_two_truths_noncollapse(
+    *,
+    runtime_context: Mapping[str, Any],
+    authority_packet: Mapping[str, Any],
+) -> TwoTruthsNoncollapseResult:
+    ctx = _m(runtime_context)
+    authority = _m(authority_packet)
+    blockers: list[str] = []
+    warnings: list[str] = []
+
+    root = _root(ctx.get("runtime_root"), blockers)
+    output_path = root / "two_truths_noncollapse_packet_v7_11.json"
+    receipt_path = root / "two_truths_noncollapse_receipt_v7_11.json"
+    audit_path = root / "two_truths_noncollapse_audit_v7_11.jsonl"
+
+    if ctx.get("two_truths_noncollapse_enabled") is not True:
+        blockers.append("two_truths_noncollapse_enabled_not_true")
+    if ctx.get("apply_two_truths_noncollapse") is not True:
+        blockers.append("apply_two_truths_noncollapse_not_true")
+    if authority.get("authority_status") != "KUUOS_TWO_TRUTHS_NONCOLLAPSE_AUTHORITY_READY":
+        blockers.append("two_truths_noncollapse_authority_not_ready")
+
+    for field in (
+        "plan_read_allowed",
+        "source_choice_packet_read_allowed",
+        "samvrti_input_read_allowed",
+        "output_write_allowed",
+        "receipt_write_allowed",
+        "audit_append_allowed",
+    ):
+        if authority.get(field) is not True:
+            blockers.append(field.replace("_allowed", "_not_allowed"))
+
+    plan, source, samvrti_packet, subjects, pairs, samvrti, trace = _observe(root, blockers)
 
     counts = {
         "paramartha_stable": sum(
