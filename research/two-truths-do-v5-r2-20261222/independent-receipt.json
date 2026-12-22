@@ -1,0 +1,133 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 18,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "advisoryBoundary": [
+      "propext"
+    ],
+    "etaRetry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exclusive": [
+      "propext"
+    ],
+    "executionEligible": [
+      "propext"
+    ],
+    "executionIff": [
+      "propext"
+    ],
+    "heldBasis": [],
+    "heldCandidateBoundary": [
+      "propext"
+    ],
+    "heldProbeWitness": [
+      "propext"
+    ],
+    "neitherWithoutAuthority": [
+      "propext"
+    ],
+    "probeEligible": [
+      "propext"
+    ],
+    "probeIff": [
+      "propext"
+    ],
+    "reentryExecutionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refutationStopsRetry": [
+      "propext"
+    ],
+    "retryIff": [
+      "propext"
+    ],
+    "retryOnce": [
+      "propext"
+    ],
+    "retryPair": [
+      "propext"
+    ],
+    "unresolvedWorld": [
+      "propext"
+    ],
+    "unstableNoExecution": [
+      "propext"
+    ]
+  },
+  "base": "1642d4ec1c311cd02d8fd0b3d6a21791569c5977",
+  "candidate_blob": "af28ceec660f1f6397c1852b91fcc247dcd4b1c0",
+  "candidate_head": "b731e90891c34de91d5dd92443fc0cb865f3de62",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "ee69959ad64ebcd58ee94ccefb08c9dd9737502087ee73093b5def95b352be50",
+    "candidate-blob.txt": "1f330eb765108ef74dc054401bd881cb1500625c58591e6578e418d98fc946bd",
+    "candidate.lean": "d9a0657fea286fa470c6ba2a50181d81d3bd83835d350e672a1f8c7739abf39e",
+    "closure.txt": "f274839503e34dd672f492bcd792f584f0bd863f6bd3f253b51c785db0c13208",
+    "direct-axioms.json": "ac9e18ace2a2eeac63fa84452ed19442a5a989af080af0d60ebb3d3ff3422ae5",
+    "direct-receipt.json": "6ba892f162f58fab76371470aa7fc3eadbd8509d5bb90238db387d9903f8ba4f",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "92cae54d301d898f993e7f52cbce1a33a959843e679a15a0944572dd1ada40a8",
+    "parents.json": "0cfcbe4b12634feee47b628f010b494ac900c5318f14eb9e8bb751ee437210a8",
+    "proposal.txt": "6656dd90c60ae9cd87a123a4c09e0eae13f84f551658f5c2f3fc988b4a13c7fa"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457432,
+  "mcp_axioms": {
+    "advisoryBoundary": [
+      "propext"
+    ],
+    "etaRetry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exclusive": [
+      "propext"
+    ],
+    "executionIff": [
+      "propext"
+    ],
+    "heldCandidateBoundary": [
+      "propext"
+    ],
+    "heldProbeWitness": [
+      "propext"
+    ],
+    "neitherWithoutAuthority": [
+      "propext"
+    ],
+    "probeIff": [
+      "propext"
+    ],
+    "reentryExecutionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "refutationStopsRetry": [
+      "propext"
+    ],
+    "retryIff": [
+      "propext"
+    ],
+    "retryOnce": [
+      "propext"
+    ],
+    "unstableNoExecution": [
+      "propext"
+    ]
+  },
+  "receipt_digest": "146bacf26ce35a6cb037e03bba808ccf342ca6d8feb720b3a668e5272ac259fc",
+  "sandbox_runner": 1000457429,
+  "sandbox_zip_sha256": "436a540e2aa11ea59b525f748bc6d5d81b2b2d50cb82c91472a60ca065f8af04",
+  "source_sha256": "d9a0657fea286fa470c6ba2a50181d81d3bd83835d350e672a1f8c7739abf39e",
+  "status": "TWO_TRUTHS_DO_V5_R2_INDEPENDENT_GREEN"
+}

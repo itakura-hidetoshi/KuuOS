@@ -1,0 +1,12 @@
+--- R1
++++ Final
+@@ -104,8 +104,7 @@
+ 
+ theorem advisoryBoundary :
+     let b := {request with target := "B", direct := false}
+-    let k := {localGrant with state := "absent", fresh := false, authorization := "",
+-      lease := "", actions := [], worlds := [], probe := true}
++    let k := {localGrant with state := "absent", fresh := false, authorization := "", lease := "", actions := [], worlds := [], probe := true}
+     selectRoute (sample "left" "A") b k = .probe ∧
+     probeEligible (sample "left" "A") b k = false :=
+   ⟨advisoryProbeBoundary.1, by decide⟩
