@@ -1,0 +1,8 @@
+--- v49r1.lean	2026-12-22 06:25:32.215324687 +0000
++++ v49r2.lean	2026-12-22 06:36:31.327032553 +0000
+@@ -1,4 +1,4 @@
+-import KUOS.Architecture.DependentOriginationEtaV47
++import KUOS.Architecture.DependentOriginationEtaV48
+ 
+ /-! Internal weighted stack cones and comparison of successive images.
+ Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/

@@ -1,0 +1,27 @@
+--- v49r2.lean	2026-12-22 06:36:31.327032553 +0000
++++ v49r3.lean	2026-12-22 06:41:11.711306933 +0000
+@@ -158,13 +158,18 @@
+     (ha : HEq a.app b.app) (hn : HEq (@a.naturality) (@b.naturality)) :
+     NativeUniversal D P T (c ≫ a) ↔ NativeUniversal D' P T (c ≫ b) := by
+   subst D'
+-  have h : a = b := by
+-    cases a
+-    cases b
+-    dsimp only at ha hn
+-    cases eq_of_heq ha
+-    cases eq_of_heq hn
++  have extData (p q : Pseudofunctor.StrongTrans (targetLegs F X) (targetLegs D T))
++      (h : HEq p.app q.app) (k : HEq (@p.naturality) (@q.naturality)) : p = q := by
++    rcases p with ⟨x, f, _, _, _⟩
++    rcases q with ⟨y, g, _, _, _⟩
++    change HEq x y at h
++    have e₁ := eq_of_heq h
++    subst y
++    change HEq (@f) (@g) at k
++    have e₂ := eq_of_heq k
++    subst g
+     rfl
++  have h : a = b := extData a b ha hn
+   rw [h]
+ 
+ theorem compositeIff (W : Pseudofunctor E M) :

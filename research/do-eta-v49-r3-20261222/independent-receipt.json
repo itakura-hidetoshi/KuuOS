@@ -1,0 +1,159 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 17,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "NativeCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NativePreserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "NativeUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coneTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localTestIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeChange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveredCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveredImageIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackUniversalIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "underlyingCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "e3071f55bc57fce863215c04ee8dc6fbf6e7515e",
+  "candidate_blob": "3ca2a1daaf5a7526dbc9110dcddc727fe75a1494",
+  "candidate_head": "349df4ead1ec1d20c0db1287eb1eed7a13631084",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "11cdc36a6a1b5af8fb53462cfa440ff9b9be5df11e0fc0d5d6c7e74ca3544894",
+    "candidate-blob.txt": "221810e7e15e76d728fb5184cc80482f4050514a41d319c3464096332ba7d981",
+    "candidate.lean": "87b2c67856e8472c9cc5a8fe1f14f8c5781a17b6d921982d4a197ff7eb646cfa",
+    "closure.txt": "9ccd81558e1382b7927f1976f4c2620c2fcf3d1948b63a8f6032ed115916ae24",
+    "direct-axioms.json": "713883dd848513fcb2a40c7c42a2d7ede2298fa475e386e2a5a6c1a3c3578e7f",
+    "direct-receipt.json": "0daf8537061c351999d766873d02392925779c93420123d8e2c87874a66a7a15",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "a0c08f030718c1890a5015be613c342afaccc3022a7b96449c730937df54e480",
+    "parents.json": "7bc72113df1746e0d45b192b78e3f56cdc36e7509ae1ef6a0f038ecdabb27a9b",
+    "proposal.txt": "19c0115409f8e3c20433861f4379e3614ec79cecc265234bcc9593039ebb4ff8"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457146,
+  "mcp_axioms": {
+    "changeDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localTestIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nativeRepresentative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveredCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveredImageIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackUniversalIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "a5081f158e1c56a76f237703d41c3dfe122693ecf99c0fb183c6fb9b0ef568e7",
+  "sandbox_runner": 1000457139,
+  "sandbox_zip_sha256": "c5d0eae9bf0f5171bd651775fc37c568987e93eda7338343e0455c37f1c79edb",
+  "source_sha256": "87b2c67856e8472c9cc5a8fe1f14f8c5781a17b6d921982d4a197ff7eb646cfa",
+  "status": "DO_ETA_V49_R3_INDEPENDENT_GREEN"
+}
