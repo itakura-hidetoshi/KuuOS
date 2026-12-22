@@ -1,0 +1,35 @@
+{
+  "catalog": "sha256:01497ceeffa7e6501853cccdb5f4b14f47fefc83e22ce79ca93d79018b94ac9e",
+  "history": [
+    {
+      "revision": 1,
+      "head": "4ace8989cd4777ecee76b0881decbbd3dd5304aa",
+      "run": 51005390989,
+      "jobs": [
+        [
+          157468267018,
+          "sandbox",
+          "success"
+        ],
+        [
+          157469811578,
+          "independent",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          17523948372,
+          255023,
+          "sha256:ae3af097375a18b2d66e3ff9ea8effed0b32fad64eed35552816db9df156c358"
+        ],
+        [
+          17523934444,
+          713003,
+          "sha256:a347d231e454618e1bfd252027f7f8740b72844ee436c92fca0a7c99640bddd9"
+        ]
+      ]
+    }
+  ],
+  "receipt": "e4c0f51f2244b34816c5f191625ad83f90495600d41cbb40bdab62b311bcadc1"
+}
