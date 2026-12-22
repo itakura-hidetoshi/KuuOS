@@ -14,6 +14,13 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from runtime.kuuos_runtime_two_truths_noncollapse_v7_11 import (
     BLOCKED,
+    DISTINCT_PARAMARTHA,
+    PARAMARTHA_HELD,
+    PARAMARTHA_OBSTRUCTED,
+    PARAMARTHA_STABLE,
+    SOURCE_CHOICE_HELD,
+    SOURCE_CHOICE_INVARIANT,
+    SOURCE_CHOICE_OBSTRUCTED,
     PARTIAL,
     READY,
     SAME_PARAMARTHA_DISTINCT_SAMVRTI,
@@ -526,7 +533,71 @@ def test_stale_source_binding_blocks() -> None:
         assert not (root / OUTPUT).exists()
 
 
+def test_pair_evidence_and_substitution() -> None:
+    states = {
+        SOURCE_CHOICE_INVARIANT: PARAMARTHA_STABLE,
+        SOURCE_CHOICE_HELD: PARAMARTHA_HELD,
+        SOURCE_CHOICE_OBSTRUCTED: PARAMARTHA_OBSTRUCTED,
+    }
+    for a in states:
+        for b in states:
+            for equal_ids in (True, False):
+                source = source_packet()
+                left, right = source["semantic_subjects"][:2]
+                left["projection_choice_status"] = a
+                right["projection_choice_status"] = b
+                if not equal_ids:
+                    right["choice_independent_carrier_element_id"] = "paramartha-other"
+                worlds = samvrti_packet(source, [
+                    world(f"subject-{key}", key, {"action": "same"},
+                          scope={"domain": "same"}, conditions=["same"],
+                          governance_boundary={"authority": "same"},
+                          action_constraints=["same"], visible_residuals=["same"])
+                    for key in "ABC"
+                ])
+                with tempfile.TemporaryDirectory() as td:
+                    root = pathlib.Path(td)
+                    write_case(root, source, worlds)
+                    result = build_two_truths_noncollapse(
+                        runtime_context=ctx(root), authority_packet=authority(),
+                    )
+                    out = json.loads((root / OUTPUT).read_text())
+                pair = next(p for p in out["two_truths_relations"]
+                            if p["left_semantic_subject_id"] == "subject-A"
+                            and p["right_semantic_subject_id"] == "subject-B")
+                if SOURCE_CHOICE_OBSTRUCTED in (a, b):
+                    expected = PARAMARTHA_OBSTRUCTED
+                elif SOURCE_CHOICE_HELD in (a, b):
+                    expected = PARAMARTHA_HELD
+                else:
+                    expected = SAME_PARAMARTHA_SAME_SAMVRTI if equal_ids else DISTINCT_PARAMARTHA
+                stable = a == b == SOURCE_CHOICE_INVARIANT
+                assert pair["two_truths_relation"] == expected, (a, b, pair)
+                assert pair["left_paramartha_state"] == states[a]
+                assert pair["right_paramartha_state"] == states[b]
+                assert pair["same_paramartha_meaning"] is (equal_ids if stable else None)
+                assert pair["conventional_substitution_allowed"] is (stable and equal_ids)
+                assert pair["samvrti_distinction_required"] is not (stable and equal_ids)
+                assert result.status == (READY if stable else PARTIAL)
+
+
+def test_invalid_stable_carrier_blocks_comparison() -> None:
+    for value in (None, 1, "  "):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            source = source_packet()
+            source["semantic_subjects"][0]["choice_independent_carrier_element_id"] = value
+            write_case(root, source, samvrti_packet(source, []))
+            result = build_two_truths_noncollapse(
+                runtime_context=ctx(root), authority_packet=authority(),
+            )
+            assert result.status == BLOCKED
+            assert "source_subject_0_stable_carrier_missing" in result.blockers
+
+
 def main() -> int:
+    test_invalid_stable_carrier_blocks_comparison()
+    test_pair_evidence_and_substitution()
     test_same_paramartha_distinct_samvrti_is_valid_noncollapse()
     test_same_paramartha_same_samvrti_allows_conventional_substitution()
     test_same_paramartha_missing_samvrti_is_partial_not_collapse()

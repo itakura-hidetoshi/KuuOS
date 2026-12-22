@@ -182,9 +182,8 @@ def _source_subjects(
             continue
 
         source_status = str(item.get("projection_choice_status", "")).strip()
-        carrier_id = str(
-            item.get("choice_independent_carrier_element_id", "")
-        ).strip()
+        raw_id = item.get("choice_independent_carrier_element_id")
+        carrier_id = raw_id.strip() if isinstance(raw_id, str) else ""
 
         if source_status == SOURCE_CHOICE_INVARIANT:
             paramartha_state = PARAMARTHA_STABLE
@@ -349,18 +348,19 @@ def _pair_records(subjects: list[dict[str, Any]]) -> list[dict[str, Any]]:
         left_paramartha = left["paramartha_carrier_element_id"]
         right_paramartha = right["paramartha_carrier_element_id"]
 
-        left_stable = left["paramartha_state"] == PARAMARTHA_STABLE
-        right_stable = right["paramartha_state"] == PARAMARTHA_STABLE
+        states = (left["paramartha_state"], right["paramartha_state"])
+        # Only validated stable carriers admit a Boolean comparison.
+        same_paramartha = None
+        if states == (PARAMARTHA_STABLE, PARAMARTHA_STABLE):
+            same_paramartha = left_paramartha == right_paramartha
 
-        same_paramartha = (
-            left_stable
-            and right_stable
-            and left_paramartha
-            and left_paramartha == right_paramartha
-        )
-
-        if not same_paramartha:
-            relation = DISTINCT_PARAMARTHA
+        if same_paramartha is not True:
+            if PARAMARTHA_OBSTRUCTED in states:
+                relation = PARAMARTHA_OBSTRUCTED
+            elif same_paramartha is None:
+                relation = PARAMARTHA_HELD
+            else:
+                relation = DISTINCT_PARAMARTHA
             substitution_allowed = False
             distinction_required = True
         else:
@@ -390,6 +390,8 @@ def _pair_records(subjects: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "left_samvrti_world_id": left["samvrti_world_id"],
                 "right_samvrti_world_id": right["samvrti_world_id"],
                 "two_truths_relation": relation,
+                "left_paramartha_state": states[0],
+                "right_paramartha_state": states[1],
                 "same_paramartha_meaning": same_paramartha,
                 "conventional_substitution_allowed": substitution_allowed,
                 "samvrti_distinction_required": distinction_required,
@@ -521,7 +523,8 @@ def build_two_truths_noncollapse(
     output_written = False
 
     if not blockers:
-        if counts["paramartha_held"] > 0 or counts["unresolved_samvrti"] > 0:
+        if (counts["paramartha_held"] or counts["paramartha_obstructed"]
+                or counts["unresolved_samvrti"]):
             status = PARTIAL
         else:
             status = READY
