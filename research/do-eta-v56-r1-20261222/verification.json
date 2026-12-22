@@ -1,0 +1,57 @@
+{
+  "check": {
+    "digest": "5789055029e2099a4abc7d7f2d3616874d7522170a41806dcd45db8c809f7726",
+    "lake": "8d5d2a31f07c28010442874af5f519dc4c11e0a38eeaf4365096928a06781c77",
+    "direct": "883cc2f324a56290f8f17e55d0eda87c4294f494906dfde0218e929d96837b3a",
+    "sandbox": 1000457795,
+    "independent": 1000457798
+  },
+  "base": "bd420a5a22cf6c11ea5b9d9382c314ac7f51e3ae",
+  "candidate": "c3bf1bb7f4fcbffaa36e62c0ba823f79c22b11b1",
+  "source": "9884e3b179c0c1d1759c15807c4ef99ce09b698b",
+  "artifacts": [
+    {
+      "id": 17549501045,
+      "name": "do-eta-v56-r1-20261222-sandbox-51062043562-1",
+      "size_in_bytes": 242756,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17549501045",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17549501045/zip",
+      "expired": false,
+      "created_at": "2026-12-22T12:55:45Z",
+      "expires_at": "2027-01-21T12:55:45Z",
+      "updated_at": "2026-12-22T12:55:45Z",
+      "digest": "sha256:206a13fab40c69fb54c3cdad8527df414f2f210a31d61561487be6336bd99ea7",
+      "workflow_run": {
+        "id": 51062043562,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v56-r1-20261222",
+        "head_sha": "c3bf1bb7f4fcbffaa36e62c0ba823f79c22b11b1"
+      },
+      "blob": "22674afa73ef57387ca67208811d19c43f49544f",
+      "count": 26
+    },
+    {
+      "id": 17549073961,
+      "name": "do-eta-v56-r1-20261222-independent-51062043562-1",
+      "size_in_bytes": 664185,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17549073961",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17549073961/zip",
+      "expired": false,
+      "created_at": "2026-12-22T13:01:42Z",
+      "expires_at": "2027-01-21T13:01:41Z",
+      "updated_at": "2026-12-22T13:01:42Z",
+      "digest": "sha256:7e527a6c2627e7f5ee374c69e88c5f220ddf1fad6873a2fda00526aaf0e201e1",
+      "workflow_run": {
+        "id": 51062043562,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v56-r1-20261222",
+        "head_sha": "c3bf1bb7f4fcbffaa36e62c0ba823f79c22b11b1"
+      },
+      "blob": "5d609c5e32fa60801735e57d1792042488a2e4be",
+      "count": 48
+    }
+  ],
+  "closure": 5262
+}

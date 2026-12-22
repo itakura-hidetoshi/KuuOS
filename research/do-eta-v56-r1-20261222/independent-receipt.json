@@ -1,0 +1,169 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 19,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "admCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admCounitEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admObject": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admReextension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyCoverConstraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionAdmissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "bd420a5a22cf6c11ea5b9d9382c314ac7f51e3ae",
+  "candidate_blob": "9884e3b179c0c1d1759c15807c4ef99ce09b698b",
+  "candidate_head": "c3bf1bb7f4fcbffaa36e62c0ba823f79c22b11b1",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "8b9143e6e182b95edf4b6ef7776004c912722be6f5a99e13b38d28777f32bb23",
+    "candidate-blob.txt": "9129bdd626cd362fc93a6c822d44177d0dd5377428a25ca79b27e91c88a80209",
+    "candidate.lean": "d9b3d38406e833178b523d24ee240b0922d2c8192b0f7115a13d3d869a93efab",
+    "closure.txt": "09e94d7d14a3ce79320a7848638ec94105335a2db431ae0daa5f81d01b4da7f3",
+    "direct-axioms.json": "b92fe768f32e8b5808c6d63f18c33a31a5186f3f63f144d954e8322acbeb00e5",
+    "direct-receipt.json": "30b66fc6f6c52ad007b8641f8248ef37bf058db54304612aa261f33c026130f5",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "02f510dac6d68032b103c78ebcad5f9122d71ac091d9a17ed7c046052e58d846",
+    "parents.json": "5485fdf49a6b6a4f8381b1d9761d47630b53b893248175378d63d2c45b26c1b8",
+    "proposal.txt": "50d06fffe96d75a3d773554cfcb82c97628a85f1a21cf2c11472d71164dd8d0e"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457798,
+  "mcp_axioms": {
+    "admCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyCoverConstraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionAdmissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictionWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "5789055029e2099a4abc7d7f2d3616874d7522170a41806dcd45db8c809f7726",
+  "sandbox_runner": 1000457795,
+  "sandbox_zip_sha256": "206a13fab40c69fb54c3cdad8527df414f2f210a31d61561487be6336bd99ea7",
+  "source_sha256": "d9b3d38406e833178b523d24ee240b0922d2c8192b0f7115a13d3d869a93efab",
+  "status": "DO_ETA_V56_R1_INDEPENDENT_GREEN"
+}
