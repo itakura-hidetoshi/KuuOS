@@ -1,0 +1,309 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 43,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "denseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "directArrowComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "directArrowId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyGeneratorTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evaluationSquareAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorFactorIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorNerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mappedConeSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phiEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phiSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phiTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repActionSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repArrowTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repArrows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repCounit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repElement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repElementMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluation_interchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repExtension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repModExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repModIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repStart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repUnitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repUnitFibre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitsIffNerves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalLeg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "c586b43352154ce6c0d0d7be46e9eae13f2c5a68",
+  "candidate_blob": "389cfdfdcce807d391e38342f966ce6b9705a091",
+  "candidate_head": "255aaae3108504c546880b33c802442122803f1a",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "a16f4fcb14bf5b88ab51bba143dcbbd9c2cd05daecc83aa313363654bd7453f4",
+    "candidate-blob.txt": "dd69d4361c6449e94318ec9655489c7a7c0a157be576db18fbddba1940124d95",
+    "candidate.lean": "1452f776750ef7a663e062d084d19231bcf3317eae54696deb12b5ba9e3ee9e3",
+    "closure.txt": "e502cad5575e6ccf2f4db9570f5536e177b818f521ef75bde044780a0ca0dfa3",
+    "direct-axioms.json": "df48b639b571af413a79bbda1ead9efb29f609b35cd40a8e9221c3a94defe43f",
+    "direct-receipt.json": "4b97fd43fe201ad7935d8f20a549e6453e608dc3c0417c5c473d3288388a704f",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "8277b0c5ca1f327de3973193db5eab8873c6c5b0e98b781e5089cac7aacb5ce5",
+    "parents.json": "bbdb271feff22782cb10ab536ed4d53d3ae43a833356131729ea9c0c4895b034",
+    "proposal.txt": "57ab5fa1338408c4cfc6f84baf3b16d8a2c4c6ac8d86269158c016cb9b12d089"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457365,
+  "mcp_axioms": {
+    "denseAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyGeneratorTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorFactorIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "generatorObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phiEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "phiTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluationPre_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repEvaluation_interchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repModExt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitsIffNerves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "universalTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "6eff98fe231d9d003bcd57db27d6d12f1ae5a489cff7f5f4ceea844b6bce29e1",
+  "sandbox_runner": 1000457363,
+  "sandbox_zip_sha256": "5486c08c6af98e98353e914801e24d5066c0cb0f62e7619aa31dd2f3868b99b1",
+  "source_sha256": "1452f776750ef7a663e062d084d19231bcf3317eae54696deb12b5ba9e3ee9e3",
+  "status": "DO_ETA_V52_R2_INDEPENDENT_GREEN"
+}

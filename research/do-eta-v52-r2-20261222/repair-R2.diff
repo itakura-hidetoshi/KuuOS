@@ -1,0 +1,36 @@
+--- R1.lean
++++ R2.lean
+@@ -29,16 +29,12 @@
+ universe uR vR
+ variable {L : Type uR} [Category.{vR} L]
+ 
+-/-- Postcomposition along an arrow of the double opposite. -/
+-def repPost (x : L) {t s : LocallyDiscrete L} (f : t ⟶ s) :
+-    Cat.of (Discrete (x ⟶ t.as)) ⟶ Cat.of (Discrete (x ⟶ s.as)) :=
+-  (Discrete.functor (fun g : x ⟶ t.as => Discrete.mk (g ≫ f.as))).toCatHom
+-
+ /-- The covariant hom functor in the test variable, with discrete fibres. -/
+ def rep (x : L) : Pseudofunctor (LocallyDiscrete L) Cat.{vR,vR} where
+   obj t := Cat.of (Discrete (x ⟶ t.as))
+-  map f := repPost x f
+-  map₂ {a b f g} e := eqToHom (congrArg (fun h : a ⟶ b => repPost x h)
++  map {t s} f := (Discrete.functor (fun g : x ⟶ t.as => Discrete.mk (g ≫ f.as))).toCatHom
++  map₂ {a b f g} e := eqToHom (congrArg (fun h : a ⟶ b =>
++    (Discrete.functor (fun k : x ⟶ a.as => Discrete.mk (k ≫ h.as))).toCatHom)
+     (LocallyDiscrete.eq_of_hom e))
+   map₂_id _ := by apply repCellExt
+   map₂_comp _ _ := by apply repCellExt
+@@ -677,12 +673,11 @@
+     ((∀ y : E, (generatorNerve P y).IsStack J) ∧ PresheafCocont P) ↔
+       ∃ T : Pseudofunctor (InducedBicategory _ (fun x : Subtype (fun A : Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u} => A.IsStack J) => x.val)) E, NativeCocont T ∧
+         Nonempty (Bicategory.Equivalence P ((reflector.{u,u,u,u} J hi).comp T)) := by
+-  rw [← cocontFactorIff J hi P]
++  rw [← cocontFactorIff J hi E P]
+   exact ⟨fun h => ⟨(unitsIffNerves P J hi h.2).mpr h.1, h.2⟩,
+     fun h => ⟨(unitsIffNerves P J hi h.2).mp h.1, h.2⟩⟩
+ 
+ end
+-#print axioms repPost
+ #print axioms rep
+ #print axioms repMap
+ #print axioms repModExt
