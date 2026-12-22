@@ -1,0 +1,209 @@
+--- R54-2.lean	2026-12-22 10:38:40.278042667 +0000
++++ R54-3.lean	2026-12-22 10:44:32.410054091 +0000
+@@ -31,46 +31,12 @@
+ variable {B : Type v} [Bicategory.{u,u} B] {E : Type w} [Bicategory.{u,u} E]
+   (N : Pseudofunctor E B)
+ 
+-/-- Retain both choices of representing object over the same base object.
+-The induced bicategory keeps all underlying arrows and all their cells. -/
+-def tagged : Pseudofunctor E
+-    (InducedBicategory B (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)) where
+-  obj X := ⟨N.obj X, X, 𝟙 _⟩
+-  map {X Y} p := InducedBicategory.mkHom ((N.mapFunctor X Y).obj p)
+-  map₂ {X Y p q} m := ⟨(N.mapFunctor X Y).map m⟩
+-  mapId A := {
+-    hom := ⟨(N.mapId A).hom⟩
+-    inv := ⟨(N.mapId A).inv⟩
+-    hom_inv_id := by apply InducedBicategory.hom₂_ext; exact (N.mapId A).hom_inv_id
+-    inv_hom_id := by apply InducedBicategory.hom₂_ext; exact (N.mapId A).inv_hom_id }
+-  mapComp p q := {
+-    hom := ⟨(N.mapComp p q).hom⟩
+-    inv := ⟨(N.mapComp p q).inv⟩
+-    hom_inv_id := by apply InducedBicategory.hom₂_ext; exact (N.mapComp p q).hom_inv_id
+-    inv_hom_id := by apply InducedBicategory.hom₂_ext; exact (N.mapComp p q).inv_hom_id }
+-  map₂_id p := by apply InducedBicategory.hom₂_ext; exact N.map₂_id p
+-  map₂_comp m n := by apply InducedBicategory.hom₂_ext; exact N.map₂_comp m n
+-  map₂_whisker_left {A B C} p {q r} m := by apply InducedBicategory.hom₂_ext; exact N.map₂_whisker_left p m
+-  map₂_whisker_right m p := by apply InducedBicategory.hom₂_ext; exact N.map₂_whisker_right m p
+-  map₂_associator p q r := by apply InducedBicategory.hom₂_ext; exact N.map₂_associator p q r
+-  map₂_left_unitor p := by apply InducedBicategory.hom₂_ext; exact N.map₂_left_unitor p
+-  map₂_right_unitor p := by apply InducedBicategory.hom₂_ext; exact N.map₂_right_unitor p
+-
+-
+-
++-- Transport the V53 pasting laws to legs with independent representing objects.
+ variable {A C D T : B} {X Y Z W : E} {a : A ⟶ N.obj X} {b : C ⟶ N.obj Y}
+   {c : D ⟶ N.obj Z} {d : T ⟶ N.obj W}
+   {p p' p'' : A ⟶ C} {q q' : C ⟶ D} {r : D ⟶ T}
+   {x x' x'' : X ⟶ Y} {y y' : Y ⟶ Z} {s : Z ⟶ W}
+ 
+-def mark (i : a ≫ N.map x ≅ p ≫ b) :
+-    (InducedBicategory.mkHom a :
+-      (⟨A,X,a⟩ : InducedBicategory B (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)) ⟶
+-        (tagged N).obj X) ≫ (tagged N).map x ≅
+-      (InducedBicategory.mkHom p : (⟨A,X,a⟩ : InducedBicategory B
+-        (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)) ⟶ ⟨C,Y,b⟩) ≫ InducedBicategory.mkHom b :=
+-  InducedBicategory.isoMk i
+-
+ def paste (i : a ≫ N.map x ≅ p ≫ b) (j : b ≫ N.map y ≅ q ≫ c) :
+     a ≫ N.map (x ≫ y) ≅ (p ≫ q) ≫ c :=
+   whiskerLeftIso a (N.mapComp x y) ≪≫ (α_ _ _ _).symm ≪≫
+@@ -85,64 +51,90 @@
+     (m : x ⟶ x') (n : p ⟶ p') : Prop :=
+   (test N a Y).map m ≫ j.hom = i.hom ≫ n ▷ b
+ 
+-theorem markIff {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+-    {m : x ⟶ x'} {n : p ⟶ p'} :
+-    square N i j m n ↔ DependentOriginationEtaV53.square
+-      (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2) (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩)
+-      (mark N i) (mark N j) m ⟨n⟩ := by
+-  constructor
+-  · intro h
+-    unfold DependentOriginationEtaV53.square
+-    apply InducedBicategory.hom₂_ext
+-    exact h
+-  · intro h
+-    unfold DependentOriginationEtaV53.square at h
+-    exact congrArg (fun z => z.hom) h
+-
+ variable {N}
+ 
++theorem squareIff (i : a ≫ N.map x ≅ p ≫ b) (j : a ≫ N.map x' ≅ p' ≫ b)
++    (m : x ⟶ x') (n : p ⟶ p') :
++    square N i j m n ↔ a ◁ N.map₂ m ≫ j.hom = i.hom ≫ n ▷ b := Iff.rfl
++
++theorem slide (i : a ≫ N.map x ≅ p ≫ b) {U : B} {g k : N.obj Y ⟶ U} (m : g ⟶ k) :
++    a ◁ N.map x ◁ m ≫ (α_ a (N.map x) k).inv ≫ i.hom ▷ k ≫ (α_ p b k).hom =
++      (α_ a (N.map x) g).inv ≫ i.hom ▷ g ≫ (α_ p b g).hom ≫ p ◁ b ◁ m := by
++  rw [← Category.assoc (a ◁ N.map x ◁ m), associator_inv_naturality_right,
++    Category.assoc, whisker_exchange_assoc i.hom m]
++  bicategory
++
+ theorem vertical {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+     {k : a ≫ N.map x'' ≅ p'' ≫ b} {m : x ⟶ x'} {n : p ⟶ p'}
+-    {m' : x' ⟶ x''} {n' : p' ⟶ p''} (h : square N i j m n) (l : square N j k m' n') :
+-    square N i k (m ≫ m') (n ≫ n') :=
+-  (markIff N).mpr (DependentOriginationEtaV53.vertical (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+-    ((markIff N).mp h) ((markIff N).mp l))
++    {m' : x' ⟶ x''} {n' : p' ⟶ p''} (h₁ : square N i j m n) (h₂ : square N j k m' n') :
++    square N i k (m ≫ m') (n ≫ n') := by
++  simp only [squareIff] at *
++  rw [N.map₂_comp, whiskerLeft_comp, comp_whiskerRight, Category.assoc, h₂,
++    ← Category.assoc, h₁, Category.assoc]
+ 
+ theorem leftPaste (i : a ≫ N.map x ≅ p ≫ b) {j : b ≫ N.map y ≅ q ≫ c}
+-    {k : b ≫ N.map y' ≅ q' ≫ c} {m : y ⟶ y'} {n : q ⟶ q'} (h : square N j k m n) :
+-    square N (paste N i j) (paste N i k) (x ◁ m) (p ◁ n) :=
+-  (markIff N).mpr (DependentOriginationEtaV53.leftPaste (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+-    (A := ⟨A,X,a⟩) (mark N i) ((markIff N).mp h))
++    {k : b ≫ N.map y' ≅ q' ≫ c} {m : y ⟶ y'} {n : q ⟶ q'} (h₁ : square N j k m n) :
++    square N (paste N i j) (paste N i k) (x ◁ m) (p ◁ n) := by
++  simp only [squareIff] at *
++  simp only [paste, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Iso.symm_hom,
++    N.map₂_whisker_left, whiskerLeft_comp, Category.assoc, whiskerLeft_inv_hom_assoc]
++  have e := slide (N := N) i (N.map₂ m)
++  calc
++    _ = a ◁ (N.mapComp x y).hom ≫
++        (a ◁ N.map x ◁ N.map₂ m ≫ (α_ _ _ _).inv ≫ i.hom ▷ N.map y' ≫
++        (α_ p b (N.map y')).hom) ≫ p ◁ k.hom ≫ (α_ _ _ _).inv := by bicategory
++    _ = a ◁ (N.mapComp x y).hom ≫ (α_ _ _ _).inv ≫ i.hom ▷ N.map y ≫ (α_ _ _ _).hom ≫
++        p ◁ (b ◁ N.map₂ m ≫ k.hom) ≫ (α_ _ _ _).inv := by rw [e]; bicategory
++    _ = _ := by rw [h₁]; bicategory
+ 
+ theorem rightPaste {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+-    {m : x ⟶ x'} {n : p ⟶ p'} (h : square N i j m n) (k : b ≫ N.map y ≅ q ≫ c) :
+-    square N (paste N i k) (paste N j k) (m ▷ y) (n ▷ q) :=
+-  (markIff N).mpr (DependentOriginationEtaV53.rightPaste (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+-    (D := ⟨D,Z,c⟩) ((markIff N).mp h) (mark N k))
++    {m : x ⟶ x'} {n : p ⟶ p'} (h₁ : square N i j m n) (k : b ≫ N.map y ≅ q ≫ c) :
++    square N (paste N i k) (paste N j k) (m ▷ y) (n ▷ q) := by
++  simp only [squareIff] at *
++  simp only [paste, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Iso.symm_hom,
++    N.map₂_whisker_right, whiskerLeft_comp, Category.assoc, whiskerLeft_inv_hom_assoc]
++  calc
++    _ = a ◁ (N.mapComp x y).hom ≫ (α_ _ _ _).inv ≫
++        (a ◁ N.map₂ m ≫ j.hom) ▷ N.map y ≫ (α_ _ _ _).hom ≫
++        p' ◁ k.hom ≫ (α_ _ _ _).inv := by bicategory
++    _ = a ◁ (N.mapComp x y).hom ≫ (α_ _ _ _).inv ≫ i.hom ▷ N.map y ≫
++        (α_ p b (N.map y)).hom ≫ n ▷ (b ≫ N.map y) ≫ p' ◁ k.hom ≫
++        (α_ _ _ _).inv := by rw [h₁]; bicategory
++    _ = _ := by rw [← whisker_exchange_assoc n k.hom]; bicategory
+ 
+ theorem assocPaste (i : a ≫ N.map x ≅ p ≫ b) (j : b ≫ N.map y ≅ q ≫ c)
+     (k : c ≫ N.map s ≅ r ≫ d) :
+-    square N (paste N (paste N i j) k) (paste N i (paste N j k)) (α_ x y s).hom (α_ p q r).hom :=
+-  (markIff N).mpr (DependentOriginationEtaV53.assocPaste (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+-    (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩) (D := ⟨D,Z,c⟩) (T := ⟨T,W,d⟩)
+-    (mark N i) (mark N j) (mark N k))
++    square N (paste N (paste N i j) k) (paste N i (paste N j k)) (α_ x y s).hom (α_ p q r).hom := by
++  rw [squareIff]
++  simp only [paste, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Iso.symm_hom,
++    N.map₂_associator, whiskerLeft_comp, comp_whiskerRight, Category.assoc,
++    whiskerLeft_inv_hom_assoc]
++  have e := slide (N := N) i (N.mapComp y s).inv
++  rw [← Category.assoc (i.hom ▷ N.map (y ≫ s)),
++    ← Category.assoc (α_ a (N.map x) (N.map (y ≫ s))).inv,
++    ← Category.assoc (a ◁ N.map x ◁ (N.mapComp y s).inv), e]
++  simp only [Category.assoc]
++  rw [← Category.assoc (p ◁ b ◁ (N.mapComp y s).inv), ← whiskerLeft_comp,
++    whiskerLeft_inv_hom, whiskerLeft_id, Category.id_comp]
++  bicategory
+ 
+ theorem leftUnitPaste (i : a ≫ N.map x ≅ p ≫ b) :
+-    square N (paste N (start N a) i) i (λ_ x).hom (λ_ p).hom :=
+-  (markIff N).mpr (DependentOriginationEtaV53.leftUnitPaste (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+-    (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩) (mark N i))
++    square N (paste N (start N a) i) i (λ_ x).hom (λ_ p).hom := by
++  rw [squareIff]
++  simp only [paste, start, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
++    Iso.symm_hom, N.map₂_left_unitor]
++  bicategory
+ 
+ theorem rightUnitPaste (i : a ≫ N.map x ≅ p ≫ b) :
+-    square N (paste N i (start N b)) i (ρ_ x).hom (ρ_ p).hom :=
+-  (markIff N).mpr (DependentOriginationEtaV53.rightUnitPaste (N := tagged N)
+-    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+-    (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩) (mark N i))
++    square N (paste N i (start N b)) i (ρ_ x).hom (ρ_ p).hom := by
++  rw [squareIff]
++  simp only [paste, start, Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
++    Iso.symm_hom, N.map₂_right_unitor]
++  calc
++    _ = a ◁ (N.mapComp x (𝟙 Y)).hom ≫
++        (a ◁ N.map x ◁ (N.mapId Y).hom ≫ (α_ _ _ _).inv ≫ i.hom ▷ 𝟙 _ ≫
++          (α_ p b (𝟙 _)).hom) ≫ p ◁ (ρ_ b).hom := by bicategory
++    _ = _ := by rw [slide (N := N) i (N.mapId Y).hom]; bicategory
+ 
+ theorem reverseSquare {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+     (m : x ≅ x') (n : p ≅ p') (h : square N i j m.hom n.hom) :
+@@ -324,7 +316,7 @@
+     let z := (q.app a).toFunctor.obj y
+     change 𝟙 z ≫ 𝟙 z = (𝟙 z ≫ 𝟙 z) ≫ 𝟙 z ≫ 𝟙 z ≫ 𝟙 z ≫
+       (q.app a).toFunctor.map (𝟙 y) ≫ 𝟙 z
+-    simp
++    simp [z]
+ 
+ def evaluationEquiv : Bicategory.Equivalence (nerve yon) (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u})) :=
+   assemble (evaluationStrong K) (fun X => ⟨evaluationEquivalence X, rfl⟩)
+@@ -392,13 +384,12 @@
+ 
+ end Density
+ end
+-#print axioms tagged
+-#print axioms mark
+ #print axioms paste
+ #print axioms start
+ #print axioms test
+ #print axioms square
+-#print axioms markIff
++#print axioms squareIff
++#print axioms slide
+ #print axioms vertical
+ #print axioms leftPaste
+ #print axioms rightPaste

@@ -1,0 +1,182 @@
+--- R54-1.lean	2026-12-22 10:31:43.234039065 +0000
++++ R54-2.lean	2026-12-22 10:38:40.278042667 +0000
+@@ -36,8 +36,8 @@
+ def tagged : Pseudofunctor E
+     (InducedBicategory B (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)) where
+   obj X := ⟨N.obj X, X, 𝟙 _⟩
+-  map p := InducedBicategory.mkHom (N.map p)
+-  map₂ m := ⟨N.map₂ m⟩
++  map {X Y} p := InducedBicategory.mkHom ((N.mapFunctor X Y).obj p)
++  map₂ {X Y p q} m := ⟨(N.mapFunctor X Y).map m⟩
+   mapId A := {
+     hom := ⟨(N.mapId A).hom⟩
+     inv := ⟨(N.mapId A).inv⟩
+@@ -57,9 +57,6 @@
+   map₂_right_unitor p := by apply InducedBicategory.hom₂_ext; exact N.map₂_right_unitor p
+ 
+ 
+-local notation "Tag" => InducedBicategory B (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)
+-local notation "Obj" => (fun i : Tag => i.2.1)
+-local notation "Leg" => (fun i : Tag => (InducedBicategory.mkHom i.2.2 : i ⟶ (tagged N).obj i.2.1))
+ 
+ variable {A C D T : B} {X Y Z W : E} {a : A ⟶ N.obj X} {b : C ⟶ N.obj Y}
+   {c : D ⟶ N.obj Z} {d : T ⟶ N.obj W}
+@@ -67,8 +64,11 @@
+   {x x' x'' : X ⟶ Y} {y y' : Y ⟶ Z} {s : Z ⟶ W}
+ 
+ def mark (i : a ≫ N.map x ≅ p ≫ b) :
+-    Leg ⟨A,X,a⟩ ≫ (tagged N).map x ≅
+-      (InducedBicategory.mkHom p : (⟨A,X,a⟩ : Tag) ⟶ (⟨C,Y,b⟩ : Tag)) ≫ Leg ⟨C,Y,b⟩ :=
++    (InducedBicategory.mkHom a :
++      (⟨A,X,a⟩ : InducedBicategory B (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)) ⟶
++        (tagged N).obj X) ≫ (tagged N).map x ≅
++      (InducedBicategory.mkHom p : (⟨A,X,a⟩ : InducedBicategory B
++        (fun i : Σ A : B, Σ X : E, A ⟶ N.obj X => i.1)) ⟶ ⟨C,Y,b⟩) ≫ InducedBicategory.mkHom b :=
+   InducedBicategory.isoMk i
+ 
+ def paste (i : a ≫ N.map x ≅ p ≫ b) (j : b ≫ N.map y ≅ q ≫ c) :
+@@ -88,7 +88,8 @@
+ theorem markIff {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+     {m : x ⟶ x'} {n : p ⟶ p'} :
+     square N i j m n ↔ DependentOriginationEtaV53.square
+-      (N := tagged N) (O := Obj) (d := Leg) (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩)
++      (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2) (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩)
+       (mark N i) (mark N j) m ⟨n⟩ := by
+   constructor
+   · intro h
+@@ -105,33 +106,42 @@
+     {k : a ≫ N.map x'' ≅ p'' ≫ b} {m : x ⟶ x'} {n : p ⟶ p'}
+     {m' : x' ⟶ x''} {n' : p' ⟶ p''} (h : square N i j m n) (l : square N j k m' n') :
+     square N i k (m ≫ m') (n ≫ n') :=
+-  (markIff N).mpr (DependentOriginationEtaV53.vertical ((markIff N).mp h) ((markIff N).mp l))
++  (markIff N).mpr (DependentOriginationEtaV53.vertical (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
++    ((markIff N).mp h) ((markIff N).mp l))
+ 
+ theorem leftPaste (i : a ≫ N.map x ≅ p ≫ b) {j : b ≫ N.map y ≅ q ≫ c}
+     {k : b ≫ N.map y' ≅ q' ≫ c} {m : y ⟶ y'} {n : q ⟶ q'} (h : square N j k m n) :
+     square N (paste N i j) (paste N i k) (x ◁ m) (p ◁ n) :=
+-  (markIff N).mpr (DependentOriginationEtaV53.leftPaste (A := ⟨A,X,a⟩) (mark N i) ((markIff N).mp h))
++  (markIff N).mpr (DependentOriginationEtaV53.leftPaste (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
++    (A := ⟨A,X,a⟩) (mark N i) ((markIff N).mp h))
+ 
+ theorem rightPaste {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+     {m : x ⟶ x'} {n : p ⟶ p'} (h : square N i j m n) (k : b ≫ N.map y ≅ q ≫ c) :
+     square N (paste N i k) (paste N j k) (m ▷ y) (n ▷ q) :=
+-  (markIff N).mpr (DependentOriginationEtaV53.rightPaste (D := ⟨D,Z,c⟩) ((markIff N).mp h) (mark N k))
++  (markIff N).mpr (DependentOriginationEtaV53.rightPaste (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
++    (D := ⟨D,Z,c⟩) ((markIff N).mp h) (mark N k))
+ 
+ theorem assocPaste (i : a ≫ N.map x ≅ p ≫ b) (j : b ≫ N.map y ≅ q ≫ c)
+     (k : c ≫ N.map s ≅ r ≫ d) :
+     square N (paste N (paste N i j) k) (paste N i (paste N j k)) (α_ x y s).hom (α_ p q r).hom :=
+-  (markIff N).mpr (DependentOriginationEtaV53.assocPaste (N := tagged N) (O := Obj) (d := Leg)
++  (markIff N).mpr (DependentOriginationEtaV53.assocPaste (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+     (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩) (D := ⟨D,Z,c⟩) (T := ⟨T,W,d⟩)
+     (mark N i) (mark N j) (mark N k))
+ 
+ theorem leftUnitPaste (i : a ≫ N.map x ≅ p ≫ b) :
+     square N (paste N (start N a) i) i (λ_ x).hom (λ_ p).hom :=
+-  (markIff N).mpr (DependentOriginationEtaV53.leftUnitPaste (N := tagged N) (O := Obj) (d := Leg)
++  (markIff N).mpr (DependentOriginationEtaV53.leftUnitPaste (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+     (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩) (mark N i))
+ 
+ theorem rightUnitPaste (i : a ≫ N.map x ≅ p ≫ b) :
+     square N (paste N i (start N b)) i (ρ_ x).hom (ρ_ p).hom :=
+-  (markIff N).mpr (DependentOriginationEtaV53.rightUnitPaste (N := tagged N) (O := Obj) (d := Leg)
++  (markIff N).mpr (DependentOriginationEtaV53.rightUnitPaste (N := tagged N)
++    (O := fun i => i.2.1) (d := fun i => InducedBicategory.mkHom i.2.2)
+     (A := ⟨A,X,a⟩) (C := ⟨C,Y,b⟩) (mark N i))
+ 
+ theorem reverseSquare {i : a ≫ N.map x ≅ p ≫ b} {j : a ≫ N.map x' ≅ p' ≫ b}
+@@ -240,30 +250,30 @@
+   naturality p := liftCell N P U Q V hu p
+   naturality_naturality {A C p q} m := by
+     exact reflect (hu A (Q.obj C))
+-      (vertical (rightPaste (arrowCell N P U m) (imLeg C)) (sq q))
+-      (vertical (sq p) (leftPaste (imLeg A) (arrowCell N Q V m)))
++      (vertical (rightPaste (N := N) (arrowCell N P U m) (imLeg C)) (sq q))
++      (vertical (sq p) (leftPaste (N := N) (imLeg A) (arrowCell N Q V m)))
+       ((model).naturality_naturality m)
+   naturality_id A := by
+     exact reflect (hu A (Q.obj A))
+-      (vertical (sq (𝟙 A)) (leftPaste (imLeg A) (arrowId N Q V A)))
+-      (vertical (rightPaste (arrowId N P U A) (imLeg A))
+-        (vertical (leftUnitPaste (imLeg A))
+-          (reverseSquare (ρ_ (fwd A)) (ρ_ (𝟙 A)) (rightUnitPaste (imLeg A)))))
++      (vertical (sq (𝟙 A)) (leftPaste (N := N) (imLeg A) (arrowId N Q V A)))
++      (vertical (rightPaste (N := N) (arrowId N P U A) (imLeg A))
++        (vertical (leftUnitPaste (N := N) (imLeg A))
++          (reverseSquare (N := N) (ρ_ (fwd A)) (ρ_ (𝟙 A)) (rightUnitPaste (N := N) (imLeg A)))))
+       ((model).naturality_id A)
+   naturality_comp {A C D} p q := by
+-    let i := (U.naturality p).symm
+-    let j := (U.naturality q).symm
+-    let k := (V.naturality q).symm
+-    have mid := reverseSquare (α_ (P.map p) (fwd C) (Q.map q)) (α_ p (𝟙 C) q)
+-      (assocPaste i (imLeg C) k)
++    let i : U.app A ≫ N.map (P.map p) ≅ p ≫ U.app C := (U.naturality p).symm
++    let j : U.app C ≫ N.map (P.map q) ≅ q ≫ U.app D := (U.naturality q).symm
++    let k : V.app C ≫ N.map (Q.map q) ≅ q ≫ V.app D := (V.naturality q).symm
++    have mid := reverseSquare (N := N) (α_ (P.map p) (fwd C) (Q.map q)) (α_ p (𝟙 C) q)
++      (assocPaste (N := N) i (imLeg C) k)
+     exact reflect (hu A (Q.obj D))
+-      (vertical (sq (p ≫ q)) (leftPaste (imLeg A) (arrowPair N Q V p q)))
+-      (vertical (rightPaste (arrowPair N P U p q) (imLeg D))
+-        (vertical (assocPaste i j (imLeg D))
+-          (vertical (leftPaste i (sq q))
++      (vertical (sq (p ≫ q)) (leftPaste (N := N) (imLeg A) (arrowPair N Q V p q)))
++      (vertical (rightPaste (N := N) (arrowPair N P U p q) (imLeg D))
++        (vertical (assocPaste (N := N) i j (imLeg D))
++          (vertical (leftPaste (N := N) i (sq q))
+             (vertical mid
+-              (vertical (rightPaste (sq p) k)
+-                (assocPaste (imLeg A) (V.naturality p).symm k))))))
++              (vertical (rightPaste (N := N) (sq p) k)
++                (assocPaste (N := N) (imLeg A) (V.naturality p).symm k))))))
+       ((model).naturality_comp p q)
+ 
+ def componentSquare (A : B) (Y : E) :
+@@ -289,10 +299,9 @@
+ section Density
+ open KUOS.Architecture.DependentOriginationEtaV51
+ variable (K : Type u) [Category.{u} K] {E : Type w} [Bicategory.{u,u} E]
+-local notation "Pre" => Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u}
+ local notation "yon" => diagram Kᵒᵖ
+ 
+-def evaluationStrong : Pseudofunctor.StrongTrans (nerve yon) (Pseudofunctor.id Pre) where
++def evaluationStrong : Pseudofunctor.StrongTrans (nerve yon) (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u})) where
+   app X := evaluate X
+   naturality {X Z} f := evaluationSquareAt X Z f
+   naturality_naturality {X Z p q} m := (evaluationSquare X Z).hom.naturality m
+@@ -317,10 +326,10 @@
+       (q.app a).toFunctor.map (𝟙 y) ≫ 𝟙 z
+     simp
+ 
+-def evaluationEquiv : Bicategory.Equivalence (nerve yon) (Pseudofunctor.id Pre) :=
++def evaluationEquiv : Bicategory.Equivalence (nerve yon) (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u})) :=
+   assemble (evaluationStrong K) (fun X => ⟨evaluationEquivalence X, rfl⟩)
+ 
+-variable {K} (P : Pseudofunctor Pre E)
++variable {K} (P : Pseudofunctor (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u}) E)
+ 
+ def mappedStrong : Pseudofunctor.StrongTrans (nerve yon) (P.comp (nerve ((yon).comp P))) where
+   app X := mappedLegs yon P X
+@@ -356,10 +365,10 @@
+     rw [← Category.assoc, P.mapComp_assoc_right_hom]
+     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
+ 
+-def canonicalUnit : Pseudofunctor.StrongTrans (Pseudofunctor.id Pre) (P.comp (nerve ((yon).comp P))) :=
++def canonicalUnit : Pseudofunctor.StrongTrans (Pseudofunctor.id (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u})) (P.comp (nerve ((yon).comp P))) :=
+   (evaluationEquiv K).inv ≫ mappedStrong P
+ 
+-theorem canonicalUniversal (hc : PresheafCocont P) (A : Pre) (Y : E) :
++theorem canonicalUniversal (hc : PresheafCocont P) (A : (Pseudofunctor (LocallyDiscrete Kᵒᵖ) Cat.{u,u})) (Y : E) :
+     (test (nerve ((yon).comp P)) ((canonicalUnit P).app A) Y).IsEquivalence := by
+   let e := atObject (evaluationEquiv K) A
+   apply hc Kᵒᵖ yon A A e.inv _ Y
