@@ -1,0 +1,219 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 28,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Fair": [],
+    "Responsive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Schedule": [],
+    "asyncEtaIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "asyncSafety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "batchStabilizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "clean": [],
+    "cleanIff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "clock": [
+      "Quot.sound",
+      "propext"
+    ],
+    "clockMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaResponseRequired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eventualDecision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "frozen": [],
+    "invalidationWins": [
+      "Quot.sound",
+      "propext"
+    ],
+    "missingReplyStalls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noEarlyEligibility": [
+      "Quot.sound",
+      "propext"
+    ],
+    "noResponseBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "phaseAt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "race": [],
+    "reaches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "saturated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seen": [],
+    "seenIff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "simultaneousWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "stableOutcome": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "starvationStalls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "starved": [],
+    "terminalAfterSix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "a4901d594aaff5385ee19e9b282fab16ebe86960",
+  "candidate_blob": "d0e04c0f82309112e37d7797ac4d48aa1ed13183",
+  "candidate_head": "56ac31d8d784cfddd2ecc842ed88532a464ffb06",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "e379906edccb7e0d98714c0ed0d79fb60a0812bb4e2a16cf9aebf8c59f2f053c",
+    "candidate-blob.txt": "e720829362d9bc27496794b6f1880451b7f7e64508c345d44d91652798931cca",
+    "candidate.lean": "cce9182a03f841c4c6ab44479e689c2b0b3a63f807939e9d62b8414bd77add8f",
+    "closure.txt": "a1db28f3b15ff4a07e17c9d1bd7d37591a6cee5cd5932fafc6d5eca8557c3533",
+    "direct-axioms.json": "e685192225467a466fc69b4f8822ab6a403ca57ad96a942f3b010e1cc168b667",
+    "direct-receipt.json": "299ade4ee1d6ec1fd3eaa30a20d40bd09ec293fd660209d9229da9d226718ab9",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "0c28a50c127369cb6410350856089de2ced7ae019a6c16e80cafcbd8372f08ec",
+    "parents.json": "78039678381333aa19e8a104e0f318f8512b8fe10e4da0bae24c9284213636aa",
+    "proposal.txt": "325d07a600a28c85ddaf6343de3346870f75f4fc75327912c053c93cb8599832"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457693,
+  "mcp_axioms": {
+    "asyncEtaIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "asyncSafety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "batchStabilizes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cleanIff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "clockMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaResponseRequired": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eventualDecision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invalidationWins": [
+      "Quot.sound",
+      "propext"
+    ],
+    "missingReplyStalls": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noEarlyEligibility": [
+      "Quot.sound",
+      "propext"
+    ],
+    "noResponseBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "reaches": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "saturated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seenIff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "simultaneousWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "stableOutcome": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "starvationStalls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalAfterSix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "a657fadc5102294556e153489f75bb3f9609f654557e79da730abd24d1331dbe",
+  "sandbox_runner": 1000457681,
+  "sandbox_zip_sha256": "80d3a8a372999f8b562dd2ab984a66e5e694d14a08e9a73106248364c4daf073",
+  "source_sha256": "cce9182a03f841c4c6ab44479e689c2b0b3a63f807939e9d62b8414bd77add8f",
+  "status": "TWO_TRUTHS_DO_V9_R2_INDEPENDENT_GREEN"
+}

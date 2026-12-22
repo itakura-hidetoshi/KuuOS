@@ -1,0 +1,59 @@
+{
+  "catalog": "sha256:85601f7dbac5b054b589c1fe9b0813482a9520e946c8d429b016ee3cfd230039",
+  "history": [
+    {
+      "revision": 1,
+      "head": "5a4cd3b430e0047045771d8de55e0141397a6c75",
+      "run": 51049786212,
+      "jobs": [
+        [
+          157618685940,
+          "sandbox",
+          "failure"
+        ],
+        [
+          157621511631,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifacts": [
+        [
+          17541744644,
+          42937,
+          "sha256:ae77eb34ef24703a06c943807e9782a0f3022307202da0bdb48742c6d8f24e95"
+        ]
+      ]
+    },
+    {
+      "revision": 2,
+      "head": "56ac31d8d784cfddd2ecc842ed88532a464ffb06",
+      "run": 51050741438,
+      "jobs": [
+        [
+          157621926883,
+          "sandbox",
+          "success"
+        ],
+        [
+          157625023641,
+          "independent",
+          "success"
+        ]
+      ],
+      "artifacts": [
+        [
+          17544305997,
+          359202,
+          "sha256:80d3a8a372999f8b562dd2ab984a66e5e694d14a08e9a73106248364c4daf073"
+        ],
+        [
+          17544273645,
+          963953,
+          "sha256:02ca3a8ffcc4f97f80366be002bc198540ce4fd2d7b1c8b2f98e6e5be94ce3f6"
+        ]
+      ]
+    }
+  ],
+  "receipt": "a657fadc5102294556e153489f75bb3f9609f654557e79da730abd24d1331dbe"
+}

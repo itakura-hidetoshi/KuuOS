@@ -1,0 +1,19 @@
+--- R1
++++ Final
+@@ -101,10 +101,12 @@
+   rcases cut with rfl | rfl | rfl
+   · intro e
+     cases e
+-  · simp only [state, run, tick]
+-    split <;> decide
+-  · simp only [state, run, tick]
+-    split_ifs <;> decide
++  · cases a : (lane b i).admitted <;> simp [state, run, tick, a]
++  · cases a : (lane b i).admitted
++    · simp [state, run, tick, a]
++    · cases v : (lane b i).validated
++      · simp [state, run, tick, a, v]
++      · cases r : (lane b i).retry <;> simp [state, run, tick, a, v, r]
+ 
+ theorem cleanIff (t : Nat) :
+     clean s i t = true ↔ ∀ u < t, s.changed u ≠ true ∧ s.revoked i u ≠ true := by
