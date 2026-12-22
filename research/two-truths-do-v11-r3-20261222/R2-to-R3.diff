@@ -1,0 +1,31 @@
+--- R2
++++ R3
+@@ -297,6 +297,21 @@
+   (A : RefinementAtlas.{u,max u v,w} (LocalizedContext W))
+   (hi : ∀ {p q : LocalizedContext W} (f : p ⟶ q), IsIso f)
+   (hn : ∀ p, Nonempty (A.Index p)) (c : C)
++
++theorem localEtaReply (e age : Nat)
++    (ok : localPhase (projected h f) i e age = .halt .eligible)
++    (need : ∃ j : Fin n, admitted (inquiry (h.batch e) j) = true ∧
++      retryPair (recover W A hi hn c (present W A hi hn c
++        ((h.batch e).before ((h.batch e).source j))))
++        (recover W A hi hn c (present W A hi hn c
++          ((h.batch e).before ((h.batch e).target j)))) (h.batch e).validated false = true) :
++    ∃ u < age, (h.events e).response u = true ∧ h.replyTag e u = e ∧
++      ∀ v, u ≤ v → v < age → f (origin h f e + v) ≠ true ∧
++        (h.events e).revoked i v ≠ true := by
++  obtain ⟨u, lt, received, tag⟩ := epochEtaReply (projected h f) i W A hi hn c e age ok need
++  have clear := (localSafetyPreserved h i f e age ok).1
++  exact ⟨u, lt, received, tag, fun v _ hv => (clear v hv).2⟩
++
+ theorem localEtaIff (signal : Nat → Bool) (e cut : Nat) (done : 6 ≤ clock (h.batch e) (schedule (projected h signal) e) i cut) {l t p q : Nat}
+     (l₀ l₁ : Fin (l+2) → Row) (r₀ r₁ : Fin (t+2) → Row)
+     (u₁ u₂ : String) (build : String → String)
+@@ -349,5 +364,6 @@
+ #print axioms changes
+ #print axioms separation
+ #print axioms liveDespiteChurn
++#print axioms localEtaReply
+ #print axioms localEtaIff
+ end KUOS.Architecture.TwoTruthsReobservationV11
