@@ -1,0 +1,71 @@
+--- R53-2.lean	2026-12-22 09:41:28.474012721 +0000
++++ R53-3.lean	2026-12-22 09:46:48.258156315 +0000
+@@ -276,8 +276,8 @@
+     rw [Iso.hom_inv_id_assoc, ← a]
+     dsimp only [x, y, i, j]
+     simp only [paste, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
+-      Category.assoc, Iso.inv_hom_id_assoc, whiskerLeft_hom_inv_assoc,
+-      hom_inv_whiskerRight_assoc, id_whiskerRight, Category.id_comp, whiskerLeft_comp]
++      Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id,
++      Category.comp_id, whiskerLeft_hom_inv_assoc, hom_inv_whiskerRight_assoc, id_whiskerRight, Category.id_comp, whiskerLeft_comp]
+ end Lift
+ 
+ section Weights
+@@ -422,7 +422,8 @@
+     change ((M.app i ≫ s.app i).toFunctor).IsEquivalence
+     rw [← er]
+     exact ht (F.obj ⟨op i.as⟩) Z
+-  letI := (densityPost P (promote (M ≫ s) hm)).isEquivalence_inverse
++  letI : (Bicategory.postcomp P (M ≫ s)).IsEquivalence :=
++    (densityPost P (promote (M ≫ s) hm)).isEquivalence_inverse
+   let C := coneTest (F.comp V) P (V.obj X) (c ≫ a) Z
+   let U := targetLegs ((F.comp V).comp G) Y
+   let A := targetAction ((F.comp V).comp G) (G.obj (V.obj X)) Y
+@@ -469,9 +470,9 @@
+   let e := repEvaluation x U
+   let k := value F G t a
+   have h := congrArg (fun m => e.map m) (reverseUnit (diagram L) (G.comp (nerve F)) t a)
+-  rw [e.map_comp] at h
++  simp only [CategoryTheory.Functor.map_comp] at h
+   change e.map (t.naturality (𝟙 a)).inv ≫ e.map (((diagram L).mapId a).hom ▷ t.app a) =
+-    ((k ◁ (G.mapId a).hom ≫ 𝟙 _) ≫ ((ρ_ k).hom ≫ 𝟙 _)) ≫ 𝟙 _ ≫ 𝟙 _ at h
++    (k ◁ (G.mapId a).hom ≫ ((ρ_ k).hom ≫ 𝟙 _)) ≫ 𝟙 _ ≫ 𝟙 _ at h
+   have u := repEvaluationPre_id U (t.app a) ((diagram L).mapId a).hom
+   change (repEvaluationPre U (𝟙 x)).hom.app (t.app a) ≫
+     ((F.mapId a).hom ▷ k ≫ (λ_ k).hom) = e.map (((diagram L).mapId a).hom ▷ t.app a) at u
+@@ -480,7 +481,7 @@
+   apply (cancel_mono (λ_ k).hom).mp
+   simp only [Category.assoc]
+   rw [u, h]
+-  simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id, k]
++  simp only [Iso.inv_hom_id, Category.comp_id, k]
+ 
+ theorem acrossPair (p : a ⟶ b) (q : b ⟶ c) :
+     (across F G t (p ≫ q)).hom ≫ (F.mapComp p q).hom ▷ value F G t c =
+@@ -510,7 +511,7 @@
+   have h := congrArg (fun m => e.map m) (reversePair (diagram L) (G.comp (nerve F)) t p q)
+   simp only [CategoryTheory.Functor.map_comp] at h
+   change e.map r ≫ e.map (m ▷ t.app c) =
+-    ((k ◁ (G.mapComp p q).hom ≫ 𝟙 _) ≫ ((α_ k (G.map p) (G.map q)).inv ≫ 𝟙 _)) ≫
++    (k ◁ (G.mapComp p q).hom ≫ ((α_ k (G.map p) (G.map q)).inv ≫ 𝟙 _)) ≫
+       𝟙 _ ≫ l.map i ▷ G.map q ≫ 𝟙 _ ≫ e.map (repMap f ◁ j) ≫ 𝟙 _ at h
+   simp only [Category.id_comp, Category.comp_id, Category.assoc] at h
+   have a₁ := repEvaluationPre_comp U g f (t.app c) m
+@@ -563,13 +564,15 @@
+     have h := (StrongTransPrecomposition.strongTrans (diagram L) (extensionUnit F hw)).naturality_id a
+     have e : (((diagram L).comp (Pseudofunctor.id _)).mapId a).hom =
+         ((diagram L).mapId a).hom := Category.comp_id _
+-    rw [e, ← TripleComparison.mapId_hom (diagram L) (extension F hw) (nerve F) a] at h
++    rw [e] at h
++    rw [TripleComparison.mapId_hom (diagram L) (extension F hw) (nerve F) a]
+     exact h
+   naturality_comp p q := by
+     have h := (StrongTransPrecomposition.strongTrans (diagram L) (extensionUnit F hw)).naturality_comp p q
+     have e : (((diagram L).comp (Pseudofunctor.id _)).mapComp p q).hom =
+         ((diagram L).mapComp p q).hom := Category.comp_id _
+-    rw [e, ← TripleComparison.mapComp_hom (diagram L) (extension F hw) (nerve F) p q] at h
++    rw [e] at h
++    rw [TripleComparison.mapComp_hom (diagram L) (extension F hw) (nerve F) p q]
+     exact h
+ 
+ def yonedaRecovery : Bicategory.Equivalence F ((diagram L).comp (extension F hw)) :=

@@ -1,0 +1,404 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 50,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "HasWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "across": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "acrossId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "acrossPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assocPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changePost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extension": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "injections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftComp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftOplax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "nerve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "paste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverInvertible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverStrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictedUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "slide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squareIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackExtensionExists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "yonedaRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "1642d4ec1c311cd02d8fd0b3d6a21791569c5977",
+  "candidate_blob": "ff8fc7e6995231c3b0d146841a89e30ed411c4fa",
+  "candidate_head": "83b5ffdbfa48079d6fe95dba6ad30f6f1f52f822",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "ee69959ad64ebcd58ee94ccefb08c9dd9737502087ee73093b5def95b352be50",
+    "candidate-blob.txt": "4201a0facbde717c99d559ba64a67e05ee2663e55cd6596ad82634299d9f2965",
+    "candidate.lean": "4be61caf990cb99191b69b646b08cfd432f9b4a07d9c52c6c73e64f733bfb13e",
+    "closure.txt": "3258a24b1e753355e26420c6be0b0ff313895b5c807512953af1f5fb2300be96",
+    "direct-axioms.json": "f7d9fe5eae1638bf9a9e6ffdd153f42c56d8e1074157b69d048e9b3a46fb462e",
+    "direct-receipt.json": "d9c5f2ac9556c3a6c0a1bf5047172a73e24b7cccc0e3700df9b67c5c946c195a",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "1452f776750ef7a663e062d084d19231bcf3317eae54696deb12b5ba9e3ee9e3",
+    "parents.json": "58ace0fbe45bb5a8374d473f229f2ea81845f26f5c734a8e051305655f1717b8",
+    "proposal.txt": "41e6429b7766cc62cd5445338b76da4d965d366bd7fdfceb89cd86a17dfd2040"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457459,
+  "mcp_axioms": {
+    "acrossId": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "acrossPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "admissibleIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assocPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cellSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changePost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "extensionPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "idSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftPreserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoverInvertible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recoveryTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightUnitPaste": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "slide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "squareIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackExtensionExists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "vertical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "20f55783f8c6c41dc9cefb0832bc3e8216c72a84077f5353e30ed89a0b6e173b",
+  "sandbox_runner": 1000457437,
+  "sandbox_zip_sha256": "e496171f4aec218828bb0e75657288750f8b4d95bb5d1a00c0bfb3d18e309075",
+  "source_sha256": "4be61caf990cb99191b69b646b08cfd432f9b4a07d9c52c6c73e64f733bfb13e",
+  "status": "DO_ETA_V53_R3_INDEPENDENT_GREEN"
+}
