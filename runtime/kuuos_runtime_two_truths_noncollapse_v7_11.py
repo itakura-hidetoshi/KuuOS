@@ -93,7 +93,7 @@ def _read_json(path: pathlib.Path) -> dict[str, Any]:
         return {}
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {}
     return value if isinstance(value, dict) else {}
 
@@ -403,6 +403,36 @@ def _pair_records(subjects: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return pairs
 
 
+def _retry_scope(
+    plan: Mapping[str, Any],
+    source: Mapping[str, Any],
+    subjects: list[dict[str, Any]],
+    held_ids: set[str],
+    world_ids: dict[str, str],
+) -> str:
+    """Freeze the comparison context and all non-target evidence."""
+    return _sha({
+        "policy": {k: v for k, v in plan.items() if k != "source_choice_packet_digest"},
+        "observable": source.get("normalized_observable_id"),
+        "schema": source.get("normalized_schema_digest"),
+        "projections": source.get("projection_presentations"),
+        "boundary": source.get("dependent_origination_boundary"),
+        "subjects": [
+            (
+                s["semantic_subject_id"],
+                None if s["semantic_subject_id"] in held_ids else (
+                    s["paramartha_state"], s["paramartha_carrier_element_id"]
+                ),
+                None if s["semantic_subject_id"] in world_ids else (
+                    s["samvrti_world_id"], s["samvrti_state"],
+                    s["samvrti_operational_signature"], s["lineage_digest"]
+                ),
+            )
+            for s in subjects
+        ],
+    })
+
+
 def build_two_truths_noncollapse(
     *,
     runtime_context: Mapping[str, Any],
@@ -439,58 +469,113 @@ def build_two_truths_noncollapse(
         if authority.get(field) is not True:
             blockers.append(field.replace("_allowed", "_not_allowed"))
 
-    plan = _read_json(plan_path)
-    source = _read_json(source_path)
-    samvrti_packet = _read_json(samvrti_path)
+    trace: dict[str, Any] = {"attempts": 0}
+    for attempt in range(2):
+        if blockers:
+            plan, source, samvrti_packet = {}, {}, {}
+            break
+        plan = _read_json(plan_path)
+        source = _read_json(source_path)
+        samvrti_packet = _read_json(samvrti_path)
 
-    max_value_bytes = 16384
-    if not plan:
-        blockers.append("two_truths_plan_missing_or_invalid")
-    else:
-        max_value_bytes = _validate_plan(plan, blockers)
+        max_value_bytes = 16384
+        if not plan:
+            blockers.append("two_truths_plan_missing_or_invalid")
+        else:
+            max_value_bytes = _validate_plan(plan, blockers)
 
-    if not source:
-        blockers.append("projection_choice_packet_missing_or_invalid")
-    elif source.get("version") != SOURCE_VERSION:
-        blockers.append("projection_choice_packet_version_invalid")
+        if not source:
+            blockers.append("projection_choice_packet_missing_or_invalid")
+        elif source.get("version") != SOURCE_VERSION:
+            blockers.append("projection_choice_packet_version_invalid")
 
-    if not samvrti_packet:
-        blockers.append("samvrti_worlds_input_missing_or_invalid")
-    elif samvrti_packet.get("version") != SAMVRTI_INPUT_VERSION:
-        blockers.append("samvrti_worlds_input_version_invalid")
+        if not samvrti_packet:
+            blockers.append("samvrti_worlds_input_missing_or_invalid")
+        elif samvrti_packet.get("version") != SAMVRTI_INPUT_VERSION:
+            blockers.append("samvrti_worlds_input_version_invalid")
 
-    if plan and source and samvrti_packet:
-        source_digest = _sha(source)
-        if str(plan.get("source_choice_packet_digest", "")) != source_digest:
-            blockers.append("source_choice_packet_digest_mismatch")
-        if (
-            str(samvrti_packet.get("source_choice_packet_digest", ""))
-            != source_digest
-        ):
-            blockers.append("samvrti_source_choice_packet_digest_mismatch")
+        if plan and source and samvrti_packet:
+            source_digest = _sha(source)
+            if str(plan.get("source_choice_packet_digest", "")) != source_digest:
+                blockers.append("source_choice_packet_digest_mismatch")
+            if (
+                str(samvrti_packet.get("source_choice_packet_digest", ""))
+                != source_digest
+            ):
+                blockers.append("samvrti_source_choice_packet_digest_mismatch")
 
-        boundary = _m(source.get("dependent_origination_boundary"))
-        if boundary.get("projection_choice_is_presentation") is not True:
-            blockers.append("source_projection_choice_boundary_missing")
-        if boundary.get("projection_id_defines_semantic_identity") is not False:
-            blockers.append("source_projection_identity_boundary_invalid")
-        if boundary.get("source_authority_transferred") is not False:
-            blockers.append("source_authority_boundary_invalid")
+            boundary = _m(source.get("dependent_origination_boundary"))
+            if boundary.get("projection_choice_is_presentation") is not True:
+                blockers.append("source_projection_choice_boundary_missing")
+            if boundary.get("projection_id_defines_semantic_identity") is not False:
+                blockers.append("source_projection_identity_boundary_invalid")
+            if boundary.get("source_authority_transferred") is not False:
+                blockers.append("source_authority_boundary_invalid")
 
-    source_subjects = _source_subjects(source, blockers) if source else {}
-    samvrti = (
-        _samvrti_rows(
-            samvrti_packet,
-            source_subjects,
-            max_value_bytes=max_value_bytes,
-            blockers=blockers,
+        source_subjects = _source_subjects(source, blockers) if source else {}
+        samvrti = (
+            _samvrti_rows(
+                samvrti_packet,
+                source_subjects,
+                max_value_bytes=max_value_bytes,
+                blockers=blockers,
+            )
+            if samvrti_packet
+            else {}
         )
-        if samvrti_packet
-        else {}
-    )
 
-    subjects = _subject_records(source_subjects, samvrti) if not blockers else []
-    pairs = _pair_records(subjects) if not blockers else []
+        subjects = _subject_records(source_subjects, samvrti) if not blockers else []
+        pairs = _pair_records(subjects) if not blockers else []
+
+        if blockers:
+            break
+        if attempt:
+            if _retry_scope(plan, source, subjects, held_ids, world_ids) != scope:
+                blockers.append("reobservation_scope_changed")
+            if any(s["samvrti_world_id"] != world_ids[s["semantic_subject_id"]]
+                   for s in subjects if world_ids.get(s["semantic_subject_id"])):
+                blockers.append("reobservation_world_changed")
+            break
+
+        held_ids = {s["semantic_subject_id"] for s in subjects
+                    if s["paramartha_state"] == PARAMARTHA_HELD}
+        unresolved = {
+            p[key] for p in pairs
+            if p["two_truths_relation"] == SAME_PARAMARTHA_SAMVRTI_UNRESOLVED
+            for key in ("left_semantic_subject_id", "right_semantic_subject_id")
+        }
+        eligible = unresolved | held_ids
+        world_ids = {
+            s["semantic_subject_id"]: s["samvrti_world_id"] for s in subjects
+            if s["samvrti_state"] == SAMVRTI_HELD
+            and s["semantic_subject_id"] in eligible
+        }
+        if not held_ids and not world_ids:
+            break
+
+        scope = _retry_scope(plan, source, subjects, held_ids, world_ids)
+        trace.update({
+            "attempts": 1,
+            "held_subject_count": len(held_ids),
+            "held_world_count": len(world_ids),
+            "initial_source_digest": _sha(source),
+            "initial_worlds_digest": _sha(samvrti_packet),
+            "initial_pairs_digest": _sha(pairs),
+        })
+        # One bounded refresh per invocation. Only upstream writers publish inputs.
+        time.sleep(0.25)
+
+    if trace["attempts"]:
+        trace.update({
+            "final_source_digest": _sha(source),
+            "final_worlds_digest": _sha(samvrti_packet),
+            "final_pairs_digest": None if blockers else _sha(pairs),
+            "outcome": "blocked" if blockers else (
+                "unchanged" if _sha(pairs) == trace["initial_pairs_digest"] else "changed"
+            ),
+        })
+    if blockers:
+        subjects, pairs, samvrti = [], [], {}
 
     counts = {
         "paramartha_stable": sum(
@@ -601,6 +686,7 @@ def build_two_truths_noncollapse(
         "same_paramartha_distinct_samvrti_count": counts["distinct_samvrti"],
         "unresolved_samvrti_pair_count": counts["unresolved_samvrti"],
         "output_written": output_written,
+        "reobservation": trace,
         "output_digest": _sha(output),
         "paramartha_equivalence_may_erase_samvrti_difference": False,
         "same_paramartha_does_not_imply_conventional_substitutability": True,
