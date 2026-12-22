@@ -1,0 +1,46 @@
+name: KuuOS DO eta validation
+run-name: DO eta v49 certified cache readback
+on:
+  push:
+    branches: [validation/do-eta-v49-cache-readback-20261222]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 0d1bf9804defc5e040352b075b3c296543e8edd1
+          path: canonical
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD^{tree})" = 07fa526b964d31185baf5a33b5f75db2b78bf576
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV49.lean)" = 3ca2a1daaf5a7526dbc9110dcddc727fe75a1494
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50995432588" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17519874088" > "$out/cache-artifact.json"
+          jq -e '.id == 50995432588 and .head_sha == "0d1bf9804defc5e040352b075b3c296543e8edd1" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17519874088 and .size_in_bytes == 1064967793 and .digest == "sha256:5e46579ffba9a58bf5dc85d83e3453edd42dd078300e80af500d9c432b1a3d45" and .workflow_run.id == 50995432588 and .workflow_run.head_sha == "0d1bf9804defc5e040352b075b3c296543e8edd1" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=0d1bf9804defc5e040352b075b3c296543e8edd1 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 0d1bf9804defc5e040352b075b3c296543e8edd1 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17519874088
+          p=.lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV49.olean
+          test -s "$p"
+          sha256sum "$p" | tee "$out/v49-olean.txt"
+          test "$(cut -d' ' -f1 "$out/v49-olean.txt")" = 09f5e864c09b44be190dead13c73127a9d963ac094a7f6d1ca1744cdafc6a6e0
+      - uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-v49-readback
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
