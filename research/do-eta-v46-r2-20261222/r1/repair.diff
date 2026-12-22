@@ -1,0 +1,35 @@
+--- R1.yml
++++ R2.yml
+@@ -2 +2 @@
+-run-name: DO eta v46 R1 Coherent localization at the units of stackification
++run-name: DO eta v46 R2 Coherent localization at the units of stackification
+@@ -6 +6 @@
+-      - validation/do-eta-v46-r1-20261222
++      - validation/do-eta-v46-r2-20261222
+@@ -41 +41 @@
+-          test "$(cat "$out/candidate-blob.txt")" = bd53512ee2c5b5b9074c832f6dfac9689f86d19c
++          test "$(cat "$out/candidate-blob.txt")" = c961128a92a7cd4a44a606a66c89ed911742e41f
+@@ -57 +57 @@
+-          test "$(git hash-object "$out/candidate.lean")" = bd53512ee2c5b5b9074c832f6dfac9689f86d19c
++          test "$(git hash-object "$out/candidate.lean")" = c961128a92a7cd4a44a606a66c89ed911742e41f
+@@ -181 +181 @@
+-          rec={"status":"DO_ETA_V46_R1_DIRECT_LEAN_GREEN","base":"3044b3fc604e42f19bcd9ad4f1b4efe19f8b1fd3","candidate_blob":"bd53512ee2c5b5b9074c832f6dfac9689f86d19c","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":13,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V46_R2_DIRECT_LEAN_GREEN","base":"3044b3fc604e42f19bcd9ad4f1b4efe19f8b1fd3","candidate_blob":"c961128a92a7cd4a44a606a66c89ed911742e41f","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":13,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+@@ -229 +229 @@
+-          name: do-eta-v46-r1-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v46-r2-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -261 +261 @@
+-          test "$(cat "$out/candidate-blob.txt")" = bd53512ee2c5b5b9074c832f6dfac9689f86d19c
++          test "$(cat "$out/candidate-blob.txt")" = c961128a92a7cd4a44a606a66c89ed911742e41f
+@@ -277 +277 @@
+-          test "$(git hash-object "$out/candidate.lean")" = bd53512ee2c5b5b9074c832f6dfac9689f86d19c
++          test "$(git hash-object "$out/candidate.lean")" = c961128a92a7cd4a44a606a66c89ed911742e41f
+@@ -401 +401 @@
+-          rec={"status":"DO_ETA_V46_R1_DIRECT_LEAN_GREEN","base":"3044b3fc604e42f19bcd9ad4f1b4efe19f8b1fd3","candidate_blob":"bd53512ee2c5b5b9074c832f6dfac9689f86d19c","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":13,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
++          rec={"status":"DO_ETA_V46_R2_DIRECT_LEAN_GREEN","base":"3044b3fc604e42f19bcd9ad4f1b4efe19f8b1fd3","candidate_blob":"c961128a92a7cd4a44a606a66c89ed911742e41f","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":13,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+@@ -554 +554 @@
+-          rec.update(status="DO_ETA_V46_R1_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
++          rec.update(status="DO_ETA_V46_R2_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+@@ -562 +562 @@
+-          name: do-eta-v46-r1-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: do-eta-v46-r2-20261222-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
