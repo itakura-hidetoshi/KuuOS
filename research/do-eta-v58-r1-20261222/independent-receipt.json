@@ -1,0 +1,259 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 30,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "anyLiftIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "boundaryIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "boundaryTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalBoundaryIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawAdmissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawBoundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawCounitEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawFlatIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawImageIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawObject": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawReverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRawCoherent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackRawWhitehead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackToRaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackToRawCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedLift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "61cff1d764505646fe611398232f75bf5cf47175",
+  "candidate_blob": "9956783e6917897d35e02be5db412f0cf672f645",
+  "candidate_head": "c4319fa3163cfc3d3d401b1038c959db2aa77798",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "220284a771b7790f88926bda79a504df47a8e0fd0765762565570b501b4d52ef",
+    "candidate-blob.txt": "a69ca43d97ffdcfbdc09170e6b88371b453f614b6feefe63795e3931e8a78699",
+    "candidate.lean": "d0fd6fabd2509023c1817a7dad9bce36a9297c579512afc99db3cf29de103e21",
+    "closure.txt": "8c4643443e65c80aa38da066f50e2d8fc7407e6ef642ff5b13c60d39daa4d71a",
+    "direct-axioms.json": "5768cdd99f1149259391bb781e27ebe0e845a86366e3731f26bab8169c035330",
+    "direct-receipt.json": "dec4dc2fe8c8ef8a797309694e0901643e5d0ebe43ec814e4f36631e8f46766d",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "be9da7ce3f78e264098917c0ac76e3a428657ec31b062a0a68b861d08a15669d",
+    "parents.json": "6595cc58629949908ac337d1618276b5c3401c1686d09b5fffb4b601a4885c32",
+    "proposal.txt": "413098019428301cf2914ee416a883ddc5a8661efabfc0819c43b21346ec264c"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457905,
+  "mcp_axioms": {
+    "anyLiftIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "boundaryIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "boundaryTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "physicalBoundaryIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawEssential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawFlat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawFlatIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawImageIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawLocal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rawUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackToRawCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "bedc738268eba4d254e269d0799267fbd31b06d05c116819beb8c72954aea452",
+  "sandbox_runner": 1000457902,
+  "sandbox_zip_sha256": "112fa3c27f55dc99a5064259d58a2dd898a302b54f93de068b031eb6721a1122",
+  "source_sha256": "d0fd6fabd2509023c1817a7dad9bce36a9297c579512afc99db3cf29de103e21",
+  "status": "DO_ETA_V58_R1_INDEPENDENT_GREEN"
+}
