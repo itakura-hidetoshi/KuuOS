@@ -1,0 +1,28 @@
+{
+  "base": "61cff1d764505646fe611398232f75bf5cf47175",
+  "sha": "9576d01b37eae3f9d8b7980579cf9817722545d8",
+  "blob": "ab1aa7444395169ad9baac22373826edc3b426bf",
+  "run": 51074478285,
+  "previous": [
+    {
+      "id": 17554017291,
+      "size_in_bytes": 173308,
+      "digest": "sha256:e47da2c8ad4840251d09c141eb5f04e4a481ebb014f20c7264dbdae55a15ab00"
+    },
+    {
+      "id": 17553188529,
+      "size_in_bytes": 280274,
+      "digest": "sha256:48e253de2eba96433b443ba702205cf667aec718c29429bc6e0e7ffe42cf1f9b"
+    }
+  ],
+  "sandbox": {
+    "id": 17554795726,
+    "size_in_bytes": 280355,
+    "digest": "sha256:f32da13fcf2f1d334122b543c6e17cb006b5c6ebd5eb84a58db5fe4dff2416ba"
+  },
+  "independent": {
+    "id": 17554597436,
+    "size_in_bytes": 705739,
+    "digest": "sha256:bd3df527a8e9830b721a398d42f2ffc29e741abb9c5ba8970ab89df5277d54a5"
+  }
+}
