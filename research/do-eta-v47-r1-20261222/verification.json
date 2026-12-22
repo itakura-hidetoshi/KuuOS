@@ -1,0 +1,52 @@
+{
+  "base": "5d3f878c6e99be12841cdef6ba697fbda519f155",
+  "candidate": "e9878ca222b55143d6595b3faf8abe7c6ea6aafc",
+  "blob": "af877b84f799d3bca37e294395a03d12d44afe27",
+  "receipt": "8a03b04a82820477d64df6dfd8200449f8dd4a8e224f630da75490868fd21d7e",
+  "closure": 4797,
+  "olean": "5a9888f2b3962d1c9a159f9421813ef0b47ea5809ad677cd5e2cf0d73f73d68c",
+  "runners": [
+    1000456986,
+    1000456991
+  ],
+  "artifacts": [
+    {
+      "id": 17512887432,
+      "name": "do-eta-v47-r1-20261222-independent-50975953354-1",
+      "size_in_bytes": 456781,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17512887432",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17512887432/zip",
+      "expired": false,
+      "created_at": "2026-12-22T05:00:14Z",
+      "expires_at": "2027-01-21T05:00:13Z",
+      "updated_at": "2026-12-22T05:00:14Z",
+      "digest": "sha256:50463a4f84acbcac6ac8798b3c6dd22044195862bf4e9b2b462768972d80b8df",
+      "workflow_run": {
+        "id": 50975953354,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v47-r1-20261222",
+        "head_sha": "e9878ca222b55143d6595b3faf8abe7c6ea6aafc"
+      }
+    },
+    {
+      "id": 17511539636,
+      "name": "do-eta-v47-r1-20261222-sandbox-50975953354-1",
+      "size_in_bytes": 170555,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17511539636",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17511539636/zip",
+      "expired": false,
+      "created_at": "2026-12-22T04:56:11Z",
+      "expires_at": "2027-01-21T04:56:11Z",
+      "updated_at": "2026-12-22T04:56:11Z",
+      "digest": "sha256:d0c71a6dd90ee95ff2e915fe7079300406781a7ee274e0b4ff497f6bdaa4bdab",
+      "workflow_run": {
+        "id": 50975953354,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v47-r1-20261222",
+        "head_sha": "e9878ca222b55143d6595b3faf8abe7c6ea6aafc"
+      }
+    }
+  ]
+}

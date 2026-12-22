@@ -1,0 +1,189 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 19,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "StackUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allUnitTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reconstructionTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedSquareAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackColimit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackComparisonEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLegsUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorOfStackTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorPreservation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twoStackTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "5d3f878c6e99be12841cdef6ba697fbda519f155",
+  "candidate_blob": "af877b84f799d3bca37e294395a03d12d44afe27",
+  "candidate_head": "e9878ca222b55143d6595b3faf8abe7c6ea6aafc",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "1b8551c42d03df824c8a83f2cab0bcf9ee54e04ee052fcbc4d6caf8e36d92420",
+    "candidate-blob.txt": "29fc8f53979c0a3a584c71988d60a47ed218239df960174dba33b5f845b5337b",
+    "candidate.lean": "915ac36a494c4df6858e5f8305850e49ecd5cee9c7a93c7878d9f07cc0f57b98",
+    "closure.txt": "1b38b9f10aada3164d0ff506bc0b4b79579a8a1afb825a4186a7e5116b15350c",
+    "direct-axioms.json": "14df4ed03101f20ae0aa967f061b5d11c7b4729d9a0d190ab8c1c46277f363d8",
+    "direct-receipt.json": "eaedfff8341e9d13f2363e74ec91b4c5f9c12a741892911c89ff7be624e5ba46",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "25ad9f4405f50ee8609c4892a84637d82f65fab8fa8fc2f9ad96a92bbddf0ea1",
+    "parents.json": "1607310dd33f0869a315e4835f1dbcb7a302ec43c2b7544941b6fa51e0e3ef78",
+    "proposal.txt": "dd835b7802970869c0ad18eec3a56a4659b5cb24bb41372aeb4451a51ea20206"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456991,
+  "mcp_axioms": {
+    "allUnitTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reconstructionTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedCriterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackComparisonEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackLegsUniversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorOfStackTests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tensorPreservation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "twoStackTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weightedForward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "8a03b04a82820477d64df6dfd8200449f8dd4a8e224f630da75490868fd21d7e",
+  "sandbox_runner": 1000456986,
+  "sandbox_zip_sha256": "d0c71a6dd90ee95ff2e915fe7079300406781a7ee274e0b4ff497f6bdaa4bdab",
+  "source_sha256": "915ac36a494c4df6858e5f8305850e49ecd5cee9c7a93c7878d9f07cc0f57b98",
+  "status": "DO_ETA_V47_R1_INDEPENDENT_GREEN"
+}
