@@ -1,0 +1,27 @@
+{
+  "base": "41e923a719e3a799becfa9b0351fbe5b7573ce0c",
+  "validation": "5f2a33607e9c6f511dddcae77408956a25c173db",
+  "blob": "bd53512ee2c5b5b9074c832f6dfac9689f86d19c",
+  "closure": 4406,
+  "receipt_digest": "1e6dd7314a87bee0fb535b4c39342d8ac0302e3abe7ee4c0cb542f4b29f6ab91",
+  "artifacts": [
+    {
+      "name": "do-eta-v44-r1-20261222-sandbox-50959866183-1",
+      "id": 17506281056,
+      "size_in_bytes": 39654,
+      "digest": "sha256:f69d7d6ba107298454cf5a83b225bcb9b2eaf6105360b04a76c0819d52068b23"
+    },
+    {
+      "name": "do-eta-v44-r2-20261222-sandbox-50960475406-1",
+      "id": 17507215020,
+      "size_in_bytes": 224489,
+      "digest": "sha256:834502cd4210fae6231a4bc50224c04227771bf7d3eacb8e36efd9cc4b58f085"
+    },
+    {
+      "name": "do-eta-v44-r2-20261222-independent-50960475406-1",
+      "id": 17506469080,
+      "size_in_bytes": 619660,
+      "digest": "sha256:1349c36a52c1c27eba0f47987aa1a2b59603f4611cb4d1a1cf1e5e84e8254e47"
+    }
+  ]
+}

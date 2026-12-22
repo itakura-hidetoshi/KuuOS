@@ -1,0 +1,14 @@
+--- /dev/fd/63	2026-12-22 03:18:19.629931441 +0000
++++ /dev/fd/62	2026-12-22 03:18:19.629931441 +0000
+@@ -83,7 +83,10 @@
+   have t (W : B) : (Bicategory.precomp W (r.hom ≫ s.inv)).IsEquivalence := by
+     letI : (Bicategory.precomp W r.hom).IsEquivalence := precompOfInverse _ ⟨r, rfl⟩ W
+     letI : (Bicategory.precomp W s.inv).IsEquivalence := precompOfInverse _ ⟨j, rfl⟩ W
+-    exact Functor.isEquivalence_of_iso (Bicategory.associatorNatIsoRight r.hom s.inv W).symm
++    let a : Bicategory.precomp W (r.hom ≫ s.inv) ≅
++        Bicategory.precomp W s.inv ⋙ Bicategory.precomp W r.hom :=
++      Bicategory.associatorNatIsoRight r.hom s.inv W
++    exact Functor.isEquivalence_of_iso a.symm
+   exact Classical.choose ((twoTargets (r.hom ≫ s.inv)).mpr ⟨t X, t Y⟩)
+ 
+ end General

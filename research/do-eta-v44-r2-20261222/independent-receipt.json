@@ -1,0 +1,139 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 15,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "FactorsThroughStacks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "across": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "canonicalApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "canonicalFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compareFactors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorIffReflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorIffUnits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "identifyFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftedArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectorTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throughComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throughEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "41e923a719e3a799becfa9b0351fbe5b7573ce0c",
+  "candidate_blob": "bd53512ee2c5b5b9074c832f6dfac9689f86d19c",
+  "candidate_head": "5f2a33607e9c6f511dddcae77408956a25c173db",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "18ee57bb6424b787c2451e1b2df60017e05d9ce09f22445477c7fc37c9bd9075",
+    "candidate-blob.txt": "bb84ae284b2899d0bf2b2cd2c37f9551d80bcbbf2997c5bdd89d108aa956460f",
+    "candidate.lean": "bca10596000286234936fd52cecddcfe33bddbcc61bbc461f393c3c3d6078c9f",
+    "closure.txt": "2f50fb24a3b00c3bff5882d0cb813862d70a93e5f11ee98a4f766904d702114d",
+    "direct-axioms.json": "efb39f58f8861656805858aef2398e8fdf24ba2f53c4ad0ea4b5e07fc24d639d",
+    "direct-receipt.json": "32ec16e87bdd30380cede38ff3155d62add0d3fad3f9c695900228cad52d9ba1",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "40f5dbc656dd9bfe6de48000f2be1ec2e1ca998652dfa692766646f63543634e",
+    "parents.json": "0862fca7744132d33b509b3b061bdc9c5a188f014b53060e45c5695c447f99b8",
+    "proposal.txt": "b74f035ac4690dec0da46e3eb9d9e08440bf92d9f796cd600e649996421f4610"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000456860,
+  "mcp_axioms": {
+    "canonicalApp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorIffReflection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorIffUnits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "factorObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "liftedArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectorTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "1e6dd7314a87bee0fb535b4c39342d8ac0302e3abe7ee4c0cb542f4b29f6ab91",
+  "sandbox_runner": 1000456859,
+  "sandbox_zip_sha256": "834502cd4210fae6231a4bc50224c04227771bf7d3eacb8e36efd9cc4b58f085",
+  "source_sha256": "bca10596000286234936fd52cecddcfe33bddbcc61bbc461f393c3c3d6078c9f",
+  "status": "DO_ETA_V44_R2_INDEPENDENT_GREEN"
+}
