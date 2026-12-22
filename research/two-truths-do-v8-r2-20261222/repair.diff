@@ -1,0 +1,11 @@
+--- R1
++++ Final
+@@ -135,7 +135,7 @@
+   · rintro ⟨j, hj⟩
+     by_contra bad
+     simp only [state, run, lane, tick] at hj
+-    split_ifs at hj <;> cases hj
++    split_ifs at hj
+ 
+ theorem batchTermination : ∀ j : Fin n, ∃ r, ∀ k : Nat, state b j (6+k) = .halt r := by
+   intro j
