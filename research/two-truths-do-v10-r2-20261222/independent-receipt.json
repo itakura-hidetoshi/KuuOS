@@ -1,0 +1,203 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 29,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "BoundedEpochs": [],
+    "Cursor": [],
+    "History": [],
+    "Quiet": [],
+    "Settled": [
+      "Quot.sound",
+      "propext"
+    ],
+    "advance": [],
+    "boundTo": [],
+    "boundedIffQuiet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "churn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "churnWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "convergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "convergenceIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cursor": [],
+    "dirty": [],
+    "epochEtaIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "epochEtaReply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "epochMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "freshStart": [
+      "Quot.sound",
+      "propext"
+    ],
+    "localPhase": [
+      "Quot.sound",
+      "propext"
+    ],
+    "localSafety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noCarry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "outcome": [
+      "Quot.sound",
+      "propext"
+    ],
+    "quietTail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "replay": [
+      "Quot.sound",
+      "propext"
+    ],
+    "restart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restartWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "schedule": [],
+    "settledNeedsQuiet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "taggedReply": [
+      "propext"
+    ]
+  },
+  "base": "8c5eb1cd68a79ade4443f5cdcafefd958804ef09",
+  "candidate_blob": "16cbc742a67f858338121e84e24773de9dd21b58",
+  "candidate_head": "a639fd17bd112be42e509f991fa78df8a86e4a64",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "f3295dd913e123d14365e997c7d9ea57edd721545b321becd4dfa0a8f64f9667",
+    "candidate-blob.txt": "4f8b7edf575276981d2023d6f8f4e6d77123f4fae263737e30e9d8c831340fe6",
+    "candidate.lean": "52aa4bf5e653d8dbd2771166af5e3a3221752a1056cbb14011084a4a00da9c16",
+    "closure.txt": "90e58a28e48ddf330a945427b44986bccebc9fdab064f1c16f745d62667211ab",
+    "direct-axioms.json": "e0c99e7e6251bc06675cec3c8da43ec2aa20750cd1c09918295c376577fc69d5",
+    "direct-receipt.json": "1ccfb111731544cbc826e2da1110711568341e0372de376da1482c0603ddcc19",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "cce9182a03f841c4c6ab44479e689c2b0b3a63f807939e9d62b8414bd77add8f",
+    "parents.json": "aa55fa8129a2bd1f6991ef9f62fb86ee68a1da0769af3d020d094c2d947321d9",
+    "proposal.txt": "dde39edbf5b814f7918dac6b7a9f44ddecd2a82a592fc5c3d1932a163e427a20"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457761,
+  "mcp_axioms": {
+    "boundedIffQuiet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "churnWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "convergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "convergenceIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "epochEtaIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "epochEtaReply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "epochMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "freshStart": [
+      "Quot.sound",
+      "propext"
+    ],
+    "localSafety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "noCarry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quietTail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "restart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restartWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "settledNeedsQuiet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "taggedReply": [
+      "propext"
+    ]
+  },
+  "receipt_digest": "20a4fe3f0f0eb4ad681343d7070ec842e5ffd7017b41dd3d31993d35c62b2e40",
+  "sandbox_runner": 1000457754,
+  "sandbox_zip_sha256": "a8cb899020da7bdda5450591523d680be3144dfc123c31aaeae7ada50078f66c",
+  "source_sha256": "52aa4bf5e653d8dbd2771166af5e3a3221752a1056cbb14011084a4a00da9c16",
+  "status": "TWO_TRUTHS_DO_V10_R2_INDEPENDENT_GREEN"
+}

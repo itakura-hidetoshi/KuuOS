@@ -1,0 +1,10 @@
+--- R1
++++ Final
+@@ -170,7 +170,6 @@
+     rcases le_total u t with hu | hu
+     · exact epochMono h hu
+     · rw [show u = t + (u-t) by omega, quietTail h t q]
+-      exact Nat.le_refl _
+ 
+ def Settled : Prop :=
+   ∃ t, ∀ j : Fin n, ∃ r, ∀ u ≥ t, outcome h j u = .halt r
