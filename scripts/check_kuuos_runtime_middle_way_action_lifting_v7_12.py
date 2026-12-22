@@ -448,7 +448,142 @@ def test_action_invariance_can_support_cross_world_lifting() -> None:
         assert a["world_relation"] == "transferred_world"
 
 
+def test_probe_reentry() -> None:
+    from unittest.mock import patch
+    from scripts import check_kuuos_runtime_two_truths_noncollapse_v7_11 as tt
+
+    failures = {
+        "drift": "reobservation_descent_temporal_overlap_conflict",
+        "swapped": "reobservation_world_changed",
+        "retargeted": "probe_request_changed",
+        "baseline": "probe_baseline_changed",
+        "policy": "probe_inputs_changed",
+        "peer": "reobservation_descent_global_reconstruction_mismatch",
+        "invalid": "invalid_substitution_peer",
+    }
+    for case in ("same", "distinct", "obstructed", "world", "different", "held",
+                 "denied", "advisory", "stale", "revoked", "uncovered", "renewed",
+                 "no_probe", "unpaired", "batch", "resolved", "refuted", "null_lease", *failures):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            def publish(refreshed):
+                choice = tt.descent_source(case, refreshed=refreshed)
+                rows = [tt.world("subject-" + k, k, "private-value") for k in "ABC"]
+                if case == "refuted":
+                    choice = tt.descent_source("world", refreshed=False)
+                if not refreshed:
+                    rows[0] = tt.world("subject-A", "A", state="held")
+                elif case == "different":
+                    rows[0] = tt.world("subject-A", "A", "different-value")
+                elif case == "swapped":
+                    rows[0]["samvrti_world_id"] = "B"
+                elif case == "drift":
+                    first = choice["semantic_subjects"][0]["projection_presentations"][0]
+                    first["normalized_observable_digest"] = sha("drift")
+                elif case == "peer":
+                    choice["semantic_subjects"][1]["normalized_observable_digest"] = sha("fake")
+                tt.write_case(root, choice, tt.samvrti_packet(choice, rows))
+
+            publish(case == "resolved")
+            with patch("time.sleep"):
+                tt.build_two_truths_noncollapse(runtime_context=tt.ctx(root),
+                                                authority_packet=tt.authority())
+            source = json.loads((root / SOURCE).read_text())
+            grant = auth(worlds=["A"], action_classes=["local_action"], probe=case != "no_probe")
+            a = action("inspect", "subject-A", target_world="A", risk=0.10, impact=0.10,
+                       authority=grant, direct=case != "advisory")
+            if case != "unpaired":
+                a["substitute_for_subject_id"] = "subject-A" if case == "invalid" else "subject-B"
+            if case == "refuted":
+                a["substitute_for_subject_id"] = "subject-C"
+            actions = [a]
+            if case == "batch":
+                actions.extend([dict(a, action_id="second"),
+                                dict(a, action_id="advice", direct_execution_requested=False)])
+            write_case(root, source, actions)
+            if case == "baseline":
+                publish(True)
+            rights = dict(authority_packet(), two_truths_plan_read_allowed=True,
+                          source_choice_packet_read_allowed=True, samvrti_input_read_allowed=case != "denied")
+
+            def update(delay):
+                assert 0 < delay <= 1
+                if case != "held":
+                    publish(True)
+                if case == "revoked":
+                    grant["state"] = "revoked"
+                if case == "null_lease":
+                    grant["capability_lease_digest"] = None
+                if case == "stale":
+                    grant["fresh"] = False
+                if case == "uncovered":
+                    grant["authorized_world_ids"] = ["B"]
+                if case == "renewed":
+                    grant["authorization_digest"] = "f" * 64
+                if case == "retargeted":
+                    a["target_samvrti_world_id"] = "B"
+                if case == "policy":
+                    (root / PLAN).write_text("{}")
+                (root / INPUT).write_text(json.dumps(packet(source, actions)))
+
+            with patch("time.sleep", side_effect=update) as wait:
+                result = build_middle_way_action_lifting(runtime_context=ctx(root), authority_packet=rights)
+            expected = int(case not in ("denied", "advisory", "no_probe", "resolved", "refuted", "invalid", "baseline"))
+            assert wait.call_count == expected, (case, result)
+            audit = pathlib.Path(result.audit_path).read_text()
+            assert "private-value" not in audit and "c" * 64 not in audit
+            trace = json.loads(audit)["probe_reentry"]
+            assert trace["attempts"] == expected, case
+            assert json.loads((root / SOURCE).read_text()) == source
+            if case in failures:
+                assert failures[case] in result.blockers, (case, result)
+                assert not result.output_written and not (root / OUTPUT).exists()
+                continue
+            assert result.output_written, (case, result)
+            out = json.loads((root / OUTPUT).read_text())
+            row = by_id(out)["inspect"]
+            eligible = case in ("same", "world", "renewed", "unpaired", "batch", "resolved")
+            assert row["execution_eligible"] is eligible, (case, row)
+            assert row["assessment_executes_action"] is False
+            if case == "batch":
+                assert out["summary"]["execution_eligible_count"] == 2
+                assert not by_id(out)["advice"]["execution_eligible"]
+            if case in ("same", "world", "renewed"):
+                assert trace["descent"] == row["pair_descent"] == "verified"
+                assert row["initial_route"] == BOUNDED_PROBE and row["action_route"] == EXECUTE_EXACT
+            if case in ("distinct", "different", "obstructed", "held"):
+                assert not row["substitution_allowed"]
+                assert row["comparison"] == {
+                    "distinct": tt.DISTINCT_PARAMARTHA,
+                    "different": tt.SAME_PARAMARTHA_DISTINCT_SAMVRTI,
+                    "obstructed": tt.PARAMARTHA_OBSTRUCTED,
+                    "held": tt.PARAMARTHA_HELD,
+                }[case]
+            if case in ("revoked", "uncovered", "stale", "null_lease"):
+                assert row["substitution_allowed"] and not row["authority_valid_for_action_and_world"]
+
+
+def test_recommendation_is_not_permission() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        root = pathlib.Path(td)
+        source = source_packet()
+        source["semantic_subjects"][0]["paramartha_state"] = "paramartha_equivalence_held"
+        grant = auth(worlds=["*"], action_classes=["local_action"])
+        write_case(root, source, [
+            action("held", "subject-A", authority=grant),
+            action("advice", "subject-B", direct=False, authority=grant),
+        ])
+        result = build_middle_way_action_lifting(runtime_context=ctx(root),
+                                                 authority_packet=authority_packet())
+        assert result.status == PARTIAL
+        out = json.loads((root / OUTPUT).read_text())
+        assert out["summary"]["execution_candidate_count"] == 2
+        assert out["summary"]["execution_eligible_count"] == 0
+
+
 def main() -> int:
+    test_recommendation_is_not_permission()
+    test_probe_reentry()
     test_exact_world_direct_execution_is_candidate_not_blocked()
     test_certified_cross_world_transfer_can_execute()
     test_world_mismatch_can_be_bounded_probe_not_block()

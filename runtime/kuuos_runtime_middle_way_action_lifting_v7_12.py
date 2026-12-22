@@ -134,7 +134,7 @@ def _f(value: Any, name: str, blockers: list[str]) -> float:
         blockers.append(name + "_must_be_number")
         return 0.0
     out = float(value)
-    if out < 0.0 or out > 1.0:
+    if not 0.0 <= out <= 1.0:
         blockers.append(name + "_out_of_range")
     return max(0.0, min(1.0, out))
 
@@ -203,6 +203,11 @@ def _source_subjects(
         if subject_id in result:
             blockers.append("duplicate_source_subject_id")
             continue
+        carrier = item.get("paramartha_carrier_element_id")
+        if item.get("paramartha_state") == PARAMARTHA_STABLE and (
+            not isinstance(carrier, str) or not carrier.strip()
+        ):
+            blockers.append(f"source_subject_{index}_stable_carrier_missing")
         result[subject_id] = {
             "semantic_subject_id": subject_id,
             "paramartha_state": str(item.get("paramartha_state", "")),
@@ -249,7 +254,8 @@ def _authority_record(
         blockers,
     )
 
-    digest_complete = bool(authorization_digest and lease_digest)
+    digest_complete = all(isinstance(raw.get(field), str) and raw[field].strip()
+                          for field in ("authorization_digest", "capability_lease_digest"))
     action_covered = (
         "*" in authorized_action_classes or action_class in authorized_action_classes
     )
@@ -528,7 +534,15 @@ def _assess_action(
         READY_NOT_REQUESTED,
     }
 
+    # TwoTruthsReobservationV5.probeIff / executionIff. Keep the v4
+    # route as a recommendation, including READY_NOT_REQUESTED.
+    probe_eligible = (direct_requested and route == BOUNDED_PROBE
+                      and authority["valid_for_action_and_world"]
+                      and authority["probe_authorized"] and probe_fit)
+    execution_eligible = paramartha_stable and direct_requested and execution_candidate
     return {
+        "probe_eligible": probe_eligible,
+        "execution_eligible": execution_eligible,
         "action_id": action_id,
         "action_digest": _sha(
             {
@@ -583,6 +597,123 @@ def _assess_action(
     }
 
 
+def _probe_reentry(
+    root: pathlib.Path, rights: Mapping[str, Any], plan: dict[str, Any],
+    source: dict[str, Any], subjects: dict[str, dict[str, Any]],
+    packet: dict[str, Any], assessments: list[dict[str, Any]],
+    thresholds: dict[str, float], blockers: list[str],
+) -> dict[str, Any]:
+    """One shared local observation, never a dispatch or a grant issuer.
+
+    substitute_for_subject_id names the original subject. The action and its
+    grant always belong to the proposed replacement (semantic_subject_id).
+    """
+    from runtime import kuuos_runtime_two_truths_noncollapse_v7_11 as tt
+
+    trace = {"attempts": 0, "outcome": "not_requested"}
+    focus = set()
+    peers = {}
+    admitted = set()
+    for raw, row in zip(packet["actions"], assessments):
+        sid = row["semantic_subject_id"]
+        if row["probe_eligible"] or row["execution_eligible"]:
+            admitted.add(row["action_id"])
+        if "substitute_for_subject_id" in raw:
+            peer = raw["substitute_for_subject_id"]
+            if not isinstance(peer, str) or peer not in subjects or peer == sid:
+                blockers.append("invalid_substitution_peer")
+                return trace
+            peers[row["action_id"]] = peer
+            row["substitute_for_subject_id"] = peer
+            row["execution_eligible"] = False
+            if row["action_id"] in admitted:
+                focus.add(frozenset((sid, peer)))
+        elif row["probe_eligible"] and (
+            subjects[sid].get("paramartha_state") == tt.PARAMARTHA_HELD
+            or subjects[sid].get("samvrti_state") == tt.SAMVRTI_HELD
+        ):
+            focus.add(frozenset((sid,)))
+    if not focus:
+        return trace
+    if not all(rights.get(k) is True for k in (
+        "two_truths_plan_read_allowed", "source_choice_packet_read_allowed",
+        "samvrti_input_read_allowed",
+    )):
+        trace["outcome"] = "read_authority_missing"
+        return trace
+
+    # Bind v7.11's first observation to the packet assessed above. Only the
+    # upstream writer may change held rows; no input or digest is rewritten.
+    _, choice, _, records, pairs, _, trace = tt._observe(
+        root, blockers, baseline=source, focus=focus,
+    )
+    if blockers:
+        trace["outcome"] = "blocked"
+        return trace
+    trace.setdefault("outcome", "no_retry_needed")
+    trace["subjects_digest"] = _sha(records)
+    trace["pairs_digest"] = _sha(pairs)
+    updated = {s["semantic_subject_id"]: s for s in records}
+    relations = {
+        frozenset((p["left_semantic_subject_id"], p["right_semantic_subject_id"])): p
+        for p in pairs
+    }
+
+    # Re-read the grant from its original channel. Bind all other request
+    # fields, policy and original source; never retarget an existing grant.
+    if any((root / name).is_symlink() for name in (
+        "middle_way_action_candidates_input_v7_12.json", "middle_way_action_lifting_plan_v7_12.json",
+        "two_truths_noncollapse_packet_v7_11.json",
+    )):
+        blockers.append("probe_input_symlink")
+        return trace
+    current = _read_json(root / "middle_way_action_candidates_input_v7_12.json")
+    actions = current.get("actions")
+    if (not isinstance(actions, list) or len(actions) != len(assessments)
+            or not all(isinstance(a, dict) for a in actions)
+            or _sha(_read_json(root / "middle_way_action_lifting_plan_v7_12.json")) != _sha(plan)
+            or _sha(_read_json(root / "two_truths_noncollapse_packet_v7_11.json")) != _sha(source)):
+        blockers.append("probe_inputs_changed")
+        return trace
+
+    def scope(data):
+        return _sha({**data, "actions": [
+            {k: v for k, v in a.items() if k != "authority"} for a in data["actions"]
+        ]})
+
+    if scope(packet) != scope(current):
+        blockers.append("probe_request_changed")
+        return trace
+    trace["initial_actions_digest"] = _sha(packet)
+    trace["checked_actions_digest"] = _sha(current)
+    for index, (raw, old) in enumerate(zip(actions, assessments)):
+        sid = old["semantic_subject_id"]
+        peer = peers.get(old["action_id"])
+        row = _assess_action(raw, index=index, subjects=updated,
+                             thresholds=thresholds, blockers=blockers)
+        row["initial_route"] = old["action_route"]
+        row["initial_probe_eligible"] = old["probe_eligible"]
+        # A refresh for another request cannot promote an unlicensed action.
+        if old["action_id"] not in admitted:
+            row["execution_eligible"] = False
+        if peer:
+            pair = relations[frozenset((sid, peer))]
+            row["substitute_for_subject_id"] = peer
+            row["comparison"] = pair["two_truths_relation"]
+            row["substitution_allowed"] = pair["conventional_substitution_allowed"]
+            if not row["substitution_allowed"]:
+                row["execution_eligible"] = False
+            elif row["execution_eligible"]:
+                # Also cover a previously resolved pair (no retry necessary).
+                check = tt._descent_check(choice, choice, {sid, peer})
+                row["pair_descent"] = check
+                if check != "verified":
+                    blockers.append("probe_pair_descent_" + check)
+                    row["execution_eligible"] = False
+        assessments[index] = row
+    return trace
+
+
 def build_middle_way_action_lifting(
     *,
     runtime_context: Mapping[str, Any],
@@ -619,9 +750,11 @@ def build_middle_way_action_lifting(
         if authority_packet.get(field) is not True:
             blockers.append(field.replace("_allowed", "_not_allowed"))
 
-    plan = _read_json(plan_path)
-    source = _read_json(source_path)
-    action_packet = _read_json(input_path)
+    if not blockers and any(p.is_symlink() for p in (plan_path, source_path, input_path)):
+        blockers.append("action_input_symlink")
+    plan = _read_json(plan_path) if not blockers else {}
+    source = _read_json(source_path) if not blockers else {}
+    action_packet = _read_json(input_path) if not blockers else {}
 
     thresholds: dict[str, float] = {}
     if not plan:
@@ -686,6 +819,14 @@ def build_middle_way_action_lifting(
             seen_action_ids.add(action_id)
             assessments.append(assessment)
 
+    trace = {"attempts": 0, "outcome": "blocked"}
+    if not blockers:
+        trace = _probe_reentry(root, authority_packet, plan, source, subjects, action_packet,
+                               assessments, thresholds, blockers)
+    if blockers:
+        trace["outcome"] = "blocked"
+        assessments = []
+    eligible_count = sum(a["execution_eligible"] for a in assessments)
     route_counts = {
         "execution": sum(1 for a in assessments if a["execution_candidate"]),
         "probe": sum(1 for a in assessments if a["action_route"] == BOUNDED_PROBE),
@@ -718,14 +859,20 @@ def build_middle_way_action_lifting(
             + route_counts["world"]
             + route_counts["review"]
         )
-        status = PARTIAL if unresolved > 0 else READY
+        pending = any(
+            a["direct_execution_requested"] and a["execution_candidate"]
+            and not a["execution_eligible"] for a in assessments
+        )
+        status = PARTIAL if unresolved or pending or trace["outcome"] == "read_authority_missing" else READY
         output = {
             "version": VERSION,
             "status": status,
             "source_two_truths_packet_digest": _sha(source),
             "action_assessments": assessments,
+            "probe_reentry": trace,
             "summary": {
                 "action_count": len(assessments),
+                "execution_eligible_count": eligible_count,
                 "execution_candidate_count": route_counts["execution"],
                 "bounded_probe_count": route_counts["probe"],
                 "authority_required_count": route_counts["authority"],
@@ -735,6 +882,8 @@ def build_middle_way_action_lifting(
                 "prohibited_count": route_counts["prohibited"],
             },
             "middle_way_action_boundary": {
+                "candidate_alone_grants_execution": False,
+                "probe_reentry_is_read_only": True,
                 "direct_execution_request_is_block_reason": False,
                 "paramartha_only_action_is_automatically_blocked": False,
                 "world_binding_mismatch_is_automatically_blocked": False,
@@ -775,6 +924,8 @@ def build_middle_way_action_lifting(
         "version": VERSION,
         "status": status,
         "packet_id": packet_id,
+        "probe_reentry": trace,
+        "execution_eligible_count": eligible_count,
         "action_count": len(assessments),
         "execution_candidate_count": route_counts["execution"],
         "bounded_probe_count": route_counts["probe"],
