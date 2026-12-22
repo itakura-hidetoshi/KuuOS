@@ -1,0 +1,10 @@
+--- v48r2.lean	2026-12-22 05:45:49.319740512 +0000
++++ v48r3.lean	2026-12-22 05:49:03.799319896 +0000
+@@ -137,6 +137,7 @@
+         ((V.map₂ m ≫ (V.mapComp p q).hom) ▷ V.map s ≫ (α_ (V.map p) (V.map q) (V.map s)).hom) =
+       V.map₂ (m ▷ s ≫ (α_ p q s).hom) ≫ 𝟙 _ ≫ (V.mapComp p (q ≫ s)).hom ≫ 𝟙 _ ≫
+         V.map p ◁ (V.mapComp q s).hom ≫ 𝟙 _
++    dsimp only [p, q]
+     simp only [PrelaxFunctor.map₂_comp, V.map₂_whisker_right, V.map₂_associator,
+       Bicategory.comp_whiskerRight, Category.assoc, Iso.inv_hom_id_assoc,
+       Category.id_comp, Category.comp_id, Bicategory.whiskerLeft_inv_hom]

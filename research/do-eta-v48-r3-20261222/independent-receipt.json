@@ -1,0 +1,199 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 24,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "LocalCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PresentedCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Preserved": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PresheafCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "imageTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "legChangeIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mappedLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mappedSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullbackIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectPreservation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackDiagramTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackTestIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "standardIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetComposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "targetProbes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "c780e1e5a7cffe139783261db2f9ad381a1f41bd",
+  "candidate_blob": "6a9f6fb2dd217028977ffd8bdf4f8a6bacb2047d",
+  "candidate_head": "079748c3f7d2fa0d324bb7bf011dddb96b8a2651",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "b7bbdbff2c5902d676410626c0bf8919e23bec8894e23a5f298853bb342ffae3",
+    "candidate-blob.txt": "04a8a5e1bbc35a4af5d8df9f3a1fc87a54933bc53aeaa98dc39aa06af80fbd85",
+    "candidate.lean": "a0c08f030718c1890a5015be613c342afaccc3022a7b96449c730937df54e480",
+    "closure.txt": "f98c528e704dd8db4687c50a7477d87867b05df6bfdc0f8db842fe92d595ecd4",
+    "direct-axioms.json": "7d96278cd251c6b107e6bcf89699158856a1fb30c5b711fa400084725d1b53b1",
+    "direct-receipt.json": "dfd27860952169b5d7004905fa92a9026211409481acab5328f98c2ecf71b3d8",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "915ac36a494c4df6858e5f8305850e49ecd5cee9c7a93c7878d9f07cc0f57b98",
+    "parents.json": "1b47cac7d0e227ca35f5587b4669e802319b17fd742a770934854daebdefeefe",
+    "proposal.txt": "7adfad09783d8f1a4dbc9dd3b00b1153b64d34b517f1bc2e8d08315e44a94b9f"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457054,
+  "mcp_axioms": {
+    "localIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pullbackIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectPreservation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectedIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackDiagramTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackTestIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "standardIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "022f7911a2dd76d269173ad15f0d43a768d716653138db823716b784d829a89f",
+  "sandbox_runner": 1000457052,
+  "sandbox_zip_sha256": "f6162e5fa6558e26a2582fecd3e94643f49b5f604e6491575accc96f0345c630",
+  "source_sha256": "a0c08f030718c1890a5015be613c342afaccc3022a7b96449c730937df54e480",
+  "status": "DO_ETA_V48_R3_INDEPENDENT_GREEN"
+}

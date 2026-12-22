@@ -1,0 +1,66 @@
+--- v48r1.lean	2026-12-22 05:41:16.202287960 +0000
++++ v48r2.lean	2026-12-22 05:45:49.319740512 +0000
+@@ -33,18 +33,6 @@
+ 
+ section Target
+ variable (F : Pseudofunctor (LocallyDiscrete Iᵒᵖ) E)
+-theorem targetAssoc {a b c d : LocallyDiscrete Iᵒᵖ}
+-    (p : a ⟶ b) (q : b ⟶ c) (r : c ⟶ d) :
+-    F.map₂ (α_ p q r).inv =
+-      (F.mapComp p (q ≫ r)).hom ≫ F.map p ◁ (F.mapComp q r).hom ≫
+-      (α_ (F.map p) (F.map q) (F.map r)).inv ≫
+-      (F.mapComp p q).inv ▷ F.map r ≫ (F.mapComp (p ≫ q) r).inv := by
+-  rw [← Category.assoc (F.mapComp p (q ≫ r)).hom (F.map p ◁ (F.mapComp q r).hom),
+-    F.mapComp_assoc_right_hom]
+-  simp only [Category.assoc, Iso.hom_inv_id_assoc, hom_inv_whiskerRight_assoc,
+-    Iso.hom_inv_id, Category.comp_id]
+-
+-
+ def targetProbes : Pseudofunctor (LocallyDiscrete I)
+     Eᵒᵖ where
+   obj a := op (F.obj ⟨op a.as⟩)
+@@ -66,7 +54,17 @@
+     exact congrArg Bicategory.Opposite.op2 (F.map₂_whisker_left (homOp h) (homOpCell e))
+   map₂_associator f g h := by
+     rw [show homOpCell (α_ f g h).hom = (α_ (homOp h) (homOp g) (homOp f)).inv from Subsingleton.elim _ _]
+-    exact congrArg Bicategory.Opposite.op2 (targetAssoc F (homOp h) (homOp g) (homOp f))
++    have targetAssoc {a b c d : LocallyDiscrete Iᵒᵖ}
++        (p : a ⟶ b) (q : b ⟶ c) (r : c ⟶ d) :
++        F.map₂ (α_ p q r).inv =
++          (F.mapComp p (q ≫ r)).hom ≫ F.map p ◁ (F.mapComp q r).hom ≫
++          (α_ (F.map p) (F.map q) (F.map r)).inv ≫
++          (F.mapComp p q).inv ▷ F.map r ≫ (F.mapComp (p ≫ q) r).inv := by
++      rw [← Category.assoc (F.mapComp p (q ≫ r)).hom (F.map p ◁ (F.mapComp q r).hom),
++        F.mapComp_assoc_right_hom]
++      simp only [Category.assoc, Iso.hom_inv_id_assoc, hom_inv_whiskerRight_assoc,
++        Iso.hom_inv_id, Category.comp_id]
++    exact congrArg Bicategory.Opposite.op2 (targetAssoc (homOp h) (homOp g) (homOp f))
+   map₂_left_unitor f := by
+     rw [show homOpCell (λ_ f).hom = (ρ_ (homOp f)).hom from Subsingleton.elim _ _]
+     exact congrArg Bicategory.Opposite.op2 (F.map₂_right_unitor (homOp f))
+@@ -107,7 +105,7 @@
+     Bicategory.precomp X p ⋙ V.mapFunctor A X ≅
+       V.mapFunctor B X ⋙ Bicategory.precomp (V.obj X) (V.map p) :=
+   NatIso.ofComponents (fun s => V.mapComp p s)
+-    (fun _ _ m => V.toOplax.mapComp_naturality_right p m)
++    (fun {_ _} m => V.toOplax.mapComp_naturality_right p m)
+ 
+ def mappedLegs : legs F X ⟶ targetLegs (F.comp V) (V.obj X) where
+   app a := (V.mapFunctor (F.obj ⟨op a.as⟩) X).toCatHom
+@@ -150,7 +148,7 @@
+       mappedLegs F V X ≫ (targetAction (F.comp V) (V.obj X) (V.obj Y)).obj (V.map r) := by
+   refine Pseudofunctor.StrongTrans.isoMk (fun a => Cat.Hom.isoMk
+     (NatIso.ofComponents (fun s => V.mapComp s r)
+-      (fun _ _ m => V.toOplax.mapComp_naturality_left m r))) ?_
++      (fun {_ _} m => V.toOplax.mapComp_naturality_left m r))) ?_
+   intro a b f
+   apply Cat.Hom₂.ext
+   apply NatTrans.ext
+@@ -281,7 +279,6 @@
+   (pullbackIff J hi R).mpr h I (D.comp (KUOS.Architecture.DependentOriginationEtaV32.inclusion.{u,u,u,u} J)) P B a ha
+ 
+ end
+-#print axioms targetAssoc
+ #print axioms targetProbes
+ #print axioms targetLegs
+ #print axioms targetAction
