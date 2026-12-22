@@ -1,0 +1,176 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 29,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Gates": [],
+    "Inquiry": [],
+    "Phase": [],
+    "ResultCode": [],
+    "absorbing": [],
+    "acceptedIff": [
+      "propext"
+    ],
+    "admitted": [
+      "propext"
+    ],
+    "anyPrefixSafe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "appendRun": [],
+    "atMostOneRefresh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "decreases": [],
+    "eligibilityIff": [
+      "propext"
+    ],
+    "etaRefreshIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaSafetyIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "finalLeft": [
+      "propext"
+    ],
+    "finalRight": [
+      "propext"
+    ],
+    "fuelBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "gates": [
+      "propext"
+    ],
+    "refreshIff": [
+      "propext"
+    ],
+    "refreshNeverReturns": [
+      "Quot.sound",
+      "propext"
+    ],
+    "refutationNoRefresh": [
+      "propext"
+    ],
+    "remaining": [],
+    "retry": [
+      "propext"
+    ],
+    "run": [],
+    "safety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "staleVeto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "successfulRefresh": [
+      "propext"
+    ],
+    "terminates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tick": []
+  },
+  "base": "731b66a43220253390500156bd8d728b295ac172",
+  "candidate_blob": "3a605e62b348b0dee7156ff1e9759c965e16ca2d",
+  "candidate_head": "b6c23b6dc503008985c32447f3f780cfacb193c0",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "a4ed8b5d2b7d62ce3797da8054bd74502755e9ac22e3b8ebffa3b51f92875667",
+    "candidate-blob.txt": "219524e4659795dbf9c55634c2c82de9502b6df0eff6485f5b5206efa30e9b8a",
+    "candidate.lean": "24025609035ecaca08533757035e06db9ed2b1a5494156e081446125640c784e",
+    "closure.txt": "069b1fb7825555aa15034b96c4be4d8ad38b1f72fcad1117b655a8c26f4f8235",
+    "direct-axioms.json": "dc3d8f6ee89c948a7d61426b3177d73029d941b74700997684ccf56fc4267979",
+    "direct-receipt.json": "e1700786e8061b48b06054b5233baae674baeebe9bc6c772a91e2bd82e9ab0a6",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "d9a0657fea286fa470c6ba2a50181d81d3bd83835d350e672a1f8c7739abf39e",
+    "parents.json": "4f949820cf2a6eadb0fc592f89332a1f1cf07a47d2e32db23f137d7d84bc6436",
+    "proposal.txt": "f12aa074745e518dea875ff39e75496e4d56eae8f868918e7ea1e1a671fc3896"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457541,
+  "mcp_axioms": {
+    "absorbing": [],
+    "acceptedIff": [
+      "propext"
+    ],
+    "anyPrefixSafe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "appendRun": [],
+    "atMostOneRefresh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "decreases": [],
+    "eligibilityIff": [
+      "propext"
+    ],
+    "etaRefreshIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaSafetyIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fuelBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "refreshIff": [
+      "propext"
+    ],
+    "refreshNeverReturns": [
+      "Quot.sound",
+      "propext"
+    ],
+    "refutationNoRefresh": [
+      "propext"
+    ],
+    "safety": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "staleVeto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "successfulRefresh": [
+      "propext"
+    ],
+    "terminates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "33343689c666f80022acca4fd7ef827fe48ab42c8391bf2d6e2c78376c7d3548",
+  "sandbox_runner": 1000457539,
+  "sandbox_zip_sha256": "e610ee4fa363baef07b4a7d1ee7afc4233eca6562de06b2a48f5d26d2273b0ed",
+  "source_sha256": "24025609035ecaca08533757035e06db9ed2b1a5494156e081446125640c784e",
+  "status": "TWO_TRUTHS_DO_V7_R2_INDEPENDENT_GREEN"
+}

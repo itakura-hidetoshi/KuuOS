@@ -1,0 +1,42 @@
+--- R1
++++ Final
+@@ -59,7 +59,7 @@
+   | n+1, s => run n (tick b s)
+ 
+ theorem decreases (s : Phase) : remaining (tick b s) ≤ remaining s - 1 := by
+-  cases s <;> simp only [tick]
++  cases s <;> simp only [tick, remaining]
+   all_goals first | decide | split_ifs <;> decide
+ 
+ theorem fuelBound (n : Nat) (s : Phase) :
+@@ -74,7 +74,7 @@
+ 
+ theorem terminates (s : Phase) : ∃ r, run b 6 s = .halt r := by
+   have h := fuelBound b 6 s
+-  have k : remaining s ≤ 6 := by cases s <;> decide
++  have k : remaining s ≤ 6 := by cases s <;> simp [remaining]
+   have z : remaining (run b 6 s) = 0 := by omega
+   generalize run b 6 s = p at z ⊢
+   cases p <;> first | exact ⟨_, rfl⟩ | cases z
+@@ -95,7 +95,9 @@
+     run b (m+n) s = run b n (run b m s) := by
+   induction m generalizing s with
+   | zero => rw [Nat.zero_add, run]
+-  | succ m ih => rw [Nat.succ_add, run, run b (m+1), ih]
++  | succ m ih =>
++    rw [Nat.succ_add, run]
++    exact ih (tick b s)
+ 
+ theorem atMostOneRefresh (i j : Nat)
+     (hi : run b i .admission = .refresh) (hj : run b j .admission = .refresh)
+@@ -165,9 +167,7 @@
+   · by_cases h : retry t = true
+     · have k := hv h
+       simp [run, tick, gates, a, k, h]
+-    · cases v : t.validated
+-      · simp [run, tick, gates, a, v]
+-      · simp [run, tick, gates, a, v, h]
++    · cases v : t.validated <;> simp [run, tick, gates, a, v, h]
+ 
+ theorem refutationNoRefresh (h : meaning (classify t.left t.right) = some false) :
+     retry t ≠ true ∧ finalLeft t = t.left ∧ finalRight t = t.right := by
