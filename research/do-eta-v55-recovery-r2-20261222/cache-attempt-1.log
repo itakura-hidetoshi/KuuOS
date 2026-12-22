@@ -1,0 +1,5 @@
+2026-12-22T12:34:35.5135630Z [36;1mp=.lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV55Recovery.olean[0m
+2026-12-22T12:34:35.5135992Z [36;1mtest -s "$p"[0m
+2026-12-22T12:35:54.0854398Z KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {"artifact_digest": "c1b99bd2871391d0b642838a059c4e8c3eb35e41749de248b2827247f3c24cde", "artifact_id": 17547550362, "artifact_size": 1071585754, "job_id": 157644573279, "run_attempt": 1, "run_id": 51057368131, "scope_digest": "ecbe031b4382a02c95e9a388b3d0f539841239d87739b232ad11d9782017df8c", "source_head": "94475c2c926ed4d3b0ab6cc90ff17b3c48384b93"}
+2026-12-22T12:35:54.0979538Z KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {"artifact_digest": "c1b99bd2871391d0b642838a059c4e8c3eb35e41749de248b2827247f3c24cde", "artifact_id": 17547550362, "artifact_size": 1071585754, "job_id": 157644573279, "run_attempt": 1, "run_id": 51057368131, "scope_digest": "ecbe031b4382a02c95e9a388b3d0f539841239d87739b232ad11d9782017df8c", "source_head": "94475c2c926ed4d3b0ab6cc90ff17b3c48384b93"}
+2026-12-22T12:35:54.0996224Z ##[error]Process completed with exit code 1.
