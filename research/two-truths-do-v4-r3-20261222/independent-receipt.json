@@ -1,0 +1,164 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 32,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Binding": [],
+    "Grant": [],
+    "Ready": [
+      "propext"
+    ],
+    "Request": [],
+    "Route": [],
+    "advisoryProbeBoundary": [
+      "propext"
+    ],
+    "assessment": [
+      "propext"
+    ],
+    "assessmentNoEffect": [
+      "propext"
+    ],
+    "authorityIff": [
+      "propext"
+    ],
+    "authorized": [
+      "propext"
+    ],
+    "binding": [],
+    "candidate": [
+      "propext"
+    ],
+    "candidateIff": [
+      "propext"
+    ],
+    "descentWithoutTransfer": [
+      "propext"
+    ],
+    "directProbeRequiresGrant": [
+      "propext"
+    ],
+    "effectiveWorld": [],
+    "etaNoTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaSubstitutionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "executionRoute": [
+      "propext"
+    ],
+    "executionRouteCandidate": [
+      "propext"
+    ],
+    "fallback": [
+      "propext"
+    ],
+    "fallbackNoCandidate": [
+      "propext"
+    ],
+    "localGrant": [],
+    "noAutomaticAuthority": [
+      "propext"
+    ],
+    "reentryActionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "request": [],
+    "rows": [],
+    "sample": [],
+    "selectRoute": [
+      "propext"
+    ],
+    "uncoveredWorld": [
+      "propext"
+    ],
+    "unstableBasisBoundary": [
+      "propext"
+    ],
+    "usable": [
+      "propext"
+    ]
+  },
+  "base": "c586b43352154ce6c0d0d7be46e9eae13f2c5a68",
+  "candidate_blob": "373c41ff1d787b8edb82b96f026c6a0b22880056",
+  "candidate_head": "ccb41c66579a5550aa7bc6fe67d71779f5a1b819",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "a16f4fcb14bf5b88ab51bba143dcbbd9c2cd05daecc83aa313363654bd7453f4",
+    "candidate-blob.txt": "d868e6ba30fab9ac051fa1573a8b269913b9c51cdae0d50e701d9cf96005d6c1",
+    "candidate.lean": "92cae54d301d898f993e7f52cbce1a33a959843e679a15a0944572dd1ada40a8",
+    "closure.txt": "9d212bda2e46d7fd826fc159626534087ef3a6fdf58669f815bcef989c4c4b73",
+    "direct-axioms.json": "ac78791b05512fca2b6bcc3fa1cddab50fa9d4ca8f3dbf699f41841a83a372af",
+    "direct-receipt.json": "1e07a69f678d3c87beaac472099c17b7b2befda7fc62fa807a666aaa76c8582a",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "0981a77fbfb44836c56f853980f99f7f8d90940723c5f9770405a0998dd72e00",
+    "parents.json": "c0000c9caa9adc97f5356b7238aeb2ab201705672ca4e5f1e99fe17874be75b1",
+    "proposal.txt": "685062f67a9ac35b99aec91f2a0970d0c63e120e8b9a7ed4d84a8e9b803ab8df"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457364,
+  "mcp_axioms": {
+    "advisoryProbeBoundary": [
+      "propext"
+    ],
+    "assessmentNoEffect": [
+      "propext"
+    ],
+    "authorityIff": [
+      "propext"
+    ],
+    "candidateIff": [
+      "propext"
+    ],
+    "descentWithoutTransfer": [
+      "propext"
+    ],
+    "directProbeRequiresGrant": [
+      "propext"
+    ],
+    "etaNoTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "etaSubstitutionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "executionRouteCandidate": [
+      "propext"
+    ],
+    "fallbackNoCandidate": [
+      "propext"
+    ],
+    "noAutomaticAuthority": [
+      "propext"
+    ],
+    "reentryActionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "uncoveredWorld": [
+      "propext"
+    ],
+    "unstableBasisBoundary": [
+      "propext"
+    ]
+  },
+  "receipt_digest": "5d34885eb46f5b586a13f011e6e02c322ff2de960ff7de6a54d7ecd2f7d0c5e6",
+  "sandbox_runner": 1000457361,
+  "sandbox_zip_sha256": "fbc10f79a4baf1a30531b8c49d8114d84059d64fb78e9d2afcfacb15f6692737",
+  "source_sha256": "92cae54d301d898f993e7f52cbce1a33a959843e679a15a0944572dd1ada40a8",
+  "status": "TWO_TRUTHS_DO_V4_R3_INDEPENDENT_GREEN"
+}

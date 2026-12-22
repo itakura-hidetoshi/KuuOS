@@ -1,0 +1,38 @@
+--- R1
++++ Final
+@@ -138,6 +138,7 @@
+     simp only [apply_ite candidate, executionRouteCandidate, fallbackNoCandidate]
+     cases a.prohibited <;> cases a.review <;> cases a.evidence <;>
+       simp [candidate]
++    exact and_assoc
+ 
+ theorem noAutomaticAuthority (h : authorized x a g ≠ true) :
+     candidate (selectRoute x a g) ≠ true :=
+@@ -152,7 +153,6 @@
+     authorized x a g = true ∧ g.probe = true ∧ a.probeFit = true := by
+   unfold selectRoute at p
+   split_ifs at p
+-  all_goals try contradiction
+   all_goals
+     first
+     | have h := executionRouteCandidate a.direct (binding x a)
+@@ -160,7 +160,8 @@
+       cases h
+     | unfold fallback at p
+       rw [if_pos d] at p
+-      split_ifs at p <;> simp_all
++      split_ifs at p
++      simp_all
+ 
+ noncomputable section
+ universe u v w
+@@ -209,8 +210,7 @@
+ 
+ theorem advisoryProbeBoundary :
+     selectRoute (sample "left" "A") {request with target := "B", direct := false}
+-      {localGrant with state := "absent", fresh := false, authorization := "", lease := "",
+-        actions := [], worlds := [], probe := true} = .probe ∧
++      {localGrant with state := "absent", fresh := false, authorization := "", lease := "", actions := [], worlds := [], probe := true} = .probe ∧
+     candidate Route.probe = false := by decide
+ 
+ theorem unstableBasisBoundary :
