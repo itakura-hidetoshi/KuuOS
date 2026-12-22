@@ -1,0 +1,29 @@
+--- v50r1.lean	2026-12-22 07:16:58.598971840 +0000
++++ v50r2.lean	2026-12-22 07:22:14.705439319 +0000
+@@ -79,6 +79,7 @@
+     apply Cat.Hom₂.ext
+     apply NatTrans.ext
+     funext S
++    change (W.obj (F.obj ⟨op a.as⟩) ⟶ Z) at S
+     let i := LocallyDiscrete.mk (op a.as)
+     let U := F.comp V
+     let T := F.comp W
+@@ -99,6 +100,7 @@
+     apply Cat.Hom₂.ext
+     apply NatTrans.ext
+     funext S
++    change (W.obj (F.obj ⟨op a.as⟩) ⟶ Z) at S
+     let U := F.comp V
+     let T := F.comp W
+     let b := StrongTransPrecomposition.strongTrans F t
+@@ -142,8 +144,9 @@
+             V.map₂ m ▷ (t.app X ≫ S)
+         have h : r ◁ W.map₂ m ≫ (t.naturality q).inv =
+             (t.naturality p).inv ≫ V.map₂ m ▷ t.app X := by
++          dsimp only [r]
+           apply (cancel_epi (t.naturality p).hom).mp
+-          rw [Iso.hom_inv_id_assoc, ← Category.assoc, ← t.naturality_naturality, Category.assoc,
++          rw [Iso.hom_inv_id_assoc, ← Category.assoc, ← t.naturality_naturality m, Category.assoc,
+             Iso.hom_inv_id, Category.comp_id]
+         calc
+           _ = (α_ r (W.map p) S).inv ≫ (r ◁ W.map₂ m ≫ (t.naturality q).inv) ▷ S ≫

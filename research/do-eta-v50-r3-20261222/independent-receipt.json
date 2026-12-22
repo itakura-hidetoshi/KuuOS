@@ -1,0 +1,164 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 15,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "bend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equivCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moveAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moveSquare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moveTestIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectorCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "restrictLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackCocontIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transferCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "0d1bf9804defc5e040352b075b3c296543e8edd1",
+  "candidate_blob": "c2295d6de3f8f2d6ecc73ece1cb912e8c2d7fb5f",
+  "candidate_head": "7185ec1fe1d1f832618cd3becf640fbce2f14a2f",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "bfd7e78f5184f6951a0d5e63bf0d9d4a6eb2d71eea94e3b36106888dfa1e7685",
+    "candidate-blob.txt": "c0cb23024f3c4543a74117101bb8518a4136e69cb33bc3746774eeb6598878f6",
+    "candidate.lean": "77c9abcbab7d446785bc84cc08f22fc9441517d46ec8960950135226503fcdf3",
+    "closure.txt": "3b5dab2f82fefc5a3177dbd550791b86e0429c1df58169250864d5483101c41e",
+    "direct-axioms.json": "0aa5dbc094019556898fb87f55e61f25ecdd4e469053659018287dc1e974b723",
+    "direct-receipt.json": "8a82f72c2656406ff3426758ca4ddcd9fb1e1eb2979cc20a78f2fc76a8eed9ea",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "87b2c67856e8472c9cc5a8fe1f14f8c5781a17b6d921982d4a197ff7eb646cfa",
+    "parents.json": "8fe064446db4e5c5b72f623e4d91ca6707ca0d9dab0a08a78d196470a8806800",
+    "proposal.txt": "efac515e28cc55c78d4ac818a974080b8f0d9cff98c3ff60282d33fc9f1a2f0f"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457239,
+  "mcp_axioms": {
+    "changeTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compositeTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equivCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "moveTestIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "presentationIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflectorCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reversePair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reverseUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stackCocontIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transferCocont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "1b425e563d4b892d4f7112d80b85615716eab991cedc1344b3404ffb11c00c8b",
+  "sandbox_runner": 1000457236,
+  "sandbox_zip_sha256": "8891971575cbfc9318cb329d7b882f0ae36d7fdc78cfddd35a55e29940235031",
+  "source_sha256": "77c9abcbab7d446785bc84cc08f22fc9441517d46ec8960950135226503fcdf3",
+  "status": "DO_ETA_V50_R3_INDEPENDENT_GREEN"
+}

@@ -1,0 +1,16 @@
+--- v50r2.lean	2026-12-22 07:22:14.705439319 +0000
++++ v50r3.lean	2026-12-22 07:25:41.704955844 +0000
+@@ -144,9 +144,11 @@
+             V.map₂ m ▷ (t.app X ≫ S)
+         have h : r ◁ W.map₂ m ≫ (t.naturality q).inv =
+             (t.naturality p).inv ≫ V.map₂ m ▷ t.app X := by
+-          dsimp only [r]
++          have k : (t.naturality p).hom ≫ r ◁ W.map₂ m =
++              V.map₂ m ▷ t.app X ≫ (t.naturality q).hom :=
++            (t.naturality_naturality m).symm
+           apply (cancel_epi (t.naturality p).hom).mp
+-          rw [Iso.hom_inv_id_assoc, ← Category.assoc, ← t.naturality_naturality m, Category.assoc,
++          rw [Iso.hom_inv_id_assoc, ← Category.assoc, k, Category.assoc,
+             Iso.hom_inv_id, Category.comp_id]
+         calc
+           _ = (α_ r (W.map p) S).inv ≫ (r ◁ W.map₂ m ≫ (t.naturality q).inv) ▷ S ≫
