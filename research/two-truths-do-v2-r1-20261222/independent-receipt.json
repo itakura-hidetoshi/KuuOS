@@ -1,0 +1,124 @@
+{
+  "actual_mcp_evaluation": true,
+  "all_declarations": 16,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "Row": [],
+    "RowArrow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "arrowIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decodeEncode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "encodeDecode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "missingBlocks": [
+      "propext"
+    ],
+    "observe": [],
+    "packetEtaIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "packetGate": [],
+    "packetIff": [
+      "propext"
+    ],
+    "rowStack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rowSystem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "base": "0d1bf9804defc5e040352b075b3c296543e8edd1",
+  "candidate_blob": "4c94a5c748f30b97fcb83f8a43cb14ec65fe1522",
+  "candidate_head": "e2ed5d453567f0b1638d32624fb4fe9c946f6d68",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "bfd7e78f5184f6951a0d5e63bf0d9d4a6eb2d71eea94e3b36106888dfa1e7685",
+    "candidate-blob.txt": "17bffe29a0c4183ef7bd43cca93405d844faf600ec974c399f9fa14f4a7f6107",
+    "candidate.lean": "9cefc9670e6a750db577a802d507ba204fec5fa1e5a7fde37893b4d24e0c9fbb",
+    "closure.txt": "b675eb11cf0099b68a3536071d24a5283c97ac6e1b724d2f8d3afb18e1d59428",
+    "direct-axioms.json": "dad4915fb553e7599c307fb8153917ab0650c22ccb546618587c598260f18709",
+    "direct-receipt.json": "a2cf8d52c33c034cf5cd3260c427def54fed2bbf137c091baf99bb88a6ff4a68",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "a0d26104ce772cd6d7a0c74298f74bfdc9837510fbe2f8a4b0a1f81cff5dd1f2",
+    "parents.json": "54bf1ffd4b1e2c9f0b698a61094af03ff1b0a5e1f1ecf0baac395b04516dd099",
+    "proposal.txt": "094008916c5dba789b7433dc3812b4951bb0ed63bf77f3d26a90b4f99796c150"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000457205,
+  "mcp_axioms": {
+    "arrowIsoIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "decodeEncode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "missingBlocks": [
+      "propext"
+    ],
+    "packetEtaIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "packetIff": [
+      "propext"
+    ],
+    "transportRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "receipt_digest": "3122e10a08a1568452973c2eacc4c1d01b4ac11d3b5ee2d24d41c706c92121b7",
+  "sandbox_runner": 1000457204,
+  "sandbox_zip_sha256": "82bb309a1131c7b8cef56ebe4b0ffb6328c37adef7997a60e48d6cb956ef6714",
+  "source_sha256": "9cefc9670e6a750db577a802d507ba204fec5fa1e5a7fde37893b4d24e0c9fbb",
+  "status": "TWO_TRUTHS_DO_V2_R1_INDEPENDENT_GREEN"
+}
