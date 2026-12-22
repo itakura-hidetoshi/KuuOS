@@ -1,0 +1,120 @@
+{
+  "main": "41e923a719e3a799becfa9b0351fbe5b7573ce0c",
+  "tree": "5e351d6d64b2a523a943c6e4a709b1320b17c9a3",
+  "pr": 3915,
+  "formal": "800dcf5c25e2a8ab0f1ffeed525c766476bcc1a7",
+  "validation": "937187f07e479e5e4b05eac72d91274610cd463e",
+  "blob": "e9210c760ea0baeed0d5f21048ae7bf0fcfdda4a",
+  "evidence": "ebf7f7f17839d04dda8779c7af96f3bfd41a752b",
+  "catalog": 16,
+  "olean_sha256": "f904d023c898b258e8b6e07718cac69738a267354772396ac2ce4266ee14ef4e",
+  "runs": [
+    [
+      50957464016,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      50957464182,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      50957463912,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      50957463915,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      50957464060,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "governance": 50956705857,
+  "readback": 50958200741,
+  "readback_sha": "0311843692a465a5545614c43c36c7a036398d70",
+  "artifacts": [
+    {
+      "id": 17505485848,
+      "name": "audit-summary-50956705857-1",
+      "size_in_bytes": 7249,
+      "digest": "sha256:d1deb7b1e41f484d12b241cab448d4e168afd7bfb8928288a45125f602746e6e",
+      "stored_zip": true
+    },
+    {
+      "id": 17505290967,
+      "name": "audit-check-kuu-independent-foundation-50956705857-1",
+      "size_in_bytes": 25001,
+      "digest": "sha256:60ef389471180646f752954199bff14f8713ff260a46deac21eab6bd31ca1e84",
+      "stored_zip": true
+    },
+    {
+      "id": 17504633534,
+      "name": "audit-check-lean-formal-50956705857-1",
+      "size_in_bytes": 30048,
+      "digest": "sha256:790ed9b4db58286198b96443b31d38b5d320cc13ed0ae5cf8edfb10fcd3b8a66",
+      "stored_zip": true
+    },
+    {
+      "id": 17504088232,
+      "name": "audit-check-workflow-integrity-50956705857-1",
+      "size_in_bytes": 919,
+      "digest": "sha256:cb21bca7a3ae77cafa02ba9e9590801eeff6b8462cee7f146349b749a8b3dc1c",
+      "stored_zip": true
+    },
+    {
+      "id": 17503962854,
+      "name": "audit-selection-50956705857-1",
+      "size_in_bytes": 5146,
+      "digest": "sha256:9c10f70109b3b22fa31513cf00e24d4ab39a1c56f844fcdfd9efeced9f27e839",
+      "stored_zip": true
+    },
+    {
+      "id": 17504359969,
+      "name": "prior-proof-library-v03-41e923a719e3a799becfa9b0351fbe5b7573ce0c",
+      "size_in_bytes": 5524158,
+      "digest": "sha256:2e8e76eb2c52dadfbb798c7ae779be1b3fd97d68f1e4a71e74b47301cdeab907",
+      "stored_zip": true
+    },
+    {
+      "id": 17504959443,
+      "name": "kuuos-lean-formal-validation-log-50957464060-1",
+      "size_in_bytes": 301633,
+      "digest": "sha256:1eace551259b6fa7d35653780c0dde167c7e5f7b99bb3c37d95cf3bbfe40994a",
+      "stored_zip": true
+    },
+    {
+      "id": 17504698192,
+      "name": "main-validation-measurements-50957464060-1",
+      "size_in_bytes": 4531,
+      "digest": "sha256:85d0afc1f719acde772995b01afd6a7a4be407e76c08a903fa20b28ae1b3b02c",
+      "stored_zip": true
+    },
+    {
+      "id": 17505676277,
+      "name": "certified-lean-main-diagnostics-50957463915-1",
+      "size_in_bytes": 497305,
+      "digest": "sha256:3c9fde2ea0f89d226aa5cec361c70d71a5bba18259f8dd6cffab37d3b09149be",
+      "stored_zip": true
+    },
+    {
+      "id": 17503954793,
+      "name": "kuuos-verified-lean-project-v1-80b3a4328a8f6edbd61b8b8622b1647a906328c24cd37460bde775ff03c0ee33",
+      "size_in_bytes": 1062139700,
+      "digest": "sha256:e992cc0264dd0b127b27d312cff8770c64d84851af9d8a0a67da097b0b73beae",
+      "stored_zip": false
+    },
+    {
+      "id": 17504387939,
+      "name": "do-eta-v43-readback",
+      "size_in_bytes": 2974,
+      "digest": "sha256:ff0d70a4fb8b6628defd1a0166223fdb8c975316e2a3534805ac9685113aa844",
+      "stored_zip": true
+    }
+  ]
+}
