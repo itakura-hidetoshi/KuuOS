@@ -1,0 +1,58 @@
+--- R3
++++ R4
+@@ -64,10 +64,10 @@
+   intro ok
+   obtain ⟨t, e, _⟩ := (gateIff old fresh claim rebuild carrier).mp ok
+   rcases h with ⟨i, hi⟩ | ⟨i, j, hij⟩ | ⟨i, d, ho, hn⟩
+-  · exact Option.noConfusion (hi.symm.trans (e i))
++  · cases hi.symm.trans (e i)
+   · exact hij ((e i).trans (e j).symm)
+   · rcases t i with ht | ht
+-    · exact Option.noConfusion (ht.symm.trans ho)
++    · cases ht.symm.trans ho
+     · exact hn (ht.trans ho)
+ 
+ /-- v31 reindexing by a surjective family preserves and reflects the gate.
+@@ -95,28 +95,34 @@
+   (hi : ∀ {x y : LocalizedContext W} (f : x ⟶ y), IsIso f)
+   (hn : ∀ x, Nonempty (A.Index x)) (c : C)
+   (X : DependentOriginationCompletion2.{u,v,w,max u v,max u v} (W := W) A)
+-local notation "Ar" => ((eta W A hi hn).obj ⟨c⟩ ⟶ X)
+-local notation "Fib" => ((higherStackObjectVal (W := W) A X).obj ⟨op (op (W.Q.obj c))⟩)
+ 
+ /-- Actual v31 family transport along the v4 evaluation functor computes
+ identity-chart readout. The decoder is supplied by the representation. -/
+-theorem etaReadout {I J : Type} (r : J → I) (s : I → Ar) (j : J) :
+-    ((familyMap (A := Cat.of Ar) (B := Fib) r
++theorem etaReadout {I J : Type} (r : J → I) (s : I → ((eta W A hi hn).obj ⟨c⟩ ⟶ X)) (j : J) :
++    ((familyMap (A := Cat.of ((eta W A hi hn).obj ⟨c⟩ ⟶ X)) (B := ((higherStackObjectVal (W := W) A X).obj ⟨op (op (W.Q.obj c))⟩)) r
+       (etaEvaluation W A hi hn c X).functor.toCatHom).toFunctor.obj s) j =
+       ((s (r j)).hom.app ⟨op (op (W.Q.obj c))⟩).toFunctor.obj
+         (Discrete.mk (𝟙 (W.Q.obj c))) :=
+   etaEvaluation_obj W A hi hn c X (s (r j))
+ 
+ theorem etaGateIff {m : Nat} (r : Fin (m+2) → Fin (n+2)) (hr : Function.Surjective r)
+-    (s : Fin (n+2) → Ar) (readout : Fib → Option String) :
++    (s : Fin (n+2) → ((eta W A hi hn).obj ⟨c⟩ ⟶ X)) (readout : ((higherStackObjectVal (W := W) A X).obj ⟨op (op (W.Q.obj c))⟩) → Option String) :
+     gate (old ∘ r)
+-      (fun j => readout (((familyMap (A := Cat.of Ar) (B := Fib) r
++      (fun j => readout (((familyMap (A := Cat.of ((eta W A hi hn).obj ⟨c⟩ ⟶ X)) (B := ((higherStackObjectVal (W := W) A X).obj ⟨op (op (W.Q.obj c))⟩)) r
+         (etaEvaluation W A hi hn c X).functor.toCatHom).toFunctor.obj s) j))
+       claim rebuild carrier = true ↔
+     gate old (fun i => readout (((s i).hom.app ⟨op (op (W.Q.obj c))⟩).toFunctor.obj
+       (Discrete.mk (𝟙 (W.Q.obj c))))) claim rebuild carrier = true := by
+-  simp only [etaReadout W A hi hn c X]
+-  exact refinementIff old _ claim rebuild carrier r hr
++  let f := fun i : Fin (n+2) => readout (((s i).hom.app ⟨op (op (W.Q.obj c))⟩).toFunctor.obj
++    (Discrete.mk (𝟙 (W.Q.obj c))))
++  refine Iff.trans ?_ (refinementIff old f claim rebuild carrier r hr)
++  have e : (fun j => readout (((familyMap
++      (A := Cat.of ((eta W A hi hn).obj ⟨c⟩ ⟶ X))
++      (B := (higherStackObjectVal (W := W) A X).obj ⟨op (op (W.Q.obj c))⟩) r
++      (etaEvaluation W A hi hn c X).functor.toCatHom).toFunctor.obj s) j)) = f ∘ r := by
++    funext j
++    exact congrArg readout (etaReadout W A hi hn c X r s j)
++  rw [e]
+ 
+ end
+ #print axioms gate
