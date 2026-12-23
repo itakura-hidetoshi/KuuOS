@@ -1,0 +1,219 @@
+{
+  "pr": 3990,
+  "main": "fa4479f0d85a19fe2c4a8d0f42db607abb073f62",
+  "base": "3754015636133445485af764b88a97ce7e0bc576",
+  "premerge": "3754015636133445485af764b88a97ce7e0bc576",
+  "formal": "af130c50b8781b3dec846981e46e400f5c3ce8f5",
+  "candidate": "728ea4251cfa5e198a7de19a04d48bde16eac692",
+  "blob": "fd53ededc4b30ce99cf746deeb3360066985c54a",
+  "validation_receipt": {
+    "reuse": [
+      "endpointTest",
+      "detectorIff",
+      "factorSound",
+      "boundaryEmpty",
+      "evaluatedEmpty",
+      "reconstructedEmpty",
+      "saturationFixed",
+      "changeQFac",
+      "admissibleIffProfile",
+      "transferIff",
+      "compatibleIff",
+      "physicalRecoveryH"
+    ],
+    "closure": 9671,
+    "lake": "fde6297d6a539c5fda617d72d884c534dde2ed019c368d9c342b9a1f7d418611",
+    "direct": "5ec73f246c73fa4393af49d0eda680e171ecdd3538a287d5e760a376f215909e",
+    "parent_olean": "b0565d912c86e5740e4906a8a1753cdaa2e0280ed58255a4333e55a007d9a444",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 14,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "SilentInverted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyEquivalence": [],
+      "familyFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "groupoidRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inferredSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalJoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentationRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "profileReconstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rebuilt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturationRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteRecoveryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "3754015636133445485af764b88a97ce7e0bc576",
+    "candidate_blob": "fd53ededc4b30ce99cf746deeb3360066985c54a",
+    "candidate_head": "728ea4251cfa5e198a7de19a04d48bde16eac692",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "1f4759ccd1104decb3486e9666022ca090830c5591782e5df3f53e0f0bf8327f",
+      "candidate-blob.txt": "7b46182ec5237f94435208a60b88d8671f9d89871a6c125ddfc5bfc65f62ae08",
+      "candidate.lean": "addd87dfd187047bb0c4a92c7e95f7350cef70695f718d6152d96ac34b2dbf5b",
+      "closure.txt": "9275bec944d7d2a45ad6eb3d8a74fe6c36f48cf92c4cee522fce1162341387ed",
+      "direct-axioms.json": "f35d4b7239f22e906c73a552c93b9a591017671ffb04c3e5c430e992d598cfe1",
+      "direct-receipt.json": "17422a995f2f322927097aef34a4de46a82c041decb7503edcb3694771bd135c",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "b4036e8ff69abeef1025c6b29af1ff37dc7f93344f5464e00e47682c720c745b",
+      "parents.json": "8c8d94a71a9784db521a5e2a1e7461d8c83c8248578a8a4e41aeb08b65c58725",
+      "proposal.txt": "cf3871872c0ab8c661c2fd18d19806a8e0f0f3ac4dc246965c073a88b7806320"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460170,
+    "mcp_axioms": {
+      "emptyEquivalence": [],
+      "familyFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "groupoidRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalJoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentationRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "profileReconstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturationRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteRecoveryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "784f48cde388cffe2168c6a7d30fdf909b166ac96a8fd07ccada13cd090cfd00",
+    "sandbox_runner": 1000460168,
+    "sandbox_zip_sha256": "0803f0d95e6109613185f7e5168d7fb02bff7927ae10eab4fa62079b78b08691",
+    "source_sha256": "addd87dfd187047bb0c4a92c7e95f7350cef70695f718d6152d96ac34b2dbf5b",
+    "status": "DO_ETA_V87_R1_INDEPENDENT_GREEN"
+  },
+  "catalog": 17693524700,
+  "runs": [
+    51432773003,
+    51434681428,
+    51435776479,
+    51435776391,
+    51435776577,
+    51435776663,
+    51435776535
+  ],
+  "main_ci": [
+    [
+      51435776479,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51435776391,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51435776577,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51435776663,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51435776535,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "failed": [],
+  "merged_at": "2026-12-23T20:53:56Z",
+  "scope": "Full raw admissible family. Observed arrows are precisely localized units or arrows into empty-covered targets. Recovering saturation requires all the latter to be localized units. Exact marking recovery also requires saturation. At fixed W the site is recovered iff live objects have only maximal covers. Comparison uniqueness is relative to chosen adjoint data. C60 uses physicalRecoveryH and uniqueSite. No identification of presentation histories or new Five fillers.",
+  "protocol": "Source byte equality checked on merge. No extra cache readback or manual Lean replay."
+}
