@@ -1,0 +1,256 @@
+{
+  "pr": 3982,
+  "main": "91720db1f388a37f5911ee4355e56e0fb09907e7",
+  "base": "ec9cc30460a0e948873d96e4e9f29ed0ef422eb4",
+  "premerge": "ec9cc30460a0e948873d96e4e9f29ed0ef422eb4",
+  "formal": "1fcdeb5dac20c78de509ab1ff4d105cbd6ba0bc2",
+  "candidate": "3ae5d8a055cf4a11ca0c9966d2c296ebe61859c6",
+  "blob": "3c4bc651334d2941ed136983a41dde3ff5685ed1",
+  "validation_receipt": {
+    "reuse": [
+      "essentialImage",
+      "atlasEta",
+      "atlasUniversal",
+      "intrinsicCriterion",
+      "etaCriterion",
+      "etaDomainIff",
+      "matchesIff",
+      "readMatches",
+      "realizesIff",
+      "reconstructExtensions",
+      "reconstructAdmissible",
+      "catWeights",
+      "detectorIff",
+      "boundaryEmpty",
+      "factorizationIffFlat",
+      "physicalImage"
+    ],
+    "closure": 9701,
+    "lake": "fb370ccf412775b5db324afef7bd9214b940e8f760c945715087e7b2411a64b9",
+    "direct": "5b2ba1d4018cf623d73b0a0755f8321dab49fe26c1337a5d1e18df639546bfa8",
+    "parent_olean": "6e3d1ef02c91de2b47f456f835477f5b2fd2fc18f71438aa8f835ad4240ab39d",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 16,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "allDetectors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryCondition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chartBoundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectorTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendsAtlas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extensionBridge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullDomain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageFactor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageFlat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsicComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostDetector": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "originalDetector": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalExtensionImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameImageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "ec9cc30460a0e948873d96e4e9f29ed0ef422eb4",
+    "candidate_blob": "3c4bc651334d2941ed136983a41dde3ff5685ed1",
+    "candidate_head": "3ae5d8a055cf4a11ca0c9966d2c296ebe61859c6",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "16c7cd8f14f3bd50a3d79c729e85b8e590bf77daaaec7b55957fe695118a9cc5",
+      "candidate-blob.txt": "dd53c575d64897fd62f02213565f65a1e517670987af59bb7513872622d2d58f",
+      "candidate.lean": "121febb46c755bac66a75712c541b99f3cb9be5f86afb91d72a26534b1242a55",
+      "closure.txt": "84eed9690f93e1f04619b7bcce874b012f37ab487710645122a9d309c1f1565e",
+      "direct-axioms.json": "d4bffea2abea95495a204678e8ab5eb03e750a1d32cf402360464ae6a9fa5bdd",
+      "direct-receipt.json": "2c368e55e868c8068464cf28bbbc619835739631c4043cfbcd773578ce4a93c1",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "c36e0a39dc0623b82bef9571ebc40d9e7c189e87cb397971a52a2f5d35bd04f0",
+      "parents.json": "336b782cb88d6894ae86024020bb8678b54e5097fa1a047fe9b8b9068f369fd5",
+      "proposal.txt": "7f042ad15e24cfe0e85ba927ac35b79fb9ac0ae4857452115767a69fcbdc66a2"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000459866,
+    "mcp_axioms": {
+      "allDetectors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chartBoundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectorTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extensionBridge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullDomain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageFactor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageFlat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsicComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostDetector": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "originalDetector": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalExtensionImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameImageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "57623783b8f510df29b8abcaa7c73738c3cc57ea7f9c12225f230d1e91b3eeb7",
+    "sandbox_runner": 1000459865,
+    "sandbox_zip_sha256": "d546987f96889c2a01c378dae17eb0dc405212f193cd4dd8e8413f66a1142a68",
+    "source_sha256": "121febb46c755bac66a75712c541b99f3cb9be5f86afb91d72a26534b1242a55",
+    "status": "DO_ETA_V83_R1_INDEPENDENT_GREEN"
+  },
+  "catalog": 17664389483,
+  "runs": [
+    51340276476,
+    51342308086,
+    51343707903,
+    51343708114,
+    51343707825,
+    51343707890,
+    51343707784
+  ],
+  "main_ci": [
+    [
+      51343707903,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51343708114,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51343707825,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51343707890,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51343707784,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [],
+  "merged_at": "2026-12-23T13:27:18Z",
+  "scope": "For fixed W with groupoid localization, a chart atlas and Cat in the specified universes, derive the intrinsic eta image, unique site and exact comparison with the nonempty-chart unit. The weights come from catWeights. Neither W nor arbitrary higher data are reconstructed from nothing. C60 physical specialization uses the existing marked system.",
+  "protocol": "Source byte equality checked on merge. No extra cache readback or manual Lean replay."
+}
