@@ -1,0 +1,47 @@
+name: KuuOS DO eta validation
+run-name: DO eta v76 certified cache readback
+on:
+  push:
+    branches: [validation/do-eta-v76-cache-readback-20261223]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: f88d83a29aa60f86fd8afed0842e8bf481b3c9e5
+          path: canonical
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD^{tree})" = f99a8c743e81fb3f3d2bb6947a5e4f955f446129
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV76.lean)" = fe841251d4559d96068ca8bc2e493d265e3eb746
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51300169629" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17648531939" > "$out/cache-artifact.json"
+          jq -e '.id == 51300169629 and .head_sha == "f88d83a29aa60f86fd8afed0842e8bf481b3c9e5" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17648531939 and .size_in_bytes == 1092668329 and .digest == "sha256:ba648bd3b71e3f43639457d03701038f33be2e778ce91a2e17459fed1298053a" and .workflow_run.id == 51300169629 and .workflow_run.head_sha == "f88d83a29aa60f86fd8afed0842e8bf481b3c9e5" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=f88d83a29aa60f86fd8afed0842e8bf481b3c9e5 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base f88d83a29aa60f86fd8afed0842e8bf481b3c9e5 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17648531939
+          p=.lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV76.olean
+          test -s "$p"
+          sha256sum "$p" | tee "$out/v76-olean.txt"
+          test "$(cut -d' ' -f1 "$out/v76-olean.txt")" = 07cf3a2c0c810ba1437d8bd71468fcb7b35a70341a550a8137095beca9e690a6
+          parent=.lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV75.olean
+          if test -s "$parent"; then
+            sha256sum "$parent" | tee "$out/parent-olean.txt"
+            test "$(cut -d' ' -f1 "$out/parent-olean.txt")" = 09090626f192a51988d22172af08969a2367b460e477974750c677fc5f8f43ae
+          else
+            exit 1
+          fi
