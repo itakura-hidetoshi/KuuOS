@@ -1,0 +1,284 @@
+{
+  "pr": 3981,
+  "main": "ec9cc30460a0e948873d96e4e9f29ed0ef422eb4",
+  "base": "205b3667700245007f05a1585d02992823afb7aa",
+  "premerge": "80243735b6ac6ef2d220ded1899df5c5b6863879",
+  "formal": "8adf0dfe0fbfd3f47d5bf3efb20e6276e0230b2d",
+  "candidate": "022364e6272bd3031203e7cde0a5490d6107484e",
+  "blob": "1999323b60134d910cbe4337497791f4ce46c117",
+  "validation_receipt": {
+    "reuse": [
+      "residualConjugation",
+      "pathAppend",
+      "recoverComparison",
+      "loopIffAgreement",
+      "normalizedDescentIff",
+      "physicalLoop",
+      "physicalDescent",
+      "finiteObstruction",
+      "generatorConflict",
+      "inverseReturn",
+      "detourIff",
+      "transferLoop",
+      "basedBC",
+      "selectedV656NSwap",
+      "selectedV656NReverse",
+      "selectedV657CyclePathIndependent",
+      "selectedV658Finite_iff",
+      "bitFlipNe",
+      "northPentagonOverlap",
+      "liveOrder",
+      "atomSupport",
+      "pullIdentity",
+      "pullComposition",
+      "pullIso",
+      "existsAdjunction",
+      "forallAdjunction",
+      "forallDual",
+      "frobenius",
+      "beckChevalleyIff",
+      "componentProduct",
+      "projectionBC",
+      "equalitySupport",
+      "reflexivity",
+      "substitution"
+    ],
+    "closure": 10049,
+    "lake": "6e3d1ef02c91de2b47f456f835477f5b2fd2fc18f71438aa8f835ad4240ab39d",
+    "direct": "dd5e76f878c2a19455bd8ead39fd79df9fd2b8aed4de640fff82c7dc5998d36b",
+    "parent_olean": "869eb21479ead6ec3abde4315bd4c1bae1f7bf3edfdbab1102076039acd6a79f",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 19,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Filled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RespectsFive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Reversible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basedConjugation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basedDetection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bitReversible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuitMissing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuitValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleSeparation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectsMissing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "northCircuit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "northVertexOverlap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructionTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseCancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversePath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversibleObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteBit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedBC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "205b3667700245007f05a1585d02992823afb7aa",
+    "candidate_blob": "1999323b60134d910cbe4337497791f4ce46c117",
+    "candidate_head": "022364e6272bd3031203e7cde0a5490d6107484e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "a537eace4d8251d8cb5ba04e1a3ac7c801f35b9c00f8cd5e7d77ee28d3e2bb44",
+      "candidate-blob.txt": "8b17ca173b170a1cb7a38fb3f6536f4e5ea37ba368fbc5d328d0db2c5179c7ce",
+      "candidate.lean": "c36e0a39dc0623b82bef9571ebc40d9e7c189e87cb397971a52a2f5d35bd04f0",
+      "closure.txt": "5f066ca7321611cb208d0cf4e3770dc007b959b22a76166b8434a09416ff7d62",
+      "direct-axioms.json": "39db05a662a1c830a4ae20fb34dfdc281dac01e691999b900d793042ad3f84cb",
+      "direct-receipt.json": "88dfaa129f7ededbb946c6c317b338ae9c1c0b5a658cd8e1dab8cf74a40f8872",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "3dbb789804f1f23dba31589a2ed7c85b2ed4f742455b59e827e5895c965aaa59",
+      "parents.json": "2adac204388318bb7afd540a3850f882e5405756fd7a07071b5b43050cd9cf95",
+      "proposal.txt": "0df46e5422ca09e28f5ac46e22296b4e4a33edeb3d3210bebc521e4c69ea4e87"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000459802,
+    "mcp_axioms": {
+      "basedConjugation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basedDetection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bitReversible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuitMissing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuitValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleSeparation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectsMissing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructionTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseCancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversePath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversibleObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedBC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "d1adbef091680edd9e39018a231767709bb672af9023bc6081347e5e9bbb17f0",
+    "sandbox_runner": 1000459801,
+    "sandbox_zip_sha256": "5eea44f65492a7579680a89c3479c4bb18228d7c8c4802b980642a7219fab8e3",
+    "source_sha256": "c36e0a39dc0623b82bef9571ebc40d9e7c189e87cb397971a52a2f5d35bd04f0",
+    "status": "DO_ETA_V82_R1_INDEPENDENT_GREEN"
+  },
+  "catalog": 17663305058,
+  "runs": [
+    51335025513,
+    51336760359,
+    51338173251,
+    51338173268,
+    51338173278,
+    51338173259,
+    51338173307
+  ],
+  "main_ci": [
+    [
+      51338173251,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51338173268,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51338173278,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51338173259,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51338173307,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [],
+  "merged_at": "2026-12-23T12:59:21Z",
+  "scope": "Witness-preserving reversal extends to all paths. A face step and a vertex return at the north pentagon give Boolean negation, with nontriviality at every basepoint. Qi v6.57 cycle data fill even that circuit versus the empty path by NativeV621Five. If filled paths must have equal transport then disagreement excludes that filler. The reverse implication uses an explicit lifting hypothesis. No geometric filler, unconditional coupling to Qi atomic Five, or full higher descent asserted. No change to chart, weight or empty-cover assumptions.",
+  "protocol": "Source byte equality checked on merge. No extra cache readback or manual Lean replay."
+}
