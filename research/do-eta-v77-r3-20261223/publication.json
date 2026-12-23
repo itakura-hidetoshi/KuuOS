@@ -1,0 +1,312 @@
+{
+  "pr": 3972,
+  "main": "ef85c4b3a2a096a2486798abf08aec8cc6daa841",
+  "base": "691e9139e00848d10da2e1b2deb7d329eea8c168",
+  "premerge": "18c275047f4a07d6245dbc3a87aa2d9f2823bdc5",
+  "formal": "02aa38460549ef8f8de5d0a78534c5d40b48a054",
+  "candidate": "baef68cbd6d67dc9afb5967d9281655cec2a4434",
+  "blob": "df1d8dcbcf1549152b9428d0febb1b6f890d9be0",
+  "reuse": [
+    "liveOrder",
+    "atomSupport",
+    "pullIdentity",
+    "pullComposition",
+    "pullIso",
+    "existsAdjunction",
+    "forallAdjunction",
+    "forallDual",
+    "frobenius",
+    "beckChevalleyIff",
+    "componentProduct",
+    "projectionBC",
+    "equalitySupport",
+    "reflexivity",
+    "substitution"
+  ],
+  "closure": 4655,
+  "lake": "bc9dd3953a96e0d1ecce80c07c62c7dacdb9817a8ed943dc5209508e03cae0e7",
+  "direct": "ade2db15f7f8f30f97dcd719c17228a78f879d8b39b2519041069c8562ecc251",
+  "parent_olean": "07cf3a2c0c810ba1437d8bd71468fcb7b35a70341a550a8137095beca9e690a6",
+  "actual_mcp_evaluation": true,
+  "all_declarations": 27,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "CoherentDoctrine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OverChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "actionOfCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "assocCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "cancelChart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "changeTwice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coherentDoctrine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compareRoutes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonTrans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "hexagonCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedProjectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "node": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "normalizedRoute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "parallelCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "parallelMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "parameterEquality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pentagonCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "plain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quantifiersAlongEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "stationary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "swapCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "symmetryCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalIds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "triangleCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "unitCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "candidate_blob": "df1d8dcbcf1549152b9428d0febb1b6f890d9be0",
+  "candidate_head": "baef68cbd6d67dc9afb5967d9281655cec2a4434",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "7fe31c80cae237421a8eee1e3ce2ca872d7ac2300eebf42f6f2e6c712c07b775",
+    "candidate-blob.txt": "ce37337280c4ab108ebb41a030ef7834888367368a8f51d3e2f977748006cbc3",
+    "candidate.lean": "04462715e1cf74e0fd294e3e94c85aa8fd0087174246969450f129f236aeb491",
+    "closure.txt": "5d01db92546693ef59a8fc14b52e28365092cf4dae01d841075bd9e8fd04d7da",
+    "direct-axioms.json": "9f7fad8ea32de3414d4e2c66d5dffa5678af0aec5fc9ac1b4e0ae71a85ddbcc6",
+    "direct-receipt.json": "7e7d2927813675a60cb812db434b689c5332abc2fdd49705c66353b2b8719ec4",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "ed525da4dee4a7c6d082f6072d9d898fb0639532256ef4b6d0699a8b5390f40c",
+    "parents.json": "f33a9b7854875b57f9e5c2976e77b4359b235c243d9a699ba5d4ac1a6c343e8d",
+    "proposal.txt": "e36395243830dd62435cb3b1e63aa4f691191007391a03d2c671eabb90cfff18"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000459500,
+  "mcp_axioms": {
+    "actionOfCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "comparisonTrans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedProjectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "parameterEquality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quantifiersAlongEquivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sandbox_runner": 1000459476,
+  "sandbox_zip_sha256": "97b8e02646ac49feaa223a0fe05b5a705e172ee14e2afbcdb596f91f6d4d2911",
+  "source_sha256": "04462715e1cf74e0fd294e3e94c85aa8fd0087174246969450f129f236aeb491",
+  "status": "DO_ETA_V77_R3_INDEPENDENT_GREEN",
+  "digest": "2ad57e40344d01fcd2e29b591140815189eccb360a397e848b4f452a207ac2c4",
+  "artifacts": [
+    {
+      "id": 17652657765,
+      "digest": "sha256:27bacc78c91c13a323306e2db4dde10acca3967c54694f86a701512b39b5b160",
+      "name": "do-eta-v77-r3-20261223-independent-51307929787-1"
+    },
+    {
+      "id": 17652576756,
+      "digest": "sha256:97b8e02646ac49feaa223a0fe05b5a705e172ee14e2afbcdb596f91f6d4d2911",
+      "name": "do-eta-v77-r3-20261223-sandbox-51307929787-1"
+    }
+  ],
+  "catalog": 17648393802,
+  "runs": [
+    51305595721,
+    51306450562,
+    51307929787,
+    51309774413,
+    51311044807,
+    51311044773,
+    51311044910,
+    51311044825,
+    51311044819
+  ],
+  "main_ci": [
+    [
+      51311044807,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51311044773,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51311044910,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51311044825,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51311044819,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "74ae2847b02b3cf6dac910f21417cbb781bca138",
+      "run": 51305595721,
+      "repair": "Make terminal identity membership reducible, elaborate each composite independently before comparing, and factor through normalized routes for identity and transitivity.",
+      "artifacts": [
+        {
+          "id": 17649624217,
+          "digest": "sha256:d4a68599674b8e971e56e5486e29460ad26479ca249dab44f5d91c5ad28bec20"
+        }
+      ]
+    },
+    {
+      "candidate": "9483acb6636516062fa35846388146a25df9856c",
+      "run": 51306450562,
+      "repair": "R2 Lean passed but dependency check lacked reflexivity. Bundle v75 diagonal laws with base-change invariance and the action on all three predicate operations.",
+      "artifacts": [
+        {
+          "id": 17651633468,
+          "digest": "sha256:88d6623eefa2faf85278d11ae7dc221bb0c4de7fc5cd9c1ee390cdf01af87131"
+        },
+        {
+          "id": 17650804348,
+          "digest": "sha256:20ab5ad3af66a92b72b3ce51a71cdf73ca303ea19a707edab2e004175394a619"
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "id": 17652468185,
+    "digest": "sha256:cb03e7819cbd664f7b8d526b07daa306a5346805ebfd13587fd063507469a3e2",
+    "readback": "not separately run"
+  },
+  "scope": "Chosen natural isomorphisms for pentagon, triangle, hexagon and double symmetry. Comparison identity and composition for fixed charts. Equality under parameter substitution and transport of quantifiers. No uniqueness of arbitrary higher cells or full higher modification coherence asserted.",
+  "protocol": "Reviewed DO validation template, DO75 log labels. Receipt binds v77 R3 source and verified SHA. Compact metadata only."
+}
