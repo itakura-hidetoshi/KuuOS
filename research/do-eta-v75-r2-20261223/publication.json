@@ -1,0 +1,297 @@
+{
+  "pr": 3968,
+  "main": "672cce4abc7160c2867931bb7c7c149b610ebea5",
+  "base": "bdf63045c113f66fc9abe17004c356b6be8ffd9f",
+  "premerge": "ee9a2883fde4da3a3e1abc67ff74e65a2dc14e8a",
+  "formal": "0f8ab7b8f43993459a1c4eadde8f9a2537811c45",
+  "candidate": "e1f59a7f0ef6c910c6510f5a72d5a3a3a682cf55",
+  "catalog": 17639319073,
+  "readback": "99844149ac9d8b01dd884c839687944ab5a5c308",
+  "blob": "f7d90df181c7684177619fc4bebe11d39a168dce",
+  "reuse": [
+    "liveOrder",
+    "atomSupport",
+    "pullIdentity",
+    "pullComposition",
+    "pullIso",
+    "existsAdjunction",
+    "forallAdjunction",
+    "forallDual",
+    "frobenius",
+    "beckChevalleyIff",
+    "componentProduct",
+    "projectionBC",
+    "equalitySupport",
+    "reflexivity",
+    "substitution"
+  ],
+  "closure": 4510,
+  "lake": "09090626f192a51988d22172af08969a2367b460e477974750c677fc5f8f43ae",
+  "direct": "4e8f4b5501911072ace63bafb90286ec3593e9f1ef38812e5897f5b25c19c27e",
+  "parent_olean": "1342d8704dbd1b5556fa033ff66fd6eabd3d24c9f178247111e9adda89a52a14",
+  "actual_mcp_evaluation": true,
+  "all_declarations": 19,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "changeParameter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "componentTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coordinateProjections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "coordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagonalContext": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagonalLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagonalSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isoComponents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leftProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedProjectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairingCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairingLeft": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairingRight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectionAdjunctions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rightProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "candidate_blob": "f7d90df181c7684177619fc4bebe11d39a168dce",
+  "candidate_head": "e1f59a7f0ef6c910c6510f5a72d5a3a3a682cf55",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "34df1a2e64fe50ea0830ab3152c20e2a70abdc6ca5a985a30780a46064ddc3f3",
+    "candidate-blob.txt": "6236f1dfc04ee5b0ba0675af98acf8e73f000c1819904c1a11a6e77a8bf68177",
+    "candidate.lean": "bc0eea59fc4af26945d9f77e6f2164a35feca3df8a2cee1b2ce9e5e7a4d9c944",
+    "closure.txt": "d2ab733ea098d35cdfd23696bececdbdf6e128b94bb96afe13b23e08ca4d3df5",
+    "direct-axioms.json": "4e8163ba7b1af5f2a0af648bb8b0a4b558563beb6f7d9dd6cae6f2d701f4d1a4",
+    "direct-receipt.json": "12c680ce8ec21baf8f71b5f4bdf70897459cea465f74f70a0ad25f68f2e21a2a",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "354c7aa481a02d82f86e5c6dee998ec46f1a24bd0073b296c915066a94ca3960",
+    "parents.json": "04149a7771763b5e9fb3e2b08b33f3ae32944c56ce5dc17df73b1dbbaddcde4b",
+    "proposal.txt": "f047dcfbd70ee9890b4bfff44c3cee09caea709fbe15e17b9d3dbf5b902306b5"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000458956,
+  "mcp_axioms": {
+    "coordinateProjections": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagonalLaws": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "diagonalSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isoComponents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedProjectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairingCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectionAdjunctions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sandbox_runner": 1000458955,
+  "sandbox_zip_sha256": "fe32a1071bdff3e21d542ab5d9447309328a306370e4dcebf782203c5412329d",
+  "source_sha256": "bc0eea59fc4af26945d9f77e6f2164a35feca3df8a2cee1b2ce9e5e7a4d9c944",
+  "status": "DO_ETA_V75_R2_INDEPENDENT_GREEN",
+  "digest": "dca2a16defb782d007178fb6b95915545ae1a4d8d8b3d2ba89ca24374c88c8bb",
+  "runs": [
+    51287268575,
+    51288157451,
+    51289723612,
+    51290564369,
+    51290564219,
+    51290564240,
+    51290564265,
+    51290564272,
+    51291559360
+  ],
+  "main_ci": [
+    [
+      51290564265,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51290564219,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51290564240,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51290564272,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51290564369,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "904ac49d18723af3647e23eb80495fcf0b34b2a6",
+      "run": 51287268575,
+      "repair": "Qualify Functor.isoWhiskerLeft/Right and restore v74 projectionBC binder order W hi U hk.",
+      "artifacts": [
+        {
+          "id": 17642728511,
+          "digest": "sha256:b5f09bb997b174fa1e82328fe05f96ad858c565941486b75e588e909536fcc4c"
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "id": 17645665679,
+    "digest": "sha256:6f39050f1c770f204377e0ab3320592ea95f2f37d911c5029b10ae96744eaf34"
+  },
+  "artifacts": [
+    {
+      "id": 17644405513,
+      "digest": "sha256:fe32a1071bdff3e21d542ab5d9447309328a306370e4dcebf782203c5412329d",
+      "name": "do-eta-v75-r2-20261223-sandbox-51288157451-1"
+    },
+    {
+      "id": 17644046140,
+      "digest": "sha256:ba90f12036a3903a466d251150ef33723c6349a6e87625d0f86efdbe5a1245f4",
+      "name": "do-eta-v75-r2-20261223-independent-51288157451-1"
+    }
+  ],
+  "timing": {
+    "rows": [
+      {
+        "governance_job": 158409685561,
+        "governance_last_log": "2026-12-23T07:59:01.2557834Z",
+        "cache_created_at": "2026-12-23T08:08:05Z",
+        "readback_job": 158415369818,
+        "readback_first_log": "2026-12-23T08:08:26.4371972Z",
+        "readback_last_log": "2026-12-23T08:09:19.0998174Z",
+        "to_cache_s": 543.745,
+        "to_readback_start_s": 565.182,
+        "readback_s": 52.662,
+        "total_s": 617.844
+      },
+      {
+        "governance_job": 158440213452,
+        "governance_last_log": "2026-12-23T08:48:50.4206551Z",
+        "cache_created_at": "2026-12-23T08:54:07Z",
+        "readback_job": 158443827266,
+        "readback_first_log": "2026-12-23T08:54:26.4805428Z",
+        "readback_last_log": "2026-12-23T08:56:41.2905838Z",
+        "to_cache_s": 316.58,
+        "to_readback_start_s": 336.06,
+        "readback_s": 134.81,
+        "total_s": 470.87
+      }
+    ],
+    "seconds_saved": 146.97400000000005,
+    "percentage": 23.78820543697115,
+    "method": "Last GitHub log lines of governance summary and cache readback. Single before/after, includes runner and transfer variability. No causal attribution."
+  },
+  "scope": "Localization of product vs product of localizations for morphism properties containing identities. Under groupoid assumptions both projection quantifiers satisfy base change. Diagonal equality tests components only. No new identification of paths or higher cells."
+}
