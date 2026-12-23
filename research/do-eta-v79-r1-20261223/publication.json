@@ -1,0 +1,292 @@
+{
+  "pr": 3975,
+  "main": "9b970249d68dfe937bba95c2eaa0aae075d8cecf",
+  "base": "e207f0406f307c5fa9889c73ba0013121754af67",
+  "premerge": "e207f0406f307c5fa9889c73ba0013121754af67",
+  "formal": "bc51cc38077d0cd699e90ea0b04b666e4a845aae",
+  "candidate": "e2946075b016a0ebc04a73197ad888bfe1bafd2e",
+  "blob": "cd23ee9b4c7b9b22a93f3711eec8c0c507c487a2",
+  "validation_receipt": {
+    "reuse": [
+      "liveOrder",
+      "atomSupport",
+      "pullIdentity",
+      "pullComposition",
+      "pullIso",
+      "existsAdjunction",
+      "forallAdjunction",
+      "forallDual",
+      "frobenius",
+      "beckChevalleyIff",
+      "componentProduct",
+      "projectionBC",
+      "equalitySupport",
+      "reflexivity",
+      "substitution"
+    ],
+    "closure": 9988,
+    "lake": "f961206c2f08dfc606b876ab0e18bab07daab5c215beebd2179482f56d3dcda5",
+    "direct": "51e7fbe3c3121c3294d66c616c82df884840c0cec39c1a59d95289b77c1ef9d4",
+    "parent_olean": "04880b25299fbf43349b10bba0209b98ea26bdf2b5708db41afc2a844136f7c3",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 19,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Glues": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LoopTrivial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PathAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysicalTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "agreementLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluesAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localizedProjectionBC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopIffAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalizedDescentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalRoot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "propagate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "e207f0406f307c5fa9889c73ba0013121754af67",
+    "candidate_blob": "cd23ee9b4c7b9b22a93f3711eec8c0c507c487a2",
+    "candidate_head": "e2946075b016a0ebc04a73197ad888bfe1bafd2e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "6e10b4f9e8ee48dd0b26f673bb2c36ab63444488f6bb4a186ca902cb62ac6246",
+      "candidate-blob.txt": "48fb5bc5cffa6926e320aaa22e285ad970b1bcdacac4df7b55067ef8e0c69ad8",
+      "candidate.lean": "b4033ebffdcc6e93077442b5c6990d1f91116600b41364df15f2163491d1ef0f",
+      "closure.txt": "b0e1c689eaf0d61b84480570616501ad05100bc1905eb89b746267f95a3a3a8a",
+      "direct-axioms.json": "0b1d3e56fcb8f5391d7031b7063401bd38a2382ff4a03537d75814caf0839513",
+      "direct-receipt.json": "3a13201afafb0f868bae5d7035364ab6fa60cb5924452c78f693c426033ca4de",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "021299f2b0f3a0a4fa0c73129659450c107d6e22d3874d623a86bba5b223cb0d",
+      "parents.json": "d569f1905052987b94403aa739ce64f6d494f786173d701a1696fc6938d5dfbb",
+      "proposal.txt": "645c6a59fa9f4986d1778f20ddad219e4d7ae02ded5616352cf31687a5d86a6a"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000459614,
+    "mcp_axioms": {
+      "agreementLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluesAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localizedProjectionBC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopIffAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalizedDescentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalRoot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "propagate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sandbox_runner": 1000459612,
+    "sandbox_zip_sha256": "ab5b601315b7439f4e19c955338d1b4af1dd5b9ac9ea67e8921b08da792096de",
+    "source_sha256": "b4033ebffdcc6e93077442b5c6990d1f91116600b41364df15f2163491d1ef0f",
+    "status": "DO_ETA_V79_R1_INDEPENDENT_GREEN",
+    "digest": "0f8a1d55666e747d9cf85edb76b25eec535bc3986579fb04eb62832b852f903b",
+    "artifacts": [
+      {
+        "id": 17657846808,
+        "digest": "sha256:b8e72f6a95dd7106a617fe0797ff459f3ecbbc123f55f6b4f05e39f4dd9720d9",
+        "name": "do-eta-v79-r1-20261223-independent-51318177220-1"
+      },
+      {
+        "id": 17656819256,
+        "digest": "sha256:ab5b601315b7439f4e19c955338d1b4af1dd5b9ac9ea67e8921b08da792096de",
+        "name": "do-eta-v79-r1-20261223-sandbox-51318177220-1"
+      }
+    ]
+  },
+  "catalog": 17654981585,
+  "runs": [
+    51318177220,
+    51321401518,
+    51321701651,
+    51321701547,
+    51321701979,
+    51321701699,
+    51321701776
+  ],
+  "main_ci": [
+    [
+      51321701651,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51321701547,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51321701979,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51321701699,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51321701776,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [],
+  "cache": {
+    "id": 17657771827,
+    "digest": "sha256:2957b06611f57f51d8ee8ef3fea3a0b30a6866c462764fd1b75f4c74fedb20dd",
+    "readback": "not separately run"
+  },
+  "governance_last_log": "2026-12-23T11:32:03.7313237Z",
+  "merged_at": "2026-12-23T11:32:09Z",
+  "sandbox_log_interval_utc": [
+    "2026-12-23T11:13:35Z",
+    "2026-12-23T11:25:14Z"
+  ],
+  "scope": "Directed paths between each ordered pair and iso-valued steps. Trivial based loops iff unique normalized descent. Physical C60 criterion on 1200 site-witnessed generators. Native five-cell existence is a separate conjunct. BC under v78 hypotheses does not force trivial holonomy. No automatic flatness, geometric filler or global higher descent. Existing empty-cover, chart and weighted bicolimit hypotheses unchanged.",
+  "protocol": "Reviewed DO validation template, DO75 log labels. Receipt binds v79 source and verified SHA. Compact metadata only."
+}
