@@ -1,0 +1,268 @@
+{
+  "pr": 3998,
+  "main": "3f37985ceaeffd6d525fcd8dcb6b4109d66685d1",
+  "base": "4fc9258bd7e66342eb1bd973a53545ff9e9cb727",
+  "premerge": "db98cf773d9f42a716fc34a45cf9e32eea35165f",
+  "formal": "b613c5cd6fa7a5fb31d3603c382f293866d8204d",
+  "candidate": "41171c59d3116fced251ad1b2c559b2f84ad80d0",
+  "blob": "2f5f38ccf63380b0ff7b319bf14609b942bfb4a9",
+  "validation_receipt": {
+    "reuse": [
+      "changeEquiv",
+      "groupoidSame",
+      "changeQFac",
+      "familyMap",
+      "promote",
+      "liftEquivalence",
+      "assemble",
+      "boundaryIff",
+      "indexStack",
+      "testsIff",
+      "bodyUniversal",
+      "physicalComparison"
+    ],
+    "closure": 9378,
+    "lake": "e8c7f61939f4867e2f7df627ef7445965752366e27f03489e9764cc7d92c99bd",
+    "direct": "f76cb945db7220592781994b1d940b4f54cca9be21ea9452e6bd22dafc3d03e5",
+    "parent_olean": "b31193ef341bf162403a8c93959bae941c9980c2383cdd82f4c3ad32757866ca",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 20,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "arrowChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaTests": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibreIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibreThin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liveChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modThin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalEtaShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentedComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverBody": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sendEquivalence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sendFamily": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shiftGenerator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sourceRep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetRep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "4fc9258bd7e66342eb1bd973a53545ff9e9cb727",
+    "candidate_blob": "2f5f38ccf63380b0ff7b319bf14609b942bfb4a9",
+    "candidate_head": "41171c59d3116fced251ad1b2c559b2f84ad80d0",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "92122a571bb50b6f11b88d8827aedff6ad36399fb8fac7cbc070b933293bf410",
+      "candidate-blob.txt": "1dfa1ff07273838f0c9082a808eaae670f6b2b32166a18ddcaa536d39a8c07dc",
+      "candidate.lean": "edbdb914fbc3bd4133103959e3ddf0c2e4b4bcdcf2c0dcfb34f899cab2afa7b4",
+      "closure.txt": "1de57e7a0e024e0f6e2e80bb798aa3afdfb01c80e1a786d6150b377d2292e0e6",
+      "direct-axioms.json": "0144ed6f842e1777c0a6407217e6b339c6673667854f9c0b0ab102a0f6866a9e",
+      "direct-receipt.json": "636f2fdf06fd61a85b30ca8ff7c63f207179ba5eec163312f523fe344e4bf9c1",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "ac5d14dfee96daaefeb94c3ae981e79a9c693641e60cb6793748462208fbb94f",
+      "parents.json": "0260d85cd1030e405cb7db1a2c2b307ba8215845df3dc07403a1deac3a181a5a",
+      "proposal.txt": "40572234dfae50c48dbf64a872c7e6c96b0ee7ba14606f6e48635a9c128e25fd"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460435,
+    "mcp_axioms": {
+      "boundaryAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaTests": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibreThin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modThin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalEtaShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentedComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverBody": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sendEquivalence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shiftGenerator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "4ae1ec3c65b56aadda6f13cf9d6ce347d6e0010dc218ecea2da43564ae8c5f30",
+    "sandbox_runner": 1000460429,
+    "sandbox_zip_sha256": "78251f1a84c6389c1306495a7edbc4edc6101baf5044f10966affdf25e6e9acf",
+    "source_sha256": "edbdb914fbc3bd4133103959e3ddf0c2e4b4bcdcf2c0dcfb34f899cab2afa7b4",
+    "status": "DO_ETA_V91_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17714163785,
+  "runs": [
+    51460273037,
+    51462236681,
+    51463210973,
+    51463210939,
+    51463210854,
+    51463210913,
+    51463210941
+  ],
+  "main_ci": [
+    [
+      51463210973,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51463210939,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51463210854,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51463210913,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51463210941,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51459441328,
+      "job": 159020738268,
+      "candidate": "94d9ecac07c7d5452cd348fb93991018425e9a08",
+      "artifact": "17715458480",
+      "errors": [
+        " formal/KUOS/Architecture/DependentOriginationEtaV91.lean:203:26: error(lean.invalidField): Invalid field `homEquiv`: The environment does not contain `CategoryTheory.Equivalence.homEquiv`, so it is not possible to project the field `homEquiv` from an expression",
+        " formal/KUOS/Architecture/DependentOriginationEtaV91.lean:224:26: error(lean.invalidField): Invalid field `homEquiv`: The environment does not contain `CategoryTheory.Equivalence.homEquiv`, so it is not possible to project the field `homEquiv` from an expression",
+        " formal/KUOS/Architecture/DependentOriginationEtaV91.lean:240:4: error: 'change' tactic failed, pattern",
+        " formal/KUOS/Architecture/DependentOriginationEtaV91.lean:286:35: error(lean.invalidField): Invalid field notation: Type of",
+        " formal/KUOS/Architecture/DependentOriginationEtaV91.lean:287:77: error: Application type mismatch: The argument",
+        " ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "repair": "R2 uses full faithfulness to build the Hom equivalence by map and preimage, specifies the stack predicate type and names the generator equality.",
+  "merged_at": "2026-12-23T23:25:37Z",
+  "scope": "Under v89 UniversalComparison on groupoid localizations with matching atlases, construct the reflected Yoneda equivalence across markings, reverse it over v90 pullBody and prove both component Hom tests. Empty-cover profiles retained. Thinness limited to families of discrete representable fibres. Existing physical C60 specialization for nonempty charts. No equality of presentations or genuine Five fillers asserted.",
+  "protocol": "Source byte equality checked on merge. PR base advanced by adding QiC60NormalFormsV7_72.lean only. No extra cache readback or manual Lean replay."
+}
