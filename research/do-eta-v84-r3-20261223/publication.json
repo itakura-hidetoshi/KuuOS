@@ -1,0 +1,280 @@
+{
+  "pr": 3984,
+  "main": "6ba2b095d23a10b0f09f7cd04d25da6344d0befa",
+  "base": "91720db1f388a37f5911ee4355e56e0fb09907e7",
+  "premerge": "19434ef29e3d1e5550dae744a24edec1193ed1e3",
+  "formal": "da43ad4d1d2efc5c1e19948d907afc3ba06bda1b",
+  "candidate": "140673893d562369069957be8075bfe555c7321c",
+  "blob": "f83d6692e15b17120f3268587c52ed235d1f0d4f",
+  "validation_receipt": {
+    "reuse": [
+      "detector",
+      "detectorLift",
+      "catWeights",
+      "repPost",
+      "imageFactor",
+      "uniqueSite",
+      "reconstructExtensions",
+      "reconstructAdmissible",
+      "realizesIff",
+      "atlasUniversal",
+      "physicalIso",
+      "localizedFaceAtlas"
+    ],
+    "closure": 9041,
+    "lake": "2643c3c704da8924a16bbb4a17f84eb7383b8c4ec6d47996b2f3c04eacb5f967",
+    "direct": "7543943445762fd12a0c96576598912c0a2f977d5e1b261cf0e034f7ba2f610d",
+    "parent_olean": "fb370ccf412775b5db324afef7bd9214b940e8f760c945715087e7b2411a64b9",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 17,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "atlasObservation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atlasRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagramIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "familyRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localizedMarks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "marksIncluded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observationOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedFactors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalRecoveryMarks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturationFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturationOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteAndMarks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "91720db1f388a37f5911ee4355e56e0fb09907e7",
+    "candidate_blob": "f83d6692e15b17120f3268587c52ed235d1f0d4f",
+    "candidate_head": "140673893d562369069957be8075bfe555c7321c",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "03261482c3421eb0f900d23162f1891f7d8d492255441606c2cd9d744b950cd6",
+      "candidate-blob.txt": "d8f7e34cbd3bff9045f2c2bbe8237c7dcdf0b029aa7afa78f0f48d0a19d5b2ad",
+      "candidate.lean": "ede4186a152d9a106c02abd3154d7d9f85bcbfe3c95b7a72bdd5df3463edd0cb",
+      "closure.txt": "d3bdbbefd8d06b87343dec73c3198835b4d600922513b2cd764aa3fad441f911",
+      "direct-axioms.json": "764c3f3d94951eedddadcecf2b4b3c1b10d3cb9ba22a62077738b3ef8b620f84",
+      "direct-receipt.json": "c7b5a4c4d6fb08e32e114dda4a9dcfe1a054a92b1856aa66454346883d5370cb",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "121febb46c755bac66a75712c541b99f3cb9be5f86afb91d72a26534b1242a55",
+      "parents.json": "89326560a565a0d082747bf0c62eecfe735bec5367fd4c2ba51e4550bb80cd38",
+      "proposal.txt": "d1db8ade3eea854ca6d849a2e7a0f7904a77e962a96983563722cdf09df2a822"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000459947,
+    "mcp_axioms": {
+      "atlasObservation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atlasRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagramIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "familyRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "marksIncluded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observationOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedFactors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalRecoveryMarks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturationFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturationOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteAndMarks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "1f6278a67250a0352370092fcb1349defeffeb26e4967e42c74fe5b857bcde85",
+    "sandbox_runner": 1000459944,
+    "sandbox_zip_sha256": "85fcae176201b6bf269bbb51e1f4baa41c9be5b6b0743b6099a8b2df6ccfae5d",
+    "source_sha256": "ede4186a152d9a106c02abd3154d7d9f85bcbfe3c95b7a72bdd5df3463edd0cb",
+    "status": "DO_ETA_V84_R3_INDEPENDENT_GREEN"
+  },
+  "catalog": 17667291142,
+  "runs": [
+    51347504971,
+    51349393717,
+    51350898357,
+    51350898447,
+    51350898606,
+    51350898415,
+    51350898364
+  ],
+  "main_ci": [
+    [
+      51350898357,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51350898447,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51350898606,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51350898415,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51350898364,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51345760671,
+      "job": 158628252210,
+      "candidate": "98302605aa673611ed7ea4329440683d7bb055bb",
+      "artifact": "17667784832",
+      "errors": [
+        " formal/KUOS/Architecture/DependentOriginationEtaV84.lean:233:27: error: Ambiguous term",
+        " formal/KUOS/Architecture/DependentOriginationEtaV84.lean:234:4: error: Type mismatch",
+        " ##[error]Process completed with exit code 1."
+      ],
+      "repair": "Extracted the distinguishing system explicitly and qualified _root_.not_imp. No statement changes."
+    },
+    {
+      "run": 51346644718,
+      "job": 158631313870,
+      "candidate": "8be44f760ce451aa0ca86c058b38c852c3fcf071",
+      "artifact": "17667239645",
+      "errors": [
+        " formal/KUOS/Architecture/DependentOriginationEtaV84.lean:234:14: error: `_root_.not_imp` has been deprecated: Use `Classical.not_imp` instead",
+        " ##[error]Process completed with exit code 1."
+      ],
+      "repair": "Used Classical.not_imp instead of deprecated root name. Warning policy retained."
+    }
+  ],
+  "merged_at": "2026-12-23T14:03:08Z",
+  "scope": "Observation records only equivalence of Cat-valued transport. All systems factoring through W detect exactly the preimage of isomorphisms under Q. Restricted families need separation outside this saturation. For groupoid localization the atlas tests see every arrow as invertible. Original C60 marks are top. No claim that all presentations are identifiable from richer data.",
+  "protocol": "Source byte equality checked on merge. No extra cache readback or manual Lean replay."
+}
