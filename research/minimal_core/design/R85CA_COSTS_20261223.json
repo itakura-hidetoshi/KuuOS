@@ -1,0 +1,1716 @@
+{
+  "r85ca-r1-independent": {
+    "lean": "0.24 0.07 0.26 484672",
+    "normal": {
+      "process": "14.70 0.05 14.75 15368",
+      "timing": {
+        "13": 7175822821,
+        "13hot": {
+          "E": {
+            "cpu_ns": 4071809,
+            "late": 0,
+            "wall_ns": 4539623
+          },
+          "Q12": {
+            "cpu_ns": 3895246,
+            "late": 0,
+            "wall_ns": 4369378
+          },
+          "Q16": {
+            "cpu_ns": 3913486,
+            "late": 0,
+            "wall_ns": 4391841
+          },
+          "adaptive12": {
+            "cpu_ns": 3870046,
+            "late": 0,
+            "wall_ns": 4343277
+          },
+          "adaptive16": {
+            "cpu_ns": 3932525,
+            "late": 0,
+            "wall_ns": 4406474
+          },
+          "direct": {
+            "cpu_ns": 3898387,
+            "late": 0,
+            "wall_ns": 4369714
+          },
+          "raw12": {
+            "cpu_ns": 3771872,
+            "late": 0,
+            "wall_ns": 4246975
+          },
+          "raw16": {
+            "cpu_ns": 3772633,
+            "late": 0,
+            "wall_ns": 4249661
+          }
+        },
+        "13irregular": {
+          "E": {
+            "cpu_ns": 3921595,
+            "late": 0,
+            "wall_ns": 4399219
+          },
+          "Q12": {
+            "cpu_ns": 4493728,
+            "late": 0,
+            "wall_ns": 4986909
+          },
+          "Q16": {
+            "cpu_ns": 4640866,
+            "late": 0,
+            "wall_ns": 5129282
+          },
+          "adaptive12": {
+            "cpu_ns": 4591797,
+            "late": 0,
+            "wall_ns": 5092596
+          },
+          "adaptive16": {
+            "cpu_ns": 4672377,
+            "late": 0,
+            "wall_ns": 5166500
+          },
+          "direct": {
+            "cpu_ns": 4651429,
+            "late": 0,
+            "wall_ns": 5144944
+          },
+          "raw12": {
+            "cpu_ns": 4038468,
+            "late": 0,
+            "wall_ns": 4534327
+          },
+          "raw16": {
+            "cpu_ns": 4115361,
+            "late": 0,
+            "wall_ns": 4610834
+          }
+        },
+        "13shift": {
+          "E": {
+            "cpu_ns": 4047389,
+            "late": 0,
+            "wall_ns": 4525912
+          },
+          "Q12": {
+            "cpu_ns": 3891282,
+            "late": 0,
+            "wall_ns": 4362348
+          },
+          "Q16": {
+            "cpu_ns": 3971160,
+            "late": 0,
+            "wall_ns": 4442730
+          },
+          "adaptive12": {
+            "cpu_ns": 3937328,
+            "late": 0,
+            "wall_ns": 4400904
+          },
+          "adaptive16": {
+            "cpu_ns": 4014479,
+            "late": 0,
+            "wall_ns": 4488188
+          },
+          "direct": {
+            "cpu_ns": 3884949,
+            "late": 0,
+            "wall_ns": 4352440
+          },
+          "raw12": {
+            "cpu_ns": 3784163,
+            "late": 0,
+            "wall_ns": 4255632
+          },
+          "raw16": {
+            "cpu_ns": 3834522,
+            "late": 0,
+            "wall_ns": 4306180
+          }
+        },
+        "13sweep": {
+          "E": {
+            "cpu_ns": 4341228,
+            "late": 0,
+            "wall_ns": 4817692
+          },
+          "Q12": {
+            "cpu_ns": 4391490,
+            "late": 0,
+            "wall_ns": 4873772
+          },
+          "Q16": {
+            "cpu_ns": 4478348,
+            "late": 0,
+            "wall_ns": 4965468
+          },
+          "adaptive12": {
+            "cpu_ns": 4415497,
+            "late": 0,
+            "wall_ns": 4907649
+          },
+          "adaptive16": {
+            "cpu_ns": 4488000,
+            "late": 0,
+            "wall_ns": 4969227
+          },
+          "direct": {
+            "cpu_ns": 4371156,
+            "late": 0,
+            "wall_ns": 4852172
+          },
+          "raw12": {
+            "cpu_ns": 3983819,
+            "late": 0,
+            "wall_ns": 4460236
+          },
+          "raw16": {
+            "cpu_ns": 3971314,
+            "late": 0,
+            "wall_ns": 4455678
+          }
+        },
+        "13switch": {
+          "E": {
+            "cpu_ns": 4225251,
+            "late": 0,
+            "wall_ns": 4709487
+          },
+          "Q12": {
+            "cpu_ns": 4194986,
+            "late": 0,
+            "wall_ns": 4672527
+          },
+          "Q16": {
+            "cpu_ns": 4332562,
+            "late": 0,
+            "wall_ns": 4811599
+          },
+          "adaptive12": {
+            "cpu_ns": 11651994,
+            "late": 0,
+            "wall_ns": 12139844
+          },
+          "adaptive16": {
+            "cpu_ns": 4257958,
+            "late": 0,
+            "wall_ns": 4738631
+          },
+          "direct": {
+            "cpu_ns": 13544737,
+            "late": 0,
+            "wall_ns": 14021419
+          },
+          "raw12": {
+            "cpu_ns": 3831410,
+            "late": 0,
+            "wall_ns": 4311973
+          },
+          "raw16": {
+            "cpu_ns": 3883473,
+            "late": 0,
+            "wall_ns": 4358161
+          }
+        },
+        "9": 7134036269,
+        "9hot": {
+          "E": {
+            "cpu_ns": 4100868,
+            "late": 0,
+            "wall_ns": 4589670
+          },
+          "Q12": {
+            "cpu_ns": 3977609,
+            "late": 0,
+            "wall_ns": 4468814
+          },
+          "Q16": {
+            "cpu_ns": 3949178,
+            "late": 0,
+            "wall_ns": 4448940
+          },
+          "adaptive12": {
+            "cpu_ns": 3870012,
+            "late": 0,
+            "wall_ns": 4349997
+          },
+          "adaptive16": {
+            "cpu_ns": 3963563,
+            "late": 0,
+            "wall_ns": 4469861
+          },
+          "direct": {
+            "cpu_ns": 3954934,
+            "late": 0,
+            "wall_ns": 4445624
+          },
+          "raw12": {
+            "cpu_ns": 3744020,
+            "late": 0,
+            "wall_ns": 4226435
+          },
+          "raw16": {
+            "cpu_ns": 3815637,
+            "late": 0,
+            "wall_ns": 4296166
+          }
+        },
+        "9irregular": {
+          "E": {
+            "cpu_ns": 4044510,
+            "late": 0,
+            "wall_ns": 4532481
+          },
+          "Q12": {
+            "cpu_ns": 4672100,
+            "late": 0,
+            "wall_ns": 5169146
+          },
+          "Q16": {
+            "cpu_ns": 4716191,
+            "late": 0,
+            "wall_ns": 5211174
+          },
+          "adaptive12": {
+            "cpu_ns": 4642547,
+            "late": 0,
+            "wall_ns": 5139620
+          },
+          "adaptive16": {
+            "cpu_ns": 4687686,
+            "late": 0,
+            "wall_ns": 5202003
+          },
+          "direct": {
+            "cpu_ns": 4627890,
+            "late": 0,
+            "wall_ns": 5117564
+          },
+          "raw12": {
+            "cpu_ns": 4107112,
+            "late": 0,
+            "wall_ns": 4598207
+          },
+          "raw16": {
+            "cpu_ns": 4197198,
+            "late": 0,
+            "wall_ns": 4684616
+          }
+        },
+        "9shift": {
+          "E": {
+            "cpu_ns": 4027707,
+            "late": 0,
+            "wall_ns": 4520611
+          },
+          "Q12": {
+            "cpu_ns": 3896167,
+            "late": 0,
+            "wall_ns": 4389394
+          },
+          "Q16": {
+            "cpu_ns": 3991307,
+            "late": 0,
+            "wall_ns": 4492972
+          },
+          "adaptive12": {
+            "cpu_ns": 4010268,
+            "late": 0,
+            "wall_ns": 4502453
+          },
+          "adaptive16": {
+            "cpu_ns": 3926428,
+            "late": 0,
+            "wall_ns": 4420889
+          },
+          "direct": {
+            "cpu_ns": 3907417,
+            "late": 0,
+            "wall_ns": 4398051
+          },
+          "raw12": {
+            "cpu_ns": 3780062,
+            "late": 0,
+            "wall_ns": 4281680
+          },
+          "raw16": {
+            "cpu_ns": 3787492,
+            "late": 0,
+            "wall_ns": 4287831
+          }
+        },
+        "9sweep": {
+          "E": {
+            "cpu_ns": 4364868,
+            "late": 0,
+            "wall_ns": 4857542
+          },
+          "Q12": {
+            "cpu_ns": 4444983,
+            "late": 0,
+            "wall_ns": 4936744
+          },
+          "Q16": {
+            "cpu_ns": 4529521,
+            "late": 0,
+            "wall_ns": 5024721
+          },
+          "adaptive12": {
+            "cpu_ns": 4409400,
+            "late": 0,
+            "wall_ns": 4906218
+          },
+          "adaptive16": {
+            "cpu_ns": 4512260,
+            "late": 0,
+            "wall_ns": 5006361
+          },
+          "direct": {
+            "cpu_ns": 4475131,
+            "late": 0,
+            "wall_ns": 4970999
+          },
+          "raw12": {
+            "cpu_ns": 3910075,
+            "late": 0,
+            "wall_ns": 4399691
+          },
+          "raw16": {
+            "cpu_ns": 4033157,
+            "late": 0,
+            "wall_ns": 4524042
+          }
+        },
+        "9switch": {
+          "E": {
+            "cpu_ns": 4178323,
+            "late": 0,
+            "wall_ns": 4676808
+          },
+          "Q12": {
+            "cpu_ns": 4174653,
+            "late": 0,
+            "wall_ns": 4668788
+          },
+          "Q16": {
+            "cpu_ns": 4252218,
+            "late": 0,
+            "wall_ns": 4746476
+          },
+          "adaptive12": {
+            "cpu_ns": 13379488,
+            "late": 0,
+            "wall_ns": 13863133
+          },
+          "adaptive16": {
+            "cpu_ns": 4242609,
+            "late": 0,
+            "wall_ns": 4735221
+          },
+          "direct": {
+            "cpu_ns": 16708370,
+            "late": 0,
+            "wall_ns": 17203752
+          },
+          "raw12": {
+            "cpu_ns": 3929680,
+            "late": 0,
+            "wall_ns": 4416286
+          },
+          "raw16": {
+            "cpu_ns": 3912043,
+            "late": 0,
+            "wall_ns": 4400352
+          }
+        }
+      }
+    },
+    "optimized": {
+      "process": "14.57 0.06 14.64 19384",
+      "timing": {
+        "13": 7164748087,
+        "13hot": {
+          "E": {
+            "cpu_ns": 4039783,
+            "late": 0,
+            "wall_ns": 4527890
+          },
+          "Q12": {
+            "cpu_ns": 3901066,
+            "late": 0,
+            "wall_ns": 4402420
+          },
+          "Q16": {
+            "cpu_ns": 3918412,
+            "late": 0,
+            "wall_ns": 4411169
+          },
+          "adaptive12": {
+            "cpu_ns": 3902445,
+            "late": 0,
+            "wall_ns": 4395397
+          },
+          "adaptive16": {
+            "cpu_ns": 3940472,
+            "late": 0,
+            "wall_ns": 4435296
+          },
+          "direct": {
+            "cpu_ns": 3888047,
+            "late": 0,
+            "wall_ns": 4393361
+          },
+          "raw12": {
+            "cpu_ns": 3722413,
+            "late": 0,
+            "wall_ns": 4212403
+          },
+          "raw16": {
+            "cpu_ns": 3750050,
+            "late": 0,
+            "wall_ns": 4234533
+          }
+        },
+        "13irregular": {
+          "E": {
+            "cpu_ns": 3897434,
+            "late": 0,
+            "wall_ns": 4394571
+          },
+          "Q12": {
+            "cpu_ns": 4521985,
+            "late": 0,
+            "wall_ns": 5024365
+          },
+          "Q16": {
+            "cpu_ns": 4603144,
+            "late": 0,
+            "wall_ns": 5103603
+          },
+          "adaptive12": {
+            "cpu_ns": 4513859,
+            "late": 0,
+            "wall_ns": 5012897
+          },
+          "adaptive16": {
+            "cpu_ns": 4680828,
+            "late": 0,
+            "wall_ns": 5179989
+          },
+          "direct": {
+            "cpu_ns": 4684788,
+            "late": 0,
+            "wall_ns": 5180212
+          },
+          "raw12": {
+            "cpu_ns": 4008647,
+            "late": 0,
+            "wall_ns": 4512709
+          },
+          "raw16": {
+            "cpu_ns": 4089017,
+            "late": 0,
+            "wall_ns": 4581069
+          }
+        },
+        "13shift": {
+          "E": {
+            "cpu_ns": 4113612,
+            "late": 0,
+            "wall_ns": 4597783
+          },
+          "Q12": {
+            "cpu_ns": 3862359,
+            "late": 0,
+            "wall_ns": 4338114
+          },
+          "Q16": {
+            "cpu_ns": 3935831,
+            "late": 0,
+            "wall_ns": 4427699
+          },
+          "adaptive12": {
+            "cpu_ns": 3869873,
+            "late": 0,
+            "wall_ns": 4365503
+          },
+          "adaptive16": {
+            "cpu_ns": 3947430,
+            "late": 0,
+            "wall_ns": 4442236
+          },
+          "direct": {
+            "cpu_ns": 3835094,
+            "late": 0,
+            "wall_ns": 4338984
+          },
+          "raw12": {
+            "cpu_ns": 3729778,
+            "late": 0,
+            "wall_ns": 4240921
+          },
+          "raw16": {
+            "cpu_ns": 3739088,
+            "late": 0,
+            "wall_ns": 4233741
+          }
+        },
+        "13sweep": {
+          "E": {
+            "cpu_ns": 4412486,
+            "late": 0,
+            "wall_ns": 4907180
+          },
+          "Q12": {
+            "cpu_ns": 4520886,
+            "late": 0,
+            "wall_ns": 5043058
+          },
+          "Q16": {
+            "cpu_ns": 4526885,
+            "late": 0,
+            "wall_ns": 5035280
+          },
+          "adaptive12": {
+            "cpu_ns": 4470734,
+            "late": 0,
+            "wall_ns": 4973542
+          },
+          "adaptive16": {
+            "cpu_ns": 4687417,
+            "late": 0,
+            "wall_ns": 5193656
+          },
+          "direct": {
+            "cpu_ns": 4410139,
+            "late": 0,
+            "wall_ns": 4915951
+          },
+          "raw12": {
+            "cpu_ns": 4018064,
+            "late": 0,
+            "wall_ns": 4514802
+          },
+          "raw16": {
+            "cpu_ns": 4101248,
+            "late": 0,
+            "wall_ns": 4588608
+          }
+        },
+        "13switch": {
+          "E": {
+            "cpu_ns": 4167309,
+            "late": 0,
+            "wall_ns": 4659138
+          },
+          "Q12": {
+            "cpu_ns": 4089765,
+            "late": 0,
+            "wall_ns": 4581299
+          },
+          "Q16": {
+            "cpu_ns": 4136061,
+            "late": 0,
+            "wall_ns": 4624709
+          },
+          "adaptive12": {
+            "cpu_ns": 11587600,
+            "late": 0,
+            "wall_ns": 12081231
+          },
+          "adaptive16": {
+            "cpu_ns": 4273910,
+            "late": 0,
+            "wall_ns": 4765979
+          },
+          "direct": {
+            "cpu_ns": 13620667,
+            "late": 0,
+            "wall_ns": 14108787
+          },
+          "raw12": {
+            "cpu_ns": 3871829,
+            "late": 0,
+            "wall_ns": 4383074
+          },
+          "raw16": {
+            "cpu_ns": 3889540,
+            "late": 0,
+            "wall_ns": 4385831
+          }
+        },
+        "9": 6990866544,
+        "9hot": {
+          "E": {
+            "cpu_ns": 4024222,
+            "late": 0,
+            "wall_ns": 4519181
+          },
+          "Q12": {
+            "cpu_ns": 3912773,
+            "late": 0,
+            "wall_ns": 4399099
+          },
+          "Q16": {
+            "cpu_ns": 3912986,
+            "late": 0,
+            "wall_ns": 4404656
+          },
+          "adaptive12": {
+            "cpu_ns": 3860028,
+            "late": 0,
+            "wall_ns": 4346472
+          },
+          "adaptive16": {
+            "cpu_ns": 3922966,
+            "late": 0,
+            "wall_ns": 4419891
+          },
+          "direct": {
+            "cpu_ns": 3852510,
+            "late": 0,
+            "wall_ns": 4338425
+          },
+          "raw12": {
+            "cpu_ns": 3743980,
+            "late": 0,
+            "wall_ns": 4236667
+          },
+          "raw16": {
+            "cpu_ns": 3775658,
+            "late": 0,
+            "wall_ns": 4260292
+          }
+        },
+        "9irregular": {
+          "E": {
+            "cpu_ns": 4042708,
+            "late": 0,
+            "wall_ns": 4535762
+          },
+          "Q12": {
+            "cpu_ns": 4629527,
+            "late": 0,
+            "wall_ns": 5127167
+          },
+          "Q16": {
+            "cpu_ns": 4672415,
+            "late": 0,
+            "wall_ns": 5172570
+          },
+          "adaptive12": {
+            "cpu_ns": 4619457,
+            "late": 0,
+            "wall_ns": 5115867
+          },
+          "adaptive16": {
+            "cpu_ns": 4693821,
+            "late": 0,
+            "wall_ns": 5197131
+          },
+          "direct": {
+            "cpu_ns": 4706698,
+            "late": 0,
+            "wall_ns": 5211149
+          },
+          "raw12": {
+            "cpu_ns": 4123852,
+            "late": 0,
+            "wall_ns": 4619116
+          },
+          "raw16": {
+            "cpu_ns": 4193312,
+            "late": 0,
+            "wall_ns": 4691113
+          }
+        },
+        "9shift": {
+          "E": {
+            "cpu_ns": 3984108,
+            "late": 0,
+            "wall_ns": 4471537
+          },
+          "Q12": {
+            "cpu_ns": 3919380,
+            "late": 0,
+            "wall_ns": 4396094
+          },
+          "Q16": {
+            "cpu_ns": 4015566,
+            "late": 0,
+            "wall_ns": 4498805
+          },
+          "adaptive12": {
+            "cpu_ns": 3915594,
+            "late": 0,
+            "wall_ns": 4409533
+          },
+          "adaptive16": {
+            "cpu_ns": 3934662,
+            "late": 0,
+            "wall_ns": 4424466
+          },
+          "direct": {
+            "cpu_ns": 3953096,
+            "late": 0,
+            "wall_ns": 4458212
+          },
+          "raw12": {
+            "cpu_ns": 3815605,
+            "late": 0,
+            "wall_ns": 4303364
+          },
+          "raw16": {
+            "cpu_ns": 3811946,
+            "late": 0,
+            "wall_ns": 4298249
+          }
+        },
+        "9sweep": {
+          "E": {
+            "cpu_ns": 4327686,
+            "late": 0,
+            "wall_ns": 4815793
+          },
+          "Q12": {
+            "cpu_ns": 4447296,
+            "late": 0,
+            "wall_ns": 4937938
+          },
+          "Q16": {
+            "cpu_ns": 4521279,
+            "late": 0,
+            "wall_ns": 5012080
+          },
+          "adaptive12": {
+            "cpu_ns": 4419279,
+            "late": 0,
+            "wall_ns": 4909711
+          },
+          "adaptive16": {
+            "cpu_ns": 4519130,
+            "late": 0,
+            "wall_ns": 5004812
+          },
+          "direct": {
+            "cpu_ns": 4397548,
+            "late": 0,
+            "wall_ns": 4891222
+          },
+          "raw12": {
+            "cpu_ns": 3878788,
+            "late": 0,
+            "wall_ns": 4371547
+          },
+          "raw16": {
+            "cpu_ns": 3969562,
+            "late": 0,
+            "wall_ns": 4457048
+          }
+        },
+        "9switch": {
+          "E": {
+            "cpu_ns": 4114140,
+            "late": 0,
+            "wall_ns": 4597649
+          },
+          "Q12": {
+            "cpu_ns": 4201249,
+            "late": 0,
+            "wall_ns": 4695926
+          },
+          "Q16": {
+            "cpu_ns": 4228004,
+            "late": 0,
+            "wall_ns": 4720782
+          },
+          "adaptive12": {
+            "cpu_ns": 13416676,
+            "late": 0,
+            "wall_ns": 13903497
+          },
+          "adaptive16": {
+            "cpu_ns": 4300139,
+            "late": 0,
+            "wall_ns": 4797118
+          },
+          "direct": {
+            "cpu_ns": 15969113,
+            "late": 0,
+            "wall_ns": 16464862
+          },
+          "raw12": {
+            "cpu_ns": 3869487,
+            "late": 0,
+            "wall_ns": 4359403
+          },
+          "raw16": {
+            "cpu_ns": 3890661,
+            "late": 0,
+            "wall_ns": 4380688
+          }
+        }
+      }
+    }
+  },
+  "r85ca-r1-sandbox": {
+    "lean": "0.26 0.07 0.27 484476",
+    "normal": {
+      "process": "1.31 0.08 1.39 15752",
+      "timing": {
+        "13": 504061811,
+        "13hot": {
+          "E": {
+            "cpu_ns": 2513305,
+            "late": 0,
+            "wall_ns": 3106199
+          },
+          "Q12": {
+            "cpu_ns": 3126591,
+            "late": 0,
+            "wall_ns": 3724741
+          },
+          "Q16": {
+            "cpu_ns": 3139153,
+            "late": 0,
+            "wall_ns": 3739792
+          },
+          "adaptive12": {
+            "cpu_ns": 3125414,
+            "late": 0,
+            "wall_ns": 3812463
+          },
+          "adaptive16": {
+            "cpu_ns": 3145120,
+            "late": 0,
+            "wall_ns": 3748877
+          },
+          "direct": {
+            "cpu_ns": 3168715,
+            "late": 0,
+            "wall_ns": 3767913
+          },
+          "raw12": {
+            "cpu_ns": 2904958,
+            "late": 0,
+            "wall_ns": 3511683
+          },
+          "raw16": {
+            "cpu_ns": 2939719,
+            "late": 0,
+            "wall_ns": 3534411
+          }
+        },
+        "13irregular": {
+          "E": {
+            "cpu_ns": 2668111,
+            "late": 0,
+            "wall_ns": 3277266
+          },
+          "Q12": {
+            "cpu_ns": 3319910,
+            "late": 0,
+            "wall_ns": 3926967
+          },
+          "Q16": {
+            "cpu_ns": 3378990,
+            "late": 0,
+            "wall_ns": 3981589
+          },
+          "adaptive12": {
+            "cpu_ns": 3344077,
+            "late": 0,
+            "wall_ns": 3950312
+          },
+          "adaptive16": {
+            "cpu_ns": 3413305,
+            "late": 0,
+            "wall_ns": 4024398
+          },
+          "direct": {
+            "cpu_ns": 3322883,
+            "late": 0,
+            "wall_ns": 3927300
+          },
+          "raw12": {
+            "cpu_ns": 3159608,
+            "late": 0,
+            "wall_ns": 3759040
+          },
+          "raw16": {
+            "cpu_ns": 3276498,
+            "late": 0,
+            "wall_ns": 3883876
+          }
+        },
+        "13shift": {
+          "E": {
+            "cpu_ns": 2501724,
+            "late": 0,
+            "wall_ns": 3087005
+          },
+          "Q12": {
+            "cpu_ns": 3121843,
+            "late": 0,
+            "wall_ns": 3726942
+          },
+          "Q16": {
+            "cpu_ns": 3142533,
+            "late": 0,
+            "wall_ns": 3743592
+          },
+          "adaptive12": {
+            "cpu_ns": 3130108,
+            "late": 0,
+            "wall_ns": 3740189
+          },
+          "adaptive16": {
+            "cpu_ns": 3178196,
+            "late": 0,
+            "wall_ns": 3777864
+          },
+          "direct": {
+            "cpu_ns": 3133356,
+            "late": 0,
+            "wall_ns": 3738354
+          },
+          "raw12": {
+            "cpu_ns": 2946606,
+            "late": 0,
+            "wall_ns": 3562470
+          },
+          "raw16": {
+            "cpu_ns": 2970290,
+            "late": 0,
+            "wall_ns": 3566369
+          }
+        },
+        "13sweep": {
+          "E": {
+            "cpu_ns": 2911698,
+            "late": 0,
+            "wall_ns": 3519933
+          },
+          "Q12": {
+            "cpu_ns": 3340852,
+            "late": 0,
+            "wall_ns": 3942219
+          },
+          "Q16": {
+            "cpu_ns": 3314742,
+            "late": 0,
+            "wall_ns": 3916791
+          },
+          "adaptive12": {
+            "cpu_ns": 3339349,
+            "late": 0,
+            "wall_ns": 3937755
+          },
+          "adaptive16": {
+            "cpu_ns": 3324748,
+            "late": 0,
+            "wall_ns": 3929763
+          },
+          "direct": {
+            "cpu_ns": 3452799,
+            "late": 0,
+            "wall_ns": 4068080
+          },
+          "raw12": {
+            "cpu_ns": 3222970,
+            "late": 0,
+            "wall_ns": 3824502
+          },
+          "raw16": {
+            "cpu_ns": 3162954,
+            "late": 0,
+            "wall_ns": 3765640
+          }
+        },
+        "13switch": {
+          "E": {
+            "cpu_ns": 2712043,
+            "late": 0,
+            "wall_ns": 3318022
+          },
+          "Q12": {
+            "cpu_ns": 3258393,
+            "late": 0,
+            "wall_ns": 3859373
+          },
+          "Q16": {
+            "cpu_ns": 3239955,
+            "late": 0,
+            "wall_ns": 3841113
+          },
+          "adaptive12": {
+            "cpu_ns": 5968851,
+            "late": 0,
+            "wall_ns": 6577161
+          },
+          "adaptive16": {
+            "cpu_ns": 3253742,
+            "late": 0,
+            "wall_ns": 3857127
+          },
+          "direct": {
+            "cpu_ns": 6765654,
+            "late": 0,
+            "wall_ns": 7371703
+          },
+          "raw12": {
+            "cpu_ns": 3097659,
+            "late": 0,
+            "wall_ns": 3693774
+          },
+          "raw16": {
+            "cpu_ns": 3085965,
+            "late": 0,
+            "wall_ns": 3682379
+          }
+        },
+        "9": 528290872,
+        "9hot": {
+          "E": {
+            "cpu_ns": 2568042,
+            "late": 0,
+            "wall_ns": 3161067
+          },
+          "Q12": {
+            "cpu_ns": 3399407,
+            "late": 0,
+            "wall_ns": 4027780
+          },
+          "Q16": {
+            "cpu_ns": 3228364,
+            "late": 0,
+            "wall_ns": 3834344
+          },
+          "adaptive12": {
+            "cpu_ns": 4108995,
+            "late": 0,
+            "wall_ns": 4720828
+          },
+          "adaptive16": {
+            "cpu_ns": 3179449,
+            "late": 0,
+            "wall_ns": 3778912
+          },
+          "direct": {
+            "cpu_ns": 3166928,
+            "late": 0,
+            "wall_ns": 3756683
+          },
+          "raw12": {
+            "cpu_ns": 2989054,
+            "late": 0,
+            "wall_ns": 3579336
+          },
+          "raw16": {
+            "cpu_ns": 2985295,
+            "late": 0,
+            "wall_ns": 3575275
+          }
+        },
+        "9irregular": {
+          "E": {
+            "cpu_ns": 2835125,
+            "late": 0,
+            "wall_ns": 3425420
+          },
+          "Q12": {
+            "cpu_ns": 3444471,
+            "late": 0,
+            "wall_ns": 4048380
+          },
+          "Q16": {
+            "cpu_ns": 3452625,
+            "late": 0,
+            "wall_ns": 4046333
+          },
+          "adaptive12": {
+            "cpu_ns": 3406831,
+            "late": 0,
+            "wall_ns": 4030573
+          },
+          "adaptive16": {
+            "cpu_ns": 3503061,
+            "late": 0,
+            "wall_ns": 4118084
+          },
+          "direct": {
+            "cpu_ns": 3405531,
+            "late": 0,
+            "wall_ns": 3999181
+          },
+          "raw12": {
+            "cpu_ns": 3276367,
+            "late": 0,
+            "wall_ns": 3877216
+          },
+          "raw16": {
+            "cpu_ns": 3323805,
+            "late": 0,
+            "wall_ns": 3921309
+          }
+        },
+        "9shift": {
+          "E": {
+            "cpu_ns": 2443036,
+            "late": 0,
+            "wall_ns": 3033993
+          },
+          "Q12": {
+            "cpu_ns": 3152564,
+            "late": 0,
+            "wall_ns": 3756308
+          },
+          "Q16": {
+            "cpu_ns": 3140468,
+            "late": 0,
+            "wall_ns": 3755250
+          },
+          "adaptive12": {
+            "cpu_ns": 3153456,
+            "late": 0,
+            "wall_ns": 3751303
+          },
+          "adaptive16": {
+            "cpu_ns": 3335260,
+            "late": 0,
+            "wall_ns": 3943583
+          },
+          "direct": {
+            "cpu_ns": 3171912,
+            "late": 0,
+            "wall_ns": 3763286
+          },
+          "raw12": {
+            "cpu_ns": 3000499,
+            "late": 0,
+            "wall_ns": 3586721
+          },
+          "raw16": {
+            "cpu_ns": 3878566,
+            "late": 0,
+            "wall_ns": 4554350
+          }
+        },
+        "9sweep": {
+          "E": {
+            "cpu_ns": 2897152,
+            "late": 0,
+            "wall_ns": 3512029
+          },
+          "Q12": {
+            "cpu_ns": 3500224,
+            "late": 0,
+            "wall_ns": 4108779
+          },
+          "Q16": {
+            "cpu_ns": 3417418,
+            "late": 0,
+            "wall_ns": 4016042
+          },
+          "adaptive12": {
+            "cpu_ns": 3401211,
+            "late": 0,
+            "wall_ns": 4011280
+          },
+          "adaptive16": {
+            "cpu_ns": 3590422,
+            "late": 0,
+            "wall_ns": 4212645
+          },
+          "direct": {
+            "cpu_ns": 3407387,
+            "late": 0,
+            "wall_ns": 4014934
+          },
+          "raw12": {
+            "cpu_ns": 3263102,
+            "late": 0,
+            "wall_ns": 3858606
+          },
+          "raw16": {
+            "cpu_ns": 3219637,
+            "late": 0,
+            "wall_ns": 3823831
+          }
+        },
+        "9switch": {
+          "E": {
+            "cpu_ns": 2685983,
+            "late": 0,
+            "wall_ns": 3285925
+          },
+          "Q12": {
+            "cpu_ns": 3273539,
+            "late": 0,
+            "wall_ns": 3871454
+          },
+          "Q16": {
+            "cpu_ns": 3293625,
+            "late": 0,
+            "wall_ns": 3890856
+          },
+          "adaptive12": {
+            "cpu_ns": 6750127,
+            "late": 0,
+            "wall_ns": 7353505
+          },
+          "adaptive16": {
+            "cpu_ns": 3335966,
+            "late": 0,
+            "wall_ns": 3939893
+          },
+          "direct": {
+            "cpu_ns": 7833520,
+            "late": 0,
+            "wall_ns": 8430243
+          },
+          "raw12": {
+            "cpu_ns": 3135902,
+            "late": 0,
+            "wall_ns": 3745150
+          },
+          "raw16": {
+            "cpu_ns": 3110988,
+            "late": 0,
+            "wall_ns": 3712711
+          }
+        }
+      }
+    },
+    "optimized": {
+      "process": "1.31 0.07 1.38 19424",
+      "timing": {
+        "13": 494377061,
+        "13hot": {
+          "E": {
+            "cpu_ns": 2482017,
+            "late": 0,
+            "wall_ns": 3096724
+          },
+          "Q12": {
+            "cpu_ns": 3115818,
+            "late": 0,
+            "wall_ns": 3731761
+          },
+          "Q16": {
+            "cpu_ns": 3110936,
+            "late": 0,
+            "wall_ns": 3725391
+          },
+          "adaptive12": {
+            "cpu_ns": 3108149,
+            "late": 0,
+            "wall_ns": 3718345
+          },
+          "adaptive16": {
+            "cpu_ns": 3143243,
+            "late": 0,
+            "wall_ns": 3754861
+          },
+          "direct": {
+            "cpu_ns": 3121100,
+            "late": 0,
+            "wall_ns": 3732407
+          },
+          "raw12": {
+            "cpu_ns": 2961037,
+            "late": 0,
+            "wall_ns": 3575784
+          },
+          "raw16": {
+            "cpu_ns": 2923654,
+            "late": 0,
+            "wall_ns": 3534064
+          }
+        },
+        "13irregular": {
+          "E": {
+            "cpu_ns": 2631173,
+            "late": 0,
+            "wall_ns": 3243710
+          },
+          "Q12": {
+            "cpu_ns": 3339444,
+            "late": 0,
+            "wall_ns": 3949464
+          },
+          "Q16": {
+            "cpu_ns": 3381702,
+            "late": 0,
+            "wall_ns": 3992539
+          },
+          "adaptive12": {
+            "cpu_ns": 3295352,
+            "late": 0,
+            "wall_ns": 3913704
+          },
+          "adaptive16": {
+            "cpu_ns": 3396820,
+            "late": 0,
+            "wall_ns": 4007867
+          },
+          "direct": {
+            "cpu_ns": 3295196,
+            "late": 0,
+            "wall_ns": 3905280
+          },
+          "raw12": {
+            "cpu_ns": 3215419,
+            "late": 0,
+            "wall_ns": 3837668
+          },
+          "raw16": {
+            "cpu_ns": 3206059,
+            "late": 0,
+            "wall_ns": 3821245
+          }
+        },
+        "13shift": {
+          "E": {
+            "cpu_ns": 2470154,
+            "late": 0,
+            "wall_ns": 3072924
+          },
+          "Q12": {
+            "cpu_ns": 3100189,
+            "late": 0,
+            "wall_ns": 3711341
+          },
+          "Q16": {
+            "cpu_ns": 3131951,
+            "late": 0,
+            "wall_ns": 3737591
+          },
+          "adaptive12": {
+            "cpu_ns": 3087268,
+            "late": 0,
+            "wall_ns": 3700669
+          },
+          "adaptive16": {
+            "cpu_ns": 3141970,
+            "late": 0,
+            "wall_ns": 3749496
+          },
+          "direct": {
+            "cpu_ns": 3093633,
+            "late": 0,
+            "wall_ns": 3711580
+          },
+          "raw12": {
+            "cpu_ns": 2908831,
+            "late": 0,
+            "wall_ns": 3530984
+          },
+          "raw16": {
+            "cpu_ns": 2945628,
+            "late": 0,
+            "wall_ns": 3559147
+          }
+        },
+        "13sweep": {
+          "E": {
+            "cpu_ns": 2934476,
+            "late": 0,
+            "wall_ns": 3544270
+          },
+          "Q12": {
+            "cpu_ns": 3331162,
+            "late": 0,
+            "wall_ns": 3952274
+          },
+          "Q16": {
+            "cpu_ns": 3374144,
+            "late": 0,
+            "wall_ns": 4002761
+          },
+          "adaptive12": {
+            "cpu_ns": 3293093,
+            "late": 0,
+            "wall_ns": 3911288
+          },
+          "adaptive16": {
+            "cpu_ns": 3328034,
+            "late": 0,
+            "wall_ns": 3939613
+          },
+          "direct": {
+            "cpu_ns": 3315798,
+            "late": 0,
+            "wall_ns": 3950043
+          },
+          "raw12": {
+            "cpu_ns": 3175886,
+            "late": 0,
+            "wall_ns": 3796869
+          },
+          "raw16": {
+            "cpu_ns": 3154896,
+            "late": 0,
+            "wall_ns": 3764447
+          }
+        },
+        "13switch": {
+          "E": {
+            "cpu_ns": 2703613,
+            "late": 0,
+            "wall_ns": 3307305
+          },
+          "Q12": {
+            "cpu_ns": 3203059,
+            "late": 0,
+            "wall_ns": 3822097
+          },
+          "Q16": {
+            "cpu_ns": 3253426,
+            "late": 0,
+            "wall_ns": 3870075
+          },
+          "adaptive12": {
+            "cpu_ns": 5861645,
+            "late": 0,
+            "wall_ns": 6495687
+          },
+          "adaptive16": {
+            "cpu_ns": 3233610,
+            "late": 0,
+            "wall_ns": 3854904
+          },
+          "direct": {
+            "cpu_ns": 6733824,
+            "late": 0,
+            "wall_ns": 7347726
+          },
+          "raw12": {
+            "cpu_ns": 3070877,
+            "late": 0,
+            "wall_ns": 3683406
+          },
+          "raw16": {
+            "cpu_ns": 3052584,
+            "late": 0,
+            "wall_ns": 3657926
+          }
+        },
+        "9": 479666003,
+        "9hot": {
+          "E": {
+            "cpu_ns": 2512852,
+            "late": 0,
+            "wall_ns": 3109845
+          },
+          "Q12": {
+            "cpu_ns": 3234653,
+            "late": 0,
+            "wall_ns": 3843268
+          },
+          "Q16": {
+            "cpu_ns": 3127985,
+            "late": 0,
+            "wall_ns": 3728636
+          },
+          "adaptive12": {
+            "cpu_ns": 4022417,
+            "late": 0,
+            "wall_ns": 4637581
+          },
+          "adaptive16": {
+            "cpu_ns": 3110015,
+            "late": 0,
+            "wall_ns": 3718431
+          },
+          "direct": {
+            "cpu_ns": 3127332,
+            "late": 0,
+            "wall_ns": 3735990
+          },
+          "raw12": {
+            "cpu_ns": 2944246,
+            "late": 0,
+            "wall_ns": 3549668
+          },
+          "raw16": {
+            "cpu_ns": 2944001,
+            "late": 0,
+            "wall_ns": 3554589
+          }
+        },
+        "9irregular": {
+          "E": {
+            "cpu_ns": 2824400,
+            "late": 0,
+            "wall_ns": 3425327
+          },
+          "Q12": {
+            "cpu_ns": 3338396,
+            "late": 0,
+            "wall_ns": 3961455
+          },
+          "Q16": {
+            "cpu_ns": 3446198,
+            "late": 0,
+            "wall_ns": 4058903
+          },
+          "adaptive12": {
+            "cpu_ns": 3356498,
+            "late": 0,
+            "wall_ns": 3966039
+          },
+          "adaptive16": {
+            "cpu_ns": 3472564,
+            "late": 0,
+            "wall_ns": 4090657
+          },
+          "direct": {
+            "cpu_ns": 3373665,
+            "late": 0,
+            "wall_ns": 3984291
+          },
+          "raw12": {
+            "cpu_ns": 3276006,
+            "late": 0,
+            "wall_ns": 3884251
+          },
+          "raw16": {
+            "cpu_ns": 3307237,
+            "late": 0,
+            "wall_ns": 3916204
+          }
+        },
+        "9shift": {
+          "E": {
+            "cpu_ns": 2431427,
+            "late": 0,
+            "wall_ns": 3036592
+          },
+          "Q12": {
+            "cpu_ns": 3128757,
+            "late": 0,
+            "wall_ns": 3734943
+          },
+          "Q16": {
+            "cpu_ns": 3183126,
+            "late": 0,
+            "wall_ns": 3792611
+          },
+          "adaptive12": {
+            "cpu_ns": 3121559,
+            "late": 0,
+            "wall_ns": 3733742
+          },
+          "adaptive16": {
+            "cpu_ns": 3118779,
+            "late": 0,
+            "wall_ns": 3732262
+          },
+          "direct": {
+            "cpu_ns": 3163733,
+            "late": 0,
+            "wall_ns": 3790103
+          },
+          "raw12": {
+            "cpu_ns": 2942966,
+            "late": 0,
+            "wall_ns": 3553958
+          },
+          "raw16": {
+            "cpu_ns": 2937623,
+            "late": 0,
+            "wall_ns": 3548102
+          }
+        },
+        "9sweep": {
+          "E": {
+            "cpu_ns": 2877364,
+            "late": 0,
+            "wall_ns": 3489484
+          },
+          "Q12": {
+            "cpu_ns": 3331327,
+            "late": 0,
+            "wall_ns": 3944057
+          },
+          "Q16": {
+            "cpu_ns": 3355568,
+            "late": 0,
+            "wall_ns": 3966473
+          },
+          "adaptive12": {
+            "cpu_ns": 3318638,
+            "late": 0,
+            "wall_ns": 3937473
+          },
+          "adaptive16": {
+            "cpu_ns": 3352072,
+            "late": 0,
+            "wall_ns": 3960558
+          },
+          "direct": {
+            "cpu_ns": 3345089,
+            "late": 0,
+            "wall_ns": 3959143
+          },
+          "raw12": {
+            "cpu_ns": 3173238,
+            "late": 0,
+            "wall_ns": 3784092
+          },
+          "raw16": {
+            "cpu_ns": 3203836,
+            "late": 0,
+            "wall_ns": 3807461
+          }
+        },
+        "9switch": {
+          "E": {
+            "cpu_ns": 2666035,
+            "late": 0,
+            "wall_ns": 3277691
+          },
+          "Q12": {
+            "cpu_ns": 3244417,
+            "late": 0,
+            "wall_ns": 3851894
+          },
+          "Q16": {
+            "cpu_ns": 3228003,
+            "late": 0,
+            "wall_ns": 3837194
+          },
+          "adaptive12": {
+            "cpu_ns": 6548798,
+            "late": 0,
+            "wall_ns": 7157803
+          },
+          "adaptive16": {
+            "cpu_ns": 3245779,
+            "late": 0,
+            "wall_ns": 3867839
+          },
+          "direct": {
+            "cpu_ns": 7698770,
+            "late": 0,
+            "wall_ns": 8323598
+          },
+          "raw12": {
+            "cpu_ns": 3063961,
+            "late": 0,
+            "wall_ns": 3679568
+          },
+          "raw16": {
+            "cpu_ns": 3078507,
+            "late": 0,
+            "wall_ns": 3683409
+          }
+        }
+      }
+    }
+  }
+}
