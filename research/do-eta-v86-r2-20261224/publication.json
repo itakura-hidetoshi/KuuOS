@@ -1,0 +1,301 @@
+{
+  "pr": 3988,
+  "main": "19e13dbaa5e5e387a9234645007f39a5ce8a6f7e",
+  "base": "ecd6f963309f62692aa68ed505abbcb33852d4ff",
+  "premerge": "ecd6f963309f62692aa68ed505abbcb33852d4ff",
+  "formal": "05a3577ff408fed7556238870f8a32c6056e37c6",
+  "candidate": "7169ee5e4942da13a9124773116f0f8c7fff5a1d",
+  "blob": "6c772672a3d9e3fefbc87717cb92c8ca1c08b342",
+  "validation_receipt": {
+    "reuse": [
+      "factorizationIffFlat",
+      "factorizationCriterion",
+      "nonfactorizationIffWitness",
+      "generatedLocalization2CellEvaluationIso_eq_chosen_of_holonomyTrivial",
+      "generatedLocalization2CellEvaluationIso_eq_iff_differenceHolonomy_trivial",
+      "factorOrderIff",
+      "factorImageIff",
+      "flatTransfer",
+      "admissibleTransfer",
+      "admissibleIffProfile",
+      "catWeights",
+      "boundaryEmpty",
+      "imageFlat",
+      "physicalExtensionImage",
+      "physicalKernelCriterion"
+    ],
+    "closure": 9639,
+    "lake": "b0565d912c86e5740e4906a8a1753cdaa2e0280ed58255a4333e55a007d9a444",
+    "direct": "2caa76f467f96aead0fbdf757e5bb8d19eacef427e2f5f16efbf80d358c6fb2f",
+    "parent_olean": "b80238e28a465a14b79d7de6c3827b68582eaaf15debb2d20f881c47930e1540",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 22,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Comparisons": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Compatible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LocalLaws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Recoverable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Supports": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compatibleIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compatibleTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorRecoveryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indistinguishable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointPreservation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noSyntaxRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalRecoveryH": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoveryFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoveryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameImage": [
+        "Quot.sound",
+        "propext"
+      ],
+      "supportsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferChosen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferOrderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "ecd6f963309f62692aa68ed505abbcb33852d4ff",
+    "candidate_blob": "6c772672a3d9e3fefbc87717cb92c8ca1c08b342",
+    "candidate_head": "7169ee5e4942da13a9124773116f0f8c7fff5a1d",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "3c4225cb1a044c1e8584a9f43fc95ba30a4dc3471e77b1812a5f9d0f2d9cffac",
+      "candidate-blob.txt": "54622698b8a379b65ca86ed98115bc488e7f3aa6c9167c37b9796142bd1f5ec5",
+      "candidate.lean": "b4036e8ff69abeef1025c6b29af1ff37dc7f93344f5464e00e47682c720c745b",
+      "closure.txt": "c27a23d1e77fb22c195bd27343ffcabbaf841a65797e4df1a7829421de738fac",
+      "direct-axioms.json": "c12009fea87cb1b3c47c5312433018b81fc0dd6164e8fd010811262000810b41",
+      "direct-receipt.json": "e3d56f0ca50618e54efb4e68dafd3ff516ebe9f8a1a110734c0b8e0b4009b1da",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "73da5bd2acb179d5dfca593f8f876e67147958025a572ecad9e2d8477d2068e8",
+      "parents.json": "01e293061102b4da4a6aecceaca5e622be17024484e0d0f12d43adf670407bce",
+      "proposal.txt": "34daa07807dcdea9f26fef8d78fa3283f529824a23ccc1d67e326cad5942784a"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460099,
+    "mcp_axioms": {
+      "compatibleIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compatibleTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorRecoveryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indistinguishable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointPreservation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noSyntaxRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalRecoveryH": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoveryFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoveryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "supportsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferChosen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferOrderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "86e4a40731fc8f665e6a37c6a9ef23608c15ab1bcfc9116849cb9d7fe61b96ef",
+    "sandbox_runner": 1000460097,
+    "sandbox_zip_sha256": "423291cc84e79cfab58e6616cd311eb5656c22b29db00ff9aedecd391ca2f9c5",
+    "source_sha256": "b4036e8ff69abeef1025c6b29af1ff37dc7f93344f5464e00e47682c720c745b",
+    "status": "DO_ETA_V86_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17693295574,
+  "runs": [
+    51406118178,
+    51407948569,
+    51409238940,
+    51409238828,
+    51409238761,
+    51409238737,
+    51409238740
+  ],
+  "main_ci": [
+    [
+      51409238940,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51409238828,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51409238761,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51409238737,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51409238740,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51404965206,
+      "job": 158833850006,
+      "candidate": "2d4f444e73e4be573cc191eae7ddff0481ea668b",
+      "artifact": "17694190822",
+      "errors": [
+        " formal/KUOS/Architecture/DependentOriginationEtaV86.lean:276:3: error: Ambiguous term",
+        " ##[error]Process completed with exit code 1."
+      ],
+      "repair": "Qualified v83 physicalExtensionImage to distinguish it from the v11 declaration. No theorem statement changes."
+    }
+  ],
+  "merged_at": "2026-12-23T18:39:36Z",
+  "scope": "H is a family of evaluated isomorphisms over equal localized words for fixed pointwise adjoint equivalence data. Local tests cover whiskered generators, identities, inverses and composition. Recovery iff generated holonomy is trivial. Derivation syntax is not recoverable. Preservation concerns existence, not equality of dependent comparison terms. All systems tested on a fixed source, specified Cat universes. Empty-cover compatibility and C60 specialization recorded separately.",
+  "protocol": "Source byte equality checked on merge. No extra cache readback or manual Lean replay."
+}
