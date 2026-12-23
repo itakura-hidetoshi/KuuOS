@@ -611,7 +611,7 @@ jobs:
       # for the exact source files that produced it and remains scoped to this
       # pull request.  A changed source on the next head is still rebuilt by Lake.
       - name: Save PR-local Lean build overlay
-        if: (always() && !cancelled() && github.event_name == 'pull_request') && steps.reuse.outputs.verified != 'true'
+        if: always() && !cancelled() && github.event_name == 'pull_request' && steps.reuse.outputs.verified != 'true'
         uses: actions/cache/save@v5
         with:
           path: .lake/build
