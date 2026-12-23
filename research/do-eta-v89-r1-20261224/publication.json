@@ -1,0 +1,229 @@
+{
+  "pr": 3994,
+  "main": "a61366d3915421822ad98a96a6824f54e5121076",
+  "base": "eda4f1855428f20a7535c9d58212550abd8b3752",
+  "premerge": "eb63fa1c8d56b588840376eb1c937dd6ce1bb4e1",
+  "formal": "0d8f5aa4b4949edc01b25f10ff1bb8d4cd5a0f79",
+  "candidate": "e7d74e1853bc45fa068ea31788eb52d1cb808742",
+  "blob": "a861569b81cbe5f0e44f61f6aa6caf8f41e86344",
+  "validation_receipt": {
+    "reuse": [
+      "atlasUniversal",
+      "rawMove",
+      "moveUniversal",
+      "actualRoundtrips",
+      "imageClassification",
+      "boundaryNecessary",
+      "admissibleIffProfile",
+      "groupoidSame",
+      "etaImageIff",
+      "allDetectors",
+      "sameImageIff",
+      "originalTransfer",
+      "detectorLift",
+      "physicalNonempty"
+    ],
+    "closure": 9638,
+    "lake": "c2c59327235554cc67c23dd79a625b38c951099f2de9e07ffb4c5aee21df9dea",
+    "direct": "afcf1341d934bd94a3416bc25dd70f3b833b586c49ffd723c01291b450e394b9",
+    "parent_olean": "ebf22d8dd2d62349ad65b0f16c17d0c2ddb4e55b2bd876296568b9018955fbe8",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 14,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "ExtensionObjects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PointwiseComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "UniversalComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "buildComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classificationIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsicIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "missingWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "originalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pointwiseNecessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalPointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "upgradeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "eda4f1855428f20a7535c9d58212550abd8b3752",
+    "candidate_blob": "a861569b81cbe5f0e44f61f6aa6caf8f41e86344",
+    "candidate_head": "e7d74e1853bc45fa068ea31788eb52d1cb808742",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "252007261cab443b725399ca47ba3b958eecef3f1d008a2d68fbdea2d790e608",
+      "candidate-blob.txt": "e56f29e2d5c0161a7cca4fa180b4fcba7698a32c30a680f4c1ff01c289b03f13",
+      "candidate.lean": "833877ba6e35d016bbdfbb9a2577f99d7b01b9b935b5b5d6a14e2d01c05e1005",
+      "closure.txt": "c6ef1b9b23fc151f1e517a1745ae74421d76c185d49dea956c77c66bb2ffef46",
+      "direct-axioms.json": "e844644e8791ca655dc61a2c015577ee8f33dcde354e1a5a9a82dbb1f7ebd65e",
+      "direct-receipt.json": "9ce726d78cf2ad234e12712f9186bc45873b1785233c021128feb6c708e60a9b",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "6308425424e3e9cc65d08cb5aa56d3501a5a73539c8706daf0d3204261429d0f",
+      "parents.json": "d062f891e1555ab58b59cc6e1f956dccd2f7e871d30becac98fb771cbedea81b",
+      "proposal.txt": "5808ef495730a13b066ff917947615450fb9b946f872ce6c2d4c7eee6ab800a2"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460312,
+    "mcp_axioms": {
+      "boundaryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "buildComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classificationIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsicIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "missingWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "originalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pointwiseNecessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalPointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "upgradeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "453d422f9c98e9744fadb8ac9fcbd3dcc3912118063b1717d58d8bf5c29b9f41",
+    "sandbox_runner": 1000460287,
+    "sandbox_zip_sha256": "817bb0d779d3d732589b6cef3431f41a10c09628ea9d8cf2dd442a5d8ef1f693",
+    "source_sha256": "833877ba6e35d016bbdfbb9a2577f99d7b01b9b935b5b5d6a14e2d01c05e1005",
+    "status": "DO_ETA_V89_R1_INDEPENDENT_GREEN"
+  },
+  "catalog": 17709291833,
+  "runs": [
+    51447808304,
+    51449649487,
+    51450743629,
+    51450743636,
+    51450743617,
+    51450743703,
+    51450743731
+  ],
+  "main_ci": [
+    [
+      51450743629,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51450743636,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51450743617,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51450743703,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51450743731,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "failed": [],
+  "merged_at": "2026-12-23T22:13:57Z",
+  "scope": "For two groupoid localizations on fixed C with matching atlases, existence of a biequivalence of Cat-valued cocontinuous extensions with a comparison square over eta iff raw admissible families coincide iff empty-cover profiles agree. Essential surjectivity with pointwise comparison suffices for existence, with no claim of retaining the chosen pointwise comparisons. Detector obstruction against a nonempty atlas and physical C60 specialization. No assertion of arbitrary-target representability, new Five fillers or equality of presentations.",
+  "protocol": "Source byte equality checked on merge. PR base differs by the addition of QiC60GenuineLeastV7_70.lean only. No extra cache readback or manual Lean replay."
+}
