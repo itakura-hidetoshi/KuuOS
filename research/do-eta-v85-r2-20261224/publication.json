@@ -1,0 +1,300 @@
+{
+  "pr": 3986,
+  "main": "1e18785357015f2f20da0b5b1d0de4adea9565fa",
+  "base": "9f50e6af48195125163549c510c268a7e06ebe13",
+  "premerge": "9f50e6af48195125163549c510c268a7e06ebe13",
+  "formal": "5e4440c0fcac8bcc4f152079228c9829c6059747",
+  "candidate": "19b4cdc106da0964409365647ec93f28a5989b8e",
+  "blob": "8981e5dd4e927f6e9538d5f91a6c59bc781d95b4",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 22,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "admissibleIffProfile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "admissibleTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryIncludes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeQ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeQFac": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeQReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectorLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaImageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorImageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorOrderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flatTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "groupoidSame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveExtensions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveRaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveRestriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mutualIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "originalTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullFactors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "9f50e6af48195125163549c510c268a7e06ebe13",
+    "candidate_blob": "8981e5dd4e927f6e9538d5f91a6c59bc781d95b4",
+    "candidate_head": "19b4cdc106da0964409365647ec93f28a5989b8e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "1bd631845ff0cb6c19c8f31b72ab5520c8135238c6f6fcb7da953860a6d886a4",
+      "candidate-blob.txt": "fb9e0561c694102a26d6ac1097d9cee656e5102f8af5a094ed189911d7975a81",
+      "candidate.lean": "73da5bd2acb179d5dfca593f8f876e67147958025a572ecad9e2d8477d2068e8",
+      "closure.txt": "bbe6e52448c85a32ecb5e5849280eff2bd7ca4bcaaaeb1597df2a093496d7023",
+      "direct-axioms.json": "c1d5ce36d2280f7df40ea566cfd9a96f125a29c8cd56c3f33dbbae31b11b7d27",
+      "direct-receipt.json": "351c2f4403265a2aa3c3e8f3585dc371ee143e0a20893fcfd210343c5bda191c",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "ede4186a152d9a106c02abd3154d7d9f85bcbfe3c95b7a72bdd5df3463edd0cb",
+      "parents.json": "1b91f0a6698d6768206a1119d7330722ebf0e8d74495646c5715b87c3b3f16b3",
+      "proposal.txt": "b15e370f9eb4c4a2abf89d77d4542f4dbd571debcf4df8434a1d5bbb4bdbc0e7"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460027,
+    "mcp_axioms": {
+      "admissibleIffProfile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "admissibleTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeQFac": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeQReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectorLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaImageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorImageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorOrderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flatTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "groupoidSame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mutualIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "originalTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullFactors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "ce272e57159a532e69fd3f8e270448f39e06f4d21143c1d2a73764dc81d7b122",
+    "sandbox_runner": 1000460026,
+    "sandbox_zip_sha256": "1aeb91a9dbdc391cb341d523cc14657e1d548120dc606b2f644871964c5f3b0a",
+    "source_sha256": "73da5bd2acb179d5dfca593f8f876e67147958025a572ecad9e2d8477d2068e8",
+    "status": "DO_ETA_V85_R2_INDEPENDENT_GREEN",
+    "reuse": [
+      "saturationOrder",
+      "observedFactors",
+      "factorSound",
+      "endpointTest",
+      "detectorIff",
+      "boundaryEmpty",
+      "evaluatedEmpty",
+      "catWeights",
+      "factorizationIffFlat",
+      "imageCriterion",
+      "essentialImage",
+      "atlasUniversal",
+      "comparisonSquare",
+      "includeCriterionIff"
+    ],
+    "closure": 7295,
+    "lake": "b80238e28a465a14b79d7de6c3827b68582eaaf15debb2d20f881c47930e1540",
+    "direct": "263c3e454b8ecd61f1eef74ea13ff43957bd65f5d98c51b09eb27bb151873ef1",
+    "parent_olean": "2643c3c704da8924a16bbb4a17f84eb7383b8c4ec6d47996b2f3c04eacb5f967"
+  },
+  "catalog": 17670832915,
+  "runs": [
+    51399012144,
+    51400561566,
+    51402059348,
+    51402059408,
+    51402059306,
+    51402059218,
+    51402059187
+  ],
+  "main_ci": [
+    [
+      51402059348,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51402059408,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51402059306,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51402059218,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51402059187,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51398531860,
+      "artifact": 17690961172,
+      "candidate": "e11ef90c4492637ad8b978db1f004775a3bd73ca",
+      "repair": "Before Lean, R1 declaration-count substitution changed the cache ID prefix. Scoped to the declaration check in R2."
+    }
+  ],
+  "merged_at": "2026-12-23T18:04:43Z",
+  "scope": "Fixed base and Cat universes. Mutual inversion iff equal saturation iff equal factorization families. Inverse localization comparisons. Empty covers must correspond for equal admissible families. Groupoid assumptions for atlas eta comparison. No identification of presentations or higher cells."
+}
