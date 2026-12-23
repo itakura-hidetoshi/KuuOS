@@ -1,0 +1,329 @@
+{
+  "pr": 3970,
+  "main": "f88d83a29aa60f86fd8afed0842e8bf481b3c9e5",
+  "base": "672cce4abc7160c2867931bb7c7c149b610ebea5",
+  "premerge": "672cce4abc7160c2867931bb7c7c149b610ebea5",
+  "formal": "f92568e2485035ceefe3820c30970052cff1824c",
+  "candidate": "872a40171f7b9fe22df75d3d7fd232d657407b55",
+  "catalog": 17643863040,
+  "readback": "43af7524e1476b7860693bc3034dcc13ebaa8f7a",
+  "blob": "fe841251d4559d96068ca8bc2e493d265e3eb746",
+  "reuse": [
+    "liveOrder",
+    "atomSupport",
+    "pullIdentity",
+    "pullComposition",
+    "pullIso",
+    "existsAdjunction",
+    "forallAdjunction",
+    "forallDual",
+    "frobenius",
+    "beckChevalleyIff",
+    "componentProduct",
+    "projectionBC",
+    "equalitySupport",
+    "productComparison",
+    "pairingLeft",
+    "pairingCoordinates",
+    "coordinateProjections",
+    "diagonalSupport",
+    "localizedProjectionBC",
+    "projectionAdjunctions"
+  ],
+  "closure": 4611,
+  "lake": "07cf3a2c0c810ba1437d8bd71468fcb7b35a70341a550a8137095beca9e690a6",
+  "direct": "75adcdecfcaa91153b6564ac8d385dae00d46961f0f82717ce360496d1373f18",
+  "parent_olean": "09090626f192a51988d22172af08969a2367b460e477974750c677fc5f8f43ae",
+  "actual_mcp_evaluation": true,
+  "all_declarations": 22,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "contextualAdjunction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contextualLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contextualSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "dropUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equalityStable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exchange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "firstOrderBoolean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lastPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedDoctrine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairingRecovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "pairingUniqueness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "predicateTransport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "productHom": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "regroup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repeatCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repeatLast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalCells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalClass": [],
+    "terminalComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportRoundTrip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "candidate_blob": "fe841251d4559d96068ca8bc2e493d265e3eb746",
+  "candidate_head": "872a40171f7b9fe22df75d3d7fd232d657407b55",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "26845a4b4e874b54cc135db421be0d05ba341ccad2feb9576de7ea920798bfba",
+    "candidate-blob.txt": "22735b6509d8e00bf04636f8bd3b0b83c66a3026b90ecfb14f78fbfb26aa66f5",
+    "candidate.lean": "ed525da4dee4a7c6d082f6072d9d898fb0639532256ef4b6d0699a8b5390f40c",
+    "closure.txt": "a3b1697cfca58c8158ce79fdafff769e064f22735001b5de7216a6e309bbe927",
+    "direct-axioms.json": "94aacb87bbe1217a02bf467645c86aef15d387062236ed7fd76fd069eaae4670",
+    "direct-receipt.json": "b1382eb4875f4aefd3a37a681842413396f85bbd656c81d9e766d8629328bf0a",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "bc0eea59fc4af26945d9f77e6f2164a35feca3df8a2cee1b2ce9e5e7a4d9c944",
+    "parents.json": "906631fcbafa143f36a9196214f8312bc593fcc7c3d1ad648a4ce34df207eb6a",
+    "proposal.txt": "506928a91693e24f08da48fcec71aacf4bea98f363d28c2643452d958746a0c4"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000459364,
+  "mcp_axioms": {
+    "contextualLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "contextualSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equalityStable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedDoctrine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "repeatCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalCells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "terminalGroupoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportRoundTrip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sandbox_runner": 1000459309,
+  "sandbox_zip_sha256": "0464b0c1a115bb4994b8e93ee24becf4263a17ceb7de1a5fdaec954e7239c407",
+  "source_sha256": "ed525da4dee4a7c6d082f6072d9d898fb0639532256ef4b6d0699a8b5390f40c",
+  "status": "DO_ETA_V76_R4_INDEPENDENT_GREEN",
+  "digest": "f19cbc1afa60eb3c7832c23adc7c1e5bd643d96ae16f51b636ec37da2a8f671f",
+  "runs": [
+    51293178572,
+    51294269667,
+    51295142182,
+    51296012623,
+    51298949048,
+    51300169635,
+    51300169647,
+    51300169629,
+    51300169504,
+    51300169543,
+    51301255103
+  ],
+  "main_ci": [
+    [
+      51300169635,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51300169647,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51300169629,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51300169504,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51300169543,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "ca31b6439423f51cfd195c0aa13c0d3de6b43ebe",
+      "run": 51293178572,
+      "repair": "Qualify CategoryTheory.Equivalence.refl, supply both groupoid witnesses, beta-reduce the equality predicate before Frobenius.",
+      "artifacts": [
+        {
+          "id": 17644514154,
+          "digest": "sha256:71f726b2c78eb5dfed1690fe922e77842cf265f413f2b734dcb8e3ffb6861e99"
+        }
+      ]
+    },
+    {
+      "candidate": "1958f073919519d95076db694fb25db963d9b52b",
+      "run": 51294269667,
+      "repair": "Use implicit category for Equivalence.refl, derive monotonicity from v73 forallAdjunction, and pin pullComposition's product groupoid.",
+      "artifacts": [
+        {
+          "id": 17646261517,
+          "digest": "sha256:232055fa6349fffff9278e02519dde2a6ef94480b8135e0d287dabaa96ccdc4e"
+        }
+      ]
+    },
+    {
+      "candidate": "50baa1b033f91cdc572f4e9952247d8cfaf1c235",
+      "run": 51295142182,
+      "repair": "Apply GaloisConnection.monotone_l pointwise to the comparison proof.",
+      "artifacts": [
+        {
+          "id": 17646716741,
+          "digest": "sha256:881346e680b2dfdd403cfd267fdcba34b2037c380b4af6e9ba3ec83a79cf6414"
+        }
+      ]
+    },
+    {
+      "candidate": "872a40171f7b9fe22df75d3d7fd232d657407b55",
+      "run": 51296012623,
+      "attempt": 1,
+      "repair": "Cache download timed out before Lean. Retry failed jobs on same SHA.",
+      "artifacts": [
+        {
+          "id": 17646918230,
+          "digest": "sha256:81d9fd4261f60ef0a0a5c4b992676b608159efddbdc94ccebb0ff537ee67c38d"
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "id": 17648531939,
+    "digest": "sha256:ba648bd3b71e3f43639457d03701038f33be2e778ce91a2e17459fed1298053a"
+  },
+  "artifacts": [
+    {
+      "id": 17648077348,
+      "digest": "sha256:4ec234fb967217116765cbf5ddc9f715e306ffaa9eb254e37e1418bc792750bb",
+      "name": "do-eta-v76-r4-20261223-independent-51296012623-2"
+    },
+    {
+      "id": 17646918230,
+      "digest": "sha256:81d9fd4261f60ef0a0a5c4b992676b608159efddbdc94ccebb0ff537ee67c38d",
+      "name": "do-eta-v76-r4-20261223-sandbox-51296012623-1"
+    },
+    {
+      "id": 17646208446,
+      "digest": "sha256:0464b0c1a115bb4994b8e93ee24becf4263a17ceb7de1a5fdaec954e7239c407",
+      "name": "do-eta-v76-r4-20261223-sandbox-51296012623-2"
+    }
+  ],
+  "timing": {
+    "governance_last_log": "2026-12-23T09:39:23.8045246Z",
+    "cache_created": "2026-12-23T09:44:57Z",
+    "readback_last_log": "2026-12-23T09:46:40.9902836Z",
+    "total_s": 437.186
+  },
+  "scope": "Binary product via Hom-category equivalence, terminal Hom contractibility, structural equivalences, predicate order isomorphism, contextual equality by pullback and repeated variable adjunction, indexed laws localizedDoctrine. No strict equality of functors or paths. Higher coherence diagrams not asserted."
+}
