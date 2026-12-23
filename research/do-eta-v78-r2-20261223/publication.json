@@ -1,0 +1,316 @@
+{
+  "pr": 3974,
+  "main": "e207f0406f307c5fa9889c73ba0013121754af67",
+  "base": "ef85c4b3a2a096a2486798abf08aec8cc6daa841",
+  "premerge": "ef031d35606a1acba5d5ec4817ed6c41ad794cd4",
+  "formal": "c38d77bf49bda53b7f3ec495ac9151cd52f076e5",
+  "candidate": "2e33f9a3985eeb830320410e97d00f626c7e2900",
+  "blob": "47a2e5a3187acf690c64e5f43339cf32ae419ec7",
+  "reuse": [
+    "liveOrder",
+    "atomSupport",
+    "pullIdentity",
+    "pullComposition",
+    "pullIso",
+    "existsAdjunction",
+    "forallAdjunction",
+    "forallDual",
+    "frobenius",
+    "beckChevalleyIff",
+    "componentProduct",
+    "projectionBC",
+    "equalitySupport",
+    "reflexivity",
+    "substitution"
+  ],
+  "closure": 4687,
+  "lake": "04880b25299fbf43349b10bba0209b98ea26bdf2b5708db41afc2a844136f7c3",
+  "direct": "1fe4f12e4e0b4f81306c63491392d85fd0dcfcf9f1b8d8fbce25abe7f317abd6",
+  "parent_olean": "bc9dd3953a96e0d1ecce80c07c62c7dacdb9817a8ed943dc5209508e03cae0e7",
+  "actual_mcp_evaluation": true,
+  "all_declarations": 21,
+  "assembly_direct_lean": true,
+  "axioms": {
+    "anchorTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartFamilyIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartIndependence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartTransition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "commonTransitionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyTransitionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fourRoutes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invisibleResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedProjectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixedPasting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualPasting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throughIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transitionCocycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "candidate_blob": "47a2e5a3187acf690c64e5f43339cf32ae419ec7",
+  "candidate_head": "2e33f9a3985eeb830320410e97d00f626c7e2900",
+  "canonical_publication": false,
+  "exact_compared_members": {
+    "base.txt": "ecd6f6f420171bfed8ccecd1f44edcb91965aaca9723247eeb71ad9a261cf71f",
+    "candidate-blob.txt": "74371584c65215d8a2a82d0f30931e5a757a2b9cd3f989fbac757f73ff26eba4",
+    "candidate.lean": "021299f2b0f3a0a4fa0c73129659450c107d6e22d3874d623a86bba5b223cb0d",
+    "closure.txt": "7e08b40fb6ce4e9160a73928d0b1d2c2fca7b8fc13e145c6d6a128432dc0dd89",
+    "direct-axioms.json": "b1ffaa98c9b9d325f2acaf5a50e5877934756d921a946f4b2667ed80653880e6",
+    "direct-receipt.json": "4ae19fafab096ba8d675af2173c2b0a3eff0b48e807ed1bc0b6aa1e279da86f6",
+    "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+    "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+    "parent.lean": "04462715e1cf74e0fd294e3e94c85aa8fd0087174246969450f129f236aeb491",
+    "parents.json": "c5abb325c87801df8b1efaba246a70d6c48ff41f875b62b461751bc69b5486d5",
+    "proposal.txt": "257007cec016d7e77881e3eef5d4ad945cb8f2aada1c19a7670fc550d0099fd6"
+  },
+  "global_strict_three_category_constructed": false,
+  "independent_ci": true,
+  "independent_runner": 1000459552,
+  "mcp_axioms": {
+    "anchorTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartFamilyIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartIndependence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "chartObstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "commonTransitionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "emptyTransitionIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fourRoutes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "invisibleResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "localizedProjectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixedPasting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "residualPasting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "throughIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transitionCocycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "transportIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sandbox_runner": 1000459546,
+  "sandbox_zip_sha256": "6bcc9896330756dfd649ddc20fcd48ebc482d779cf049a42f2cbecc284a646f7",
+  "source_sha256": "021299f2b0f3a0a4fa0c73129659450c107d6e22d3874d623a86bba5b223cb0d",
+  "status": "DO_ETA_V78_R2_INDEPENDENT_GREEN",
+  "digest": "04f34774e8213f1f8d1f312f515a2b9b0b0a7e768d86fb448df3c1c6f922c86b",
+  "artifacts": [
+    {
+      "id": 17654956335,
+      "digest": "sha256:6bcc9896330756dfd649ddc20fcd48ebc482d779cf049a42f2cbecc284a646f7",
+      "name": "do-eta-v78-r2-20261223-sandbox-51313424048-1"
+    },
+    {
+      "id": 17654368761,
+      "digest": "sha256:d17fc7e9fc6c356e522e57451c889a230f7f280507278831401ad5c8d4ca606a",
+      "name": "do-eta-v78-r2-20261223-independent-51313424048-1"
+    }
+  ],
+  "catalog": 17654145238,
+  "runs": [
+    51312890188,
+    51313424048,
+    51314719387,
+    51315087158,
+    51315087224,
+    51315087186,
+    51315087267,
+    51315087298
+  ],
+  "main_ci": [
+    [
+      51315087158,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51315087224,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51315087186,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51315087267,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51315087298,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "8506db4a57ae20b0732ce51795d726c3525e0e39",
+      "run": 51312890188,
+      "repair": "Remove seven redundant Category.assoc arguments in simp. Preserve strict warnings and theorem statements.",
+      "artifacts": [
+        {
+          "id": 17652734770,
+          "digest": "sha256:e1e31c14fb73360129e49362c743afec937618a43abef85b65712e00e2018625"
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "id": 17654458530,
+    "digest": "sha256:0992f40e4168ed385b54a9df82bcff8db204adba308ac71e075cb4185977dd45",
+    "readback": "not separately run"
+  },
+  "scope": "Comparison independence iff chart transitions agree. An anchor gives unique common transition for nonempty families. Empty family handled separately. Parallel invertible comparisons are classified relative to a fixed one by source automorphisms, not all necessarily realizable by specific charts. No assertion of a nontrivial residual for any particular C60 path.",
+  "protocol": "Reviewed DO validation template, DO75 log labels. Receipt binds v78 R2 source and verified SHA. Compact metadata only."
+}
