@@ -1,0 +1,283 @@
+{
+  "pr": 3977,
+  "main": "25455453d8a9827ce42185736dda51b4cf2c22dc",
+  "base": "9b970249d68dfe937bba95c2eaa0aae075d8cecf",
+  "premerge": "58d09a58137cef4202ac2fabf6991174cdc7e512",
+  "formal": "43915a24119b9000020e0141b1e0a5801aeacd7d",
+  "candidate": "1ea4d277fc4d6cea942332a59af1404bfa7bc853",
+  "blob": "2ac7be95ff1e73ca83de59d8437d4687ca4d250c",
+  "validation_receipt": {
+    "reuse": [
+      "residual",
+      "residualIff",
+      "residualPasting",
+      "commonTransitionIff",
+      "pathAppend",
+      "recoverComparison",
+      "loopIffAgreement",
+      "normalizedDescentIff",
+      "physicalLoop",
+      "physicalDescent",
+      "jointCriterion",
+      "liveOrder",
+      "atomSupport",
+      "pullIdentity",
+      "pullComposition",
+      "pullIso",
+      "existsAdjunction",
+      "forallAdjunction",
+      "forallDual",
+      "frobenius",
+      "beckChevalleyIff",
+      "componentProduct",
+      "projectionBC",
+      "equalitySupport",
+      "reflexivity",
+      "substitution"
+    ],
+    "closure": 10008,
+    "lake": "743d1558cf0be11bce38cf958be38603a9e207293485ac0a1a1c8345bd72e1dc",
+    "direct": "19adbb5e9182d15ee7bb8e9897d42b7bec2ad0aa7a98029178839dea541cd183",
+    "parent_olean": "f961206c2f08dfc606b876ab0e18bab07daab5c215beebd2179482f56d3dcda5",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 18,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "BadGenerator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BadLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Conflict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "badGeneratorIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "badLoopIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictBlocks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorConflict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopBlocks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopConflict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructedBC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residualConjugation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "9b970249d68dfe937bba95c2eaa0aae075d8cecf",
+    "candidate_blob": "2ac7be95ff1e73ca83de59d8437d4687ca4d250c",
+    "candidate_head": "1ea4d277fc4d6cea942332a59af1404bfa7bc853",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "bef564592875964cd21b231c693727d2681c808cb042e34623006302dce25a61",
+      "candidate-blob.txt": "438051dd511c1fe17d34f0fe1d64ae67980a1d252500caaa97fcc9a8d21ab16a",
+      "candidate.lean": "115a3a6760f1d69eae4c29cfbe14f4327f65e5257a46a4d8bceae566aa5ec911",
+      "closure.txt": "a7468edea980d2ab8b6ba30a46624bcd496fbcb28fbabcc0e54e153f9b86800e",
+      "direct-axioms.json": "f61b982d239ffecb73772d38f1877627d77532176d76199238e77d69d9df2e00",
+      "direct-receipt.json": "7a6618ef1388a809172b52f09829a0c6f23ab4de599c9be24c7f4178fa769192",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "b4033ebffdcc6e93077442b5c6990d1f91116600b41364df15f2163491d1ef0f",
+      "parents.json": "bb4ab52d04a3bc3c01704389c1b66338000cdf01abe5224ec05bb34261152cd1",
+      "proposal.txt": "6597e998e79cdd76eb76d3e23223fed6fd46336f2ac9150c6f915c901a7ac69f"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000459686,
+    "mcp_axioms": {
+      "badGeneratorIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "badLoopIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictBlocks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorConflict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopBlocks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopConflict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructedBC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residualConjugation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "5ac34c8469b8183453bb7d5c6e3e94faba23831920b268b6594ee8294bb10728",
+    "sandbox_runner": 1000459681,
+    "sandbox_zip_sha256": "c62326bef1d86516a353bf188d71286d67dc2f26f00e8861f934892cfa4ad02d",
+    "source_sha256": "115a3a6760f1d69eae4c29cfbe14f4327f65e5257a46a4d8bceae566aa5ec911",
+    "status": "DO_ETA_V80_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17657043689,
+  "runs": [
+    51324359630,
+    51326012299,
+    51327244601,
+    51327244491,
+    51327244524,
+    51327244512,
+    51327244468
+  ],
+  "main_ci": [
+    [
+      51327244601,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51327244491,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51327244524,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51327244512,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51327244468,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "6800d16ce5fbb578f8a426b0634fdc16dbb42c32",
+      "run": 51323784619,
+      "artifact": 17658583257,
+      "reason": "L155 simp resolved residual to the topological filter. Qualified v78 residual in R2."
+    }
+  ],
+  "merged_at": "2026-12-23T12:02:03Z",
+  "scope": "Iso-valued transport on a quiver. A bad loop or parallel conflict blocks all common iso frames without connectivity. Converse uses directed paths for every ordered pair and a basepoint. C60 obstruction is existential over 1200 shared-site generators. No specific nontrivial example or decidable equality assumed. Separate Five condition retained. Residual conjugation, local composition and transition uniqueness, and both BC laws under v79 hypotheses. No change to empty-cover, nonempty chart, weighted bicolimit or strict Kuu assumptions.",
+  "protocol": "PR base adds only QiC60FiveCompetitionV7_62.lean to validation base. Source byte equality checked on merge. No extra cache readback or manual Lean replay."
+}
