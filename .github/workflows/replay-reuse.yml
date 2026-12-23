@@ -1,0 +1,50 @@
+name: Verify isolated Lean reuse against prior integrations
+on:
+  push:
+    branches: [validation/lean-reuse-r2-20261223]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: updated
+          fetch-depth: 2
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: prior
+          fetch-depth: 2
+          ref: ee9a2883fde4da3a3e1abc67ff74e65a2dc14e8a
+      - name: Verify real Qi and DO receipts and public root evidence
+        working-directory: prior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=../updated/scripts python3 -u - <<'PY'
+          import ci_lean_reuse as c
+          import os,time,json
+          from pathlib import Path
+          start=time.monotonic()
+          tip=c.git("rev-parse","HEAD")
+          parent=c.git("rev-parse","HEAD^")
+          pr=c.api("pulls/3967")
+          pr["base"]["sha"]=parent
+          Path("event.json").write_text(json.dumps(dict(pull_request=pr)))
+          os.environ.update(GITHUB_SHA=tip,GITHUB_EVENT_NAME="pull_request",GITHUB_EVENT_PATH="event.json")
+          Path("artifacts/selection").mkdir(parents=True)
+          Path("artifacts/selection/selection.json").write_text(json.dumps(dict(lean_required=True,full_audit_required=False,lean_targets=["KUOS.Architecture.QiC60AtomicRefinementV7_59"])))
+          print(c.verify())
+          Path("event.json").write_text(json.dumps(dict(before=parent,ref="refs/heads/main")))
+          os.environ.update(GITHUB_EVENT_NAME="push")
+          print(c.verify())
+          os.chdir("../updated")
+          print(c.evidence(51288157451,"formal/KUOS/Architecture/DependentOriginationEtaV75.lean","bdf63045c113f66fc9abe17004c356b6be8ffd9f"))
+          print("seconds total",time.monotonic()-start)
+          PY
