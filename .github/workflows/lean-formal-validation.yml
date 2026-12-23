@@ -27,6 +27,7 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 
 concurrency:
   group: kuuos-lean-formal-${{ github.ref }}
@@ -51,7 +52,28 @@ jobs:
       - name: Test verified main restore routing
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: python3 tests/test_ci_main_restore_race.py
+      - name: Check independent extension and unchanged public roots
+        id: reuse
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RECORD: ${{ runner.temp }}/verified-extension.json
+        run: |
+          set -euo pipefail
+          if timeout 90s python3 scripts/ci_lean_reuse.py; then
+            echo 'verified=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Public validation required.'
+          fi
+      - name: Confirm verified public root reuse
+        if: steps.reuse.outputs.verified == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/main-validation"
+          cp "$RUNNER_TEMP/verified-extension.json" "$RUNNER_TEMP/main-validation/reuse.json"
+          echo 'Reused public roots and independent evidence. No new main build claimed.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Set up pinned Lean and Lake
+        if: steps.reuse.outputs.verified != 'true'
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
@@ -61,6 +83,7 @@ jobs:
           use-mathlib-cache: false
           use-github-cache: false
       - name: Restore Lake workspace cache
+        if: steps.reuse.outputs.verified != 'true'
         id: lake-workspace
         uses: actions/cache/restore@v5
         with:
@@ -72,7 +95,7 @@ jobs:
       # publishes ONLY its own small .lake/build overlay after validation,
       # rather than a duplicate multi-GB .lake archive on every P-stage.
       - name: Restore prior verified F112 parent project build
-        if: github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change') && steps.reuse.outputs.verified != 'true'
         id: f112-parent-build
         uses: actions/cache/restore@v5
         with:
@@ -82,7 +105,7 @@ jobs:
             kuuos-f112-base-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
 
       - name: Restore certified project for main or rebuild without project cache
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') && steps.reuse.outputs.verified != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -164,6 +187,7 @@ jobs:
       # compiled Mathlib artifacts both exist. Verify the actual filesystem
       # before skipping dependency initialization; warm paths do no refresh.
       - name: Resolve pinned Lake dependencies only when missing
+        if: steps.reuse.outputs.verified != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -178,6 +202,7 @@ jobs:
           git diff --exit-code -- lake-manifest.json lean-toolchain
 
       - name: Compile pinned Lean 4 target without rewriting dependencies
+        if: steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           MATCHED_LAKE_KEY: ${{ steps.lake-workspace.outputs.cache-matched-key }}
@@ -196,7 +221,7 @@ jobs:
       # No cached result is treated as proof: Lake still hashes every input
       # and rebuilds any changed modules on each PR's exact HEAD.
       - name: Warm current dependent-origination theorem spine for PR caches
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') && steps.reuse.outputs.verified != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -236,7 +261,7 @@ jobs:
           done
 
       - name: Verify complete public root outputs and record frontier duration
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') && steps.reuse.outputs.verified != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -273,7 +298,7 @@ jobs:
       # F112 parent PUSH so sibling child PRs can read its validated oleans.
       # Never create branch-shared caches from unverified pull_request runs.
       - name: Warm latest F112 historical bridge for child PRs
-        if: github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change') && steps.reuse.outputs.verified != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -306,7 +331,7 @@ jobs:
       # Only main owns the multi-GB package workspace. Child PRs read it
       # but never upload it. The original cache key/path stay compatible.
       - name: Save verified main Lake workspace cache
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lake-workspace.outputs.cache-hit != 'true'
+        if: (success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.lake-workspace.outputs.cache-hit != 'true') && steps.reuse.outputs.verified != 'true'
         uses: actions/cache/save@v5
         with:
           path: .lake
@@ -316,7 +341,7 @@ jobs:
       # of local KuuOS oleans. This base-branch cache is visible to all
       # child pull requests, unlike caches scoped to refs/pull/*/merge.
       - name: Save verified F112 parent project build cache
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change' && steps.f112-parent-build.outputs.cache-hit != 'true'
+        if: (success() && github.event_name == 'push' && github.ref == 'refs/heads/formal/v5-293-f112-independent-total-change' && steps.f112-parent-build.outputs.cache-hit != 'true') && steps.reuse.outputs.verified != 'true'
         uses: actions/cache/save@v5
         with:
           path: .lake/build
@@ -331,7 +356,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload formal validation log
-        if: always()
+        if: always() && steps.reuse.outputs.verified != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: kuuos-lean-formal-validation-log-${{ github.run_id }}-${{ github.run_attempt }}

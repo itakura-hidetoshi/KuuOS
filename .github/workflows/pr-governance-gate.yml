@@ -35,6 +35,7 @@ jobs:
       - name: Test exact comparison commit resolution
         run: >-
           python3 -m unittest -v
+          tests.test_ci_lean_reuse
           tests.test_kuu_ci_comparison_refs
           tests.test_ci_comparison_history
           tests.test_codeai_ci_focus_and_cache
@@ -346,11 +347,34 @@ jobs:
           path: artifacts/selection
           merge-multiple: true
 
+      - name: Check previously certified extension on this merge
+        id: reuse
+        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE_RECORD: artifacts/checks/lean-formal/reuse.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Check the delta before invoking any verifier from the checkout.
+          delta=$(git diff --no-renames --name-status HEAD^1 HEAD)
+          if [[ "$delta" != *$'\n'* && "$delta" == $'A\tformal/KUOS/Architecture/'*.lean ]]; then
+            mkdir -p artifacts/checks/lean-formal
+            if timeout 90s python3 scripts/ci_lean_reuse.py; then
+              echo "record=$(sha256sum "$REUSE_RECORD" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+              echo 'verified=true' >> "$GITHUB_OUTPUT"
+            else
+              echo 'Evidence unavailable or scope changed. Running the selected Lean build.'
+              rm -f "$REUSE_RECORD"
+            fi
+          fi
+
       # Restore the multi-GB Mathlib/package workspace from main, using
       # the exact base SHA if available and a validated prior main fallback.
       # A separate smaller F112 base build overlay is applied below.
       # All restored oleans are still checked by Lake.
       - name: Restore validated parent/main Lake workspace cache
+        if: steps.reuse.outputs.verified != 'true'
         id: lean-workspace-cache
         uses: actions/cache/restore@v5
         with:
@@ -365,7 +389,7 @@ jobs:
       # This is restore-only; it neither adds a new CI job nor overwrites
       # the trusted main cache. Lake checks all source dependencies as usual.
       - name: Restore shared lean-action Lake cache on main cache miss
-        if: steps.lean-workspace-cache.outputs.cache-matched-key == ''
+        if: (steps.lean-workspace-cache.outputs.cache-matched-key == '') && steps.reuse.outputs.verified != 'true'
         id: lean-action-workspace-cache
         uses: actions/cache/restore@v5
         with:
@@ -375,7 +399,7 @@ jobs:
             lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
 
       - name: Report shared lean-action cache restore
-        if: steps.lean-workspace-cache.outputs.cache-matched-key == ''
+        if: (steps.lean-workspace-cache.outputs.cache-matched-key == '') && steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           CACHE_MATCHED_KEY: ${{ steps.lean-action-workspace-cache.outputs.cache-matched-key }}
@@ -384,6 +408,7 @@ jobs:
           echo "lean-action Lake cache matched key: ${CACHE_MATCHED_KEY:-none}"
 
       - name: Report Lake workspace cache restore
+        if: steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           CACHE_HIT: ${{ steps.lean-workspace-cache.outputs.cache-hit }}
@@ -397,7 +422,7 @@ jobs:
       # module spine from their actual PR BASE branch. This is a ~0.2 GB
       # project-only cache, layered over the shared main package workspace.
       - name: Restore verified F112 parent project build overlay
-        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'formal/v5-293-f112-independent-total-change'
+        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'formal/v5-293-f112-independent-total-change') && steps.reuse.outputs.verified != 'true'
         id: f112-parent-build-cache
         uses: actions/cache/restore@v5
         with:
@@ -407,7 +432,7 @@ jobs:
             kuuos-f112-base-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
 
       - name: Report F112 parent project build restore
-        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'formal/v5-293-f112-independent-total-change'
+        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'formal/v5-293-f112-independent-total-change') && steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           CACHE_MATCHED_KEY: ${{ steps.f112-parent-build-cache.outputs.cache-matched-key }}
@@ -420,7 +445,7 @@ jobs:
       # trusted default-branch Lake workspace.  It lets a RED Lean iteration
       # reuse the successfully compiled dependency prefix on the next head.
       - name: Restore PR-local Lean build overlay
-        if: github.event_name == 'pull_request'
+        if: (github.event_name == 'pull_request') && steps.reuse.outputs.verified != 'true'
         id: lean-pr-build-cache
         uses: actions/cache/restore@v5
         with:
@@ -431,7 +456,7 @@ jobs:
             kuuos-pr-build-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-pr${{ github.event.pull_request.number }}-
 
       - name: Report PR-local Lean build overlay restore
-        if: github.event_name == 'pull_request'
+        if: (github.event_name == 'pull_request') && steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           CACHE_HIT: ${{ steps.lean-pr-build-cache.outputs.cache-hit }}
@@ -445,7 +470,7 @@ jobs:
       # verified independently. A cache miss never skips Strict Lean.
       - name: Restore verified canonical Lean project artifact
         id: canonical-project-artifact
-        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && steps.lean-pr-build-cache.outputs.cache-matched-key == ''
+        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && steps.lean-pr-build-cache.outputs.cache-matched-key == '') && steps.reuse.outputs.verified != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           KUUOS_ACTUAL_PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -456,7 +481,7 @@ jobs:
       # overlay. A refusal retains the ordinary Lake/Strict Lean fallback.
       - name: Restore verified base overlay for additive Lean PR
         id: additive-pr-base
-        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository) && steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -480,7 +505,7 @@ jobs:
       # Bounded fallback across exact-scope or purely additive Lean hops.
       # Never substitute transport receipts for the selected Strict Lean check.
       - name: Restore bounded verified PR lineage overlay
-        if: github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && steps.canonical-project-artifact.outputs.restored != 'true' && steps.additive-pr-base.outputs.restored != 'true'
+        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && steps.canonical-project-artifact.outputs.restored != 'true' && steps.additive-pr-base.outputs.restored != 'true') && steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -506,10 +531,12 @@ jobs:
       # The bootstrap retries only official release URLs and rejects
       # all bytes unless both upstream SHA256 and size match.
       - name: Validate pinned Lean bootstrap syntax
+        if: steps.reuse.outputs.verified != 'true'
         shell: bash
         run: bash -n scripts/bootstrap_pinned_lean_ci.sh
 
       - name: Set up pinned Lean
+        if: steps.reuse.outputs.verified != 'true'
         shell: bash
         run: bash scripts/bootstrap_pinned_lean_ci.sh
 
@@ -517,6 +544,7 @@ jobs:
       # compiled Mathlib artifacts both exist. Verify the actual filesystem
       # before skipping dependency initialization; warm paths do no refresh.
       - name: Resolve pinned Lake dependencies only when missing
+        if: steps.reuse.outputs.verified != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -531,9 +559,16 @@ jobs:
           git diff --exit-code -- lake-manifest.json lean-toolchain
 
       - name: Run selected Lean check
+        env:
+          CERTIFIED: ${{ steps.reuse.outputs.verified }}
+          RECORD_DIGEST: ${{ steps.reuse.outputs.record }}
+          REUSE_RECORD: artifacts/checks/lean-formal/reuse.json
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$CERTIFIED" == true ]]; then
+            LEAN_COMMAND='python3 scripts/ci_lean_reuse.py --confirm'
+          else
           LEAN_COMMAND="$(
             python3 - <<'PY'
           import json
@@ -570,6 +605,7 @@ jobs:
           if [[ "${{ needs.select.outputs.lean_f112_heavy }}" == "true" || "${{ needs.select.outputs.lean_f47_heavy }}" == "true" || "${{ needs.select.outputs.lean_aggregate_heavy }}" == "true" || "${{ needs.select.outputs.full_audit_required }}" == "true" ]]; then
             LEAN_COMMAND="timeout --signal=TERM --kill-after=30s 75m ${LEAN_COMMAND}"
           fi
+          fi
           echo "Lean command: ${LEAN_COMMAND}"
           python3 scripts/run_ci_check.py \
             --check-id lean-formal \
@@ -581,7 +617,7 @@ jobs:
       # for the exact source files that produced it and remains scoped to this
       # pull request.  A changed source on the next head is still rebuilt by Lake.
       - name: Save PR-local Lean build overlay
-        if: always() && !cancelled() && github.event_name == 'pull_request'
+        if: always() && !cancelled() && github.event_name == 'pull_request' && steps.reuse.outputs.verified != 'true'
         uses: actions/cache/save@v5
         with:
           path: .lake/build
