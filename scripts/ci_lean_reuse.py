@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import time
 import zipfile
@@ -258,10 +259,32 @@ def verify():
     record.update(integration_sha=tip, scope=cache.digest(scope),
                   elapsed_seconds=round(time.monotonic() - started, 3),
                   mode="verified-independent-reuse", lean_recompiled=False)
+    if selection is not None:
+        record["selection_digest"] = sha(Path("artifacts/selection/selection.json").read_bytes())
     return record
 
 
+def confirm():
+    """Bind the checked bytes to the exact selected job, independently of caches."""
+    raw = Path(os.environ["REUSE_RECORD"]).read_bytes()
+    need(sha(raw) == os.environ["RECORD_DIGEST"], "evidence changed")
+    r = json.loads(raw)
+    selection = Path(os.environ["KUUOS_CI_SELECTION"]).read_bytes()
+    need(r["mode"] == "verified-independent-reuse" and r["lean_recompiled"] is False
+         and r["selection_digest"] == sha(selection), "selection changed")
+    tip = os.environ["GITHUB_SHA"]
+    need(tip == r["integration_sha"] and git("rev-parse", "HEAD^1") == r["parent"]
+         and cache.digest(cache.local_scope(ROOT, tip)) == r["scope"], "integration changed")
+    path = leaf(r["parent"], json.loads(selection))
+    need(path == r["source"] and git("rev-parse", "HEAD:" + path) == r["candidate_blob"],
+         "target changed")
+    print(json.dumps(r, sort_keys=True))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--confirm"]:
+        confirm()
+        raise SystemExit(0)
     try:
         result = verify()
     except Exception as exc:

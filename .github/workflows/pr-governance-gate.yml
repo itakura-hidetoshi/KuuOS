@@ -359,14 +359,13 @@ jobs:
           # Check the delta before invoking any verifier from the checkout.
           delta=$(git diff --no-renames --name-status HEAD^1 HEAD)
           if [[ "$delta" != *$'\n'* && "$delta" == $'A\tformal/KUOS/Architecture/'*.lean ]]; then
-            if timeout 90s python3 scripts/run_ci_check.py --check-id lean-formal \
-                --command 'python3 scripts/ci_lean_reuse.py' --selection artifacts/selection/selection.json; then
+            mkdir -p artifacts/checks/lean-formal
+            if timeout 90s python3 scripts/ci_lean_reuse.py; then
+              echo "record=$(sha256sum "$REUSE_RECORD" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
               echo 'verified=true' >> "$GITHUB_OUTPUT"
-              echo 'Independent receipt verified on this merge. No Lean recompilation.' >> "$GITHUB_STEP_SUMMARY"
             else
               echo 'Evidence unavailable or scope changed. Running the selected Lean build.'
-              mv artifacts/checks/lean-formal/check.log artifacts/checks/lean-formal/reuse-attempt.log || true
-              rm -f artifacts/checks/lean-formal/receipt.json
+              rm -f "$REUSE_RECORD"
             fi
           fi
 
@@ -560,10 +559,16 @@ jobs:
           git diff --exit-code -- lake-manifest.json lean-toolchain
 
       - name: Run selected Lean check
-        if: steps.reuse.outputs.verified != 'true'
+        env:
+          CERTIFIED: ${{ steps.reuse.outputs.verified }}
+          RECORD_DIGEST: ${{ steps.reuse.outputs.record }}
+          REUSE_RECORD: artifacts/checks/lean-formal/reuse.json
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$CERTIFIED" == true ]]; then
+            LEAN_COMMAND='python3 scripts/ci_lean_reuse.py --confirm'
+          else
           LEAN_COMMAND="$(
             python3 - <<'PY'
           import json
@@ -599,6 +604,7 @@ jobs:
           # This avoids GitHub job cancellation losing all valid oleans.
           if [[ "${{ needs.select.outputs.lean_f112_heavy }}" == "true" || "${{ needs.select.outputs.lean_f47_heavy }}" == "true" || "${{ needs.select.outputs.lean_aggregate_heavy }}" == "true" || "${{ needs.select.outputs.full_audit_required }}" == "true" ]]; then
             LEAN_COMMAND="timeout --signal=TERM --kill-after=30s 75m ${LEAN_COMMAND}"
+          fi
           fi
           echo "Lean command: ${LEAN_COMMAND}"
           python3 scripts/run_ci_check.py \

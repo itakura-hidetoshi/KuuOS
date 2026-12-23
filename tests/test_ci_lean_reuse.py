@@ -1,4 +1,6 @@
 """Regression tests for evidence and integration scope. No network or credentials."""
+import os
+import tempfile
 import io
 import json
 from pathlib import Path
@@ -90,9 +92,21 @@ class Scope(unittest.TestCase):
                     with self.assertRaises(reuse.cache.Miss):
                         reuse.leaf(BASE, selection | update)
 
+    def test_changed_record_cannot_confirm(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp) / "reuse.json"
+            record.write_bytes(b"{}")
+            with patch.dict(os.environ, REUSE_RECORD=str(record), RECORD_DIGEST="wrong"):
+                with self.assertRaises(reuse.cache.Miss):
+                    reuse.confirm()
+
     def test_failure_defaults_to_build(self):
-        for f, name in [("pr-governance-gate", "Run selected Lean check"),
-                        ("lean-formal-validation", "Compile pinned Lean 4 target without rewriting dependencies")]:
-            workflow = Path(".github/workflows", f + ".yml").read_text()
-            self.assertIn(f"- name: {name}\n        if: steps.reuse.outputs.verified != 'true'", workflow)
-            self.assertIn("timeout 90s python3", workflow)
+        workflow = Path(".github/workflows/pr-governance-gate.yml").read_text()
+        check = workflow.split("- name: Run selected Lean check", 1)[1].split("# Save only", 1)[0]
+        self.assertNotIn("        if:", check)
+        self.assertIn('if [[ "$CERTIFIED" == true ]]; then', check)
+        self.assertIn("scripts/ci_lean_reuse.py --confirm", check)
+        self.assertIn('"build",', check.split("else", 1)[1])
+        self.assertIn("timeout 90s python3", workflow)
+        main = Path(".github/workflows/lean-formal-validation.yml").read_text()
+        self.assertIn("without rewriting dependencies\n        if: steps.reuse.outputs.verified != 'true'", main)
