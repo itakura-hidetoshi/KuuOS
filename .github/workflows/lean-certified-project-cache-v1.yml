@@ -28,6 +28,25 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/ci_verified_lean_project_cache_v1.py probe --base "$GITHUB_SHA" --min-days 3
+      - name: Stage certified first parent while dependencies download
+        if: steps.probe.outputs.eligible == 'true' && steps.probe.outputs.available != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          stage="$(mktemp -d "$(dirname "$PWD")/kuuos-parent.XXXXXXXX")"
+          echo "KUUOS_STAGE=$stage" >> "$GITHUB_ENV"
+          anchor="$(git rev-parse --verify "${GITHUB_SHA}^1")" || exit 0
+          git worktree add --detach "$stage/tip" "$GITHUB_SHA" || exit 0
+          (
+            trap 'echo done > "$stage/done"' EXIT
+            if timeout -k 10s 360s python3 scripts/ci_verified_additive_lineage_overlay_v1.py \
+                --root "$stage/tip" --anchor "$anchor" --tip "$GITHUB_SHA" \
+                --max-hops 1 --report "$stage/report.json"; then
+              touch "$stage/verified"
+            fi
+          ) </dev/null >"$stage/restore.log" 2>&1 &
+          echo "started" > "$stage/started"
       - name: Restore trusted main dependency workspace
         if: steps.probe.outputs.eligible == 'true' && steps.probe.outputs.available != 'true'
         uses: actions/cache/restore@v5
@@ -60,7 +79,35 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if anchor="$(git rev-parse --verify "${GITHUB_SHA}^1")" &&
+          anchor="$(git rev-parse --verify "${GITHUB_SHA}^1" || true)"
+          stage="$KUUOS_STAGE"
+          if test -f "$stage/started"; then
+            timeout 385s bash -c 'until test -f "$KUUOS_STAGE/done"; do sleep 1; done' || true
+          fi
+          if test -f "$stage/done" && test -f "$stage/verified" &&
+            python3 - "$stage" "$anchor" "$GITHUB_SHA" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from scripts.ci_verified_additive_lineage_overlay_v1 import lineage, need, git, rev
+          from scripts.ci_verified_lean_project_cache_v1 import PATHS, SENTINEL
+          from scripts.ci_verified_pr_base_overlay_v1 import install_overlay
+          root = Path.cwd()
+          stage, anchor, tip = Path(sys.argv[1]), *sys.argv[2:]
+          report = json.loads((stage/"report.json").read_text())
+          need(report["status"] == "VERIFIED_ADDITIVE_LINEAGE_OVERLAY_RESTORED", "bad report")
+          need(report["anchor"] == anchor and report["tip"] == tip == rev(root,"HEAD"), "tip drift")
+          need(report["tip_tree"] == rev(root,"HEAD^{tree}"), "tree drift")
+          need(report["chain"] == lineage(root,anchor,tip,1), "lineage drift")
+          need(not git(root,"status","--porcelain","--untracked-files=all","--",*PATHS), "dirty inputs")
+          build = stage/"tip/.lake/build"
+          need((build/SENTINEL).is_file(), "missing staged sentinel")
+          install_overlay(root,build,stage)
+          PY
+          then
+            cp "$stage/report.json" "$RUNNER_TEMP/kuuos-main-additive-overlay.json"
+            echo 'KUUOS_PARALLEL_PARENT_INSTALLED'
+            echo 'restored=true' >> "$GITHUB_OUTPUT"
+          elif anchor="$(git rev-parse --verify "${GITHUB_SHA}^1")" &&
             python3 scripts/ci_verified_additive_lineage_overlay_v1.py \
               --root "$PWD" --anchor "$anchor" --tip "$GITHUB_SHA" \
               --max-hops 1 --report "$RUNNER_TEMP/kuuos-main-additive-overlay.json"; then
@@ -68,6 +115,14 @@ jobs:
           else
             echo 'Verified additive parent overlay unavailable; retain full Strict Lean fallback.'
             echo 'restored=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Release completed staging worktree
+        if: env.KUUOS_STAGE != ''
+        run: |
+          set -euo pipefail
+          if test -f "$KUUOS_STAGE/done"; then
+            git worktree remove --force "$KUUOS_STAGE/tip"
+            python3 -c 'import os, shutil; shutil.rmtree(os.path.join(os.environ["KUUOS_STAGE"], "previous-build"), ignore_errors=True)'
           fi
       - name: Install exact pinned Lean
         if: steps.probe.outputs.eligible == 'true' && steps.probe.outputs.available != 'true'
