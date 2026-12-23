@@ -1,0 +1,178 @@
+{
+  "pr": 3965,
+  "main": "59cb8edeb723ff1286af0fa629c4c48bac80fa08",
+  "base": "4d73782682ab6215ae0e2edf46ff894ed4e41c7f",
+  "premerge": "564b481acd23d115b285d4dd98b5e37db0123038",
+  "formal": "9b39dc7fd5512e1c68b74b4a2f8b29ba986275b3",
+  "candidate": "59b1750b395eef0415a9b3c4681944a970b5f053",
+  "catalog": 17636377583,
+  "readback": "0236a4fafc3ca18f1c663f817045e1bc8d1c8115",
+  "blob": "86c8ec9e0a05d8b4c5d2d4e64661ce9743a4b509",
+  "digest": "2c908bc76b7c39173dab1a1a3ea31996cd783af8c7d311acd7c966ecb47ebb13",
+  "sandbox": 17638454442,
+  "independent": 17640131414,
+  "runners": [
+    1000458693,
+    1000458699
+  ],
+  "closure": 4009,
+  "reuse": [
+    "liveOrder",
+    "atomSupport",
+    "pullIdentity",
+    "pullComposition",
+    "pullIso",
+    "existsAdjunction",
+    "forallAdjunction",
+    "forallDual",
+    "frobenius",
+    "beckChevalleyIff"
+  ],
+  "lake": "1342d8704dbd1b5556fa033ff66fd6eabd3d24c9f178247111e9adda89a52a14",
+  "direct": "c6e1bb79a6beeb457b0c671800d5049abd940697ac741077980185df92b86f61",
+  "parent_olean": "9293d705fa4b2b446068c47b08b0100edb43481bd7c0b63ef70dca888e4ed969",
+  "axioms": {
+    "booleanReindex": [],
+    "componentDoctrine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "componentProduct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "contextualEquality": [],
+    "equalityFamily": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "equalitySupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "existsComposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "existsIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "finiteProducts": [
+      "Quot.sound"
+    ],
+    "forallComposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forallIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectionBC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quantifierIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reflexivity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "substitution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "runs": [
+    51277595510,
+    51278109690,
+    51278878886,
+    51280416444,
+    51281501066,
+    51281501085,
+    51281500967,
+    51281501045,
+    51281501042,
+    51283114614
+  ],
+  "main_ci": [
+    [
+      51281501066,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51281501085,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51281500967,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51281501045,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51281501042,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "20757d448aab99a6f31833085b34c6c9e92c9341",
+      "run": 51277595510,
+      "repair": "Expose subset after order transport and fully qualify v73 Frobenius."
+    },
+    {
+      "candidate": "91a0581f1dcd05c06c75525e194bf72f83192431",
+      "run": 51278109690,
+      "repair": "Replace unavailable top_inf with inf_eq_right.mpr le_top; specify pullComposition arguments."
+    }
+  ],
+  "cache": {
+    "id": 17641741702,
+    "digest": "sha256:a060a233af49c9c41cee04f14c88571bc343e3158d56dcae3c58c29fefe41221"
+  },
+  "artifacts": [
+    {
+      "id": 17639820813,
+      "digest": "sha256:a4dd4f1086af914494c0a0965ad759c70d4bcf534b8561141633dd2c67c92c51",
+      "name": "do-eta-v74-r1-20261223-sandbox-51277595510-1"
+    },
+    {
+      "id": 17639491858,
+      "digest": "sha256:1153e7a9648aa11c675ed48098713e85c3ee2951cdb2bb33470e38dba1b9e9c6",
+      "name": "do-eta-v74-r2-20261223-sandbox-51278109690-1"
+    },
+    {
+      "id": 17638454442,
+      "digest": "sha256:0f055394765e43bacbca47f4f2694aebc5eb07f413a1b4ade585087469bec8ba",
+      "name": "do-eta-v74-r3-20261223-sandbox-51278878886-1"
+    },
+    {
+      "id": 17640131414,
+      "digest": "sha256:ff03c62ff3b3d17beccca79bb748de6f1dbfe59612ec5d5165d3dca6b69e6e5a",
+      "name": "do-eta-v74-r3-20261223-independent-51278878886-1"
+    }
+  ],
+  "storage": "Metadata only. No ZIP copies retained in this publication. Actions artifacts subject to expiration.",
+  "scope": "Powerset first-order laws on component sets. Actual product categories have bijective component comparison. Localized projection BC requires the stated coordinates and natural isomorphism. No path identification or arbitrary localization product preservation."
+}
