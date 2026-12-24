@@ -1,0 +1,488 @@
+name: NIWL R1b typed observation validation
+on:
+  push:
+    branches:
+      - validation/niwl-r1b-r4-20261224
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      BASE: '35d99a7f0c4662e150483456cac0b2713e78ebcf'
+      CANDIDATE_BLOB: 'f63f26eef03b0da6f7d58111f64cbce5c7c3dea4'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact R1a canonical root and source blobs
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          mkdir -p "$out"
+          git -C proposal merge-base --is-ancestor "$BASE" HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" "$BASE"
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          target=formal/KUOS/Architecture/NIWLTypedObservationR1b.lean
+          test "$(git -C proposal rev-parse HEAD:$target)" = "$CANDIDATE_BLOB"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60MixedBiadjunctionV7_90.lean)" = e20a707188362ef2955269aa717864f1a155b3f6
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV105.lean)" = 180ff66be1a6aaf597a201a1fe1100ab4b6c1ab8
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV106.lean)" = 3bf0fddd8d42189a528581b23e755e1cb1c7f91e
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV107.lean)" = 82148b5553f1961437bf2432d364a75bd05845c5
+          test "$(git -C canonical rev-parse HEAD:formal/Kuu/F112/Physical.lean)" = 26b68718d073ba5d9d69e9a4d7eb5f326ce9ab39
+          cp "proposal/$target" "$out/candidate.lean"
+          printf '%s\n' "$BASE" > "$out/base.txt"
+          git -C proposal rev-parse HEAD > "$out/candidate-head.txt"
+          git -C canonical rev-parse HEAD^{tree} > "$out/base-tree.txt"
+          sha256sum "$out/candidate.lean"
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-35d99a7f0c4662e150483456cac0b2713e78ebcf
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51580439727" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765469669" > "$out/cache-artifact.json"
+          jq -e '.head_sha=="35d99a7f0c4662e150483456cac0b2713e78ebcf" and .status=="completed" and .conclusion=="success"' "$out/cache-run.json"
+          jq -e '.id==17765469669 and .digest=="sha256:c7d2d54be2ca1e8d8f6e40aa23516ddc9cb9e577200615c19d2eb4ec3fff5e76" and .workflow_run.head_sha=="35d99a7f0c4662e150483456cac0b2713e78ebcf" and .expired==false' "$out/cache-artifact.json"
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17765469669
+      - name: Verify pinned dependencies and import
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          test "${{ steps.cache.outputs.restored }}" = true
+          # R1 failed before Lean: verified project artifact may omit package
+          # source trees even when it contains certified .olean files. Fetch only
+          # absent Git source checkouts at the already locked revision.
+          python3 - <<'PY'
+          import json, subprocess, time
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_text())
+          for p in m["packages"]:
+              if p.get("type")!="git": continue
+              d=Path(m["packagesDir"])/p["name"]
+              if not (d/".git").exists():
+                  d.mkdir(parents=True,exist_ok=True)
+                  subprocess.run(["git","-C",str(d),"init","-q"],check=True)
+                  subprocess.run(["git","-C",str(d),"remote","add","origin",p["url"]],check=True)
+                  for attempt in range(3):
+                      try:
+                          subprocess.run(["git","-C",str(d),"-c","http.version=HTTP/1.1","fetch","--depth=1","--no-tags","origin",p["rev"]],check=True,timeout=120)
+                          break
+                      except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                          if attempt==2: raise
+                          time.sleep(4)
+                  subprocess.run(["git","-C",str(d),"checkout","--detach",p["rev"]],check=True)
+              actual=subprocess.check_output(["git","-C",str(d),"rev-parse","HEAD"],text=True).strip()
+              assert actual==p["rev"],(p["name"],actual,p["rev"])
+          PY
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
+            lake exe cache get
+          fi
+          git diff --exit-code -- lake-manifest.json
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_text())
+          seen={}
+          for p in m["packages"]:
+              if p.get("type")=="git":
+                  v=subprocess.check_output(["git","-C",str(Path(m["packagesDir"])/p["name"]),"rev-parse","HEAD"],text=True).strip()
+                  assert v==p["rev"],p["name"]
+                  seen[p["name"]]=v
+          assert seen["mathlib"]=="5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"niwl-r1b"/"pins.json").write_text(json.dumps(seen,sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60MixedBiadjunctionV7_90' 'import KUOS.Architecture.DependentOriginationEtaV107' > "$out/import.lean"
+          if ! lake env lean "$out/import.lean" > "$out/import-before.log" 2>&1; then
+            lake -KLeanArgs=-DwarningAsError=true build KUOS.Architecture.QiC60MixedBiadjunctionV7_90 KUOS.Architecture.DependentOriginationEtaV107 2>&1 | tee "$out/parent-build.log"
+          fi
+          lake env lean "$out/import.lean" 2>&1 | tee "$out/import.log"
+      - name: Actual Lean check and complete declaration axiom audit
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          target=formal/KUOS/Architecture/NIWLTypedObservationR1b.lean
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          # Lean 4.30.0-rc2 rejects -DsorryAsError on the command line.
+          # Keep warningAsError and the complete axiom and transitive closure audits.
+          if grep -En '\b(sorry|sorryAx|admit|native_decide|axiom)\b' "$target"; then exit 1; fi
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct.log"
+          python3 - <<'PY'
+          import re,json,os,hashlib
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"niwl-r1b"
+          src=(out/"candidate.lean").read_text(); raw=(out/"direct.log").read_text()
+          names=re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names)==len(set(names))==12
+          assert not re.search(r"(?m)^.*(?:error:|warning:)",raw)
+          axes={}
+          for n in names:
+              q="KUOS.Architecture.NIWLR1b."+n
+              a=re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no=re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              vals=[] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(vals)<={"propext","Classical.choice","Quot.sound"},(n,vals)
+              axes[n]=vals
+          (out/"axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"base":os.environ["BASE"],"candidate_blob":os.environ["CANDIDATE_BLOB"],"head":(out/"candidate-head.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"declarations":len(axes),"axioms":axes,"native_activation":False,"runtime_refinement":False,"actual_mcp_evaluation":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/NIWLTypedObservationR1b.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.NIWLTypedObservationR1b
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.NIWLR1b.higherCellEquiv, `KUOS.Architecture.NIWLR1b.higherCellReflect, `KUOS.Architecture.NIWLR1b.ObservationPacket, `KUOS.Architecture.NIWLR1b.packetLayout, `KUOS.Architecture.NIWLR1b.packetRoundTrip, `KUOS.Architecture.NIWLR1b.packetInjective, `KUOS.Architecture.NIWLR1b.packetRootPreserved, `KUOS.Architecture.NIWLR1b.packetForget, `KUOS.Architecture.NIWLR1b.packetForgetWitness, `KUOS.Architecture.NIWLR1b.packetSafeForget, `KUOS.Architecture.NIWLR1b.packetBoundedIff, `KUOS.Architecture.NIWLR1b.packetCommonObstruction]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep '^CLOSURE ' "$out/dependencies.log"
+          if grep -Ei '^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)' "$out/dependencies.log"; then exit 1; fi
+          grep '^DEP ' "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          rm .lake/build/lib/lean/KUOS/Architecture/NIWLTypedObservationR1b.olean
+          git diff --exit-code
+      - name: Preserve evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: niwl-r1b-r4-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/niwl-r1b/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      BASE: '35d99a7f0c4662e150483456cac0b2713e78ebcf'
+      CANDIDATE_BLOB: 'f63f26eef03b0da6f7d58111f64cbce5c7c3dea4'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact R1a canonical root and source blobs
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          mkdir -p "$out"
+          git -C proposal merge-base --is-ancestor "$BASE" HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" "$BASE"
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          target=formal/KUOS/Architecture/NIWLTypedObservationR1b.lean
+          test "$(git -C proposal rev-parse HEAD:$target)" = "$CANDIDATE_BLOB"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60MixedBiadjunctionV7_90.lean)" = e20a707188362ef2955269aa717864f1a155b3f6
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV105.lean)" = 180ff66be1a6aaf597a201a1fe1100ab4b6c1ab8
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV106.lean)" = 3bf0fddd8d42189a528581b23e755e1cb1c7f91e
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV107.lean)" = 82148b5553f1961437bf2432d364a75bd05845c5
+          test "$(git -C canonical rev-parse HEAD:formal/Kuu/F112/Physical.lean)" = 26b68718d073ba5d9d69e9a4d7eb5f326ce9ab39
+          cp "proposal/$target" "$out/candidate.lean"
+          printf '%s\n' "$BASE" > "$out/base.txt"
+          git -C proposal rev-parse HEAD > "$out/candidate-head.txt"
+          git -C canonical rev-parse HEAD^{tree} > "$out/base-tree.txt"
+          sha256sum "$out/candidate.lean"
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-35d99a7f0c4662e150483456cac0b2713e78ebcf
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified canonical project cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51580439727" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17765469669" > "$out/cache-artifact.json"
+          jq -e '.head_sha=="35d99a7f0c4662e150483456cac0b2713e78ebcf" and .status=="completed" and .conclusion=="success"' "$out/cache-run.json"
+          jq -e '.id==17765469669 and .digest=="sha256:c7d2d54be2ca1e8d8f6e40aa23516ddc9cb9e577200615c19d2eb4ec3fff5e76" and .workflow_run.head_sha=="35d99a7f0c4662e150483456cac0b2713e78ebcf" and .expired==false' "$out/cache-artifact.json"
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17765469669
+      - name: Verify pinned dependencies and import
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          test "${{ steps.cache.outputs.restored }}" = true
+          # R1 failed before Lean: verified project artifact may omit package
+          # source trees even when it contains certified .olean files. Fetch only
+          # absent Git source checkouts at the already locked revision.
+          python3 - <<'PY'
+          import json, subprocess, time
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_text())
+          for p in m["packages"]:
+              if p.get("type")!="git": continue
+              d=Path(m["packagesDir"])/p["name"]
+              if not (d/".git").exists():
+                  d.mkdir(parents=True,exist_ok=True)
+                  subprocess.run(["git","-C",str(d),"init","-q"],check=True)
+                  subprocess.run(["git","-C",str(d),"remote","add","origin",p["url"]],check=True)
+                  for attempt in range(3):
+                      try:
+                          subprocess.run(["git","-C",str(d),"-c","http.version=HTTP/1.1","fetch","--depth=1","--no-tags","origin",p["rev"]],check=True,timeout=120)
+                          break
+                      except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                          if attempt==2: raise
+                          time.sleep(4)
+                  subprocess.run(["git","-C",str(d),"checkout","--detach",p["rev"]],check=True)
+              actual=subprocess.check_output(["git","-C",str(d),"rev-parse","HEAD"],text=True).strip()
+              assert actual==p["rev"],(p["name"],actual,p["rev"])
+          PY
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then
+            lake exe cache get
+          fi
+          git diff --exit-code -- lake-manifest.json
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_text())
+          seen={}
+          for p in m["packages"]:
+              if p.get("type")=="git":
+                  v=subprocess.check_output(["git","-C",str(Path(m["packagesDir"])/p["name"]),"rev-parse","HEAD"],text=True).strip()
+                  assert v==p["rev"],p["name"]
+                  seen[p["name"]]=v
+          assert seen["mathlib"]=="5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"niwl-r1b"/"pins.json").write_text(json.dumps(seen,sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60MixedBiadjunctionV7_90' 'import KUOS.Architecture.DependentOriginationEtaV107' > "$out/import.lean"
+          if ! lake env lean "$out/import.lean" > "$out/import-before.log" 2>&1; then
+            lake -KLeanArgs=-DwarningAsError=true build KUOS.Architecture.QiC60MixedBiadjunctionV7_90 KUOS.Architecture.DependentOriginationEtaV107 2>&1 | tee "$out/parent-build.log"
+          fi
+          lake env lean "$out/import.lean" 2>&1 | tee "$out/import.log"
+      - name: Actual Lean check and complete declaration axiom audit
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          target=formal/KUOS/Architecture/NIWLTypedObservationR1b.lean
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          # Lean 4.30.0-rc2 rejects -DsorryAsError on the command line.
+          # Keep warningAsError and the complete axiom and transitive closure audits.
+          if grep -En '\b(sorry|sorryAx|admit|native_decide|axiom)\b' "$target"; then exit 1; fi
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct.log"
+          python3 - <<'PY'
+          import re,json,os,hashlib
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"niwl-r1b"
+          src=(out/"candidate.lean").read_text(); raw=(out/"direct.log").read_text()
+          names=re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names)==len(set(names))==12
+          assert not re.search(r"(?m)^.*(?:error:|warning:)",raw)
+          axes={}
+          for n in names:
+              q="KUOS.Architecture.NIWLR1b."+n
+              a=re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no=re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              vals=[] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(vals)<={"propext","Classical.choice","Quot.sound"},(n,vals)
+              axes[n]=vals
+          (out/"axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"base":os.environ["BASE"],"candidate_blob":os.environ["CANDIDATE_BLOB"],"head":(out/"candidate-head.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"declarations":len(axes),"axioms":axes,"native_activation":False,"runtime_refinement":False,"actual_mcp_evaluation":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/NIWLTypedObservationR1b.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.NIWLTypedObservationR1b
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.NIWLR1b.higherCellEquiv, `KUOS.Architecture.NIWLR1b.higherCellReflect, `KUOS.Architecture.NIWLR1b.ObservationPacket, `KUOS.Architecture.NIWLR1b.packetLayout, `KUOS.Architecture.NIWLR1b.packetRoundTrip, `KUOS.Architecture.NIWLR1b.packetInjective, `KUOS.Architecture.NIWLR1b.packetRootPreserved, `KUOS.Architecture.NIWLR1b.packetForget, `KUOS.Architecture.NIWLR1b.packetForgetWitness, `KUOS.Architecture.NIWLR1b.packetSafeForget, `KUOS.Architecture.NIWLR1b.packetBoundedIff, `KUOS.Architecture.NIWLR1b.packetCommonObstruction]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep '^CLOSURE ' "$out/dependencies.log"
+          if grep -Ei '^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)' "$out/dependencies.log"; then exit 1; fi
+          grep '^DEP ' "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          rm .lake/build/lib/lean/KUOS/Architecture/NIWLTypedObservationR1b.olean
+          git diff --exit-code
+      - name: Verify selected actual theorems with pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz -o "$archive"
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/niwl-bin"
+          tar -xOzf "$archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/niwl-bin/rg"
+          chmod 755 "$RUNNER_TEMP/niwl-bin/rg"
+          export PATH="$RUNNER_TEMP/niwl-bin:$PATH"
+          python3 - <<'PY'
+          import json,os,sys,subprocess,hashlib
+          from pathlib import Path
+          root=Path.cwd().resolve(); out=Path(os.environ["RUNNER_TEMP"])/"niwl-r1b"
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          rel="formal/KUOS/Architecture/NIWLTypedObservationR1b.lean"
+          target=root/rel
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          def save(name,x):
+              (out/name).write_text(json.dumps(x,ensure_ascii=False,sort_keys=True,indent=2))
+          def structured(raw):
+              r=raw["result"]; assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          expected=json.loads((out/"axioms.json").read_text())
+          names=["higherCellReflect","packetRoundTrip","packetInjective","packetRootPreserved","packetForgetWitness","packetSafeForget","packetBoundedIff","packetCommonObstruction"]
+          before=hashlib.sha256(target.read_bytes()).hexdigest()
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"NIWL-R1b","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(c.request("tools/list")))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.NIWLR1b."+n,"scan_source":False})
+                  save("mcp-"+n+".json",raw);v=structured(raw)
+                  axes=sorted(x if isinstance(x,str) else x["name"] for x in v["axioms"])
+                  assert axes==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes
+          finally:c.close()
+          assert hashlib.sha256(target.read_bytes()).hexdigest()==before
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Compare exact sandbox evidence on a distinct runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.sandbox.outputs.artifact }}
+          ARTIFACT_DIGEST: ${{ needs.sandbox.outputs.digest }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-r1b"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"niwl-r1b"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ARTIFACT_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None
+              exact={}
+              for n in "base.txt base-tree.txt candidate-head.txt candidate.lean pins.json lean-version.log axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  exact[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==8 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="NIWL_R1B_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=exact,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+      - name: Preserve evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: niwl-r1b-r4-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/niwl-r1b/
+          if-no-files-found: error
+          retention-days: 30
