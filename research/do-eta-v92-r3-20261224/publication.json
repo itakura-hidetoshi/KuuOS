@@ -1,0 +1,361 @@
+{
+  "pr": 4001,
+  "main": "f764180781a3a5d0b081517200631d9ee49ba9fc",
+  "base": "84fc5778adee5e3a248d2c7ffc36848137d29feb",
+  "premerge": "8549ad7ab4ffcb5869f710a8ddd9a28e17bb8bbb",
+  "formal": "1374a92cbf4d120671e1d852339950e5d3a96bb4",
+  "candidate": "d0fb7209a5810e5b3c21e135f632c25556250147",
+  "blob": "53c3472627a235c12adb34da69cfb0c7ceca83fe",
+  "validation_receipt": {
+    "reuse": [
+      "changeQFac",
+      "changeQReturn",
+      "restrictedId",
+      "restrictedComp",
+      "bodyReturn",
+      "pullBody",
+      "universalIff",
+      "generatorMap",
+      "generatorSquare",
+      "liveChange",
+      "arrowChange",
+      "etaShift",
+      "etaTests",
+      "residualIff",
+      "loopIffAgreement"
+    ],
+    "closure": 6879,
+    "lake": "94946834f793a55dcf8c4a2ece0b7f6eda815c9b853f5f65dfc2d3ba202d273e",
+    "direct": "77361a485454de569b2d1613d72b099c2b88fcbce230235efcedc848148bd931",
+    "parent_olean": "e8c7f61939f4867e2f7df627ef7445965752366e27f03489e9764cc7d92c99bd",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 28,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "bodyComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bodyId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "explicitApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "explicitEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "explicitEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourCells": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "identityIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mapCompAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mapIdAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pasteIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reframe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reframeIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residualLoops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "returnCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "roundTrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triangleCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalTrans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "84fc5778adee5e3a248d2c7ffc36848137d29feb",
+    "candidate_blob": "53c3472627a235c12adb34da69cfb0c7ceca83fe",
+    "candidate_head": "d0fb7209a5810e5b3c21e135f632c25556250147",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "3481a690b44338ce963cb9c44f23ecf7d7f15f4a5cf0d9dfe92c74a04127892d",
+      "candidate-blob.txt": "039d6f1bdd001c4217805d1696eefd1c126fafcb70ff6a41ae0241622df7bf8d",
+      "candidate.lean": "edf906f9cce691ae97f1730093b6a253d47f34b475cd6bd7a1f6e6bf24955848",
+      "closure.txt": "4864149956c8dd608a534ffc6d0cc9692407fa252b3711766a416b3f726599a6",
+      "direct-axioms.json": "aa01448e7a3cd673d88e3189af774692aef18689ae0239dfffae6b154f1842c2",
+      "direct-receipt.json": "dd46dff8670d405b2cf9152417e763393e51b552e25cd6c0af0337697f464fe7",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "edbdb914fbc3bd4133103959e3ddf0c2e4b4bcdcf2c0dcfb34f899cab2afa7b4",
+      "parents.json": "356818c207fa0e2d71d2e8ee439baf823899f267e1d0c022c78642e38e119f0b",
+      "proposal.txt": "642d9ce8c1e00d8752e390016f0d27d1e27a6528e50faee484c9b264c85f242f"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460541,
+    "mcp_axioms": {
+      "bodyComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bodyId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "explicitApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourCells": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mapCompAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mapIdAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residualLoops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "roundTrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triangleCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalTrans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "0ac8e6190a0ce774c3d608b69001e223c811b8ea81cff75a2807baac792f98f6",
+    "sandbox_runner": 1000460539,
+    "sandbox_zip_sha256": "de9e0b8d1ec2f473f8e5c602aa845f7f18b426d91354e5c706b29cf1b524c985",
+    "source_sha256": "edf906f9cce691ae97f1730093b6a253d47f34b475cd6bd7a1f6e6bf24955848",
+    "status": "DO_ETA_V92_R3_INDEPENDENT_GREEN"
+  },
+  "catalog": 17718192578,
+  "runs": [
+    51476028103,
+    51477682318,
+    51478546680,
+    51478546734,
+    51478546715,
+    51478546686,
+    51478546595
+  ],
+  "main_ci": [
+    [
+      51478546680,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51478546734,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51478546715,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51478546686,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51478546595,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51474718029,
+      "job": 159072403207,
+      "candidate": "b118f445e202fa3be40dd9e2c706f164b5b506e3",
+      "artifact": "17723220930",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:299:50: error: Unknown identifier `F.IsStack` at quotation precheck",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:302:86: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV92.0.KUOS.Architecture.DependentOriginationEtaV92.termPull` has not been implemented",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:327:85: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV92.0.KUOS.Architecture.DependentOriginationEtaV92.termPull` has not been implemented",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:328:9: error: overloaded, errors ",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:329:2: error: No goals to be solved",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:335:20: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:335:22: error: Type mismatch",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:339:72: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV92.0.KUOS.Architecture.DependentOriginationEtaV92.termPull` has not been implemented",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:355:28: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:355:50: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:355:52: error: Type mismatch",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:355:69: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:369:2: error(lean.unknownIdentifier): Unknown identifier `reframeIso`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:377:28: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV92.0.KUOS.Architecture.DependentOriginationEtaV92.termPull` has not been implemented",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:377:28: error: elaboration function for `_private.formal.KUOS.Architecture.DependentOriginationEtaV92.0.KUOS.Architecture.DependentOriginationEtaV92.termPull` has not been implemented",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:408:14: error(lean.unknownIdentifier): Unknown constant `reframeIso`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:409:14: error(lean.unknownIdentifier): Unknown constant `etaComp`"
+      ]
+    },
+    {
+      "run": 51475379124,
+      "job": 159074601703,
+      "candidate": "ab63acb8bc9f7df77e3cbce37ad884e56bec2c3e",
+      "artifact": "17721608943",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:372:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:386:29: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:395:85: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:395:85: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:406:29: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV92.lean:437:14: error(lean.unknownIdentifier): Unknown constant `etaComp`"
+      ]
+    }
+  ],
+  "repair": "R2 expanded the restricted pull in place of a quotation with unresolved stack projections and added triangle and unit comparisons. R3 used the ambient pseudofunctor Hom notation to resolve the modification category.",
+  "merged_at": "2026-12-24T01:02:00Z",
+  "scope": "Groupoid localizations, compatible atlases and v89 comparisons for pullBody. For chartEta, explicit generator data, equal empty-cover profiles and stack transport. Composition and unit modifications use the direct target with pasted fibre maps and conjugated naturality. Triangle and four-way pasting on generator fibres. Parallel invertible modifications are unique at these targets. Residual criterion for invertible path data with directed paths between every pair. No identification with the v91 chosen etaShift, no general filling or unrestricted holonomy claim. Weighted preservation and C60 constraints unchanged.",
+  "protocol": "Validation SHA and merged Lean source matched byte for byte, receipt digest and source SHA-256 recomputed. Only QiC60FlagConePairsV7_74.lean was added between base and premerge. Independent runner compared evidence. No manual postmerge Lean replay."
+}
