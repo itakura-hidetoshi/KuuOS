@@ -1,0 +1,425 @@
+{
+  "pr": 4028,
+  "main": "4c4e38fd6f5398d7fa86a8fce2d0907346a16cf8",
+  "base": "c84e07c6d50767ee70e2ecd5d9a1792460bba913",
+  "premerge": "97bebd2a2ea53b18edb6fe9def0dbe86e1a100f6",
+  "formal": "6c93e58cb7496342a6268a0dcc582d3986a4cedf",
+  "candidate": "506c1d3d2bd8eda0f2ba174b0f24fda6e06511b7",
+  "blob": "180ff66be1a6aaf597a201a1fe1100ab4b6c1ab8",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 33,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Increment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Layout": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collectAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decodingTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "divide": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extraCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetExtra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetIdem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossSplit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "online": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlapOK": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recodeAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recodeChain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recodeReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeatedOutput": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retainedUpdate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "safeForget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spliceAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "staged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stagedAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "survivesAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "totalCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "travelUpdate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroIncrement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "c84e07c6d50767ee70e2ecd5d9a1792460bba913",
+    "candidate_blob": "180ff66be1a6aaf597a201a1fe1100ab4b6c1ab8",
+    "candidate_head": "506c1d3d2bd8eda0f2ba174b0f24fda6e06511b7",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "be403dd85f76f6e2da7dc9438c5cafa87bd4eda1fc82cdac89798b25dbe8473d",
+      "candidate-blob.txt": "90262b177c060a2f903542437c65e3237976f40a2c81760a8d8eb035c8781092",
+      "candidate.lean": "55d5d18c94453ea2653d2c31aa4ff63e4b293cd04190102a435a60fb24a9f547",
+      "closure.txt": "f3795d4a97c68e3f97e0e8e5dc435c0e4c0c4ea7bbb58bad3f9ea279f6cff20c",
+      "direct-axioms.json": "e0ec4fcfe1c034e253cf3f1029f706871d4db568fdc08a1c4fe3a12cab3bf92f",
+      "direct-receipt.json": "48644e4619ddaadd4fda9b53aebdecc6f2a760b5a8c7287c37c1eda6ff8c0956",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "9c17612ca2b997a91c19cdb213bbd2a2ae5ee524cf2690c3649dfeb26c3b33d8",
+      "parents.json": "d69e58ceead8f420e781566b71b054b293dbf0504cf382e950b57d64b4f11f35",
+      "proposal.txt": "85d58a000f2fd691be7de1fee490d8ad8e0f30a81db4d0fb992c7efd64484987"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461542,
+    "mcp_axioms": {
+      "collectAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decodingTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extraCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetIdem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "online": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recodeAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recodeChain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recodeReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeatedOutput": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retainedUpdate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "safeForget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spliceAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stagedAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "survivesAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "totalCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "travelUpdate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "66a75f2483f9b64ba45dc3db482c6d81a6236ca980b2bad8726511cc79cbb811",
+    "sandbox_runner": 1000461538,
+    "sandbox_zip_sha256": "dee3f9ccddafd7134b2f7bc91c9f93df78b49cc2a8af45e063d458a7edeb6001",
+    "source_sha256": "55d5d18c94453ea2653d2c31aa4ff63e4b293cd04190102a435a60fb24a9f547",
+    "status": "DO_ETA_V105_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "projectAppend",
+      "projectIdem",
+      "projectComm",
+      "decompose",
+      "memory",
+      "keepPart",
+      "capacityIff",
+      "decodeSignal",
+      "travelProject",
+      "readoutIff"
+    ],
+    "closure": 4770,
+    "lake": "a5baa8b2b80cd5f5884ebef1e25ce4709d7bf703a0dd4cc82e31e742f5a0901d",
+    "direct": "df1501b5cc70f9c7b3246e213085d6b2ccca4d8cefe622e659c2702dd020a991",
+    "parent_olean": "df8601ebc16bf577257786f5e55d9b0ca5c0ffae78b842cf2a67bdc67b40738c"
+  },
+  "catalog": 17759262515,
+  "runs": [
+    51567516104,
+    51569402395,
+    51570239496,
+    51570239668,
+    51570239515,
+    51570239526,
+    51570239502
+  ],
+  "main_ci": [
+    [
+      51570239496,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51570239668,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51570239515,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51570239526,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51570239502,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159384074049,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159384466847,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159384466862,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159384467021,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159386661105,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17761437100,
+      "sha256:982defac847a280f8d3095d6e03ec1f8f3fc58b6e904b19a6e516e67e23f614d"
+    ],
+    [
+      17760217777,
+      "sha256:dee3f9ccddafd7134b2f7bc91c9f93df78b49cc2a8af45e063d458a7edeb6001"
+    ]
+  ],
+  "failed": [
+    {
+      "sha": "969661ed1cd051deb2d597e25df6ce45dc1211c4",
+      "run": 51566761644,
+      "artifacts": [
+        [
+          17758814276,
+          "sha256:1a6963394621d78e7001b5b752cc74922ad98562bf41f6bad7e471bdb9280ee3"
+        ]
+      ],
+      "diagnosis": "Unreduced decoder application in extraCapacity and a redundant closing tactic in forgetAt. Exposed the application and removed the extra tactic."
+    }
+  ],
+  "scope": "Supported central trace signals and two consecutive finite restriction lists. The lost signal splits equivalently into old loss and an increment supported where the first list retains and the second loses. The increment is computed from first retained output. Independent snapshots must agree on the overlap. The extra storage bound uses an existing old memory available to the decoder. Full layouts recode reversibly with composition. Erasing the increment preserves complete reconstruction iff the increment is subsingleton. For a specified observation family the exact condition is factorization through final retained output and old memory. No runtime deletion or automatic choice of observations. No claim of recovery of raw histories or arbitrary irreversible categories.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
