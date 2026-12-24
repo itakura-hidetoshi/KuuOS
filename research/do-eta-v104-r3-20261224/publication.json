@@ -1,0 +1,441 @@
+{
+  "pr": 4025,
+  "main": "c84e07c6d50767ee70e2ecd5d9a1792460bba913",
+  "base": "38c10e272a3f66d0d9164124eeac145fb0038a9c",
+  "premerge": "23b66d8255ca2dbcaca09f88a0eb7f1a39c6979d",
+  "formal": "8b3a6d981b71b93533e0687673373b9b70de0062",
+  "candidate": "23a4d4822b16f6d44b4ef958224fe8074ab50fb9",
+  "blob": "a31ebfc28099b8594f0292b00b5400eaf9b73f38",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 39,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Coarser": [],
+      "Lost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Retained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Signal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Sufficient": [],
+      "blank": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "capacityIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cleanRun": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "competing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decodeSignal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decoderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decompose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyMemory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "encode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactRename": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeTwice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "keepPart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "labelSwap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leastIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossMonotone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryEmptyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectComm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectIdem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readout": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readoutIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readoutOnto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "splice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stableMask": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "survives": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tightMinimal": [],
+      "travelCompose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "travelProject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "38c10e272a3f66d0d9164124eeac145fb0038a9c",
+    "candidate_blob": "a31ebfc28099b8594f0292b00b5400eaf9b73f38",
+    "candidate_head": "23a4d4822b16f6d44b4ef958224fe8074ab50fb9",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "cb34d73da595dbdc4d80e5f232746ad24d962b21409052f2d98e83e7d79e7f61",
+      "candidate-blob.txt": "a648495155eedae1b52a51532c89f57b1f9a99797b58161477c65e836473508d",
+      "candidate.lean": "9c17612ca2b997a91c19cdb213bbd2a2ae5ee524cf2690c3649dfeb26c3b33d8",
+      "closure.txt": "98dadd3290c6295778fd0029124e15e4ad825b311911d15dbb60d0179ede5981",
+      "direct-axioms.json": "8b19529c2cf835e2f43fecdad0bb068dfc5213b1a489a193d14186e696071b94",
+      "direct-receipt.json": "1ba68837cdaf40874f76d828ad647336cd98df64e036beaac5cb6bbd6111c2ca",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "997ba1e577b3789cc5330ca8a99087d288c0268dd2044a3993675940065484c1",
+      "parents.json": "09ef2496b4786e0ab0e68eb3037fe6773b5ac32264f3f2d42023e7a3bf26460b",
+      "proposal.txt": "c0e79ef74c7c7f601893fd8a85ca2c9f298e25a0c7f9df033a30f6968b819f3a"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461465,
+    "mcp_axioms": {
+      "capacityIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cleanRun": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "competing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decodeSignal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decoderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactRename": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exchangeTwice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leastIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossMonotone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryEmptyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectComm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectIdem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readoutIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readoutOnto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stableMask": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tightMinimal": [],
+      "travelCompose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "travelProject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "551df564396d4544a10cade589e69c4113cd07a93779f7fd0ccd2592b7bf562f",
+    "sandbox_runner": 1000461462,
+    "sandbox_zip_sha256": "95ce5c2f4c6b4a56adb3d9648e90c9539e44ceadc88dbeb964b9bb20b72ef120",
+    "source_sha256": "9c17612ca2b997a91c19cdb213bbd2a2ae5ee524cf2690c3649dfeb26c3b33d8",
+    "status": "DO_ETA_V104_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "kept",
+      "erased",
+      "recoverIff",
+      "traceIff",
+      "traceCentral",
+      "traceSupported",
+      "realizeSupported",
+      "emptyAlong"
+    ],
+    "closure": 4767,
+    "lake": "df8601ebc16bf577257786f5e55d9b0ca5c0ffae78b842cf2a67bdc67b40738c",
+    "direct": "b843fc638018630d0b0168d6f663d2f97433eb31ab321fe03dc458f173fda3fb",
+    "parent_olean": "cc8cceb12cbb0f662591dbbc6a6c1537caf8d41c49686809bca327683fc87e4c"
+  },
+  "catalog": 17752934184,
+  "runs": [
+    51561692376,
+    51563303352,
+    51564227046,
+    51564227026,
+    51564227040,
+    51564227061,
+    51564227068
+  ],
+  "main_ci": [
+    [
+      51564227046,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51564227026,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51564227040,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51564227061,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51564227068,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159363597901,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159363988892,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159363988932,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159363988966,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159366313933,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17759135219,
+      "sha256:95ce5c2f4c6b4a56adb3d9648e90c9539e44ceadc88dbeb964b9bb20b72ef120"
+    ],
+    [
+      17757798036,
+      "sha256:56fdc37b1d2f4677757725cefcc236baf6279dd39c387fc63ad1b3e43547c6f3"
+    ]
+  ],
+  "failed": [
+    {
+      "sha": "c5c8e33f2331b1e44445611e3953744aa29f4527",
+      "run": 51560530177,
+      "artifacts": [
+        [
+          17757737756,
+          "sha256:e7b939d3625c870143231d22a72138c1c8a4f2ef830f433883da402618076441"
+        ]
+      ],
+      "diagnosis": "Unreduced lambda in splice. Made both conditional targets explicit."
+    },
+    {
+      "sha": "032090e37a823934b9effd8bc921535ec6229f77",
+      "run": 51561086359,
+      "artifacts": [
+        [
+          17756569187,
+          "sha256:90864209b460b53892388f5b13439d5d76371dc9b78685a218a76c1e5321e5f5"
+        ]
+      ],
+      "diagnosis": "Corrected the identity branch and the membership proof for concatenated masks. Bound topology lists explicitly to resolve universes in the recovery section."
+    }
+  ],
+  "scope": "On supported central traces for a groupoid localization, finite pure restriction and return is a commuting idempotent projection. Split trace into retained and lost data. An exact deterministic decoder given retained output exists iff the memory alphabet admits an embedding of the entire lost part. Fibrewise bijections are minimal under coarsening and unique up to output-dependent relabeling. For codes valued in the lost type a least sufficient partition exists iff the retained or lost type is subsingleton. The lifted exchange is involutive with blank memory realizing the original projection. This recovers trace and comparison up to invertible modification, not intermediate histories or arbitrary non-groupoid processes.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. Concurrent main addition QiC60MixedLawV7_87.lean. No manual postmerge Lean replay."
+}
