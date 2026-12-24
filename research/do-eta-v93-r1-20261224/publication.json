@@ -1,0 +1,370 @@
+{
+  "pr": 4002,
+  "main": "ad4034a0fee6e3db03b00c31a602f1ae30888577",
+  "base": "f764180781a3a5d0b081517200631d9ee49ba9fc",
+  "premerge": "d3ab8dc885a828bec30c92c3db499a4a658f76d9",
+  "formal": "c02e465ab725da4163ea1b4bad30068a173bf870",
+  "candidate": "8c6c68e3b806bf653b7afb3d65cf294ecca3c102",
+  "blob": "a0f99322ff9bdd96a0b146c138a598cc821b27bc",
+  "validation_receipt": {
+    "reuse": [
+      "explicitEquiv",
+      "explicitEta",
+      "generatorMap",
+      "etaShift",
+      "etaCoherence",
+      "fibreIso",
+      "fibreThin",
+      "modThin",
+      "assembleHom",
+      "indexStack",
+      "pullBody",
+      "boundaryIff"
+    ],
+    "closure": 6870,
+    "lake": "3208cea3191a647bf5dc676cf786f5c89be837fb9fbbea72163999e898308925",
+    "direct": "984b9ac9330c1c8763304bdaae676a791848284cfecffa1dcd3777a72725db1d",
+    "parent_olean": "94946834f793a55dcf8c4a2ece0b7f6eda815c9b853f5f65dfc2d3ba202d273e",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 36,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "agrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atlasExplicit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atlasIndependence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choiceIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choiceUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collapsePair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareGenerators": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeInvariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defectInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defectPaste": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectDifference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "explicitHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourDefects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oldAgrees": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oldResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oldTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "profile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readValues": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverTwist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseChoice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameValues": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twistUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valuesIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "f764180781a3a5d0b081517200631d9ee49ba9fc",
+    "candidate_blob": "a0f99322ff9bdd96a0b146c138a598cc821b27bc",
+    "candidate_head": "8c6c68e3b806bf653b7afb3d65cf294ecca3c102",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "b7a2f05c3ea1f6f2df99a0da73ec8474c750b4750a44d41424b29da079265194",
+      "candidate-blob.txt": "dbaea1cb68515ba00205d1e7f02f489698340507d51f5d9e18c89c2c1d18262e",
+      "candidate.lean": "6944be614c63fdaf4964f925118e5fe057c41145535747b409f775e7d0a25e61",
+      "closure.txt": "cfb5fe2ca7c3c663dfbd6591cbe49b92d7b5602fa2214cfdf77afcfb6ce37d70",
+      "direct-axioms.json": "339afc29459608276777bc312dabd1c153bebd1d0a63cd6bdc91098791f8c78a",
+      "direct-receipt.json": "e6a74ebc7d1f8859bf059ccd1c1ee442944a7fd8156a9cb88e524f95dd82855f",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "edf906f9cce691ae97f1730093b6a253d47f34b475cd6bd7a1f6e6bf24955848",
+      "parents.json": "3560b28485b03a8c9479bef35d9a3751fc88f5a9025484e71fd26396f07e0787",
+      "proposal.txt": "ea6b5c7700c12ff6ef8f9e8f3e04fcbe9cddd98cb4d42eebb8ac2d76bd2a5dab"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460615,
+    "mcp_axioms": {
+      "atlasIndependence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choiceIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choiceUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeInvariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detectDifference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "explicitHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourDefects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oldTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readValues": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twistUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valuesIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "a93ba636dc09e18bba4bd5e5bc16173b087788d2897fc8d32c07ef87d2975da3",
+    "sandbox_runner": 1000460608,
+    "sandbox_zip_sha256": "769c4bb7d5bc549a453130578317d24a9a117f5133708fb6c91c8dc736d14627",
+    "source_sha256": "6944be614c63fdaf4964f925118e5fe057c41145535747b409f775e7d0a25e61",
+    "status": "DO_ETA_V93_R1_INDEPENDENT_GREEN"
+  },
+  "catalog": 17724445819,
+  "runs": [
+    51480204343,
+    51481920419,
+    51482813281,
+    51482813238,
+    51482813222,
+    51482813235,
+    51482813311
+  ],
+  "main_ci": [
+    [
+      51482813281,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51482813238,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51482813222,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51482813235,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51482813311,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [],
+  "scope": "Relative to a reference equivalence, defect classifies comparisons up to invertible 2-cell. Reconstruction and realization of every twist, composition, inverse and four-comparison coherence on chartEta. Same values on all live discrete fibres characterize existence of an invertible modification, unique when it exists. Transport to matching atlases with groupoid localizations and v89 universal comparison. The v91 choice and inverse of the v92 explicit comparison are isomorphic iff oldAgrees. No unconditional vanishing of self-equivalences, no quotient or new Five fillers.",
+  "protocol": "Validation and merged Lean source matched byte for byte. Receipt digest and source SHA-256 recomputed. Only QiC60FiveConeObstructionsV7_75.lean added between base and premerge. Independent runner compared evidence. No manual postmerge Lean replay."
+}
