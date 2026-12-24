@@ -1,0 +1,352 @@
+{
+  "pr": 4032,
+  "main": "35d99a7f0c4662e150483456cac0b2713e78ebcf",
+  "base": "680628759909ecd13c28805d3065aebf54751b3d",
+  "premerge": "0c00c42609b4693c01ade4f03b7fb7960114d8a1",
+  "formal": "5b5903f8d4553374f22d82edebdc242239df9e27",
+  "candidate": "7768bb9d8addc2bf7ed3dae345c49f9ea3d42558",
+  "blob": "82148b5553f1961437bf2432d364a75bd05845c5",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 33,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Plan": [],
+      "Success": [],
+      "adaptiveIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bitRead": [],
+      "boundedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "child": [],
+      "commonObstruction": [],
+      "compressedFutureFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compressionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "controllerIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correct": [],
+      "delayFacts": [
+        "propext"
+      ],
+      "delayPlan": [],
+      "designedBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibreOf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteBranchesUnbounded": [
+        "propext"
+      ],
+      "flatAnswer": [],
+      "hasPath": [],
+      "obstructionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "packedExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "packedRead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathBound": [],
+      "recodeThenForget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeatedForget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "safeRepeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleAskIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "solves": [],
+      "somePathInsufficient": [
+        "propext"
+      ],
+      "twoReads": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unpackReady": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "updateTrace": [
+        "propext"
+      ],
+      "win": [],
+      "within": []
+    },
+    "base": "680628759909ecd13c28805d3065aebf54751b3d",
+    "candidate_blob": "82148b5553f1961437bf2432d364a75bd05845c5",
+    "candidate_head": "7768bb9d8addc2bf7ed3dae345c49f9ea3d42558",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "d36b99bda0df918b8eafcebd55387bcd8ef7abe1b2c9566ff99bedfdb0c093bc",
+      "candidate-blob.txt": "e22d836c1c5a43bf32e3e9694d05a18b0d38283e457cbc37a69a0da943397048",
+      "candidate.lean": "3aef10085f966a045c69109b5a3d6afac43b2367b003ab40e48d1d0ce2953fe7",
+      "closure.txt": "9b706fe0da99977496c25f581ce5d7aae5d5e0bde9b905731f5d51f2ec1b4138",
+      "direct-axioms.json": "48b450b4fafcc40d43fa2ba4fecf5eda3cadef3ff8ecf3960d76a4016910718d",
+      "direct-receipt.json": "4e3c1adbe8edeaea72fb3275c85576417648b5d4e2151a99cdb590bed512121a",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "43ca00caa7b5ac0824018b5c8b1b845aa593c44b480c85182f9a4a3b2aac65ab",
+      "parents.json": "e06799bfc8e3ee124e65a22970fe35f5c1efecbe1d1c9e2bb823595cdd1f7b62",
+      "proposal.txt": "b05cac9a29a1c0155c3589ad2c0892423332927c042541043be6affea5675805"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461705,
+    "mcp_axioms": {
+      "adaptiveIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "commonObstruction": [],
+      "compressedFutureFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compressionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "controllerIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "delayFacts": [
+        "propext"
+      ],
+      "designedBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteBranchesUnbounded": [
+        "propext"
+      ],
+      "hasPath": [],
+      "obstructionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "packedExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathBound": [],
+      "recodeThenForget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeatedForget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "safeRepeated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleAskIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "somePathInsufficient": [
+        "propext"
+      ],
+      "twoReads": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unpackReady": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "updateTrace": [
+        "propext"
+      ]
+    },
+    "receipt_digest": "a35efa3777d727d76b1a63467d2b80629d3209085e1700bfd38db68560571aba",
+    "sandbox_runner": 1000461702,
+    "sandbox_zip_sha256": "45fbb9fb551da5cf1262bd6fc2b943af6da667836a79b9f1bccdb2919a8f9852",
+    "source_sha256": "3aef10085f966a045c69109b5a3d6afac43b2367b003ab40e48d1d0ce2953fe7",
+    "status": "DO_ETA_V107_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "safeForget",
+      "forgetIdem",
+      "recodeChain",
+      "decodeIff",
+      "failureIff",
+      "refineRead",
+      "horizonIff",
+      "exactRead",
+      "jointCapacity",
+      "staged",
+      "extraCapacity"
+    ],
+    "closure": 1319,
+    "lake": "a5cca1cc123b4a00a61816d8361346eba90fe08e9dbdb8ca1869305c7c8e9ffb",
+    "direct": "c2c9845423c9e5d2ca244119d87da279d380a0a58df7e4ce3a361220b3e51103",
+    "parent_olean": "cda878b32e708795e63d189e8be8372a88a4f50b38221feaa2c696a4c7fb2d6b"
+  },
+  "catalog": 17762753533,
+  "runs": [
+    51578022423,
+    51579493440,
+    51580439938,
+    51580439999,
+    51580439740,
+    51580439717,
+    51580439727
+  ],
+  "main_ci": [
+    [
+      51580439938,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51580439999,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51580439740,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51580439717,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51580439727,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159417719663,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159418101222,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159418101224,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159418101251,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159420613704,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17765455929,
+      "sha256:3b17cb404ca98bf712a333e06373f719a6246f43e575f1391e14557a9bf32fd4"
+    ],
+    [
+      17763803796,
+      "sha256:45fbb9fb551da5cf1262bd6fc2b943af6da667836a79b9f1bccdb2919a8f9852"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "d668199f16be989efd44deae377c60d0d32d3bab",
+      "run_id": 51577364258,
+      "reason": "Sandbox stopped before Lean. Inherited v105 tree pin. Recomputed v106 root with unchanged v106 blob.",
+      "artifacts": [
+        [
+          17763498223,
+          "sha256:b032f88795a9cc7d571a67e70dc91f8909fa5ff90b822b8a4e96d88a586d0e61"
+        ]
+      ]
+    },
+    {
+      "candidate": "bc48fe58f858b8cb7812b0fe389a2394a233daaf",
+      "run_id": 51577480451,
+      "reason": "Lean failed at fibreOf and the downstream declarations: section A B not resolved. Bind both topology lists explicitly per declaration.",
+      "artifacts": [
+        [
+          17763453847,
+          "sha256:aea08ac26860c4f457540167b717b75647b5089559047e7d86613d64179f33e0"
+        ]
+      ]
+    }
+  ],
+  "scope": "For a fixed supported central trace signal under groupoid localization, adaptiveIff equates a uniform bound on a response-dependent plan with recursive win on each inhabited fibre of forgetExtra and code. The plan is well-founded and may branch infinitely. No actual delivery or timing guarantee. Missing responses and adverse live successors are alternatives in obstructionIff. A common response for every query on a conflicting pair is sufficient to obstruct every correct plan. It is not assumed necessary. twoReads needs two adaptive queries. finiteBranchesUnbounded is a statement about a particular plan. controllerIff and updateTrace address deterministic history summaries. compressedFutureFailure fixes the read relation and code. packedExact concerns returned observations. designedBound assumes both maps use pre-erasure retained information. No change to C60, topology or higher evidence. No extension to general irreversible categories.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
