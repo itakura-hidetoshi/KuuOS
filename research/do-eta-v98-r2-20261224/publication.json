@@ -1,0 +1,358 @@
+{
+  "pr": 4013,
+  "main": "428f255f5ee1b610296f1d8c9d3bd5af685ecaca",
+  "base": "cf0b049b2c97bcfd1175bf226de7258f0e8bbd58",
+  "premerge": "afd4d16c11d536e1e2d98f474bfc6557ae3a0e12",
+  "formal": "1675cb63039d4f8966865b1f1bc385cd7d201525",
+  "candidate": "a0e74e0327780e9ddfe95fcadd4588ba1de020e0",
+  "blob": "1c9dafb2a4cb2bc5655b4416c03302b19e9f655f",
+  "validation_receipt": {
+    "reuse": [
+      "coordChain",
+      "coordIff",
+      "jumpIff",
+      "defaultOverlap",
+      "mismatchIff",
+      "descentIff",
+      "glueValues",
+      "restrictTest",
+      "recoverTwist",
+      "descentCriterion",
+      "boundaryWitness"
+    ],
+    "closure": 7012,
+    "lake": "ac803fa178a1e140a5c3bdac91bdf1d24698b0246a0cb217d07cb81862351db3",
+    "direct": "c295a310581b5c26e4679b6bb7810cee27cef9bc8688359e7d448fd3b6f77b54",
+    "parent_olean": "82e026b30de45bd652572a4930e31d246f78b7e4ff28b559528a662e84b8aab5",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 21,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "FixedConflict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Trivializes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonicalCorrection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correctedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correctionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "difference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "differenceComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedNecessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "freeReselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fromGlobal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fromGlobalValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "isoReselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jumpAct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jumpChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "partialReselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "persistentObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "persistentWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trivializesIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "cf0b049b2c97bcfd1175bf226de7258f0e8bbd58",
+    "candidate_blob": "1c9dafb2a4cb2bc5655b4416c03302b19e9f655f",
+    "candidate_head": "a0e74e0327780e9ddfe95fcadd4588ba1de020e0",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "7e2a4cf70e707e8a13a8457938bad05023b9825069bff50e04361e9ab277271a",
+      "candidate-blob.txt": "d9894f54841405d9daba29d597b459b9bdf561ca9923b8f81725f57cecb2ce55",
+      "candidate.lean": "3432dd3c3e9e53c199622fa386b6969513b34087b832ab678e55e3ab6b154e88",
+      "closure.txt": "92e1738b2dd1b71da0400fd0d27f6094689d3eb299d08b6d9f4f03ab123f875d",
+      "direct-axioms.json": "7a88d2117161535b8787226e5e4e454ac2cdf670f663f8030df6479845394c76",
+      "direct-receipt.json": "11bcd0bdddb7feb139c52200c1a7db3386cc4f0e9ab659564c68231b7daab08b",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "0b35398633542a4832c3beac30696476c286e28c36e81f48ddc57519bac69ea2",
+      "parents.json": "9e4f4a4ab9d7f3206db8e2af95aa674edcbbfca14fcf672bce9fc04d2bd2b577",
+      "proposal.txt": "04fe1dde2b42499af5d6a7dec3abf20775ff6131a88be98c3880e45980c40b56"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460976,
+    "mcp_axioms": {
+      "canonicalCorrection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correctedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correctionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "differenceComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedNecessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "freeReselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fromGlobalValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "isoReselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jumpAct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jumpChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "partialReselection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "persistentObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "persistentWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trivializesIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "7c9ee8e4fcfb001abd26763e237ab47520470a42ee0b5efd9b154f06664ba01d",
+    "sandbox_runner": 1000460974,
+    "sandbox_zip_sha256": "e432c7c44741ab29ac07a2b88248e175b151b4bef2db8ad36791048af7591d1e",
+    "source_sha256": "3432dd3c3e9e53c199622fa386b6969513b34087b832ab678e55e3ab6b154e88",
+    "status": "DO_ETA_V98_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17736207059,
+  "runs": [
+    51514603044,
+    51516044379,
+    51516848389,
+    51516848513,
+    51516848406,
+    51516848596,
+    51516848426
+  ],
+  "main_ci": [
+    [
+      51516848389,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51516848513,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51516848406,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51516848596,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51516848426,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51514063249,
+      "job": 159202077073,
+      "candidate": "bfb4632feed1e7be24ce8c9f9d07037c52e41c3d",
+      "artifact": "17737269761",
+      "errors": [
+        "153:50: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "153:56: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "153:63: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:20: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:26: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:33: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:39: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:45: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:52: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "154:60: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "156:4: error: declaration uses `sorry`",
+        "164:59: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "168:64: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "168:70: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "168:77: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:20: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:26: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:33: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:39: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:45: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:52: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "169:60: error(lean.unknownIdentifier): Unknown identifier `i`",
+        "172:24: error(lean.unknownIdentifier): Unknown identifier `W`",
+        "172:33: error(lean.unknownIdentifier): Unknown identifier `hi`",
+        "173:65: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "173:71: error(lean.unknownIdentifier): Unknown identifier `q`",
+        "171:95: error: unsolved goals",
+        "191:108: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "186:89: error: unsolved goals",
+        "193:4: error: declaration uses `sorry`",
+        "198:4: error: Function expected at",
+        "201:47: error(lean.unknownIdentifier): Unknown identifier `q`",
+        "201:49: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "207:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+        "213:4: error: Function expected at",
+        "214:18: error(lean.unknownIdentifier): Unknown identifier `W`",
+        "214:20: error(lean.unknownIdentifier): Unknown identifier `hi`",
+        "214:23: error(lean.unknownIdentifier): Unknown identifier `V`",
+        "214:25: error(lean.unknownIdentifier): Unknown identifier `K`",
+        "214:27: error(lean.unknownIdentifier): Unknown identifier `hj`",
+        "214:30: error(lean.unknownIdentifier): Unknown identifier `S`",
+        "214:32: error(lean.unknownIdentifier): Unknown identifier `N`",
+        "214:34: error(lean.unknownIdentifier): Unknown identifier `hs`",
+        "214:37: error(lean.unknownIdentifier): Unknown identifier `loc`",
+        "219:48: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "233:40: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "229:50: error: unsolved goals",
+        "274:31: error: Function expected at",
+        "279:51: error: Application type mismatch: The argument",
+        "298:4: error: No goals to be solved",
+        "313:36: error: Function expected at",
+        "314:48: error(lean.unknownIdentifier): Unknown identifier `r`",
+        "313:78: error: unsolved goals",
+        "325:63: error: Application type mismatch: The argument",
+        "325:11: error: Tactic `rcases` failed: `x✝ : ?m.163` is not an inductive datatype",
+        "329:58: error: Application type mismatch: The argument",
+        "341:53: error: Application type mismatch: The argument",
+        "360:56: error: Application type mismatch: The argument"
+      ]
+    }
+  ],
+  "repair": "Restored the dependent universal binder over local indices for the second family and the third family in differenceComp.",
+  "scope": "Under v97 groupoid and atlas assumptions, local comparisons induce jumps with an exact change law. Arbitrary fixed subfamilies extend with the original data unchanged iff no internal conflict, with global descent additionally requiring no unseen boundary fault. Fixing up to invertible modification gives the same existence criterion. Free reselection removes all induced overlap mismatches. Persistent failure has an admissible detector witness. This does not trivialize arbitrary cocycles or treat irreversible localizations.",
+  "protocol": "Validation and merged Lean source matched byte for byte. Receipt digest and source SHA-256 recomputed. Only QiC60AtomicIncidenceV7_80.lean added between validation base and premerge. No manual postmerge Lean replay."
+}
