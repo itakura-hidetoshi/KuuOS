@@ -1,0 +1,49 @@
+name: NIWL v2 independent replay
+on:
+  push:
+    branches: [validation/niwl-v2-remote-replay-20261224]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: research/minimal_core/niwl_finite_experiment_v2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Frozen source and tests
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -c 'import sys; assert sys.version_info[:2]==(3,12)'
+          sha256sum -c FROZEN_CODE.sha256
+          python3 -m unittest discover -s tests -v 2>&1 | tee test.log
+      - name: Independent replay of 63 frozen runs
+        run: |
+          set -euo pipefail
+          python3 runner.py --stage replay --jobs 4 --out runs/replay | tee replay.log
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path('runs/replay')
+          rows=[json.loads(x.read_text()) for x in p.glob('*.json')]
+          assert len(rows)==63 and all(r['cycles']==1000 for r in rows)
+          for r in rows:
+              t=p/f"{r['seed']}_{r['mode']}_{r['level']}.trace.gz"
+              assert hashlib.sha256(t.read_bytes()).hexdigest()==r['trace_sha256']
+          print("NIWL_V2_REPLAY_COMPLETE",len(rows),sum(r['observations'] for r in rows))
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: niwl-v2-replay
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            research/minimal_core/niwl_finite_experiment_v2/runs/replay
+            research/minimal_core/niwl_finite_experiment_v2/FROZEN_CODE.sha256
+            research/minimal_core/niwl_finite_experiment_v2/test.log
+            research/minimal_core/niwl_finite_experiment_v2/replay.log
