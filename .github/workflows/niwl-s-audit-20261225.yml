@@ -1,0 +1,30 @@
+name: NIWL-S independent artifact audit
+on:
+  push:
+    branches: [validation/niwl-strict-analysis-20261225]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate immutable source
+        working-directory: research/minimal_core/niwl_strict_20261225
+        run: sha256sum -c FROZEN_CODE.sha256
+      - name: Authenticate and audit every original ZIP and raw trace
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/minimal_core/niwl_strict_20261225/audit_artifacts.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: niwl-s-audited-results
+          retention-days: 90
+          path: |
+            strict-audit/summary.json
+            strict-audit/seed_metrics.csv
+            strict-audit/audit_receipt.json
