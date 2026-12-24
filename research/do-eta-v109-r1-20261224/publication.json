@@ -1,0 +1,365 @@
+{
+  "pr": 4035,
+  "main": "902f917e8c81f10205df94f1ca71aa29d8474187",
+  "base": "b5ee9414d93108699df5f59694569592569addb5",
+  "premerge": "b5ee9414d93108699df5f59694569592569addb5",
+  "formal": "442d713b80d11bbe0ff8e90d387c1fb5f4f7189c",
+  "candidate": "a66bbf3943e4db4ea514511dbeb87dc9b3e48dd1",
+  "blob": "77db03c877c1924ff87c36f40f6a492bbd59aaa6",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 36,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "blindIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canStart": [],
+      "causeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changedLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflict": [],
+      "conflictLost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictTrap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decoderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "device": [],
+      "eraseFirstIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "erasedCurrent": [],
+      "erasedOrigin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "escapeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generationIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "initial": [],
+      "machine": [],
+      "noncommuting": [],
+      "oneReadEnough": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderEffect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "partialBit": [],
+      "possibleOnly": [],
+      "protectedBy": [],
+      "protectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protectiveCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readNow": [],
+      "readThenErase": [],
+      "snapshot": [],
+      "snapshotIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "startFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "startIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "totalDevice": [],
+      "traceOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceSeparation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tracked": [],
+      "trackedAfter": [],
+      "unavoidable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "b5ee9414d93108699df5f59694569592569addb5",
+    "candidate_blob": "77db03c877c1924ff87c36f40f6a492bbd59aaa6",
+    "candidate_head": "a66bbf3943e4db4ea514511dbeb87dc9b3e48dd1",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "2f227d250b09f8d3c3cd3fddc384c18502b8496fcf4b860ca7f5d9fed9cafe1c",
+      "candidate-blob.txt": "ed20c055e68b00d68b5eec79c3d3ccca7c519c99d6be027a9e134d9d66d6304d",
+      "candidate.lean": "fb7e6b05810411d4c699192204b55b1a27a474ac0be5d6d2c6f325c68aa7b41f",
+      "closure.txt": "f8fffbf3efa7201f139e8d77283a660bd5cfd7b421e895b90c689e9e9587d565",
+      "direct-axioms.json": "e26d3d7f0e326d070d899815d7c5dc94e0da29bb229c562612b13c9427df799d",
+      "direct-receipt.json": "617bd22a4d4305ffbc21512f7232ec29a9292ce38ca6b254e6baecec3437ff59",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "7bf0114fd5afef5cc42df87327402adc255270a17bdecdacd637272dce43a12b",
+      "parents.json": "be4b2d7fd9c861ca7dc186ce8c3917c09b296586dcd84cec486f2adad48e25db",
+      "proposal.txt": "b12c85b4072ba5005b9f841db625a7bf447019df698286eb7c8f07acff9420f6"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461822,
+    "mcp_axioms": {
+      "blindIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "causeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changedLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictLost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflictTrap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decoderIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "eraseFirstIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "erasedCurrent": [],
+      "erasedOrigin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "escapeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generationIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noncommuting": [],
+      "oneReadEnough": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderEffect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "possibleOnly": [],
+      "protectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protectiveCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readNow": [],
+      "readThenErase": [],
+      "snapshotIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "startFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "startIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "totalDevice": [],
+      "traceOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceSeparation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trackedAfter": [],
+      "unavoidable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "f584c859a1478a9d2dae08b106259ab47659f581cbf26fb7776f78a7f1b27a77",
+    "sandbox_runner": 1000461817,
+    "sandbox_zip_sha256": "909bcbec605548e4ad055a83914994567e862a61b76ade996bf04391edf2df24",
+    "source_sha256": "fb7e6b05810411d4c699192204b55b1a27a474ac0be5d6d2c6f325c68aa7b41f",
+    "status": "DO_ETA_V109_R1_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "lossFixed",
+      "lossClosed",
+      "trapIff",
+      "greatestTrap",
+      "trapSound",
+      "afterRead",
+      "accepts",
+      "enabled",
+      "forgetFull",
+      "forgetIdem",
+      "forgetFibres",
+      "exactRead",
+      "extraCapacity",
+      "staged"
+    ],
+    "closure": 1267,
+    "lake": "d08287477aaeb66be7ee258673c5515906103dd30b1cbcbad2c21df46e21e941",
+    "direct": "0cb177d9edc7c8ad63bee73181f223428976a6dcb006f639f4e8bbb881b64bae",
+    "parent_olean": "4cb0c20ec801ef9f9aaa39fc86be72512ab0841ef59b2e5dd031c33bda009437"
+  },
+  "catalog": 17766644904,
+  "runs": [
+    51588097108,
+    51589663445,
+    51590826056,
+    51590826017,
+    51590826197,
+    51590826035,
+    51590826004
+  ],
+  "main_ci": [
+    [
+      51590826056,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51590826017,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51590826197,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51590826035,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51590826004,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159451630112,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159451979153,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159451979161,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159451979168,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159455155096,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17768683818,
+      "sha256:d6718c30ef6f5901b1f7d4779ac1f30167e76e8edfa95a2560d98b85501f4769"
+    ],
+    [
+      17768467792,
+      "sha256:909bcbec605548e4ad055a83914994567e862a61b76ade996bf04391edf2df24"
+    ]
+  ],
+  "failed": [],
+  "scope": "Well-founded response plans as in v108. On a live set a forced first action succeeds iff enabled and all live children avoid the greatest trap. A lost set has an adverse branch for each enabled action, even if another branch escapes. changedLaw characterizes recovery under a replacement transition law. For hidden original/current pairs, transitions see only the current state. Merging different original answers at a common response and common state suffices for loss. The converse requires a total action reading the pre-state. The two-action example reads then writes a fixed value or forgets and reports the resulting state. The order result and memory capacity use this device with v105 forgetExtra, stored codes based on the earlier retained value, and groupoid localization. No change to C60, charts or higher evidence. No general irreversible-category universality or physical delivery guarantee.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
