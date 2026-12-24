@@ -1,0 +1,344 @@
+{
+  "pr": 4030,
+  "main": "680628759909ecd13c28805d3065aebf54751b3d",
+  "base": "4c4e38fd6f5398d7fa86a8fce2d0907346a16cf8",
+  "premerge": "86f9a439072809e6c78ca114d5196b110e6e5714",
+  "formal": "d9abb9e81e245964fde3291bbacc5cb77bb85f00",
+  "candidate": "b3a84463ca559b9bc421cf5cfcafcb41884b675a",
+  "blob": "3bf0fddd8d42189a528581b23e755e1cb1c7f91e",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 26,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Available": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Collision": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Decodable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Distinguishes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Due": [],
+      "Future": [],
+      "PostOnly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "becomesNecessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codingIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decodeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactRead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failureIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetFibres": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullPostOnly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizonIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postFactor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postOnlyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refineRead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reload": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reloadIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reloadOnStage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "responseOnly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictRequests": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "4c4e38fd6f5398d7fa86a8fce2d0907346a16cf8",
+    "candidate_blob": "3bf0fddd8d42189a528581b23e755e1cb1c7f91e",
+    "candidate_head": "b3a84463ca559b9bc421cf5cfcafcb41884b675a",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "f69e6920fb3489c351997c789e3d8a623a919a1704f73fa679e4cccc657e0eaf",
+      "candidate-blob.txt": "6bbe84ff757cec1768708ede35fc0d90a9da4b8560db2ca39259b307cd1c0a8b",
+      "candidate.lean": "43ca00caa7b5ac0824018b5c8b1b845aa593c44b480c85182f9a4a3b2aac65ab",
+      "closure.txt": "4420bd0a8f907f95f79bb633be56bd861ac1babc67dfd33ead74244f77068207",
+      "direct-axioms.json": "707d38d29f1860d979ac1fa174bc0351016f7f4683b2a01a57bec9cc4e9ad0a2",
+      "direct-receipt.json": "80e73dba377bc6cb4f4b94e2b62c6e7602108bbb8d61161d5189ff7d0736c45c",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "55d5d18c94453ea2653d2c31aa4ff63e4b293cd04190102a435a60fb24a9f547",
+      "parents.json": "b5940adbad66be9f00e4ab2f4a6515bc7ab043152aeee5d87cbee2c570646939",
+      "proposal.txt": "67919cd2630ed51d27b805eaf78bc695aedc50e9d0db33ec17dff525d88f7a5d"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461610,
+    "mcp_axioms": {
+      "becomesNecessary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codingIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decodeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactRead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failureIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetFibres": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullPostOnly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizonIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postFactor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postOnlyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refineRead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reloadIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reloadOnStage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "responseOnly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictRequests": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "2ed7b9fa042983f72c4886a0d883ef675ae8f5a26557b969e04394752b8aeff0",
+    "sandbox_runner": 1000461607,
+    "sandbox_zip_sha256": "599211c94fa83bc14c601c1cd338befecdcd3c5bdd791b0408f3f0bd41f219a9",
+    "source_sha256": "43ca00caa7b5ac0824018b5c8b1b845aa593c44b480c85182f9a4a3b2aac65ab",
+    "status": "DO_ETA_V106_R1_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "safeForget",
+      "forgetIdem",
+      "forgetFull",
+      "forgetAt",
+      "stagedAt",
+      "extraCapacity",
+      "collect",
+      "keepPart",
+      "memory"
+    ],
+    "closure": 1275,
+    "lake": "cda878b32e708795e63d189e8be8372a88a4f50b38221feaa2c696a4c7fb2d6b",
+    "direct": "2ea74a3a733743fa8b259d2f3740406ac8f40d3199da44f6ad280997322066f6",
+    "parent_olean": "a5baa8b2b80cd5f5884ebef1e25ce4709d7bf703a0dd4cc82e31e742f5a0901d"
+  },
+  "catalog": 17761837125,
+  "runs": [
+    51572149829,
+    51573847833,
+    51575080968,
+    51575080886,
+    51575080925,
+    51575080912,
+    51575080960
+  ],
+  "main_ci": [
+    [
+      51575080968,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51575080886,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51575080925,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51575080912,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51575080960,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159398848196,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159399240488,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159399240571,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159399240581,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159402697727,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17762439824,
+      "sha256:fc70c1225ca41bcf16542b3a4370ed1a231aadd2634bd39e36e0898b41141514"
+    ],
+    [
+      17762352519,
+      "sha256:599211c94fa83bc14c601c1cd338befecdcd3c5bdd791b0408f3f0bd41f219a9"
+    ]
+  ],
+  "failed": [],
+  "scope": "Supported central trace signals in the groupoid setting of v105. Available means at least one permitted response per requested input, not operational liveness. All permitted responses must decode correctly. With a fixed code and read relation the union of scheduled demands is feasible iff every finite horizon is feasible. Missing responses and indistinguishable conflicting states are separate, possibly overlapping failures. With no auxiliary code and post-only reads, full recovery under coverage requires a subsingleton increment. exactRead assumes no coverage and characterizes correctness on returned responses. jointCapacity allows both deterministic maps to access the pre-erasure retained value. No identification of histories or runtime guarantee.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
