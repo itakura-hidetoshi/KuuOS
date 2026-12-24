@@ -1,0 +1,58 @@
+name: NIWL R5 independent finite replay
+on:
+  push:
+    branches:
+      - validation/niwl-r5-remote-replay-v1-20261224
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research/minimal_core/niwl_finite_experiment_v1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Bind frozen code and Python version
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 - <<'PY'
+          import sys
+          assert sys.version_info[:2]==(3,12),sys.version
+          PY
+          sha256sum -c FROZEN_CODE.sha256
+          git rev-parse HEAD
+      - name: Unit tests
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -v 2>&1 | tee test.log
+      - name: Replay preregistered 3 seed 6 arm 1000 cycle runs
+        run: |
+          set -euo pipefail
+          python3 run_experiment.py replay --jobs 4 2>&1 | tee replay.log
+          python3 - <<'PY'
+          import json, hashlib, pathlib
+          rows=[json.loads(x.read_text()) for x in sorted(pathlib.Path("runs/replay").glob("*.json"))]
+          assert len(rows)==18
+          for r in rows:
+              assert r["length"]==1000 and r["offline_worker"] is True
+              p=pathlib.Path("runs/replay")/f'{r["seed"]}_{r["mode"]}.jsonl.gz'
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==r["trace_sha256"]
+          print("NIWL_INDEPENDENT_REPLAY_FINISHED",len(rows),sum(r["length"] for r in rows))
+          PY
+      - name: Retain exact replay rows and trace receipts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: niwl-r5-remote-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            research/minimal_core/niwl_finite_experiment_v1/runs/replay
+            research/minimal_core/niwl_finite_experiment_v1/FROZEN_CODE.sha256
+            research/minimal_core/niwl_finite_experiment_v1/test.log
+            research/minimal_core/niwl_finite_experiment_v1/replay.log
+          if-no-files-found: error
+          retention-days: 30
