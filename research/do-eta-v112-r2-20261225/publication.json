@@ -1,0 +1,372 @@
+{
+  "pr": 4041,
+  "main": "df8efa8a0f2ff2660673e543beb84b6133a76012",
+  "base": "5c457f8415bebd5659c56fc611136f53c2888ac7",
+  "premerge": "5c457f8415bebd5659c56fc611136f53c2888ac7",
+  "formal": "8bc40181d0c95e9b834420d2b2e9d4da9b43555e",
+  "candidate": "8fc7ab25111ebf509e7fdfee99f2aad16f0f8baa",
+  "blob": "cb9ad41bd0ea42314e019129db699cf8506704d9",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 43,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Port": [],
+      "actionAtlas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionEtaDomain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionEtaUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrowCriterion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "asPort": [],
+      "changeFunctor": [
+        "Quot.sound",
+        "propext"
+      ],
+      "childSub": [],
+      "downRegion": [],
+      "factorNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finishes": [],
+      "finiteStopIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "graft": [],
+      "graftAssoc": [
+        "Quot.sound"
+      ],
+      "graftId": [
+        "Quot.sound"
+      ],
+      "kernelTransfer": [],
+      "lands": [
+        "Quot.sound",
+        "propext"
+      ],
+      "liftTransformation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localizationBoundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modelsEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noReflection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passes": [],
+      "passesGraft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passesMono": [],
+      "passesRecover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "planTransfer": [],
+      "policyCategory": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rankBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rankIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ranked": [],
+      "recoveryTransfer": [],
+      "refinesLaw": [],
+      "restrictSafe": [
+        "Quot.sound",
+        "propext"
+      ],
+      "routeComp": [
+        "Quot.sound",
+        "propext"
+      ],
+      "routes": [],
+      "safeFinish": [],
+      "script": [],
+      "scriptAppend": [
+        "Quot.sound"
+      ],
+      "scriptIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transformationEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "wordPolicy": [
+        "Quot.sound",
+        "propext"
+      ],
+      "wordTransfer": []
+    },
+    "base": "5c457f8415bebd5659c56fc611136f53c2888ac7",
+    "candidate_blob": "cb9ad41bd0ea42314e019129db699cf8506704d9",
+    "candidate_head": "8fc7ab25111ebf509e7fdfee99f2aad16f0f8baa",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "af377072026028642c4be4e82b6ab6bd3b94f94b9b0964a98dc72f2021a4711e",
+      "candidate-blob.txt": "0bb6c2c6067837329bf381576807314cb0fa9c9920f118e109b04c8a3c1c84cc",
+      "candidate.lean": "9eef993c042c928d9592f5abb9fed795187297e386120461a6ccd9c24fae0261",
+      "closure.txt": "c63b008e9d5e9ff37800d229ba3c039a73efb88640ed710c4223c7773b4ee223",
+      "direct-axioms.json": "ad7b1c52151b900f18896e866d638d7bdd1b88dacd5b8fa8939d027b9c3aa19f",
+      "direct-receipt.json": "09a3c76e3b6f702416b28ff80057997c71855ee77ba9a83080f114e8cc6c588a",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "eae616bc0c81d405c71c8185ecac6c4491f874e0b56194b17c1baab3481970ae",
+      "parents.json": "5de0dff647f5e22fe0a140f6076d076424ac4f9c42b9ca0c11682adc36374a2c",
+      "proposal.txt": "913e3f71cf58a67a7df453502d35b78b51654a91f922a14a50cb531b78613991"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000462092,
+    "mcp_axioms": {
+      "actionAtlas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionEtaDomain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionEtaUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrowCriterion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "childSub": [],
+      "factorNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteStopIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "graftAssoc": [
+        "Quot.sound"
+      ],
+      "graftId": [
+        "Quot.sound"
+      ],
+      "kernelTransfer": [],
+      "localizationBoundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noReflection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "passesGraft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "passesMono": [],
+      "passesRecover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "planTransfer": [],
+      "rankBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rankIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoveryTransfer": [],
+      "routeComp": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safeFinish": [],
+      "scriptAppend": [
+        "Quot.sound"
+      ],
+      "scriptIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "wordTransfer": []
+    },
+    "receipt_digest": "b468437b31c52213b27ac3871854a953629cf5310206fc2cbdd86abc15db6362",
+    "sandbox_runner": 1000462090,
+    "sandbox_zip_sha256": "67bc4ff1c0ac22f57c1ec048e52e7410a44e0990a3d701ffab174ec070e3fc43",
+    "source_sha256": "9eef993c042c928d9592f5abb9fed795187297e386120461a6ccd9c24fae0261",
+    "status": "DO_ETA_V112_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "inclusionFull",
+      "allSafeArrows",
+      "kernelClosed",
+      "kernelGreatest",
+      "permitsIff",
+      "policyProgress",
+      "keepAllPlans",
+      "finiteDepth",
+      "noInverseWord",
+      "wordEnd",
+      "matchesNonempty",
+      "etaDomainIff",
+      "etaComparison"
+    ],
+    "closure": 8353,
+    "lake": "d3f0300802157f4256dd0de53bca9de2d7441700f12c062af3ee8c4417a9e6b0",
+    "direct": "be55406a6d9fa535d3aaefb090aef9c54dccce10d5a2e7d76432e4b95a5d728b",
+    "parent_olean": "52fd2b042441b14ef83a0bd6d11c7bf3e3b255f25f476084f191e65013bdfa02"
+  },
+  "catalog": 17779049491,
+  "runs": [
+    51622130977,
+    51623848867,
+    51624998360,
+    51624998376,
+    51624998348,
+    51624998388,
+    51624998384
+  ],
+  "main_ci": [
+    [
+      51624998360,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51624998376,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51624998348,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51624998388,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51624998384,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159566086422,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159566478576,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159566478645,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159566478711,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159569538542,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17784156005,
+      "sha256:9ed3eff953d7faaef0995f21d29c71f381d736ecf281a6f348dce4fdd1ab0d7c"
+    ],
+    [
+      17783317497,
+      "sha256:67bc4ff1c0ac22f57c1ec048e52e7410a44e0990a3d701ffab174ec070e3fc43"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "f264df43e1b7de018e3235712d2086b458cffd2f",
+      "run_id": 51621643862,
+      "reason": "transformationEquiv referred to an unavailable CategoryTheory.whiskerRight name. Use the inclusion's actual map and the given naturality equation directly.",
+      "artifacts": [
+        [
+          17781748606,
+          "sha256:48d3e3b54613f4aa80db6daa38a55d7bba0b18d9268dc8d3185e610317b19f61"
+        ]
+      ]
+    }
+  ],
+  "scope": "For the v111 action category, strict functor factorization through the safe inclusion, bijection on natural transformations, and compatibility with precomposition. Transition thinning requires availability on formerly enabled inputs and transports regions by downward closure. Kernel transfer additionally needs a menu hereditary under subset. Adaptive policy arrows use well-founded trees, explicit public output types, and safe boundary predicates. A natural-valued ranking characterizes the existence of a uniformly bounded menu-compliant plan, and suffices for safe recovery. Finite answer types equate this with existence of an accepted menu-compliant plan; arbitrary choices need not terminate. The v59 eta restriction and comparison square are specialized to the safe action category with groupoid localization and nonempty charts. Empty covers and weights are explicit in the domain criterion. The localization does not reflect invertibility of nonempty action words. No unrestricted non-groupoid universal property or new C60 identifications.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
