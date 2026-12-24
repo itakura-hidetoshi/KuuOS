@@ -1,0 +1,334 @@
+{
+  "pr": 4045,
+  "main": "bebee4a4aaf85af14bab99e0c2e1bd7ecb799470",
+  "base": "0fe7cd97f0cb5c98d8fdb75df1313b53a8dbe125",
+  "premerge": "0fe7cd97f0cb5c98d8fdb75df1313b53a8dbe125",
+  "formal": "f84205aec6a0951359524855e45be4ad05581783",
+  "candidate": "e2371636db2d06baf28b5bdd9863292f4ed07202",
+  "blob": "7cbfe1a9b3f54685beb653ddcfcb9deb8d8bb824",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 22,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "allDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collapseTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedStackification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "distinguish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extremalSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intermediateDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liveTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimalSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "policySquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectedArrow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteCocont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteHomAdjunction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteReflector": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteUnitInto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteUniversalArrow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sufficientSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportData": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "0fe7cd97f0cb5c98d8fdb75df1313b53a8dbe125",
+    "candidate_blob": "7cbfe1a9b3f54685beb653ddcfcb9deb8d8bb824",
+    "candidate_head": "e2371636db2d06baf28b5bdd9863292f4ed07202",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "beb75349e224f841d35c1d412bec1d1efa9ad75552095a2883e977df955cb355",
+      "candidate-blob.txt": "c759e150af9293d7c4587ab08b91314720f82c82b483d65acd06b82902bdf245",
+      "candidate.lean": "e4f91249c4dd95c949424b637613a76f027aea7657282b0e4f0deb30af56ad05",
+      "closure.txt": "2b76adc90ce69f02c8d5969ce5ad5566e0bdf7e78c9d77c5bd7fd97f53cae4b2",
+      "direct-axioms.json": "2c008b578dd3232e964c96aaf2ca9b86cb13c90c1ae08f7bcc918c74bb86364e",
+      "direct-receipt.json": "be4b9b57099ffc297c73f65de9d21675a5022f81429e548562ec847d2a854cc4",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "0b79434a2135500b037f4bc87d1a0a418f42864f518948c54a433bfc1bf86bd9",
+      "parents.json": "47fd6b3fad134818aeca44340a13053239e170451c52a12248b98106071ebaf0",
+      "proposal.txt": "fe46a3838619dca98368cdcfde3613d292fcfef5e6d7334a470197abc8ed6b0e"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000462248,
+    "mcp_axioms": {
+      "allDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collapseTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedStackification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "distinguish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extremalSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liveTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimalSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "policySquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteCocont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteUniversalArrow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportData": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "e278e4b287cd1224fa67e37c6bc84219f6a1a360b1e4a261a1acd4e3a3b4accf",
+    "sandbox_runner": 1000462244,
+    "sandbox_zip_sha256": "ac2da42e0d7887a704126b6d3171a4bb425bd839e202ddde20b11fee8734efe6",
+    "source_sha256": "e4f91249c4dd95c949424b637613a76f027aea7657282b0e4f0deb30af56ad05",
+    "status": "DO_ETA_V114_R1_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "forcedTerminal",
+      "emptySieveTest",
+      "emptyFibre",
+      "reflectSystem",
+      "universal",
+      "reflection",
+      "stackHomEquivalence",
+      "leftCocont",
+      "liveEquivalence",
+      "onStrong",
+      "repMap",
+      "orderSurvives",
+      "wordPolicy",
+      "uniqueDescent",
+      "ordinaryCompEq"
+    ],
+    "closure": 4559,
+    "lake": "11ca92f8f905cdcce9927887b3805b561e9f946b9b20e9d88358071465946e64",
+    "direct": "81d4d8e6f5822db05af1a87227cc0eb2521e7ded6f16dea5f2d22d4ff337b799",
+    "parent_olean": "b07f038d4d62647873257bfe354c53e3a99e6ba8cb29f5f2cb03516bdbd1bf60"
+  },
+  "catalog": 17794102542,
+  "runs": [
+    51662337730,
+    51663641082,
+    51664431368,
+    51664431351,
+    51664431276,
+    51664431355,
+    51664431444
+  ],
+  "main_ci": [
+    [
+      51664431368,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51664431351,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51664431276,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51664431355,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51664431444,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159698689268,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159699035095,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159699035145,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159699035173,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159700950591,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17799965801,
+      "sha256:e1ec45380f34e2bca0daaf7b9e6aba4996ee99bd356734db709aa9680c4309dd"
+    ],
+    [
+      17798268830,
+      "sha256:ac2da42e0d7887a704126b6d3171a4bb425bd839e202ddde20b11fee8734efe6"
+    ]
+  ],
+  "failed": [],
+  "scope": {
+    "descent": "descentIff splits descent on all covering sieves into the empty-cover condition and descent for proper nonempty covering sieves. reflectionIff is exact for the v31 reflection. directedStackification gives the universal arrow for a single input satisfying this residual test.",
+    "reflection": "sufficientSite requires the residual test for all reflected inputs. minimalSite and extremalSite discharge it without invertibility assumptions. siteReflector, siteUnitInto, siteHomAdjunction and siteCocont give a pseudofunctor to stacks, its unit and universal Hom equivalence, and preservation of native weighted bicolimits.",
+    "transport": "transportData computes restriction along any arrow. lossIff detects pointwise equivalence of the reflected strong transformation on precisely the live fibres. It concerns the v31 reflection and does not assert that every noninvertible base arrow becomes invertible over an empty cover.",
+    "history": "distinguish uses evaluation at the identity. etaOrder excludes a modification between the two orders at a live robust source for distinct letters and silent marks. policySquare lifts the localized word-policy comparison to locally discrete bicategories under inversion of marks.",
+    "limits": "No unconditional arbitrary-site reflector, no unrestricted equivalence of cocontinuous stack pseudofunctors with raw systems and no non-discrete enhancement of policy 2-cells claimed. No change to C60 or to the strict Kuu core."
+  },
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
