@@ -1,0 +1,76 @@
+name: NIWL v2 frozen remaining runs
+on:
+  push:
+    branches: [validation/niwl-v2-full-run-20261225]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {stage: main, first: 10008, last: 10015, length: 1000}
+          - {stage: main, first: 10016, last: 10023, length: 1000}
+          - {stage: main, first: 10024, last: 10030, length: 1000}
+          - {stage: long, first: 11001, last: 11001, length: 10000}
+          - {stage: long, first: 11002, last: 11002, length: 10000}
+          - {stage: long, first: 11003, last: 11003, length: 10000}
+          - {stage: long, first: 11004, last: 11004, length: 10000}
+          - {stage: long, first: 11005, last: 11005, length: 10000}
+          - {stage: long, first: 11006, last: 11006, length: 10000}
+    defaults:
+      run:
+        working-directory: research/minimal_core/niwl_finite_experiment_v2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Frozen source validation
+        run: |
+          set -euo pipefail
+          python3 -c 'import sys; assert sys.version_info[:2]==(3,12)'
+          sha256sum -c FROZEN_CODE.sha256
+          python3 -m unittest discover -s tests -v
+      - name: Run exact preregistered remaining cells
+        env:
+          STAGE: ${{ matrix.stage }}
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+          LENGTH: ${{ matrix.length }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee shard.log
+          from runner import task, MODES
+          from common import verify_certificate
+          from world import verify_vendor
+          from concurrent.futures import ProcessPoolExecutor
+          import os, pathlib, json, hashlib
+          stage=os.environ["STAGE"]
+          first,last,length=map(int,(os.environ["FIRST"],os.environ["LAST"],os.environ["LENGTH"]))
+          assert verify_vendor()
+          out=pathlib.Path("runs")/stage
+          jobs=[(s,m,l,length,out) for s in range(first,last+1) for l in range(3) for m in MODES]
+          with ProcessPoolExecutor(max_workers=4) as ex:
+              assert sum(ex.map(task,jobs))==len(jobs)
+          rows=[json.loads(p.read_text()) for p in out.glob("*.json")]
+          assert len(rows)==len(jobs)
+          for r in rows:
+              assert r["cycles"]==length and r["observations"]==length
+              t=out/f"{r['seed']}_{r['mode']}_{r['level']}.trace.gz"
+              assert hashlib.sha256(t.read_bytes()).hexdigest()==r["trace_sha256"]
+          print("SHARD_COMPLETE",stage,first,last,len(rows),sum(r["observations"] for r in rows),flush=True)
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: niwl-v2-${{ matrix.stage }}-${{ matrix.first }}-${{ matrix.last }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            research/minimal_core/niwl_finite_experiment_v2/runs
+            research/minimal_core/niwl_finite_experiment_v2/FROZEN_CODE.sha256
+            research/minimal_core/niwl_finite_experiment_v2/shard.log
