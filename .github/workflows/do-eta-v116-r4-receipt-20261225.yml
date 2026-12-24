@@ -1,0 +1,64 @@
+name: DO eta v116 receipt recovery
+on:
+  push:
+    branches: [validation/do-eta-v116-r4-receipt-20261225]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Replay failed final comparison on both immutable runner records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: a925921a9b4beb88a43f0a4792241b533021bf965968f650251e551d5a74d3f8
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51674223938/attempts/1/jobs" > "$RUNNER_TEMP/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17805435311/zip" > "$RUNNER_TEMP/i.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17802984195/zip" > "$RUNNER_TEMP/s.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          out=tmp/"do-eta"
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          assert sha((tmp/"i.zip").read_bytes())=="2cf95d7ecec29520e1035b5040dd0b9db1656da326acb8ab8b172e626ff204a7"
+          with zipfile.ZipFile(tmp/"i.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              assert all(not Path(n).is_absolute() and ".." not in Path(n).parts for n in z.namelist())
+              z.extractall(out)
+          assert (out/"sandbox.zip").read_bytes()==(tmp/"s.zip").read_bytes()
+          jobs={j["name"]:j for j in json.loads((tmp/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["id"]==159733781152 and b["id"]==159735688255
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]=="52792048bc15a14fe43e4104e13f92bb9651eba6"
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          assert [s["name"] for s in b["steps"] if s["conclusion"]=="failure"]==["Bind distinct runner and compare independent records"]
+          assert any("Verify 24 actual theorems" in s["name"] and s["conclusion"]=="success" for s in b["steps"])
+          assert (out/"base.txt").read_text().strip()=="15f98579fc633396824b8f0df3513b755be57ee8"
+          assert (out/"proposal.txt").read_text().strip()==a["head_sha"]
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean parents.json locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==24 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="DO_ETA_V116_R4_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          assert rec == json.loads((out/"independent-receipt.json").read_bytes())
+          lines=(out/"closure.txt").read_text().splitlines()
+          reuse="failedReflection reflectSystem cancelPair rho_comp leftLift liftUnit leftCocont passesGraft passesMono".split()
+          for n in reuse:
+              assert any(line.endswith("."+n) for line in lines),n
+          print("DO116_RECEIPT",json.dumps(rec,sort_keys=True,separators=(",",":")))
+          print("DO116_METRICS",json.dumps(dict(reuse=reuse,closure=len(lines),lake=sha((out/"lake.olean").read_bytes()),direct=sha((out/"candidate.olean").read_bytes()),parent_olean=(out/"parent-olean.sha256").read_text().split()[0]),separators=(",",":")))
+          PY
