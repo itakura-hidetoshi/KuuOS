@@ -1,0 +1,405 @@
+{
+  "pr": 4005,
+  "main": "0bbb69743b22eac6b7db510de21a6a38134f7a46",
+  "base": "ad4034a0fee6e3db03b00c31a602f1ae30888577",
+  "premerge": "c5b7c957c98ee3c650c03e25e4d4657dbccfd5ae",
+  "formal": "6116252d8be998b2f3408b0ccc0178850e728462",
+  "candidate": "8e7036138c836301ba040d7711ed4af2c8877d24",
+  "blob": "6e34d589d0dc90a5f7fe29a9f250632413f9dc07",
+  "validation_receipt": {
+    "reuse": [
+      "atlasIndependence",
+      "emptyAlong",
+      "readValues",
+      "fibreIso",
+      "fibreThin",
+      "sendFamily",
+      "sendEquivalence",
+      "assembleHom",
+      "liftEquivalence",
+      "promote",
+      "sourceRep",
+      "matchesGenerated"
+    ],
+    "closure": 6914,
+    "lake": "303d88f7a753d96dd2aa65f82617f5ee5e9a5e809d064e935de6a541e9df4b29",
+    "direct": "d91a2dba1fef1188f3ad2caea02899dd9092ec4d46a956e83f03a3b194915305",
+    "parent_olean": "3208cea3191a647bf5dc676cf786f5c89be837fb9fbbea72163999e898308925",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 37,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Central": [
+        "Quot.sound",
+        "propext"
+      ],
+      "LocalRigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Visible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionFormula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "centralIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "centreExtension": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conjugate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independenceCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernelIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIndependence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentedRigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeLive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeSupported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repAct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repThin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigidIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sampleAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spread": [
+        "Quot.sound",
+        "propext"
+      ],
+      "spreadAt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "squareAct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceCentral": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceLive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceSupported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "ad4034a0fee6e3db03b00c31a602f1ae30888577",
+    "candidate_blob": "6e34d589d0dc90a5f7fe29a9f250632413f9dc07",
+    "candidate_head": "8e7036138c836301ba040d7711ed4af2c8877d24",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "168874f021a6788e8b9caa084ff5ae4bcba63d88a512b5bff05d27a87e558b5a",
+      "candidate-blob.txt": "da6f46fc32157001128787cdb1dff6927644ac31630cef905e32ca0d56949200",
+      "candidate.lean": "f88c6945f798e217b5dec4de9da705e2976f78cf6426646b278ce940b32c9e4e",
+      "closure.txt": "267f0beb5921b9dc765f5d4b3e95781ed8383d5cbfde0c6543ccd4327548fc86",
+      "direct-axioms.json": "43343f79cde2b14e849cc299960060537f6dc96812bcbc0b8a36b27b7399300a",
+      "direct-receipt.json": "009b7e290b63a34798b7e9b7cb5afbfcaf9acd29bca83c4ddfde8e248fcdaba4",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "6944be614c63fdaf4964f925118e5fe057c41145535747b409f775e7d0a25e61",
+      "parents.json": "c798c28f5af0f32b53bd7a1b66c33fec4c8f169dacd6a936abba5f8382fc7b28",
+      "proposal.txt": "acda7a48edeb4085876d8ef18261bba1a4a2475500c55301a23f711683ac2d3d"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460690,
+    "mcp_axioms": {
+      "actionFormula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "centralIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "centreExtension": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independenceCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernelIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIndependence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentedRigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeLive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeSupported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repThin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigidIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sampleAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spreadAt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "traceCentral": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceLive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceSupported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "adfa5485a6241b66694095d0d6ad02f23a39f10b60c31ef0f42794e285e19df5",
+    "sandbox_runner": 1000460687,
+    "sandbox_zip_sha256": "c698b427dc198870b24d8697fc40014b008cb54d5ca63bf6cd54513848de9229",
+    "source_sha256": "f88c6945f798e217b5dec4de9da705e2976f78cf6426646b278ce940b32c9e4e",
+    "status": "DO_ETA_V94_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17726320549,
+  "runs": [
+    51490616063,
+    51492243001,
+    51493143154,
+    51493143188,
+    51493143137,
+    51493143202,
+    51493143132
+  ],
+  "main_ci": [
+    [
+      51493143154,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51493143188,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51493143137,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51493143202,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51493143132,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51489795062,
+      "job": 159122523323,
+      "candidate": "ed127e52836139f0153a88a9129bb8ef5c722304",
+      "artifact": "17729480883",
+      "errors": [
+        "182:32: error: Type mismatch",
+        "182:4: error: Tactic `apply` failed: could not unify the type of `Functor.ext fun x => sorry`",
+        "281:22: error: Type mismatch"
+      ]
+    }
+  ],
+  "repair": "Qualified CategoryTheory.Functor.ext and eliminated both Live indices by cases. Added extension of a central loop by conjugation on its component and identity elsewhere, and local independence criterion.",
+  "scope": "For groupoid localizations, endotransformations of chartEta are classified up to invertible modification by central families normalized to the identity on empty-covered components. Every such family is realized by an equivalence. Equality on visible objects detects the kernel of realization. With compatible atlases and v89 universal comparison, comparison independence iff every visible isotropy group has trivial centre. No assertion of physical C60 rigidity or new Five fillers.",
+  "protocol": "Validation and merged Lean source matched byte for byte. Receipt digest and source SHA-256 recomputed. Only QiC60ResidualDetectionV7_76.lean added between validation base and PR base. No manual postmerge Lean replay."
+}
