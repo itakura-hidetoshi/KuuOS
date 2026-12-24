@@ -1,0 +1,376 @@
+{
+  "pr": 4043,
+  "main": "5895a13f6dd208f4acd64336817cc56ff6589818",
+  "base": "d7c9469476da51e3ad13e27c4d478abe6e57add6",
+  "premerge": "d7c9469476da51e3ad13e27c4d478abe6e57add6",
+  "formal": "a956ccc25bd53c85e856f0deddd4c039dc86f4f0",
+  "candidate": "8d677b54745715e08c4b8a4a861e177e36d9f970",
+  "blob": "17accd5b277b18b5f2b3e950f3ad4a104187d7c7",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 29,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "actionProtectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedActionEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedAdmissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedCoherent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedCounitEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedEssential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedEtaHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedForward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedObject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedRestriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedReverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedWhitehead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "groupoidReduction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderSurvives": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protectionPullback": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protects": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recorder": [
+        "Quot.sound",
+        "propext"
+      ],
+      "records": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "silentMarks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weightedRealization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "d7c9469476da51e3ad13e27c4d478abe6e57add6",
+    "candidate_blob": "17accd5b277b18b5f2b3e950f3ad4a104187d7c7",
+    "candidate_head": "8d677b54745715e08c4b8a4a861e177e36d9f970",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "27448c9b8b1cea8093a25f85317dbc89632bfe3c82d85b435ffc0fd59338720e",
+      "candidate-blob.txt": "fa8a64035a90e13113bbcfea1aa89ea2900296da7d23913df303d5d41a8ea4c5",
+      "candidate.lean": "0b79434a2135500b037f4bc87d1a0a418f42864f518948c54a433bfc1bf86bd9",
+      "closure.txt": "0389e3a706bc6fd576e7185e987805570060b4ed094e81784372806eb1de8489",
+      "direct-axioms.json": "f8cdbf10d2345415ccd15550a060555c0209a12782997b8e0a4e618376519a6a",
+      "direct-receipt.json": "7ca9086f4e7cf3f9ff963e3e562b9c217e4b111571fe87c0152f833906423c3f",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "9eef993c042c928d9592f5abb9fed795187297e386120461a6ccd9c24fae0261",
+      "parents.json": "56a5ebae168de11e38d4ce2f2531dd19edcaa7cb83ccde7cc877a00387fed2f6",
+      "proposal.txt": "9fe9eb93f38af2151d4088d8f95905208cfc9b95c9521fbeb0e39b4f48538358"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000462172,
+    "mcp_axioms": {
+      "actionProtectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedActionEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedEssential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedForward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directedUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "groupoidReduction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderSurvives": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protectionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protectionPullback": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "records": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weightedRealization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "8007e6f3f36fc39a457b5cadeaf2fcf05d7c80c4136595ba6f30fd390612ee48",
+    "sandbox_runner": 1000462167,
+    "sandbox_zip_sha256": "c7ed0ad6118ba5781d12009ee7a92ade5dd74feab22771dd89b883f79e3bff53",
+    "source_sha256": "0b79434a2135500b037f4bc87d1a0a418f42864f518948c54a433bfc1bf86bd9",
+    "status": "DO_ETA_V113_R1_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "rawImageIff",
+      "presentationLocal",
+      "liftComparison",
+      "explicitEquivalence",
+      "extensionPreserves",
+      "yonedaRecovery",
+      "marksIncluded",
+      "saturationOrder",
+      "endpointTest",
+      "wordPolicy",
+      "noInverseWord",
+      "noncommutingEnds"
+    ],
+    "closure": 5875,
+    "lake": "b07f038d4d62647873257bfe354c53e3a99e6ba8cb29f5f2cb03516bdbd1bf60",
+    "direct": "6c969bef708bd5afdcbcc00b283735cc0351ef2e8cc636990d62100d00fe31d0",
+    "parent_olean": "d3f0300802157f4256dd0de53bca9de2d7441700f12c062af3ee8c4417a9e6b0"
+  },
+  "catalog": 17785246580,
+  "runs": [
+    51646592482,
+    51648041607,
+    51648923292,
+    51648923246,
+    51648923335,
+    51648923341,
+    51648923430
+  ],
+  "main_ci": [
+    [
+      51648923292,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51648923246,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51648923335,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51648923341,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51648923430,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159646792914,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159647170904,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159647170915,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159647170937,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159649382040,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17793356955,
+      "sha256:c7ed0ad6118ba5781d12009ee7a92ade5dd74feab22771dd89b883f79e3bff53"
+    ],
+    [
+      17792164641,
+      "sha256:edfe7b0ebc40b467f6a30859bf0c800e8ebce1f7c0aa593a2cb9b3c0cf2dfad6"
+    ]
+  ],
+  "failed": [],
+  "scope": {
+    "independent": [
+      "v84 marksIncluded, saturationOrder and endpointTest use the localization and two endpoint detectors.",
+      "v111 wordEnd, noInverseWord and noncommutingEnds and v112 wordPolicy use the safe region and adaptive policy categories before localization.",
+      "v53 extensionPreserves and yonedaRecovery require HasWeights. v55Recovery explicitEquivalence requires PresheafCocont on the source. v58 presentationLocal and liftComparison do not require every localized arrow to be invertible."
+    ],
+    "groupoid": [
+      "v53 admissibleIff and stackExtensionExists, v56 restrictionAdmissible, v58 rawImageIff and stackToRawCriterion, v112 actionEtaUniversal retain their all-localized-arrows-invertible hypothesis. The chart comparison also retains its nonempty charts.",
+      "groupoidReduction recovers the v58 empty-cover criterion together with the weighted lift under the groupoid hypothesis. This is a dependency classification of the reused route, not a claim of logical necessity for every theorem."
+    ],
+    "directed": [
+      "directedUniversal is a coherent biequivalence between admissible weighted localized systems and raw systems with a lift satisfying descent on all covers and HasWeights. weightedRealization and directedEtaHom give the weighted presheaf realization and composite Hom equivalence.",
+      "reflectsIff characterizes reflection of isomorphisms by the canonical Q. protectionIff tests exclusion from saturation by the endpoint detectors. actionProtectionIff is exact for protecting all nonempty words. orderSurvives distinguishes the two ordered products at robustRegion.",
+      "directedActionEta uses a conditional commuting square. Policy descent exists uniquely exactly when the localized policy functor inverts marked region arrows. Silent marks alone do not assert policy descent."
+    ],
+    "limits": "No general non-groupoid stackification reflector, chart comparison or equivalence of the entire stack bicategory is asserted. No replacement of C60, empty-cover obstructions, Five evidence or filling obstructions."
+  },
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
