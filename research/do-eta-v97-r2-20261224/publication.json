@@ -1,0 +1,325 @@
+{
+  "pr": 4011,
+  "main": "cf0b049b2c97bcfd1175bf226de7258f0e8bbd58",
+  "base": "f888b26da700c2949e57045b1f322cec20fef33b",
+  "premerge": "244953c8dd2eaaf3f8cb91761c31466dd67315ac",
+  "formal": "f0336f4d91e80aee90b4b0c7d63144f47992d2f6",
+  "candidate": "106a0761f3cfe3a89c3a2309652d7808a1a1564a",
+  "blob": "8261eeee826ac41606e89c9e9adce26a554bd9df",
+  "validation_receipt": {
+    "reuse": [
+      "explicitEquiv",
+      "liveMatches",
+      "boundaryIff",
+      "coordSelf",
+      "universalDescent",
+      "comparisonUnique",
+      "detectorLoss",
+      "admissibleIffProfile",
+      "localValue",
+      "atlasExplicit"
+    ],
+    "closure": 7008,
+    "lake": "82e026b30de45bd652572a4930e31d246f78b7e4ff28b559528a662e84b8aab5",
+    "direct": "3c5b6037c96bff5e3295c1c5cec1a8cb826a8257c18a81e72d88126a7eed52e1",
+    "parent_olean": "49f381a3733f02873cfc71aa9655d5ddfd23461ab27450622848b81466c4f710",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 26,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "BoundaryFault": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Mismatch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Solution": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "buildReference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredAdmissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredBoundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defaultOverlap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descentCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "destination": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "existenceCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jump": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jumpIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liveUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mismatchIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unseenIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleProfile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "f888b26da700c2949e57045b1f322cec20fef33b",
+    "candidate_blob": "8261eeee826ac41606e89c9e9adce26a554bd9df",
+    "candidate_head": "106a0761f3cfe3a89c3a2309652d7808a1a1564a",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "eb2901c588839e350d4f3adaaa84a38a997d5a51b1bcfd40a58b2cf88c820654",
+      "candidate-blob.txt": "38599b3870d9e67464b450298929a0e99e329855563cece01597b01a6992b42d",
+      "candidate.lean": "0b35398633542a4832c3beac30696476c286e28c36e81f48ddc57519bac69ea2",
+      "closure.txt": "edecc8a85c540a0f1142d3f8658bf151298e7443e97616946ca0d1f7b661373a",
+      "direct-axioms.json": "53da0fa82d0a445153d8b2884bf357d8a714021e54e2770ff015e31a304c9e5c",
+      "direct-receipt.json": "bd79592e2bb852fee8f16bbc277f46ad9b8a54a9622ba63341fe0f5a6d49a346",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "f44b9c4f676b3700df57551ba76af4027cc9a261b46edca370526e0adf1e2420",
+      "parents.json": "0d219adee2500919ff854d8afc42251e8d5d882feddea1de5fc4817002198b9e",
+      "proposal.txt": "0019530a040905da9770f0e562f80e236131409a67740eac91b1835844f61358"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460933,
+    "mcp_axioms": {
+      "boundaryWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "buildReference": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredAdmissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredBoundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coveredUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defaultOverlap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descentCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "existenceCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jumpIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liveUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mismatchIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unseenIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleProfile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "630d6bb842c3806454295056060ce5453aec1add654d7875b32973f8b0294b56",
+    "sandbox_runner": 1000460912,
+    "sandbox_zip_sha256": "b09fb64978f6d4d299b06431bfff145396a2aa738194d72ff5d25895b770d0cf",
+    "source_sha256": "0b35398633542a4832c3beac30696476c286e28c36e81f48ddc57519bac69ea2",
+    "status": "DO_ETA_V97_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17735005580,
+  "runs": [
+    51506245983,
+    51507736434,
+    51508716275,
+    51508716423,
+    51508716373,
+    51508716455,
+    51508716324
+  ],
+  "main_ci": [
+    [
+      51508716275,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51508716423,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51508716373,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51508716455,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51508716324,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51505479683,
+      "job": 159174022327,
+      "candidate": "669a8bd6ad7ac41a203182efa9dea4e01e45697b",
+      "artifact": "17734693015",
+      "errors": [
+        "210:26: error: ambiguous term, use fully qualified name, possible interpretations [@DependentOriginationEtaV95.Compatible,"
+      ]
+    }
+  ],
+  "repair": "Replaced ambiguous unfolding of Compatible (v86 and v95) by direct introduction and elimination of pointwise overlap witnesses.",
+  "scope": "Common C, groupoid localizations, matching global atlases, same boundary within each local pair and visibility inclusion on both sides. No global reference or global universal comparison supplied. The solution includes v89 universal comparison and v90 pullBody with component tests. Nonexistence iff an unseen visibility disagreement or a nonidentity transition of prescribed comparisons on an overlap. The two witnesses need not be disjoint. Covering the union of both global visible loci yields a reference and uniqueness up to invertible modification for compatible prescribed comparisons. No assertion about arbitrary DO equivalences, general irreversible localization or obstruction classes modulo rechoosing local comparisons.",
+  "protocol": "Validation and merged Lean source matched byte for byte. Receipt digest and source SHA-256 recomputed. Only QiC60ResidualComponentsV7_79.lean added between validation base and PR base. No manual postmerge Lean replay."
+}
