@@ -1,0 +1,460 @@
+{
+  "pr": 4039,
+  "main": "4c3ace66e4923b1a906df24b70e5050a7703ee32",
+  "base": "159db4af0ab8e372a30fc43a85e15a3149e1a3b7",
+  "premerge": "159db4af0ab8e372a30fc43a85e15a3149e1a3b7",
+  "formal": "2812af407cce3da607f93ae086cbc848bd0f5bed",
+  "candidate": "365d42598d8d5d8e57faccb374254a50f6006a71",
+  "blob": "380a2d78aea6b3233aceba2df6bf27f70c5fb787",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 45,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Region": [],
+      "allSafeArrows": [
+        "Quot.sound",
+        "propext"
+      ],
+      "arrowIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "carries": [],
+      "carryComp": [
+        "Quot.sound",
+        "propext"
+      ],
+      "contextualTransport": [
+        "Quot.sound",
+        "propext"
+      ],
+      "continuing": [],
+      "continuingMaximum": [],
+      "continuingSafe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyMenu": [],
+      "endAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "factorAtCut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feedbackExists": [
+        "Classical.choice"
+      ],
+      "forcedOrChoice": [
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestObjects": [
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestRobust": [
+        "Quot.sound",
+        "propext"
+      ],
+      "imageFamily": [],
+      "inclusion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "inclusionFull": [
+        "Quot.sound",
+        "propext"
+      ],
+      "keepAllPlans": [],
+      "kernelClosed": [],
+      "kernelFixed": [],
+      "kernelGreatest": [],
+      "kernelSet": [],
+      "leastTarget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noInverseWord": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noncommutingEnds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "obeys": [],
+      "permits": [],
+      "permitsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "policyMaximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "policyProgress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prefixPolicy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverable": [],
+      "robust": [],
+      "robustCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "robustEnd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "robustRegion": [],
+      "traceStrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viable": [],
+      "viableStep": [],
+      "wordCategory": [
+        "Quot.sound",
+        "propext"
+      ],
+      "wordComp": [
+        "Quot.sound",
+        "propext"
+      ],
+      "wordEnd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "wordOf": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "159db4af0ab8e372a30fc43a85e15a3149e1a3b7",
+    "candidate_blob": "380a2d78aea6b3233aceba2df6bf27f70c5fb787",
+    "candidate_head": "365d42598d8d5d8e57faccb374254a50f6006a71",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "bbcc07ca82e6380ee4a4685e117e88c26eb6f190f7bada1c2af3428160ab4032",
+      "candidate-blob.txt": "a71b50f31394e8fa0a920d5507c43e23226f6c59ebec9095ddd47ab789cbcc09",
+      "candidate.lean": "eae616bc0c81d405c71c8185ecac6c4491f874e0b56194b17c1baab3481970ae",
+      "closure.txt": "82fa93710fc4fcf6eb6bb45fdb4cb04badb3dd8f3512bfb22932d209ccab0b7f",
+      "direct-axioms.json": "e0ea1b9f84e7813ba3e06554ff4db3460702a95d7cca3443b63a593bb246edac",
+      "direct-receipt.json": "c852640361b861021d2e248912ab758f878ce3da31c9677df7b991f39910c5a6",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "81e65a3c07e3a0d0df8eb95b07e67a15af50819796b7a385756332d5c15fca71",
+      "parents.json": "25390e2d8bd15dfdd6c1e301277c6b6951abcb274a7cf1078cfba822bc3a1bb9",
+      "proposal.txt": "c99fd93d8a7fef9ef5844dd3749ec851f894f02df66b85ae1957b90e5b9dbfe9"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461980,
+    "mcp_axioms": {
+      "allSafeArrows": [
+        "Quot.sound",
+        "propext"
+      ],
+      "arrowIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "carryComp": [
+        "Quot.sound",
+        "propext"
+      ],
+      "contextualTransport": [
+        "Quot.sound",
+        "propext"
+      ],
+      "continuingMaximum": [],
+      "continuingSafe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyMenu": [],
+      "endAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "factorAtCut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feedbackExists": [
+        "Classical.choice"
+      ],
+      "forcedOrChoice": [
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestObjects": [
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestRobust": [
+        "Quot.sound",
+        "propext"
+      ],
+      "keepAllPlans": [],
+      "kernelClosed": [],
+      "kernelFixed": [],
+      "kernelGreatest": [],
+      "leastTarget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noInverseWord": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noncommutingEnds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "permitsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "policyMaximum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "policyProgress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prefixPolicy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "robustCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "robustEnd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "traceStrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "wordComp": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "9626dadf7b9b276aef07d76db5c35f296504a1d3ecf5bf887f256d5311c5584b",
+    "sandbox_runner": 1000461975,
+    "sandbox_zip_sha256": "6b005c05f0b5331fa04f65ab65f8d4dbd287cf49ed1c242a88220b7872e60c7d",
+    "source_sha256": "eae616bc0c81d405c71c8185ecac6c4491f874e0b56194b17c1baab3481970ae",
+    "status": "DO_ETA_V111_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "concatenate",
+      "endpointTest",
+      "safeChoice",
+      "safePrefix",
+      "exchangeInContext",
+      "singletonIff",
+      "continuationIff",
+      "startIff",
+      "readSafe",
+      "orderWitness",
+      "blindIff",
+      "allWordsCapacity"
+    ],
+    "closure": 1359,
+    "lake": "52fd2b042441b14ef83a0bd6d11c7bf3e3b255f25f476084f191e65013bdfa02",
+    "direct": "f160a79fa64cb3b99a167b31b78e64edac0082f3e73ed3a82c5be9ca294a7386",
+    "parent_olean": "1d045fc4fe071023dd907476acea47c4c89f930ad95bd9e404bcd9d7245e7cb2"
+  },
+  "catalog": 17778166841,
+  "runs": [
+    51613338790,
+    51615251614,
+    51616182110,
+    51616182015,
+    51616182152,
+    51616182018,
+    51616182013
+  ],
+  "main_ci": [
+    [
+      51616182110,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51616182015,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51616182152,
+      "KuuOS Lean Formal Validation",
+      "cancelled"
+    ],
+    [
+      51616182018,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51616182013,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159537238929,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159537686825,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159537686869,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159537686909,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159539976343,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17780950760,
+      "sha256:8587e0e3dbb7b9ab9382ae940dd307e48ca9a9877f241aef0bc41a3cea851e4c"
+    ],
+    [
+      17779666400,
+      "sha256:6b005c05f0b5331fa04f65ab65f8d4dbd287cf49ed1c242a88220b7872e60c7d"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "a5bd1e48ced0a9044c34b48bdecafa55d718447a",
+      "run_id": 51612510161,
+      "reason": "Lean rejected a declaration docstring attached to a section variable. Switched it to an ordinary block comment, with no change to declarations or proofs.",
+      "artifacts": [
+        [
+          17779353055,
+          "sha256:32061ea5a4b2a8f1dc65a1a68400ccfc8cc1d88ddfb23aee23d1968618135651"
+        ]
+      ]
+    }
+  ],
+  "scope": "Region objects are families of candidate sets, arrows are literal finite words with enabled transitions and all-live-branch endpoint guarantees. The invariant is non-loss; the empty candidate set is vacuous and policy claims require live input. The fully faithful inclusion is maximal under the identity safety requirement. The image at a word cut is least by inclusion. Stop-permitted choices preserve every accepted well-founded plan but need not force termination if selected arbitrarily. Mandatory continuation is a greatest post-fixed region for the menu and all feasible replies. Robust safety quantifies over every finite word. Distinct words are not identified; operational non-interchangeability and exact memory capacity use the v109 device on groupoid-localized traces. No runtime liveness or general irreversible localization claim.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay.",
+  "main_validation_note": {
+    "cancelled_job": 159540334948,
+    "run": 51616182152,
+    "step": "Restore Lake workspace cache",
+    "zero_measurements": "Upload failed because no measurements were produced before cancellation.",
+    "merge_full_strict_compile": {
+      "run": 51616182013,
+      "job": 159540333994,
+      "steps": [
+        {
+          "name": "Compile full strict Lean project",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Verify exact source and pack certified overlay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Publish canonical project artifact",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ],
+      "artifacts": [
+        [
+          17781026539,
+          "sha256:796c5dc1ed779074042742f7f54a83ade028cd53b37da05b524ee43afb3a733f"
+        ],
+        [
+          17780198574,
+          "sha256:6d5a1e8ccd74d9ba3cd3089e01c03e0ef703127e47efae06191bdf64d07384cd"
+        ]
+      ]
+    },
+    "successor": {
+      "sha": "5c457f8415bebd5659c56fc611136f53c2888ac7",
+      "ci": [
+        [
+          51616402025,
+          "CodeAI repository-wide prior-proof library index v0.3",
+          "success"
+        ],
+        [
+          51616401973,
+          "Sharded Full Governance Audit v0.2",
+          "success"
+        ],
+        [
+          51616401991,
+          "KuuOS Runtime Full Check",
+          "success"
+        ],
+        [
+          51616401990,
+          "KuuOS Lean Formal Validation",
+          "success"
+        ],
+        [
+          51616401942,
+          "KuuOS canonical certified Lean project cache v1",
+          "success"
+        ]
+      ],
+      "changed_files": [
+        "formal/KUOS/Architecture/QiC60GlobalMixedV7_94.lean"
+      ],
+      "unchanged_blob": "380a2d78aea6b3233aceba2df6bf27f70c5fb787"
+    }
+  }
+}
