@@ -1,0 +1,322 @@
+{
+  "pr": 4009,
+  "main": "f888b26da700c2949e57045b1f322cec20fef33b",
+  "base": "225edeeabb3790f4ed1bb55e711ae9b5a6dac14b",
+  "premerge": "1505618d84a366c55148c43d37491d051ad63726",
+  "formal": "790df0e72452ab3c5ade902e9e1fafbadeb7583d",
+  "candidate": "e42b134f40a7c9bf43859d4d11509e4653d5cd40",
+  "blob": "59af02a6b2c0167c56856c9677e5dc293e887e97",
+  "validation_receipt": {
+    "reuse": [
+      "sampleAll",
+      "traceIff",
+      "defectPaste",
+      "completeInvariant",
+      "recoverTwist",
+      "twistUnique",
+      "glueValues",
+      "descentIff",
+      "glueUnique",
+      "gapWitness",
+      "restrictKernel",
+      "atlasExplicit",
+      "bodyUniversal",
+      "testsIff"
+    ],
+    "closure": 6975,
+    "lake": "49f381a3733f02873cfc71aa9655d5ddfd23461ab27450622848b81466c4f710",
+    "direct": "e449f930d7c9d5ddc54d90bf07f6da984de3ba515cdf8087f724b316c28549dc",
+    "parent_olean": "029268556af4e92a52ac107732b1a114539b0f4dd7443b545f210b0aeb4588c8",
+    "actual_mcp_evaluation": true,
+    "all_declarations": 23,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Matches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Overlap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atPresentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "baseChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordChain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordSelf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordTwist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordinateTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "effectiveComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "hiddenComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlapChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "referenceMatches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relativeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restricted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameRestrictions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceProduct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twistGlued": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "225edeeabb3790f4ed1bb55e711ae9b5a6dac14b",
+    "candidate_blob": "59af02a6b2c0167c56856c9677e5dc293e887e97",
+    "candidate_head": "e42b134f40a7c9bf43859d4d11509e4653d5cd40",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "81e07de474c06d886f5f2af709657ad7f61254a258a8667fd4fb4a9bf4d6c945",
+      "candidate-blob.txt": "c5bd1d9b66bf1baf6acdaaec749af2347862420d323edbc01c015fb6af508779",
+      "candidate.lean": "f44b9c4f676b3700df57551ba76af4027cc9a261b46edca370526e0adf1e2420",
+      "closure.txt": "5c08ab3f47943c610206ba57c12a863f9fdca99cc08784267a51bdfc8f7a9b0c",
+      "direct-axioms.json": "7098d31f3b09a3b2ab9734a6b23df84b935c4508547fa241c90c9e03b91a6493",
+      "direct-receipt.json": "3468ad8d560c292259905ed635998ebe30a60d96e052d51648b86aaeb0c3ff40",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "35d81899fffdd90b649b172aa4f932198e1004d1468cb1fe32eda28e6487b980",
+      "parents.json": "3455f318231484c2d2681306169e2072d1afdf271dfd64a5ac021a70d4a7937e",
+      "proposal.txt": "601fce2c900b086b370963aca0dffe0ff4043899a67868eed87f086abfcf4e41"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000460838,
+    "mcp_axioms": {
+      "baseChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordChain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordSelf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordTwist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordinateTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "effectiveComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "hiddenComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlapChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "referenceMatches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relativeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameRestrictions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceProduct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twistGlued": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "ae7cd735eeb9ff92b8a9a21bda6f0a16dab781a17616a020b3333cb274d458f7",
+    "sandbox_runner": 1000460834,
+    "sandbox_zip_sha256": "6edade2db55135df26aaab2153a2a32fe9f76c2314a116df24d1d0cbe77540b6",
+    "source_sha256": "f44b9c4f676b3700df57551ba76af4027cc9a261b46edca370526e0adf1e2420",
+    "status": "DO_ETA_V96_R2_INDEPENDENT_GREEN"
+  },
+  "catalog": 17732126400,
+  "runs": [
+    51501400777,
+    51502872355,
+    51503867222,
+    51503867264,
+    51503867206,
+    51503867228,
+    51503867216
+  ],
+  "main_ci": [
+    [
+      51503867222,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51503867264,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51503867206,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51503867228,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51503867216,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51500482031,
+      "job": 159157603978,
+      "candidate": "7626a3207c8c257ea98e27bd8566c6a9f7e6d4a6",
+      "artifact": "17733627595",
+      "errors": [
+        "173:18: error: Ambiguous term",
+        "184:30: error(lean.unknownIdentifier): Unknown constant `W✝`",
+        "184:30: error(lean.unknownIdentifier): Unknown constant `J✝`",
+        "184:30: error(lean.unknownIdentifier): Unknown constant `hi✝`"
+      ]
+    }
+  ],
+  "repair": "Qualified v93 chain to resolve collision with v57 and expanded the source notation in the dependent section binder.",
+  "scope": "For groupoid localizations over a common C with local visibility included in global visibility, given global and local reference equivalences, define relative restriction by transporting defects and composing with the local reference. Compatible residual values on intersections iff existence of a global comparison. Every compatible family determines it up to invertible modification iff unseen visible isotropy centres are trivial. Matching reference changes preserve the test. For matching atlases and the given v89 universal comparison, recover comparison over the v90 cocontinuous body equivalence with both component tests. No unconditional global reference or general irreversible descent asserted.",
+  "protocol": "Validation and merged Lean source matched byte for byte. Receipt digest and source SHA-256 recomputed. Only QiC60CommonRightFactorsV7_78.lean added between validation base and premerge. No manual postmerge Lean replay."
+}
