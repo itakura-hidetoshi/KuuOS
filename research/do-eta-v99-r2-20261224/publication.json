@@ -1,0 +1,485 @@
+{
+  "pr": 4015,
+  "main": "5384325ab4eab998917c848b3358b1db0d08dfca",
+  "base": "428f255f5ee1b610296f1d8c9d3bd5af685ecaca",
+  "premerge": "4ebc63523aac366898028e12e7d6851cd249c9fc",
+  "formal": "8c6747517736b85f9b069e687dcaa8d9f3fc0ae2",
+  "candidate": "253c2d2eadac84d4ea557147b24fd5293c5d5c1c",
+  "blob": "a69c85c472ba1622e9e3cc315ad3a8122438f528",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 43,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Between": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Fewer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FreePoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Guard": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Keep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "MinimalRepair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blendAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "broad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "broadAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "broadMinimal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chooseProfile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointsDiffer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "guardAlong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incomparable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intervalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "keepGuard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leastIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leastLossless": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "narrow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "narrowAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "narrowMinimal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonuniqueIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveBoth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveDifferences": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repairIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repairUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repairedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trim": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trimAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trimFewer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trimKeep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleExt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "428f255f5ee1b610296f1d8c9d3bd5af685ecaca",
+    "candidate_blob": "a69c85c472ba1622e9e3cc315ad3a8122438f528",
+    "candidate_head": "253c2d2eadac84d4ea557147b24fd5293c5d5c1c",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "5243d1f5dac86bdc82f67402d7a6bb74847f092e65b955fb3f4b67504a591cf7",
+      "candidate-blob.txt": "80a817b80b1ac3b49e1fcc9611624540133cced809611a6f1a7ecf64689c5d86",
+      "candidate.lean": "404d7040b9d2fcdf09eb0185a93127074f9024f26635939512f22048bd26020d",
+      "closure.txt": "c1e3b0d4da9c55f31a3974998ad2a28ae902d62537a581e397e4e0cfa757edbc",
+      "direct-axioms.json": "4556e35afd4084b67785fb6fcb05e564cc66d055325131f51b88d6db46bb5820",
+      "direct-receipt.json": "68c5df714dd45d0be14111b11a3bb29c3ac89e6657d21667706e9e42d9d55f8e",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "3432dd3c3e9e53c199622fa386b6969513b34087b832ab678e55e3ab6b154e88",
+      "parents.json": "df277be381cdba0a33fff2467a7764895b4cfe9631fb6fa0d64c0110a9aa8bd3",
+      "proposal.txt": "cb5a9f1c0f8d423d13a3d768a554a62e380808f6daa6314a6203736e7f1ec17b"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461073,
+    "mcp_axioms": {
+      "allUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blendAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "broadAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "broadMinimal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointsDiffer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "guardAlong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incomparable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intervalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "keepGuard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leastIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leastLossless": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "narrowAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "narrowMinimal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonuniqueIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveBoth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveDifferences": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repairIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repairUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repairedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transferAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trimAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trimFewer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trimKeep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleExt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "4df56f38fbb071fe6c301007ac502cacf80c16cf9b7298bcf232203d3f027b1c",
+    "sandbox_runner": 1000461048,
+    "sandbox_zip_sha256": "79303781d9e463ad2fc552394865133e0473eaff169e23112487047a5270be89",
+    "source_sha256": "404d7040b9d2fcdf09eb0185a93127074f9024f26635939512f22048bd26020d",
+    "status": "DO_ETA_V99_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "alongProfile",
+      "alongEmpty",
+      "boundaryOrder",
+      "visibleProfile",
+      "liveUniversal",
+      "admissibleTransfer",
+      "detectorLoss",
+      "restrictKernel",
+      "traceIff",
+      "emptyAlong",
+      "fromProfile",
+      "profileEmpty",
+      "partialReselection"
+    ],
+    "closure": 7082,
+    "lake": "a314f4041d0929dd5675b2625461cfc8de8100c4374ecf45be890365d9bca131",
+    "direct": "b4a7036d4a7cd55e12989b055ae69c815723d9a3090855c8ae82fa507e7c32c5",
+    "parent_olean": "ac803fa178a1e140a5c3bdac91bdf1d24698b0246a0cb217d07cb81862351db3"
+  },
+  "catalog": 17739633609,
+  "runs": [
+    51519683185,
+    51521226296,
+    51521952832,
+    51521952871,
+    51521952876,
+    51521952898,
+    51521952949
+  ],
+  "main_ci": [
+    [
+      51521952832,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51521952871,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51521952876,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51521952898,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51521952949,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51519044186,
+      "job": 159218196673,
+      "candidate": "1e22f6cdcc03e4744c4c3676e84670e473ad29e1",
+      "artifact": "17741725330",
+      "errors": [
+        "183:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV99.preserveIff`:",
+        "255:93: error: unsolved goals",
+        "267:73: error: unsolved goals",
+        "275:26: error: don't know how to synthesize placeholder for argument `e`",
+        "280:26: error: don't know how to synthesize placeholder for argument `e`",
+        "451:23: error(lean.unknownIdentifier): Unknown identifier `hi`",
+        "451:30: error(lean.unknownIdentifier): Unknown identifier `hk`"
+      ]
+    }
+  ],
+  "repair": "R2 removed unused target invertibility in preservation and loss tests, supplied stability and profile invariance proofs explicitly, and included both groupoid hypotheses in allUnique.",
+  "scope": "Groupoid localizations. SameBoundary via transfer, universal comparison for live atlases. Changes ordered by inclusion separately on each side. Minimal repairs range between the intersection enlarged by guarded visible points and the union. A least repair exists iff every disagreement component meets the protected set. Full visibility preserves admissibility and reflects isomorphism of eta endomorphisms. Fixed conflicts remain in partial reselection.",
+  "protocol": "Validation and merged Lean source matched byte for byte. Receipt digest and source SHA-256 recomputed. Concurrent main addition only QiC60CoreCompetitionV7_81.lean. No manual postmerge Lean replay."
+}
