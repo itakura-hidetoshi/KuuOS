@@ -1,0 +1,352 @@
+{
+  "pr": 4034,
+  "main": "b5ee9414d93108699df5f59694569592569addb5",
+  "base": "35d99a7f0c4662e150483456cac0b2713e78ebcf",
+  "premerge": "64583b1080b048f360c63a849d7ec4186ea5c93a",
+  "formal": "d7ede1f6a075feaaffe188ed61d62d1da0ef723b",
+  "candidate": "ae6a9ebf1c8aaaf9ae38016968d911c4032b768e",
+  "blob": "e350e9d2951e844a6e1d0f15807f9b9838d2657b",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 34,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "accepts": [],
+      "afterRead": [],
+      "blocked": [],
+      "budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "budgetIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compressionLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "costOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "countdown": [],
+      "countdownOK": [],
+      "depthClasses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "enabled": [],
+      "extendDepth": [],
+      "finerBudget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteDepth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteTrapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullInformation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestTrap": [],
+      "lossClosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostSet": [],
+      "noStrategyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimalAt": [],
+      "optimalCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimalQuery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rangeLower": [],
+      "rangeRead": [],
+      "staticTrapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stationary": [],
+      "stationaryIff": [
+        "propext"
+      ],
+      "strictGap": [],
+      "trapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trapSound": [],
+      "uniqueDepth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "winTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "35d99a7f0c4662e150483456cac0b2713e78ebcf",
+    "candidate_blob": "e350e9d2951e844a6e1d0f15807f9b9838d2657b",
+    "candidate_head": "ae6a9ebf1c8aaaf9ae38016968d911c4032b768e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "05a4d17d5db6e6efe1dfa3fdd538e8b7b726638a2009a80c5590c0127c373d98",
+      "candidate-blob.txt": "bf3f9c3e451328831696f480d73a1081ea310f3c3764a6c1af5287983939ea97",
+      "candidate.lean": "7bf0114fd5afef5cc42df87327402adc255270a17bdecdacd637272dce43a12b",
+      "closure.txt": "d1e609de490373641116d9f954b095b7702747b436a9daa0f81e2c5ddcfc82c1",
+      "direct-axioms.json": "115554345cd6517f7787253364cf24870604b6ca5ba8eccc2571ee35ad042d40",
+      "direct-receipt.json": "63ceaf1c1a011d72f979c31e02d85f15f73aea57591e67be53ae2ee1f745d90f",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "3aef10085f966a045c69109b5a3d6afac43b2367b003ab40e48d1d0ce2953fe7",
+      "parents.json": "ea42d04e084ced9cf3b20f5e9ff0afa1cff4aca4a004042cf35c22df65e96d05",
+      "proposal.txt": "be87fb0925ab7a60c0f70f90a920947d9db32844c403a6559776a386d11fe14f"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461749,
+    "mcp_axioms": {
+      "budgetIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compressionLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "costOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "countdownOK": [],
+      "depthClasses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendDepth": [],
+      "finerBudget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteDepth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteTrapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullInformation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestTrap": [],
+      "lossClosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lossFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noStrategyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimalCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimalQuery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rangeLower": [],
+      "staticTrapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stationaryIff": [
+        "propext"
+      ],
+      "strictGap": [],
+      "trapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trapSound": [],
+      "uniqueDepth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "winTransfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "55218d38bd29246ea078d6086e6a498c88f8213c5336953b3720bbe52f71d523",
+    "sandbox_runner": 1000461746,
+    "sandbox_zip_sha256": "567393627b6ed9ae992135f30a11d4ecf8ee8611437c58056b4fc6bfbe53e66e",
+    "source_sha256": "7bf0114fd5afef5cc42df87327402adc255270a17bdecdacd637272dce43a12b",
+    "status": "DO_ETA_V108_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "boundedIff",
+      "obstructionIff",
+      "adaptiveIff",
+      "forgetExtra",
+      "staged",
+      "correct",
+      "within",
+      "win",
+      "solves",
+      "fibreOf"
+    ],
+    "closure": 2795,
+    "lake": "4cb0c20ec801ef9f9aaa39fc86be72512ab0841ef59b2e5dd031c33bda009437",
+    "direct": "7f167e363427b0f95d0e62740ef666a1f0bd131d77a8675a77c6950dea225afe",
+    "parent_olean": "a5cca1cc123b4a00a61816d8361346eba90fe08e9dbdb8ca1869305c7c8e9ffb"
+  },
+  "catalog": 17764774439,
+  "runs": [
+    51582792805,
+    51584519359,
+    51585404652,
+    51585404685,
+    51585404606,
+    51585404800,
+    51585404631
+  ],
+  "main_ci": [
+    [
+      51585404652,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51585404685,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51585404606,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51585404800,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51585404631,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159434501127,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159434910392,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159434910406,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159434910476,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159436994469,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17767976248,
+      "sha256:39905dd012f5dff6fe612523b9eef9b087d97b1b86bff258d355956ca3bc8a2d"
+    ],
+    [
+      17766868937,
+      "sha256:567393627b6ed9ae992135f30a11d4ecf8ee8611437c58056b4fc6bfbe53e66e"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "be84e7650498c03909a0c660a59cffc9d31ec878",
+      "run_id": 51582036285,
+      "reason": "Lean rejected the zero-depth win rewrite under a lambda, ambiguous not_imp and mixed existential binder syntax. Use an explicit zero-depth fact, direct negation proof and separate binders.",
+      "artifacts": [
+        [
+          17766183119,
+          "sha256:607495c6ab6c7660e455e3e31784a66bafac71af2cd4edbb9556c3d3b90fe7fb"
+        ]
+      ]
+    }
+  ],
+  "scope": "Well-founded adaptive response trees from v107. For inhabited candidates with a fixed state, either there is a unique minimum uniform depth, a solving tree exists but no uniformly bounded tree works, or a closed obstruction excludes every solving tree. Only the depth is unique. With finite response types the middle class is empty on a single candidate set. strictGap realizes it for an infinite answer alphabet in a generic example. For state transitions, lostSet is the greatest fixed point of blocked for the terminal-state target. Stationary observations recover v107. For the original target one must retain it in the state. For DO supported central signals under groupoid localization, noStrategyIff localizes the obstruction to an inhabited fibre and costOrder compares codes refining within retained fibres. This is a worst-case query count, not a runtime bound, an optimal finite memory cardinal, or an extension of localization to arbitrary irreversible categories.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
