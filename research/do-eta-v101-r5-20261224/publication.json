@@ -1,0 +1,493 @@
+{
+  "pr": 4019,
+  "main": "f1b049a617a02cee82a0e134e65e5bbaa7db1d89",
+  "base": "7eba2e72fa8adbe166b7981cd897e07ae05c6c36",
+  "premerge": "030cecd642c2fc8d72cc71e49d85eac01396f480",
+  "formal": "4fbc1b5268f2f59742630be5b36827490f149793",
+  "candidate": "3e1a880c1af0e90f9806f0a59365ea2f9258efbd",
+  "blob": "df37ab021b3712af4527199bbbffb283d3871a4d",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 36,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "EdgeChoice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "EdgeRecord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "History": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Reads": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Selected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Selections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TargetChoice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chainResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuitIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detourTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edgeChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edgeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedRepair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourSelected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorPasting": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointInterval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointRoof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostHistory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeCircuit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rebaseSelection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recordEdges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relativeLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reselect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residualClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictedResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedEquality": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportCoord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "7eba2e72fa8adbe166b7981cd897e07ae05c6c36",
+    "candidate_blob": "df37ab021b3712af4527199bbbffb283d3871a4d",
+    "candidate_head": "3e1a880c1af0e90f9806f0a59365ea2f9258efbd",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "50e6b4563021d09c7095cd1c3ed99eeeb49e3f046ae404316427c8abb2986e9d",
+      "candidate-blob.txt": "1894ea0d1ba4e9e40449954154ce1eda14afe3af1d56e4093096cd92bd32dba2",
+      "candidate.lean": "3bfa8b8cd7364639687149d05b2e9da77505c336d4ab3a1b4897d21772d5b8f2",
+      "closure.txt": "f1a9613d53958868ffbde45277e7ce4d7733f67a581d80d4c323f2461a3cf5d4",
+      "direct-axioms.json": "364fa859293004d8124a17c84771a3842c7ad2c2924f77fbbff5560c6f8badad",
+      "direct-receipt.json": "c835df98a9ba881a493340e193f8858ea2d1029f85566fa890eec97a2bf0d9ee",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "d555b21665a9c5056d0965fb966ebe9cc9bc9f1ab9a9258096918d4d30de7a0a",
+      "parents.json": "3fd3380e9e49d830d0ae8c949c41ac4d70d1364a7050f49ad1cdc5e2ebd08e2c",
+      "proposal.txt": "a19bdbc0b2721515d04e546369e7d170b503dcd460fd31101ffd83197509616b"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461235,
+    "mcp_axioms": {
+      "chainResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuitIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detourTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edgeChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edgeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedRepair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourSelected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorPasting": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointInterval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointRoof": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loopCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostHistory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeCircuit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rebaseSelection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relativeLoop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reselect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residualClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictedResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selectedEquality": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroResidual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "2cf287180312d042e87a1853f1e9e05f547e5210b6497c72f1019552d355221d",
+    "sandbox_runner": 1000461215,
+    "sandbox_zip_sha256": "8fc15bf3844c74faa78c905c5bf48f741546e343d63c1f28debafee80daeaaf5",
+    "source_sha256": "3bfa8b8cd7364639687149d05b2e9da77505c336d4ab3a1b4897d21772d5b8f2",
+    "status": "DO_ETA_V101_R5_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "residualIff",
+      "realizeSupported",
+      "coordTwist",
+      "routeIff",
+      "commonRoof",
+      "coherence",
+      "dependence",
+      "allProtected",
+      "intervalIff",
+      "fourCells",
+      "completeInvariant",
+      "fourDefects",
+      "traceIff",
+      "restrictKernel",
+      "coordChain",
+      "baseChange",
+      "obstructions",
+      "partialReselection",
+      "detourIff",
+      "basedDetection",
+      "obstructionIff"
+    ],
+    "closure": 9404,
+    "lake": "4f3ad011edcae794ddfaa2efa2b1dc52c373c04c7a0fdc1161dc583fad373e07",
+    "direct": "5b24d2e07b1909d6504eb57fa39dd42df622758e895dc6c5f5d2d0f383274564",
+    "parent_olean": "13fa896d863bae94a58283c7cfb0074f4bede03b1782ebfec2bc5f9695cfa397"
+  },
+  "catalog": 17743288547,
+  "runs": [
+    51533245998,
+    51534595438,
+    51535675334,
+    51535675246,
+    51535675277,
+    51535675300,
+    51535675320
+  ],
+  "main_ci": [
+    [
+      51535675334,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51535675246,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51535675277,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51535675300,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      51535675320,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159268743482,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159269180518,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159269180679,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159269180695,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159272034158,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17747335480,
+      "sha256:2a759060421b80df27db8771551d1d524e5b0a4658c60d90a844d0f7b249f285"
+    ],
+    [
+      17746049784,
+      "sha256:8fc15bf3844c74faa78c905c5bf48f741546e343d63c1f28debafee80daeaaf5"
+    ]
+  ],
+  "failed": [
+    {
+      "run": 51529629277,
+      "sha": "e17a932e154441f6c3854f0964905be5ab524803",
+      "artifact": 17745876837,
+      "digest": "sha256:5afd28d8dab2438115caff4584b964d75606efd3f12ca0949b6f5a89eea9c562",
+      "diagnosis": "Projection in comparison notation failed precheck. Timeout after cascading errors. Replaced notation with a type abbreviation."
+    },
+    {
+      "run": 51531415740,
+      "sha": "8435591d1b8c991a8e67438d5ed7eabe1fed6881",
+      "artifact": 17744339936,
+      "digest": "sha256:d4da479143b1e80de11d9f4104634b4f5c1bdcee0393208b231a97dd8ec77a3a",
+      "diagnosis": "Universe constraints on route parameters. Replaced nested pair projections with a structure."
+    },
+    {
+      "run": 51532048469,
+      "sha": "a095603442cd19b1a80787f4f706a901725bc594",
+      "artifact": 17746272095,
+      "digest": "sha256:3037d7200e3b39a1a7c8a7d4440096d08db6195226ede2e6166891ab33dad07c",
+      "diagnosis": "Same universe constraints persisted. Bound each route explicitly at the theorem."
+    },
+    {
+      "run": 51532568923,
+      "sha": "a804a2a0c91cdba80c9042a9fd7d90dcc0fb2f74",
+      "artifact": 17745824549,
+      "digest": "sha256:173f511142d740e761b0ec358c09dda477156093bdd19633597332645b053910",
+      "diagnosis": "Explicit universes inside notation failed precheck. Expanded route and selection types at use sites."
+    }
+  ],
+  "scope": "Finite minimal-repair history inhabitation iff attainable. Common output and full-protection equality do not identify histories. Each edge records a comparison under SameBoundary or evidence of boundary failure. Selected includes a separate terminal comparison. For fixed parallel targets, modification existence is equivalent to trivial relative loops, and a witness is unique. At a chosen base identification a circuit is realizable on a given history exactly for a central supported family. Directed detours, connected obstruction and reversible C60 return retain their hypotheses. No automatic parallel comparison, canonical fibre identification, or global filling is asserted.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. Concurrent change only added QiC60TerminalDiamondsV7_83.lean. Validation step display retained v100 count 19. The actual checked list, assertion and MCP receipt contain 27 theorems across 36 declarations. No manual postmerge Lean rerun."
+}
