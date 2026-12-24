@@ -1,0 +1,106 @@
+name: NIWL-S strict presentation R2 validation
+on:
+  push:
+    branches: [validation/niwl-strict-r2-20261225]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [sandbox, independent]
+    env:
+      BASE: '159db4af0ab8e372a30fc43a85e15a3149e1a3b7'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact base
+        run: |
+          set -euo pipefail
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" "$BASE"
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD:formal/Kuu/F112/Physical.lean)" = 26b68718d073ba5d9d69e9a4d7eb5f326ce9ab39
+          test "$(git -C canonical rev-parse HEAD:formal/Kuu/Presentation.lean)" = b3d8ac68e70b3bc5086eefaca29f24316189095c
+          mkdir -p "$RUNNER_TEMP/niwl-s"
+          git -C proposal rev-parse HEAD > "$RUNNER_TEMP/niwl-s/head.txt"
+          cp proposal/research/minimal_core/niwl_strict_20261225/NIWLStrictFiniteR2.lean "$RUNNER_TEMP/niwl-s/NIWLStrictFinite.lean"
+      - uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-159db4af0ab8e372a30fc43a85e15a3149e1a3b7
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install pinned Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore exact verified project
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-s"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51610318129" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17778538105" > "$out/cache-artifact.json"
+          jq -e '.head_sha=="159db4af0ab8e372a30fc43a85e15a3149e1a3b7" and .status=="completed" and .conclusion=="success"' "$out/cache-run.json"
+          jq -e '.id==17778538105 and .digest=="sha256:ed9b5ef9a1593df262c6baefc051a3833ecfe198475f069ebbed624ba32d9783" and .expired==false' "$out/cache-artifact.json"
+          GITHUB_SHA="$BASE" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$BASE" 2>&1 | tee "$out/cache.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache.log" | grep -F 17778538105
+      - name: Verify dependency pins and actual Lean proof
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/niwl-s"
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          m=json.loads(Path("lake-manifest.json").read_text())
+          for p in m["packages"]:
+              if p.get("type")!="git":continue
+              d=Path(m["packagesDir"])/p["name"]
+              if not (d/".git").exists():
+                  d.mkdir(parents=True,exist_ok=True)
+                  subprocess.run(["git","-C",str(d),"init","-q"],check=True)
+                  subprocess.run(["git","-C",str(d),"remote","add","origin",p["url"]],check=True)
+                  subprocess.run(["git","-C",str(d),"fetch","--depth=1","--no-tags","origin",p["rev"]],check=True,timeout=180)
+                  subprocess.run(["git","-C",str(d),"checkout","--detach",p["rev"]],check=True)
+              assert subprocess.check_output(["git","-C",str(d),"rev-parse","HEAD"],text=True).strip()==p["rev"]
+          assert next(p["rev"] for p in m["packages"] if p["name"]=="mathlib")=="5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          PY
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          git diff --exit-code -- lake-manifest.json
+          lake env lean --version | tee "$out/version.log"
+          grep -F '4.30.0-rc2' "$out/version.log"
+          python3 scripts/check_kuu_foundation.py --output "$out/independence.json" > /dev/null
+          cp "$out/NIWLStrictFinite.lean" formal/Kuu/NIWLStrictFinite.lean
+          lake env lean -DwarningAsError=true -o "$out/NIWLStrictFinite.olean" formal/Kuu/NIWLStrictFinite.lean 2>&1 | tee "$out/lean.log"
+          python3 - <<'PY'
+          import os,re,json,hashlib
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"niwl-s"
+          src=(out/"NIWLStrictFinite.lean").read_text();log=(out/"lean.log").read_text()
+          assert not re.search(r'\b(sorry|admit|native_decide|axiom)\b',src)
+          names=re.findall(r'(?m)^#print axioms (\w+)$',src);assert len(names)==12
+          result={}
+          for n in names:
+              q="Kuu.NIWLStrictFinite."+n
+              a=re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",log)
+              no=re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",log)
+              assert len(a)+len(no)==1,(n,log)
+              vals=[] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(vals)<={"propext","Classical.choice","Quot.sound"},(n,vals);result[n]=vals
+          (out/"receipt.json").write_text(json.dumps(dict(base=os.environ["BASE"],head=(out/"head.txt").read_text().strip(),source_sha256=hashlib.sha256(src.encode()).hexdigest(),axioms=result),sort_keys=True))
+          PY
+          git diff --exit-code
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: niwl-s-formal-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/niwl-s/
+          retention-days: 30
