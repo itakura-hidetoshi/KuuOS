@@ -1,0 +1,376 @@
+{
+  "pr": 4037,
+  "main": "159db4af0ab8e372a30fc43a85e15a3149e1a3b7",
+  "base": "271ee85e5ce84e99b422be52f098c1de03b4b21d",
+  "premerge": "20aef24b184e5950f828e9c3aa524c9a3af9396a",
+  "formal": "d4b135caaa50c3ec2c610ab462b423b90f4941dd",
+  "candidate": "e047e06b0b527d9f2be96fe1d2d4a69f13479d6a",
+  "blob": "56cfb7ac077348e6364cf51efec11216f6d5e05c",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 33,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "allWordsCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "concatenate": [
+        "Quot.sound",
+        "propext"
+      ],
+      "continuationIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endpoint": [],
+      "endpointAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointTest": [
+        "Quot.sound",
+        "propext"
+      ],
+      "eraseTailIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeInContext": [
+        "Quot.sound",
+        "propext"
+      ],
+      "executable": [],
+      "firstCause": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "follows": [],
+      "guarantee": [],
+      "historyCollision": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyIff": [],
+      "interchangeable": [],
+      "knownTail": [],
+      "liveHistory": [],
+      "memorySafe": [],
+      "memoryTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readSafe": [],
+      "residual": [],
+      "residualAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safeChoice": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safePrefix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "safeWord": [],
+      "savedTail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singletonIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceMemoryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceSwapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniformExchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "271ee85e5ce84e99b422be52f098c1de03b4b21d",
+    "candidate_blob": "56cfb7ac077348e6364cf51efec11216f6d5e05c",
+    "candidate_head": "e047e06b0b527d9f2be96fe1d2d4a69f13479d6a",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "a5287fe24379438ed9f16fe4f02a3d32781a5ca37b55e4f89fdadfa16f6add62",
+      "candidate-blob.txt": "710d9c9fcee997067a96e337d5a7d0c19dc6e44d3e8140afafdb4eecff707a4a",
+      "candidate.lean": "81e65a3c07e3a0d0df8eb95b07e67a15af50819796b7a385756332d5c15fca71",
+      "closure.txt": "cf5a530255f6a275170265f8736968a5c017e937b245ed8eb6cdf43c9066efc8",
+      "direct-axioms.json": "222805a4f596d61bd2c5529948d6f9c461dca9950271408267bc4ced194d8496",
+      "direct-receipt.json": "33a4d51c965491d9174dc187f742fcf4c1c5a0001b5d29e56b532734b0d42bc2",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "fb7e6b05810411d4c699192204b55b1a27a474ac0be5d6d2c6f325c68aa7b41f",
+      "parents.json": "09f6c089f0db8ba6ae24a783e5b8b016e8236a450b569897a2b5c411257b3384",
+      "proposal.txt": "a80f6be7a14b6a87e0a14d22344e03ab7e153a78f853d3161db441351f7aeec6"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000461902,
+    "mcp_axioms": {
+      "allWordsCapacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "concatenate": [
+        "Quot.sound",
+        "propext"
+      ],
+      "continuationIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "endpointTest": [
+        "Quot.sound",
+        "propext"
+      ],
+      "eraseTailIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeInContext": [
+        "Quot.sound",
+        "propext"
+      ],
+      "firstCause": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyCollision": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyIff": [],
+      "knownTail": [],
+      "liveHistory": [],
+      "memoryTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readSafe": [],
+      "residualAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safeChoice": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safePrefix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "savedTail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singletonIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceMemoryIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "traceSwapIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniformExchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "a1c2ed9f8041ec6fa4667a1c69e1c07c85ee8bb81cd20f2d9ec1b36a060f3ec2",
+    "sandbox_runner": 1000461899,
+    "sandbox_zip_sha256": "c5d2c87f49816dbf0ede8af099b6ec2bdcf6665901a2d5053dc3f581f1a4c863",
+    "source_sha256": "81e65a3c07e3a0d0df8eb95b07e67a15af50819796b7a385756332d5c15fca71",
+    "status": "DO_ETA_V110_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "startIff",
+      "startFailure",
+      "snapshotIff",
+      "conflictLost",
+      "totalDevice",
+      "eraseFirstIff",
+      "protectionIff",
+      "blindIff",
+      "traceSeparation",
+      "protectiveCapacity",
+      "accepts",
+      "afterRead",
+      "lostSet"
+    ],
+    "closure": 1498,
+    "lake": "1d045fc4fe071023dd907476acea47c4c89f930ad95bd9e404bcd9d7245e7cb2",
+    "direct": "ff2e9a325845bad73fa76b4f8133c64e623bd2eb6a9fc25e3863b4d0c3d1b428",
+    "parent_olean": "d08287477aaeb66be7ee258673c5515906103dd30b1cbcbad2c21df46e21e941"
+  },
+  "catalog": 17770715991,
+  "runs": [
+    51607746819,
+    51609217641,
+    51610317983,
+    51610318005,
+    51610317946,
+    51610318015,
+    51610318129
+  ],
+  "main_ci": [
+    [
+      51610317983,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ],
+    [
+      51610318005,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      51610317946,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      51610318015,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      51610318129,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "governance": [
+    [
+      159516996616,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      159517430273,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      159517430290,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      159517430343,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      159520255115,
+      "Governance gate and audit summary",
+      "success"
+    ]
+  ],
+  "artifacts": [
+    [
+      17776319307,
+      "sha256:c5d2c87f49816dbf0ede8af099b6ec2bdcf6665901a2d5053dc3f581f1a4c863"
+    ],
+    [
+      17776084470,
+      "sha256:8ef73f616ea68e4e81c084b3925614e6bc1044b99bbea2704fe0a64e2ffae5f6"
+    ]
+  ],
+  "failed": [
+    {
+      "candidate": "cf0178f0e4701675bb24a4670675c36e2c661d5d",
+      "run_id": 51606921164,
+      "reason": "The lexical precheck flagged 'admit' in a documentation sentence. Rephrased prose without altering checks or theorem statements.",
+      "artifacts": [
+        [
+          17775414007,
+          "sha256:ada4a6a2054f91fc32d0a49444bf078e209eb0d0d68e51294a2560e88656c29f"
+        ]
+      ]
+    },
+    {
+      "candidate": "b4b1943bdbb3c5af275783fbe9c00d4a7697e162",
+      "run_id": 51607025940,
+      "reason": "liveHistory destructured live before reuse. historyIff used a redundant rfl after rw. Keep the original witness and remove the extra tactic.",
+      "artifacts": [
+        [
+          17777036389,
+          "sha256:48df1050c2943db3d2841fdaff952950d66f49d2d8cdb1b1fc7a754224572ec8"
+        ]
+      ]
+    }
+  ],
+  "scope": "A prescribed finite word, with dependent answers and unrestricted well-founded continuation. Safety means execution on every live branch and recoverability at every endpoint, not success along a selected reply. Universal interchangeability tests predicates of endpoint candidate sets, not equality of histories. The first failure is relative to a fixed word and initially recoverable candidates. The original-state collision criterion assumes a snapshot and tracked dynamics. The all-words capacity and read/erase threshold are for the v109 two-action device with full ordered responses, groupoid localization and codes computed from the v105 retained value. No assertion about arbitrary irreversible categories, physical response timing or bounded storage of the full history.",
+  "protocol": "Source matched canonical file byte for byte. Source and receipt SHA-256 recomputed. No manual postmerge Lean replay."
+}
