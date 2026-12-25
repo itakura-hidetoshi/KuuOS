@@ -1,0 +1,787 @@
+{
+  "pr": 4071,
+  "main": "0591c007a54a6077b929f62b89f17c415135df48",
+  "base": "ef4c24fd9c1aeea7b83fedfc2e3f4a6d01be5a50",
+  "premerge": "36232adb48c3381bb8afc191978a6b355a01cdbc",
+  "formal": "29e898c6906cb8f2caaa7791837f2e9bad8c6b6d",
+  "candidate": "79c74e9d9d239703be43bee1645e4156d1dad152",
+  "blob": "93fa72cd20b064c0b56eb96d31ebb83af923ae40",
+  "validation_run": 51746705773,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 72,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Redex": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Serial": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Seven": [
+        "Quot.sound",
+        "propext"
+      ],
+      "adjointHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allWeightsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assocBlocked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atomCount": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atomRealized": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cancelOuter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "columnBlocked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "contraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "counitFor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendsToStacks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorCounit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorTriangles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyKernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageDirected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imagePair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "irreversible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joinSerial": [
+        "Quot.sound",
+        "propext"
+      ],
+      "leftApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftCounitLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftModelLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftTriangleIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftUnitLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mapSerial": [
+        "Quot.sound",
+        "propext"
+      ],
+      "modelModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mutualSeven": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedKernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderVisible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathCount": [
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveIffOutside": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prestackDetects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rankSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rawCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawCounit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTriangles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectedUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionPreserves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rightApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rightModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rightTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rightTriangleIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rowBlocked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "serialRealized": [
+        "Quot.sound",
+        "propext"
+      ],
+      "serialize": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sevenLength": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sevenOrder": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sixIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stackCounit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stepCriterion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "swapAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "swapImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "swapNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weightedImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "ef4c24fd9c1aeea7b83fedfc2e3f4a6d01be5a50",
+    "candidate_blob": "93fa72cd20b064c0b56eb96d31ebb83af923ae40",
+    "candidate_head": "79c74e9d9d239703be43bee1645e4156d1dad152",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "d797dae7737912d81c38e0a610c84b1850e128c330b279c92536ccb7148c85d1",
+      "candidate-blob.txt": "8ef29a6e49dc53615943af5f3f32f25a5793d15083910142b0339149668697dd",
+      "candidate.lean": "0a51926e8bddca372f432face14c5505af56258df5c95716fbecffbb2a5ee338",
+      "closure.txt": "c50267f5a6c13a241784effd2d26aa8b36c5439363d7f0101f8b5b41006a8e62",
+      "direct-axioms.json": "76c2332fa475aff04d5c119e63c01c52f7f24142d6306272d1bf50851e1dc669",
+      "direct-receipt.json": "904c153c48b9ca3182d223babb10d1d6b30a8c52e17f89cf23feb2fcaf77a1af",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "ae1cc864b9de2510ac39d7dd5b3f748125e22832c222d71c6df645ca4b162368",
+      "parents.json": "a33b811b872ed1562340ec428da5ed17e31cf5cbbda82a3778089057173de1c0",
+      "proposal.txt": "4d49efd7064acc268ce0a3a5779753ba6c64e91a73863f8922958009e336d0f3"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463244,
+    "mcp_axioms": {
+      "allWeightsIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assocBlocked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atomCount": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atomRealized": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cancelOuter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "columnBlocked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendsToStacks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatorWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyKernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageDirected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imagePair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "irreversible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joinSerial": [
+        "Quot.sound",
+        "propext"
+      ],
+      "leftApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mapSerial": [
+        "Quot.sound",
+        "propext"
+      ],
+      "mutualSeven": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedKernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orderVisible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathCount": [
+        "Quot.sound",
+        "propext"
+      ],
+      "preserveIffOutside": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prestackDetects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectedUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionPreserves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rightApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rowBlocked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "serialRealized": [
+        "Quot.sound",
+        "propext"
+      ],
+      "serialize": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sevenLength": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sevenOrder": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sixIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stepCriterion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "swapImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "swapNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weightedImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "1b9aee7e8694e7bd3a2f76550293f4ca8531f51d7344a18052f7ec98e62299dd",
+    "sandbox_runner": 1000463239,
+    "sandbox_zip_sha256": "9b16ed43ab0bd84010dcd3a53e7059ccc699265c7866bd878571532184d4b956",
+    "source_sha256": "0a51926e8bddca372f432face14c5505af56258df5c95716fbecffbb2a5ee338",
+    "status": "DO_ETA_V126_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "mixedAt",
+      "constructed",
+      "firstKernel",
+      "secondBijective",
+      "mergeIff",
+      "becomesInvertible",
+      "localTestIff",
+      "fixedLength",
+      "balance"
+    ],
+    "closure": 11912,
+    "lake": "b3c6bb7b702ac54ac7d82e60b9ada9be49c6b9d4acfb38b5c49602a058dda220",
+    "direct": "2439d1d4774afff6b0e3e02d95a3bbe7fdb7a056102eb86768388a9c58317cfb",
+    "parent_olean": "f46ed86775606284d7b137826f4ce52fe536ca5060ec3367c2fec70e50bacdf2"
+  },
+  "governance": 51748030891,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 159974201161,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 159974425022,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 159974425062,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 159974425088,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 159976292029,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51748764053,
+      "conclusion": "success"
+    },
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51748763996,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51748764021,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51748763999,
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51748763960,
+      "conclusion": "success"
+    }
+  ],
+  "successor": "c1771770b88179f09bc9c416fb62d6860d4d407d",
+  "successor_checks": [
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51749326475,
+      "conclusion": "success"
+    },
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51749326560,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51749326545,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51749326505,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51749326516,
+      "conclusion": "success"
+    }
+  ],
+  "merge_lean_steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check build entrypoint syntax",
+      "conclusion": "success"
+    },
+    {
+      "name": "Test verified main restore routing",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check independent extension and unchanged public roots",
+      "conclusion": "success"
+    },
+    {
+      "name": "Confirm verified public root reuse",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Set up pinned Lean and Lake",
+      "conclusion": "success"
+    },
+    {
+      "name": "Restore Lake workspace cache",
+      "conclusion": "success"
+    },
+    {
+      "name": "Restore prior verified F112 parent project build",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Restore certified project for main or rebuild without project cache",
+      "conclusion": "success"
+    },
+    {
+      "name": "Resolve pinned Lake dependencies only when missing",
+      "conclusion": "success"
+    },
+    {
+      "name": "Compile pinned Lean 4 target without rewriting dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Warm current dependent-origination theorem spine for PR caches",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify complete public root outputs and record frontier duration",
+      "conclusion": "success"
+    },
+    {
+      "name": "Warm latest F112 historical bridge for child PRs",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Save verified main Lake workspace cache",
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "Save verified F112 parent project build cache",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Upload main verification measurements",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload formal validation log",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v6",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "187155592d402a482565d66b5d9e5a74ed0ac196",
+      "run": 51743767894,
+      "repair": "明示的な宇宙引数をローカル記法から外し、比較を一般の Arrows に分離して展開負荷を抑制"
+    },
+    {
+      "revision": 2,
+      "commit": "567f0de1213c827c3164acbd3e78017770a46d88",
+      "run": 51745477116,
+      "repair": "未使用記法の除去、チャート圏の局所インスタンスと Trail・Reduction・局所化の名前解決"
+    },
+    {
+      "revision": 3,
+      "commit": "db20774afb83ac03ada39433e57662cfe81038a2",
+      "run": 51746077673,
+      "repair": "単射性を個別の等式に適用し、Lean の自動生成名 below と衝突した構成子を改名"
+    }
+  ],
+  "reflection_triangles": true,
+  "serial_criterion": true,
+  "directed_seven": true
+}
