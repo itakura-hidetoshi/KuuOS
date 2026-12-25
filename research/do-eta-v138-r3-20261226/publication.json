@@ -1,0 +1,527 @@
+{
+  "pr": 4099,
+  "main": "9610c592bb2598ba6e20d3cb868f84a3802ce720",
+  "base": "249b96bbd9e7225a4ee6f7b0d13b1c31970f2f64",
+  "formal_parent": "c3b897ae49d161a1f020097352e187463cb1de81",
+  "premerge": "c3b897ae49d161a1f020097352e187463cb1de81",
+  "formal": "92da0663970f9e9686b8c4bf7af770cbaa9021b6",
+  "candidate": "1e4e1d624285afacb6f588c037754a43cdef5cca",
+  "blob": "a283bd9abbdb128c3cff6db66e5ed5f479db76db",
+  "validation_run": 51841018068,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 57,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Patch": [],
+      "Rate": [],
+      "admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ballot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "barrier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beyondBarrier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compensate": [
+        "Quot.sound",
+        "propext"
+      ],
+      "contact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "contacts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "controlledLock": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleEdge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detune": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "drift": [
+        "Quot.sound",
+        "propext"
+      ],
+      "entrain": [
+        "Quot.sound",
+        "propext"
+      ],
+      "escaped": [
+        "Quot.sound",
+        "propext"
+      ],
+      "firstCost": [
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstHop": [],
+      "firstReverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flicker": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interaction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "island": [
+        "Quot.sound",
+        "propext"
+      ],
+      "localVote": [
+        "Quot.sound",
+        "propext"
+      ],
+      "neighbours": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nextHop": [],
+      "optimalTail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "properCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recurringMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relaxEdge": [
+        "Quot.sound",
+        "propext"
+      ],
+      "restoreOne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retryLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retryLimit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "slip": [
+        "Quot.sound",
+        "propext"
+      ],
+      "smallPatch": [
+        "Quot.sound",
+        "propext"
+      ],
+      "smoke138": [
+        "Quot.sound",
+        "propext"
+      ],
+      "starAt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "starCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starSieve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starSystem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starUnion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "touching": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "undo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viewAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleDirection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleGap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weakFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weakOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weakStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "249b96bbd9e7225a4ee6f7b0d13b1c31970f2f64",
+    "candidate_blob": "a283bd9abbdb128c3cff6db66e5ed5f479db76db",
+    "candidate_head": "1e4e1d624285afacb6f588c037754a43cdef5cca",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "4be0f677026244c11d82ff027368d200c3a52cdef1a6d5177bb1ad7f8955ebbd",
+      "candidate-blob.txt": "1231c3fd00640dea0d7377b57807432866532042e75c6f902a273df443bcaf59",
+      "candidate.lean": "81bca008f0dcb6be1ce7acd48538e12a01eadd7b4d8c102e080af5185f5cef6a",
+      "closure.txt": "f488f863556a34f4db70f224bb3c4780c1f70de63beba077ad2715e73fe9e1d3",
+      "direct-axioms.json": "0743d58a7a26deac652a26dce41b76a516f0f235b4ca44fe2fb534344838be07",
+      "direct-receipt.json": "297bb82633ac72c1c048e364eb53674408eb1bc8a76da8fdf7260fa6ba10e08f",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "06c2c20185e128603b51864d5788b0eead83cbe3c77e2d151c328e6881a4b81d",
+      "parents.json": "9ccccbcbe0ddcaef596cb789d677b1753857e85a02c723fdb38ebf343ce0caa8",
+      "proposal.txt": "bca2eb6628851403c5c6f089931fa21613031b230e4b4bd68fb4b4e9c018cc2d"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000464289,
+    "mcp_axioms": {
+      "admitted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ballot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "barrier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beyondBarrier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "controlledLock": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detune": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "entrain": [
+        "Quot.sound",
+        "propext"
+      ],
+      "firstCost": [
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstReverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "neighbours": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimalTail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "properCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recurringMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restoreOne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retryLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retryLimit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "slip": [
+        "Quot.sound",
+        "propext"
+      ],
+      "starCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "starUnion": [
+        "Quot.sound",
+        "propext"
+      ],
+      "touching": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleDirection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleGap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleOrder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weakFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weakStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "d31e9550a15aaf2b59dfdf0ea194235a1082ab9b2b4a70248b85b3cc679c47e4",
+    "sandbox_runner": 1000464276,
+    "sandbox_zip_sha256": "57ed53d8832fd162c65b6dd58377861d5eb7f4e1e8bd9128fc99543022bda204",
+    "source_sha256": "81bca008f0dcb6be1ce7acd48538e12a01eadd7b4d8c102e080af5185f5cef6a",
+    "status": "DO_ETA_V138_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "copyRule",
+      "fairLock",
+      "rotatingLock",
+      "zeroBarrier",
+      "book",
+      "costGap",
+      "majorLaw",
+      "recoverContext",
+      "orderVisible",
+      "retainedIff",
+      "observedKernel"
+    ],
+    "closure": 12859,
+    "lake": "f1a339ba9e284b1a05d488395a0570f0b64cf3a253c57d575a82c7ed7e492bde",
+    "direct": "7a922114a6155a583ab7795f15df74e88c834003df9e4477597c008f02b5e123",
+    "parent_olean": "0abc2f77824d7be82c243089ca78ebc3c3a63067c60dd6ec8dfcd53d9b260283"
+  },
+  "governance_run": 51842274522,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160275556484,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160275760332,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160275760338,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160275760357,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160277331306,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51842904120,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51842904171,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51842904173,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51842904128,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51842904151,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51839335368,
+      "sha": "b4172490d85070798f8a3f359ca1338e685e186f",
+      "reason": "Direct Lean checking of barrier exhausted the reduction budget. Separate stock accounting, contact detection and scalar arithmetic without changing the bound."
+    },
+    {
+      "run": 51840120366,
+      "sha": "1aafb81be3b46f826f491feed5fbaa39e250d9f4",
+      "reason": "R2 isolated firstFull's final definitional conversion. Explicitly rewrite both two-cell counts and the additive identities before transporting the equality."
+    }
+  ]
+}
