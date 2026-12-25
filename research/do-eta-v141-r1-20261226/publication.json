@@ -1,0 +1,297 @@
+{
+  "pr": 4106,
+  "main": "df75fd88525dac3531986f3d57f2246ec69387cc",
+  "base": "49ecbcdd993095e43cfc97e03e6b1d57b1e4bd96",
+  "formal_parent": "76bfb4990b8dd2a3881bceaf4dd9fe5ba29ac23f",
+  "premerge": "76bfb4990b8dd2a3881bceaf4dd9fe5ba29ac23f",
+  "formal": "ae7abfa9627b096259d72ad662a095f62af86fcc",
+  "candidate": "95fe8e5aadeee6be4f85e8ae5547743721106b79",
+  "blob": "def3dd21ede1c7de005067b86f9dba5f502b8371",
+  "validation_run": 51857666659,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 27,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "AdmissibleOnly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Extensions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "WithWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catPresentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coherentUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonData": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equipped": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extendContext": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "homComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inverseRestriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "presentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawAdmissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawEssential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverContext": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictionLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackExtension": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackPresentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "49ecbcdd993095e43cfc97e03e6b1d57b1e4bd96",
+    "candidate_blob": "def3dd21ede1c7de005067b86f9dba5f502b8371",
+    "candidate_head": "95fe8e5aadeee6be4f85e8ae5547743721106b79",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "b7ed39733ab6463a15afd839bfa50c6261ee9e4af20440aabf1f98605920fbc3",
+      "candidate-blob.txt": "3e4dcdeaf4029d506c82756976304bd5e9687bee6f3cfadc3e52614ea88ede7b",
+      "candidate.lean": "1a91d934c06ad495965340ce29cd0d4756d532cd78c371940567acbba0b09c5c",
+      "closure.txt": "b4f81106ad8c79b91d92cf2032405b52143eacd0a61abe975a544a7c9923287c",
+      "direct-axioms.json": "fd0fae013aa3c3bbc50bdd0d59df681cb0d13cbd96822aeb7e3c37ab9b6cf59f",
+      "direct-receipt.json": "988e5d627d78d1857e5de371e9886d017807e8330ebd249568c2a29e66ca02d6",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "e37617d5590c6637b7d878159a084ad220d3cb8ed40ddfc237393baab83c414f",
+      "parents.json": "a448b0644dbf8eb24a3dc80c63878b927ea69afc8b5bd3525500349dd1d82778",
+      "proposal.txt": "2327def5208a768de9de91f2a55c1b336aa1faf6f8de66babf248439bfe661d4"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000464555,
+    "mcp_axioms": {
+      "catUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coherentUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawEssential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictionLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "9bebd37f5c62e098099fc9837cf7076615f712237961930e4512df04d2fae2f4",
+    "sandbox_runner": 1000464550,
+    "sandbox_zip_sha256": "2fd04928e4387c13eea4bae76ba78304f2eb0f3b87180460aad3442ce5e3ae89",
+    "source_sha256": "1a91d934c06ad495965340ce29cd0d4756d532cd78c371940567acbba0b09c5c",
+    "status": "DO_ETA_V141_R1_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "rebuild",
+      "recoverPull",
+      "admLift",
+      "stackCriterionD",
+      "constructed",
+      "allStackWeights",
+      "catWeights",
+      "stackToRawCriterion"
+    ],
+    "closure": 11837,
+    "lake": "3a3d32457d349a0f4df085df71692f20e828479798937cd3abfa2e41ff3dd033",
+    "direct": "cf259f56675948649ec80dde6179f91691bb47bdc86e5b4e64faa28ee4524794",
+    "parent_olean": "94e4e287c50eaa0d5e3d548ddb7d266690a4ab50712f3286463813b0cc7a0066"
+  },
+  "governance_run": 51858698480,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160328346488,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160328586893,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160328587018,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160328587446,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160330441372,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51859415734,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51859415707,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51859415684,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51859415767,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51859415656,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": []
+}
