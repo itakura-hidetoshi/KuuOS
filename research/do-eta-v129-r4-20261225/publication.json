@@ -1,0 +1,532 @@
+{
+  "pr": 4079,
+  "main": "6ab49434519986b5e167f93ba3a7c26fc409f2a1",
+  "base": "9bf9c0d8ec0e745e3ca122b467c822a4479d28aa",
+  "premerge": "b776ed6facd613fdbeb9970cc54e654240912b9c",
+  "formal": "777148a4fde5bc22bb5de0f0ca861bceb2ae7291",
+  "candidate": "776909d1a11aa635f8382038b198261295d25fe1",
+  "blob": "ed7a59bcea1547f91b750ecb0197295a6f6e8b10",
+  "validation_run": 51767560380,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 52,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Board": [],
+      "Field60": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Panel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Program": [],
+      "actionKernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "advance": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advanceAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advanceState": [
+        "Quot.sound",
+        "propext"
+      ],
+      "agreeTrace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "aliasAction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "aliasExample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boardTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "channel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codeExact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "collision": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleObstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "delta": [
+        "Quot.sound",
+        "propext"
+      ],
+      "displayBoard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "displayFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "displayFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactTrace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "execute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "executeAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "executeFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstStep": [
+        "Quot.sound",
+        "propext"
+      ],
+      "frameAction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "frameCocycle": [
+        "Quot.sound",
+        "propext"
+      ],
+      "globalPanels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalSame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueOn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "idle": [
+        "Quot.sound",
+        "propext"
+      ],
+      "minimalTag": [
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedExample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "programTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTrace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rebase": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordFrame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recordRun": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordSurjective": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverProgram": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictPanel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "returnCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "runBoard": [
+        "Quot.sound",
+        "propext"
+      ],
+      "successive": [
+        "Quot.sound",
+        "propext"
+      ],
+      "tag": [
+        "Quot.sound",
+        "propext"
+      ],
+      "traceAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "9bf9c0d8ec0e745e3ca122b467c822a4479d28aa",
+    "candidate_blob": "ed7a59bcea1547f91b750ecb0197295a6f6e8b10",
+    "candidate_head": "776909d1a11aa635f8382038b198261295d25fe1",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "5a3807296dc9589007ff479caffa3826919b7c1207a494f073c1f7b4c5276036",
+      "candidate-blob.txt": "442f09cd7e102490da201cf4de1ab0506e566efdcd5fb7eb3c620e8e84b59ac8",
+      "candidate.lean": "2c309f5033e19b3eb8c5d1d81851f7344584932b936a226315d89582e5a99294",
+      "closure.txt": "ab3f38bdaeb5c3ef14ac3c682ec16c6f88aa0d82abea4a6b725d746dbe20c2f3",
+      "direct-axioms.json": "cdcdc30bc1e1c2472667c640b16fed0e208f3e9f977cfa0520e63f49de7aa24e",
+      "direct-receipt.json": "c19f7c51f9193f3da9d9dd063eabf9c9bff1b30a9d2a694e44fc739f6bb1b6af",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "bddac516ad709ed1b46eaa7eedab340b16e139cb11b3cf001640806064e70184",
+      "parents.json": "4edde7f212f2975824d43fda3885826c5725510243768629fc5417e4cab99957",
+      "proposal.txt": "52b77e3c853aa09e75392ccabaf9e2a43e22ccd5007e9c4e1b47f39e8317bbc0"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463518,
+    "mcp_axioms": {
+      "actionKernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "advanceAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "advanceState": [
+        "Quot.sound",
+        "propext"
+      ],
+      "aliasAction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "aliasExample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boardTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codeExact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "collision": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleObstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "displayFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "displayFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactTrace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "executeAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "executeFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "factorCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstStep": [
+        "Quot.sound",
+        "propext"
+      ],
+      "frameAction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "frameCocycle": [
+        "Quot.sound",
+        "propext"
+      ],
+      "globalPanels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueOn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "idle": [
+        "Quot.sound",
+        "propext"
+      ],
+      "minimalTag": [
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedExample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "programTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTrace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recordAppend": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordFrame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recordSurjective": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverProgram": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "returnCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "successive": [
+        "Quot.sound",
+        "propext"
+      ],
+      "traceAppend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "ab2f7e5f520939adc34ee40f8912bcd420ccb637ef6f87b8b8dcde61593794ad",
+    "sandbox_runner": 1000463516,
+    "sandbox_zip_sha256": "888bdf469f33adbddeb0cd743f369e8e10ade2c355dfac36b006a56885fd2755",
+    "source_sha256": "2c309f5033e19b3eb8c5d1d81851f7344584932b936a226315d89582e5a99294",
+    "status": "DO_ETA_V129_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "changeFrame",
+      "markInjective",
+      "probeShift",
+      "globalTest",
+      "detect",
+      "observedKernel",
+      "retainedIff",
+      "positionCovariant",
+      "testEverywhere",
+      "relationWordShift_append",
+      "applyRelationWord_phase",
+      "mixed_relation_words_same_state_action"
+    ],
+    "closure": 13775,
+    "lake": "675f2c4ff8e9884ec0d8a2b4e94f6b4cd205bc34300d6b0c051339917dc4ef81",
+    "direct": "7748deb6b7e747ee9df83d2d86eca47523f9e548f1ba40a0f956fd71d17cda1d",
+    "parent_olean": "5f4b8fbabf6033b4fbf9d91654404c45a38a86a44c7d445a8e0b9d16ef54082d"
+  },
+  "governance": 51769051445,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160041772088,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160041974770,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160041974825,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160041974856,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160043406236,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51769631689,
+      "conclusion": "success"
+    },
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51769631646,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51769631705,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51769631565,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51769631659,
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "2072ee84754f1cb13601a8ce5e0a8b5b80859548",
+      "run": 51766302929,
+      "repair": "旧版の検証手順に残っていたルートtree識別子を今回の固定mainから取得した値に修正。Leanソース変更なし。"
+    },
+    {
+      "revision": 2,
+      "commit": "976efa82d6b56980161b0a872329b6978060decb",
+      "run": 51766371945,
+      "repair": "既存局所基準の名前空間を開き、作用を任意の圏で定義。射影の型と切断評価のlet展開を明示。"
+    },
+    {
+      "revision": 3,
+      "commit": "ed8b49662a7e01b5fd4060fa00ab24e9792e68e5",
+      "run": 51766810231,
+      "repair": "基準変更と作用の可換性を加法の交換則で明示。履歴付き作用の復元・全射性判定と相剋相侮の具体例を追加。"
+    }
+  ]
+}
