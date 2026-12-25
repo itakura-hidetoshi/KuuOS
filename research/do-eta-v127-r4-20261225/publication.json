@@ -1,0 +1,1193 @@
+{
+  "pr": 4075,
+  "main": "96ac0d51df5681d557b36e886f402af63b0a03bf",
+  "base": "c1771770b88179f09bc9c416fb62d6860d4d407d",
+  "premerge": "e54dc8e2b32cf782bb4137161743779a7702a24c",
+  "formal": "8ceec45116d11726d66bdc86f5c67a5213b47868",
+  "candidate": "bbd33a647f2db793fb866c3d5da3fb57b1a2924a",
+  "blob": "f01b00b97a006bfc9de796489ff562ef2b42f909",
+  "validation_run": 51753475568,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 154,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Eight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "acquireInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allStackWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ambient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ambientLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "apex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitraryMonad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitrarySwallowtails": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "associativity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "associativityComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "belowStop": [
+        "Quot.sound",
+        "propext"
+      ],
+      "central": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chained": [
+        "Quot.sound",
+        "propext"
+      ],
+      "coherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compatibleTriangles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "counitComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "criticalPeak": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cutSpec": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cuts": [
+        "Quot.sound",
+        "propext"
+      ],
+      "descendInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagonalLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "doubling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "eightObstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "eightOrder": [
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeGlobal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeSound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exchanges": [
+        "Quot.sound",
+        "propext"
+      ],
+      "expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "expansionApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flipIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardInterchanger": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardPaste": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardPoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardSwallowtail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourEnd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourSource": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourStart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourTarget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frontier": [
+        "Quot.sound",
+        "propext"
+      ],
+      "frontierIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "globalAssociativity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalInner": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalLong": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalOuter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalPentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalShort": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerCellEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerDirect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerEnd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerPasted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerStart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innermost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inverseLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "iterateAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joins": [
+        "Quot.sound",
+        "propext"
+      ],
+      "liftLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIsoReflects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "longApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "longPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedAssoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedAssocSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedGlobal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleCellEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleDirect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleEnd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middlePasted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleStart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "movesComplete": [
+        "Quot.sound",
+        "propext"
+      ],
+      "movesSound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "multiply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "multiplyApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "multiplySquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "notLocallyConfluent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "outerApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerCellEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerDirect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerEnd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerPasted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerStart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outermost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathJoin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagonHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "productCategory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quiet": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rankSeven": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectSecond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectorCategory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retainedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseInterchanger": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversePaste": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversePoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseSwallowtail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversibleIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "searchExact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "searchNegative": [
+        "Quot.sound",
+        "propext"
+      ],
+      "searchSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "secondLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separateJoin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shiftedGlobal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shiftedInner": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sourceCategory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackCone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackData": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackMonad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackNerveLeft": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackNerveLeftCocont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackPaths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "startApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stopped": [
+        "Quot.sound",
+        "propext"
+      ],
+      "swapInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetCategory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "thrice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triL": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triR": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitCategory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "c1771770b88179f09bc9c416fb62d6860d4d407d",
+    "candidate_blob": "f01b00b97a006bfc9de796489ff562ef2b42f909",
+    "candidate_head": "bbd33a647f2db793fb866c3d5da3fb57b1a2924a",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "ab770b9b4d4665503a3959d84b1127769cf7420558d72225760c1a34e30d14d0",
+      "candidate-blob.txt": "a5cba73e76a8925614d713859ec50e1928b4e9ddbe5cf40ebffa7d303d1853de",
+      "candidate.lean": "e37617d5590c6637b7d878159a084ad220d3cb8ed40ddfc237393baab83c414f",
+      "closure.txt": "a438f8dcff05018e42d75aef2fb1feddf72fa929bd64acf5033b53b09635312e",
+      "direct-axioms.json": "970de6f31a69eff24144cfa313e12cdecae3a6659415d2ba0debbaa430ac2080",
+      "direct-receipt.json": "ef7167d7e509eee51c9488509d212c3a46589b4e390ff5df71177a1f3936e17b",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "0a51926e8bddca372f432face14c5505af56258df5c95716fbecffbb2a5ee338",
+      "parents.json": "f7cfc8ce724198c7d6c04fbda0b6d9986d0b43a9b165cb63777a4c8dfb2d8998",
+      "proposal.txt": "d3e9fc4f33d864662533f58e8772440d77502df6b8fd24b18c62d2d85663fe5c"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463346,
+    "mcp_axioms": {
+      "acquireInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allStackWeights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitrarySwallowtails": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "associativityComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "belowStop": [
+        "Quot.sound",
+        "propext"
+      ],
+      "coherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compatibleTriangles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "counitComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "criticalPeak": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cutSpec": [
+        "Quot.sound",
+        "propext"
+      ],
+      "descendInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagonalLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "eightObstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "eightOrder": [
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "endApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeSound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "expansionApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardPoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardSwallowtail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frontierIff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "globalPentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerCellEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "innerEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIsoReflects": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "longApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lostIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedAssocSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleCellEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "middleEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "movesComplete": [
+        "Quot.sound",
+        "propext"
+      ],
+      "movesSound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "multiplyApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "multiplySquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "notLocallyConfluent": [
+        "Quot.sound",
+        "propext"
+      ],
+      "outerApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerCellEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outerEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathJoin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagonHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectSecond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retainedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversePoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseSwallowtail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reversibleIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "searchExact": [
+        "Quot.sound",
+        "propext"
+      ],
+      "searchNegative": [
+        "Quot.sound",
+        "propext"
+      ],
+      "separateJoin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shortApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackNerveLeftCocont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackPaths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "startApp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stopped": [
+        "Quot.sound",
+        "propext"
+      ],
+      "swapInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "4c2f9d7eeb819c13bcb9096f37c011bc7a377fc45293c0cc15f7c895da2ec0d4",
+    "sandbox_runner": 1000463342,
+    "sandbox_zip_sha256": "bc87c38704742ab817eefaacaaae437c4ef8d4ce5998985ee9f072f45b34c2b5",
+    "source_sha256": "e37617d5590c6637b7d878159a084ad220d3cb8ed40ddfc237393baab83c414f",
+    "status": "DO_ETA_V127_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "swapImage",
+      "swapAt",
+      "selfSquare",
+      "unitSquare",
+      "constructed",
+      "localLift",
+      "firstKernel",
+      "reindexUnit",
+      "assembledUniversal",
+      "stackUniversalIff",
+      "sixIff",
+      "sevenOrder"
+    ],
+    "closure": 11238,
+    "lake": "94e4e287c50eaa0d5e3d548ddb7d266690a4ab50712f3286463813b0cc7a0066",
+    "direct": "4cb84acc7cc59847e3b714ec72c1b33f6838c73dc1c868af2d4f38695839f1e6",
+    "parent_olean": "b3c6bb7b702ac54ac7d82e60b9ada9be49c6b9d4acfb38b5c49602a058dda220"
+  },
+  "governance": 51755967683,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 159999684004,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 159999911559,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 159999911570,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 159999911581,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160002758423,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51756980644,
+      "conclusion": "success"
+    },
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51756980611,
+      "conclusion": "success"
+    },
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51756980482,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51756980481,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51756980499,
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "b288ca21f2f9d7b383f450d669466854d1d394a7",
+      "run": 51751190920,
+      "repair": "逆 swallowtail の恒等射・結合順、交換修正と比較関手の局所インスタンスを明示"
+    },
+    {
+      "revision": 2,
+      "commit": "337fd4fe7432c6e26a8246dd4bd5e10a7ed6a6f3",
+      "run": 51751741733,
+      "repair": "逆向き比較のエピ性、降下同型の添字、探索節の宇宙と局所合流式の束縛を修正"
+    },
+    {
+      "revision": 3,
+      "commit": "64aed87316c7571646072671e2081c1bd89bf787",
+      "run": 51752614076,
+      "repair": "合成比較の定義展開、切断列挙の不要な暗黙引数と8射の順位式を修正"
+    }
+  ],
+  "reflection_swallowtails": true,
+  "idempotent_pseudomonad": true,
+  "all_small_stack_weights": true,
+  "seven_locally_confluent": false
+}
