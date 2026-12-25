@@ -1,0 +1,390 @@
+{
+  "pr": 4108,
+  "main": "07ed6e3cc2a95fc39863f58d4464535bb15ad762",
+  "base": "df75fd88525dac3531986f3d57f2246ec69387cc",
+  "formal_parent": "2d6d1f7c5edc29b329e4fd5940bfc267717e72a6",
+  "premerge": "2d6d1f7c5edc29b329e4fd5940bfc267717e72a6",
+  "formal": "dcd03d0d871c778c9c7e0f8f773ff1592917da6d",
+  "candidate": "d3ce06ddbf12e47ae0953029c875d00db21898cb",
+  "blob": "b7fafa302811c6d570be13eb0a7161d4427e2549",
+  "validation_run": 51861347290,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 33,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "SmallCocomplete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "anyPresentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catComplete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeSite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareLifts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completePresentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coverTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagonalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directExtension": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaRecovery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaRestriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fineRestriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "holonomyTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "irreversibleIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveAdm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawEta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawRestrictionEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refinementSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "squareIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackComplete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "supply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weaken": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weakenContext": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "df75fd88525dac3531986f3d57f2246ec69387cc",
+    "candidate_blob": "b7fafa302811c6d570be13eb0a7161d4427e2549",
+    "candidate_head": "d3ce06ddbf12e47ae0953029c875d00db21898cb",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "45e214726bd58b2976370d319c16dc359f3146f77fd6f4b71139e46b8f4ab03a",
+      "candidate-blob.txt": "f02b437ea814d2271a370da025c29294f56bd04d3a0ba655156768ff29282597",
+      "candidate.lean": "e969c16cc6ccb60bf1001fce736404984d6414d8465a308804d37a6edc5b89ae",
+      "closure.txt": "4e8d7f7b411ab3e118d1a2be3ac27b3837ab4ac714421ab6cda58cc7cab787af",
+      "direct-axioms.json": "8898cba1561c29b114e431893276c7009ddf5e3bdf2d31bf40ecd17cfdccd38a",
+      "direct-receipt.json": "e02219ca3fda0a0062c0e7136d45b73b837c7ed9c8dbe1241c89c11d3d51f840",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "1a91d934c06ad495965340ce29cd0d4756d532cd78c371940567acbba0b09c5c",
+      "parents.json": "0ff3ec4855749eeda617e0ba974d2691a5619296d5c293e515d23246414aee88",
+      "proposal.txt": "049d9071c531a444395517b800e269604684c56c4ed704c6b94a24f36b5f15e0"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000464630,
+    "mcp_axioms": {
+      "anyPresentation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catComplete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagonalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "directTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "etaRestriction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "holonomyTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "irreversibleIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveAdm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstructionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawImage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawRestrictionEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectionObstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "squareIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stackComplete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weaken": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "34e1570684cb72276f4fedc389fce217c55590ea0bb5c07304676568ffb7280f",
+    "sandbox_runner": 1000464629,
+    "sandbox_zip_sha256": "7738177beb94bc753b20dd8d17fec52b1a2a7a134ee3c997c1284b30f8465025",
+    "source_sha256": "e969c16cc6ccb60bf1001fce736404984d6414d8465a308804d37a6edc5b89ae",
+    "status": "DO_ETA_V142_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "constructed",
+      "allStackWeights",
+      "catWeights",
+      "recoverContext",
+      "restrictionLocal",
+      "factorizationIffFlat",
+      "descentIff",
+      "presentationLocal",
+      "comparisonSquare",
+      "directedIff"
+    ],
+    "closure": 12210,
+    "lake": "0d1f6dd1f5846b1a09382a240fb707933c57170dfea0d7a6e6e5516e1744fbe8",
+    "direct": "515975161765db1fe4d21873b3782936e215f2cb9c6f182c732442565620d33b",
+    "parent_olean": "3a3d32457d349a0f4df085df71692f20e828479798937cd3abfa2e41ff3dd033"
+  },
+  "governance_run": 51862400533,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160340185700,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160340395829,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160340395833,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160340395835,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160342917021,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51863305063,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51863305126,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51863305072,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51863305083,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51863305071,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51860686657,
+      "sha": "fb01a5993639f929c4b2b4b23b1ccd6681b6ea99",
+      "reason": "R1 lines 226 and 251. Qualified the v118 generator and specified both factors of the restricted counit before lifting the isomorphism."
+    }
+  ]
+}
