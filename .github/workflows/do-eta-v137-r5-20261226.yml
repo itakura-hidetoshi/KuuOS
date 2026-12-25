@@ -1,0 +1,74 @@
+name: DO eta evidence reconciliation
+run-name: DO eta v137 R5 R4 independent evidence recovery
+on:
+  push:
+    branches:
+      - validation/do-eta-v137-r5-20261226
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify candidate and both original runner archives, recover reuse audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: sha256:ccdc42eead78fbfc94b931ae7f52142aaee0141c2e64cd101505aee8b411c4cb
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51834416721/attempts/1/jobs" > "$RUNNER_TEMP/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17868230969/zip" > "$RUNNER_TEMP/ind.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17867229909/zip" > "$RUNNER_TEMP/sb.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          tmp=Path(os.environ["RUNNER_TEMP"])
+          out=tmp/"do-eta"
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          assert sha((tmp/"ind.zip").read_bytes())=="ae8f727e9df7c4d9d25be6ebbe15c759a41dca539da74f956aed178cf596526f"
+          assert sha((tmp/"sb.zip").read_bytes())=="ccdc42eead78fbfc94b931ae7f52142aaee0141c2e64cd101505aee8b411c4cb"
+          with zipfile.ZipFile(tmp/"ind.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              for n in z.namelist():
+                  if "/" not in n: (out/n).write_bytes(z.read(n))
+          assert (out/"sandbox.zip").read_bytes()==(tmp/"sb.zip").read_bytes()
+          (out/"jobs.json").write_bytes((tmp/"jobs.json").read_bytes())
+          orig=(out/"independent-receipt.json").read_bytes()
+          assert (out/"proposal.txt").read_text().strip()=="b1beb62df93016c2b76f25db4217582f52cc043b"
+          assert (out/"candidate-blob.txt").read_text().strip()=="c936e5dff3a16f0649321f78b867e39eb828a184"
+          assert (out/"base.txt").read_text().strip()=="ee85dddcfd520a02a161a61d69575f5c72caa649"
+          data=(out/"candidate.lean").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()=="c936e5dff3a16f0649321f78b867e39eb828a184"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]=="b1beb62df93016c2b76f25db4217582f52cc043b"
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          assert a["id"]==160250441133 and b["id"]==160252297375
+          assert all(t["conclusion"]=="success" for t in b["steps"] if t["number"]<=12)
+          assert any(t["number"]==12 and "Verify 29" in t["name"] for t in b["steps"])
+          assert b["conclusion"]=="failure" and any(t["number"]==13 and t["conclusion"]=="failure" for t in b["steps"])
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean parents.json locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==29 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="DO_ETA_V137_R4_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          assert orig==json.dumps(rec,sort_keys=True,indent=2).encode()
+          lines=(out/"closure.txt").read_text().splitlines()
+          reuse="attainable fullSync improves conserved trapped complementLaw writeback historyComp recoverContext observedKernel".split()
+          for n in reuse:
+              assert any(line.endswith("."+n) for line in lines),n
+          print("DO137_RECEIPT",json.dumps(rec,sort_keys=True,separators=(",",":")))
+          print("DO137_METRICS",json.dumps(dict(reuse=reuse,closure=len(lines),lake=sha((out/"lake.olean").read_bytes()),direct=sha((out/"candidate.olean").read_bytes()),parent_olean=(out/"parent-olean.sha256").read_text().split()[0]),separators=(",",":")))
+          PY
