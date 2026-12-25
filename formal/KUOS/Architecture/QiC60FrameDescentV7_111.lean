@@ -1,0 +1,477 @@
+import KUOS.Architecture.QiC60RootPullbackV7_110
+
+/-! Frame descent, groupoid fibres and higher natural families.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.QiC60SharedEdgeV7111
+open KUOS.Architecture.QiC60SharedEdgeV7110
+open KUOS.Architecture.QiC60SharedEdgeV7109
+open KUOS.Architecture.QiC60SharedEdgeV7108
+open KUOS.Architecture.QiC60SharedEdgeV7107
+open KUOS.Architecture.QiC60SharedEdgeV679
+open KUOS.Architecture.QiC60SharedEdgeV665
+open KUOS.Architecture.QiC60SharedEdgeV671
+open KUOS.Architecture.QiC60SharedEdgeV7106
+open KUOS.Architecture.QiC60SharedEdgeV7105
+
+open KUOS.Architecture.QiC60SharedEdgeV794
+open KUOS.Architecture.QiC60SharedEdgeV690
+open KUOS.Architecture.QiC60SharedEdgeV723
+open KUOS.Architecture.QiC60SharedEdgeV722
+open KUOS.Architecture.QiC60SharedEdgeV7104
+open KUOS.Architecture.QiC60SharedEdgeV7103
+open KUOS.Architecture.QiC60SharedEdgeV701
+open KUOS.Architecture.QiC60SharedEdgeV7102
+open KUOS.Architecture.QiC60SharedEdgeV7101
+open CategoryTheory
+open Kuu.F112.Physical
+open KUOS.Architecture.QiC60SharedEdgeV623
+open KUOS.Architecture.QiC60SharedEdgeV658
+open KUOS.Architecture.QiC60SharedEdgeV685
+open KUOS.Architecture.QiC60SharedEdgeV688
+open KUOS.Architecture.QiC60SharedEdgeV691
+open KUOS.Architecture.QiC60SharedEdgeV695
+open KUOS.Architecture.QiC60SharedEdgeV700
+open KUOS.Architecture.QiC60SharedEdgeV706
+open KUOS.Architecture.QiC60SharedEdgeV707
+open KUOS.Architecture.QiC60SharedEdgeV708
+open KUOS.Architecture.QiC60SharedEdgeV795
+open KUOS.Architecture.QiC60SharedEdgeV796
+open KUOS.Architecture.QiC60SharedEdgeV7100
+set_option backward.isDefEq.respectTransparency false
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 32768
+set_option maxHeartbeats 5000000
+noncomputable section
+
+
+
+
+local notation "D₉" => selectedV7103Omega
+local notation "Z₉" => SelectedV7103Cell
+variable {a b : Fin 9}
+
+
+local notation "W₁" => SelectedV7109Total
+local notation "B₁" => selectedV7109Ops
+local notation "J₁" => SelectedV7103Pair × List SelectedV7102Root
+
+
+section Frames
+variable (A B : SelectedV688Vertex a b) (d : Nat)
+local notation "R₁" => SelectedV7106Frame
+variable (u v : selectedV7101Global A B)
+
+def selectedV7111Change (ρ σ : R₁) : SelectedV7110Slice A B d ρ u v ≃ SelectedV7110Slice A B d σ u v :=
+  (selectedV7110Decode A B d ρ u v).trans (selectedV7110Decode A B d σ u v).symm
+
+theorem selectedV7111Decode (ρ σ : R₁) (x : SelectedV7110Slice A B d ρ u v) :
+    selectedV7110Decode A B d σ u v (selectedV7111Change A B d u v ρ σ x) =
+      selectedV7110Decode A B d ρ u v x :=
+  (selectedV7110Decode A B d σ u v).apply_symm_apply _
+
+theorem selectedV7111Preserve (ρ σ : R₁) (x : SelectedV7110Slice A B d ρ u v) :
+    (selectedV7111Change A B d u v ρ σ x).val.five = x.val.five := by
+  have h := congrArg Subtype.val (selectedV7111Decode A B d u v ρ σ x)
+  exact h
+
+theorem selectedV7111Unique (ρ σ : R₁) (x : SelectedV7110Slice A B d ρ u v) (y : SelectedV7110Slice A B d σ u v) :
+    x.val.five = y.val.five ↔ selectedV7111Change A B d u v ρ σ x = y := by
+  constructor
+  · intro h
+    exact Subtype.ext (selectedV7110Joint
+      ((selectedV7111Change A B d u v ρ σ x).property.1.trans y.property.1.symm)
+      ((selectedV7111Preserve A B d u v ρ σ x).trans h))
+  · rintro rfl
+    exact (selectedV7111Preserve A B d u v ρ σ x).symm
+
+theorem selectedV7111Identity (ρ : R₁) (x : SelectedV7110Slice A B d ρ u v) :
+    selectedV7111Change A B d u v ρ ρ x = x :=
+  (selectedV7111Unique A B d u v ρ ρ x x).mp rfl
+
+theorem selectedV7111Cocycle (ρ σ τ : R₁) (x : SelectedV7110Slice A B d ρ u v) :
+    selectedV7111Change A B d u v σ τ (selectedV7111Change A B d u v ρ σ x) =
+      selectedV7111Change A B d u v ρ τ x :=
+  (selectedV7111Unique A B d u v σ τ _ _).mp
+    ((selectedV7111Preserve A B d u v ρ σ x).trans (selectedV7111Preserve A B d u v ρ τ x).symm)
+
+theorem selectedV7111Descent {I : Type} [Nonempty I] (r : I → R₁) (z : ∀ i, SelectedV7110Slice A B d (r i) u v) :
+    (∀ i j, selectedV7111Change A B d u v (r i) (r j) (z i) = z j) ↔
+    ∃! f : u ⟶ v, ∀ i, selectedV7110Decode A B d (r i) u v (z i) =
+      selectedV7109Encode A B d u v f := by
+  obtain ⟨k⟩ := ‹Nonempty I›
+  constructor
+  · intro p
+    obtain ⟨f,e⟩ := (selectedV7109Full A B d u v).2 (selectedV7110Decode A B d (r k) u v (z k))
+    refine ⟨f,?_,fun g q => (selectedV7109Full A B d u v).1 ((q k).symm.trans e.symm)⟩
+    intro i
+    exact (congrArg (selectedV7110Decode A B d (r i) u v) (p k i).symm).trans
+      ((selectedV7111Decode A B d u v _ _ _).trans e.symm)
+  · rintro ⟨f,p,_⟩ i j
+    apply (selectedV7110Decode A B d (r j) u v).injective
+    exact (selectedV7111Decode A B d u v _ _ _).trans ((p i).trans (p j).symm)
+
+theorem selectedV7111Factor {Y : Type} (F : ∀ ρ, SelectedV7110Slice A B d ρ u v → Y) :
+    (∀ ρ σ x, F σ (selectedV7111Change A B d u v ρ σ x) = F ρ x) ↔
+    ∃! g : SelectedV7103Hom (selectedV7109Point A B d u) (selectedV7109Point A B d v) → Y, ∀ ρ x, g (selectedV7110Decode A B d ρ u v x) = F ρ x := by
+  obtain ⟨r⟩ := selectedV7106Available
+  constructor
+  · intro p
+    let e := selectedV7110Decode A B d r u v
+    refine ⟨fun y => F r (e.symm y),fun ρ x => p ρ r x,?_⟩
+    intro g q
+    funext y
+    exact (congrArg g (e.apply_symm_apply y).symm).trans (q r _)
+  · rintro ⟨g,p,_⟩ ρ σ x
+    rw [← p,← p ρ x,selectedV7111Decode]
+
+def SelectedV7111Family :=
+  {x : ∀ ρ, SelectedV7110Slice A B d ρ u v // ∀ ρ σ, selectedV7111Change A B d u v ρ σ (x ρ) = x σ}
+
+def selectedV7111All : (u ⟶ v) ≃ SelectedV7111Family A B d u v := by
+  let k (f : u ⟶ v) (ρ : R₁) :=
+    (selectedV7110Decode A B d ρ u v).symm (selectedV7109Encode A B d u v f)
+  have e (f : u ⟶ v) (ρ : R₁) : selectedV7110Decode A B d ρ u v (k f ρ) =
+      selectedV7109Encode A B d u v f :=
+    (selectedV7110Decode A B d ρ u v).apply_symm_apply _
+  have p (f : u ⟶ v) (ρ σ : R₁) : selectedV7111Change A B d u v ρ σ (k f ρ) = k f σ := by
+    apply (selectedV7110Decode A B d σ u v).injective
+    rw [selectedV7111Decode,e,e]
+  refine Equiv.ofBijective (fun f => ⟨k f,p f⟩) ⟨?_,?_⟩
+  · intro f g h
+    obtain ⟨r⟩ := selectedV7106Available
+    have t : k f r = k g r := congrFun (congrArg Subtype.val h) r
+    exact (selectedV7109Full A B d u v).1
+      ((e f r).symm.trans ((congrArg (selectedV7110Decode A B d r u v) t).trans (e g r)))
+  · intro z
+    obtain ⟨f,q,_⟩ := (selectedV7111Descent A B d u v id z.val).mp z.property
+    refine ⟨f,Subtype.ext ?_⟩
+    funext ρ
+    exact (selectedV7110Decode A B d ρ u v).injective ((e f ρ).trans (q ρ).symm)
+
+theorem selectedV7111Five (U V : SelectedV685Global A.steps B.steps) :
+    Nonempty ((U ⟶ V) ≃ SelectedV7111Family A B d
+      ((selectedV688GlobalSingle A B).obj U) ((selectedV688GlobalSingle A B).obj V)) := by
+  obtain ⟨e⟩ := selectedV691GlobalRecovery (A := A) (B := B) U V
+  exact ⟨e.trans (selectedV7111All A B d _ _)⟩
+end Frames
+
+section IsoComma
+open Simplicial ComposableArrows
+attribute [local instance] selectedV7109Group
+variable {C : Type} [Category.{0} C] {x y : C}
+local notation "M₁" => SelectedV7109Fibre
+local notation "A₁" => Core (ComposableArrows C 1)
+
+def selectedV7111Forget (x y : C) : M₁ x y ⥤ A₁ where
+  obj u := ⟨u.arrow⟩
+  map f := ⟨f.val⟩
+  map_id u := by
+    apply Core.hom_ext
+    apply hom_ext₁
+    · exact (show SelectedV7109Lift u u from 𝟙 u).property.1.trans u.source.inv_hom_id
+    · exact (show SelectedV7109Lift u u from 𝟙 u).property.2.trans u.target.inv_hom_id
+  map_comp {u v w} f g := by
+    apply Core.hom_ext
+    apply hom_ext₁
+    · change app' (show SelectedV7109Lift u w from f ≫ g).val.hom 0 =
+        app' f.val.hom 0 ≫ app' g.val.hom 0
+      rw [(show SelectedV7109Lift u w from f ≫ g).property.1,f.property.1,g.property.1]
+      simp
+    · change app' (show SelectedV7109Lift u w from f ≫ g).val.hom 1 =
+        app' f.val.hom 1 ≫ app' g.val.hom 1
+      rw [(show SelectedV7109Lift u w from f ≫ g).property.2,f.property.2,g.property.2]
+      simp
+
+variable (K : Type) [Category.{0} K]
+
+structure SelectedV7111Cone (x y : C) where
+  diagram : K ⥤ A₁
+  left : ∀ k, x ≅ (diagram.obj k).of.left
+  right : ∀ k, y ≅ (diagram.obj k).of.right
+  along : ∀ {i j} (f : i ⟶ j),
+    app' (diagram.map f).iso.hom 0 = (left i).inv ≫ (left j).hom ∧
+    app' (diagram.map f).iso.hom 1 = (right i).inv ≫ (right j).hom
+
+def selectedV7111Cone (F : K ⥤ M₁ x y) : SelectedV7111Cone K x y where
+  diagram := F ⋙ selectedV7111Forget x y
+  left k := (F.obj k).source
+  right k := (F.obj k).target
+  along f := (F.map f).property
+
+def selectedV7111Lift (z : SelectedV7111Cone K x y) : K ⥤ M₁ x y where
+  obj i := ⟨(z.diagram.obj i).of,z.left i,z.right i⟩
+  map f := ⟨(z.diagram.map f).iso,z.along f⟩
+  map_id _ := selectedV7110Thin _ _
+  map_comp _ _ := selectedV7110Thin _ _
+
+def selectedV7111Represent (x y : C) : (K ⥤ M₁ x y) ≃ SelectedV7111Cone K x y where
+  toFun := selectedV7111Cone K
+  invFun := selectedV7111Lift K
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem selectedV7111Universal (z : SelectedV7111Cone K x y) :
+    ∃! F : K ⥤ M₁ x y, selectedV7111Cone K F = z :=
+  ⟨selectedV7111Lift K z,rfl,fun _ h => (selectedV7111Represent K x y).injective h⟩
+
+def selectedV7111Pull {J : Type} [Category.{0} J] (P : J ⥤ K)
+    (z : SelectedV7111Cone K x y) : SelectedV7111Cone J x y where
+  diagram := P ⋙ z.diagram
+  left i := z.left (P.obj i)
+  right i := z.right (P.obj i)
+  along f := z.along (P.map f)
+
+theorem selectedV7111Natural {J : Type} [Category.{0} J] (P : J ⥤ K)
+    (F : K ⥤ M₁ x y) :
+    selectedV7111Cone J (P ⋙ F) = selectedV7111Pull K P (selectedV7111Cone K F) := rfl
+
+def selectedV7111IsoFibre (x y : C) : SSet.{0} where
+  obj n := SelectedV7111Cone (Fin (n.unop.len+1)) x y
+  map f := TypeCat.ofHom (selectedV7111Pull _ (SimplexCategory.toCat.map f.unop).toFunctor)
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+def selectedV7111Comparison (x y : C) :
+    selectedV7109Mapping x y ≅ selectedV7111IsoFibre x y where
+  hom := { app := fun _ => TypeCat.ofHom (selectedV7111Cone _)
+           naturality := fun _ _ _ => rfl }
+  inv := { app := fun _ => TypeCat.ofHom (selectedV7111Lift _)
+           naturality := fun _ _ _ => rfl }
+  hom_inv_id := rfl
+  inv_hom_id := rfl
+
+theorem selectedV7111FibreRead (x y : C) :
+    ∃ i : selectedV7107Space (x ⟶ y) ⟶ selectedV7111IsoFibre x y,
+    ∃ r : selectedV7111IsoFibre x y ⟶ selectedV7107Space (x ⟶ y),
+      i ≫ r = 𝟙 _ ∧ Nonempty (SSet.Homotopy (r ≫ i) (𝟙 _)) := by
+  let e := selectedV7111Comparison x y
+  refine ⟨selectedV7110Write x y ≫ e.hom,e.inv ≫ selectedV7110Read x y,?_,?_⟩
+  · rw [Category.assoc,Iso.hom_inv_id_assoc,selectedV7110Retract]
+  · have h := selectedV7110FamilyHomotopy e.inv e.hom
+    rw [e.inv_hom_id] at h
+    rw [Category.assoc]
+    exact ⟨h⟩
+
+theorem selectedV7111Exact (x y : C) (n : SimplexCategoryᵒᵖ) :
+    IsEmpty ((selectedV7111IsoFibre x y).obj n) ↔ IsEmpty (x ⟶ y) := by
+  let e := selectedV7111Comparison x y
+  rw [← selectedV7110Empty x y n]
+  exact ⟨fun p => ⟨fun u => p.false (e.hom.app n u)⟩,fun p => ⟨fun u => p.false (e.inv.app n u)⟩⟩
+end IsoComma
+
+section Multiple
+variable {X : Type} (D : SelectedV7102Ops X) (h : SelectedV7102Strict D)
+variable {n : Nat} {m : Fin n → Nat}
+local notation "I₁" => SelectedV7104Nerve D m
+local notation "B₁₁" => SelectedV7104Box
+local notation "L₁" => List (Fin n × Nat)
+
+def SelectedV7111Fits (b : B₁₁ n) : L₁ → List Bool → Prop
+  | [],[] => True
+  | (i,k)::l,false::s => (b i).hi ≤ k ∧ SelectedV7111Fits b l s
+  | (i,k)::l,true::s => k ≤ (b i).lo ∧ SelectedV7111Fits b l s
+  | _,_ => False
+
+def SelectedV7111Inside (a b : B₁₁ n) :=
+  ∀ j, (b j).lo ≤ (a j).lo ∧ (a j).hi ≤ (b j).hi
+
+theorem selectedV7111Inside {a b : B₁₁ n} (e : SelectedV7111Inside a b) (i : Fin n) :
+    (b i).lo ≤ (a i).lo ∧
+    (a i).hi ≤ (b i).hi := by
+  exact e i
+
+theorem selectedV7111Local (l : L₁) (x y : SelectedV7104Grid D n) (b : B₁₁ n)
+    (p : ∀ a, SelectedV7111Inside a b → ∀ s, SelectedV7111Fits a l s → x.lab a = y.lab a) :
+    x.lab b = y.lab b := by
+  induction l generalizing b with
+  | nil => exact p b (fun _ => ⟨le_rfl,le_rfl⟩) [] trivial
+  | cons t l ih =>
+    obtain ⟨i,k⟩ := t
+    by_cases u : (b i).hi ≤ k
+    · exact ih b (fun a e s q => p a e (false::s) ⟨(selectedV7111Inside e i).2.trans u,q⟩)
+    by_cases v : k ≤ (b i).lo
+    · exact ih b (fun a e s q => p a e (true::s) ⟨v.trans (selectedV7111Inside e i).1,q⟩)
+    · let j := i
+      change ¬ (b j).hi ≤ k at u
+      change ¬ k ≤ (b j).lo at v
+      let L : SelectedV7104Span := ⟨(b j).lo,k,by omega⟩
+      let R : SelectedV7104Span := ⟨k,(b j).hi,by omega⟩
+      have sub (t : SelectedV7104Span) (lo : (b j).lo ≤ t.lo) (hi : t.hi ≤ (b j).hi)
+          (a : B₁₁ n) (e : SelectedV7111Inside a (Function.update b j t)) :
+          SelectedV7111Inside a b := by
+        intro r
+        have d := e r
+        by_cases z : r = j
+        · subst r
+          rw [Function.update_self] at d
+          exact ⟨lo.trans d.1,d.2.trans hi⟩
+        · rwa [Function.update_of_ne z] at d
+      have left : x.lab (Function.update b j L) = y.lab (Function.update b j L) := by
+        apply ih
+        intro a e s f
+        refine p a (sub L le_rfl (le_of_not_ge u) a e) (false::s) ⟨?_,f⟩
+        have t := (e j).2
+        rw [Function.update_self] at t
+        exact t
+      have right : x.lab (Function.update b j R) = y.lab (Function.update b j R) := by
+        apply ih
+        intro a e s f
+        refine p a (sub R (le_of_not_ge v) le_rfl a e) (true::s) ⟨?_,f⟩
+        have t := (e j).1
+        rw [Function.update_self] at t
+        exact t
+      have det (z : SelectedV7104Grid D n) :
+          D.mul j.val (z.lab (Function.update b j L)) (z.lab (Function.update b j R)) = z.lab b := by
+        have t := (z.line b j).comp _ _ _ L.valid R.valid
+        change D.mul j.val (z.lab (Function.update b j L)) (z.lab (Function.update b j R)) =
+          z.lab (Function.update b j (b j)) at t
+        rwa [Function.update_eq_self] at t
+      exact (det x).symm.trans ((congrArg₂ (D.mul j.val) left right).trans (det y))
+
+def selectedV7111Clamp (i : Fin n) (k : Nat) (c : Bool) : SelectedV7104Order n where
+  act j a := if j = i then (if c then max a k else min a k) else a
+  mono j := by
+    intro a b e
+    by_cases q : j = i <;> cases c <;> simp [q] <;> omega
+
+def selectedV7111Cap (i : Fin n) (k : Nat) (c : Bool) (x : I₁) : I₁ :=
+  selectedV7104Pull D (selectedV7111Clamp i k c) (by
+    intro j a
+    by_cases q : j = i <;> cases c <;> simp [selectedV7111Clamp,q] <;> omega) x
+
+theorem selectedV7111Away (i : Fin n) (k : Nat) (c : Bool) (l : L₁)
+    (e : i ∉ l.map _root_.Prod.fst) (b : B₁₁ n) (s : List Bool) (p : SelectedV7111Fits b l s) :
+    SelectedV7111Fits (selectedV7104BoxMap (selectedV7111Clamp i k c) b) l s := by
+  induction l generalizing s with
+  | nil => cases s <;> exact p
+  | cons t l ih =>
+    obtain ⟨j,a⟩ := t
+    simp only [List.map,List.mem_cons,not_or] at e
+    have h : j ≠ i := Ne.symm e.1
+    have q : selectedV7104BoxMap (selectedV7111Clamp i k c) b j = b j := by
+      simp [selectedV7104BoxMap,selectedV7111Clamp,h]
+    cases s with
+    | nil => contradiction
+    | cons d s =>
+      cases d <;> simp only [SelectedV7111Fits,q] at p ⊢ <;> exact ⟨p.1,ih e.2 s p.2⟩
+
+theorem selectedV7111Same (i : Fin n) (k : Nat) (c : Bool) (x : I₁) (b : B₁₁ n)
+    (e : if c then k ≤ (b i).lo else (b i).hi ≤ k) :
+    (selectedV7111Cap D i k c x).val.lab b = x.val.lab b := by
+  refine congrArg x.val.lab (show selectedV7104BoxMap (selectedV7111Clamp i k c) b = b from ?_)
+  funext j
+  by_cases q : j = i
+  · subst j
+    have t := (b i).valid
+    cases c <;> simp at e
+    · simp [selectedV7104BoxMap,selectedV7111Clamp,min_eq_left e,min_eq_left (t.trans e)]
+    · simp [selectedV7104BoxMap,selectedV7111Clamp,max_eq_left e,max_eq_left (e.trans t)]
+  · simp [selectedV7104BoxMap,selectedV7111Clamp,q]
+
+def SelectedV7111Cover (l : L₁) (F : List Bool → I₁) :=
+  ∀ s t (b : B₁₁ n), SelectedV7111Fits b l s → SelectedV7111Fits b l t →
+    (F s).val.lab b = (F t).val.lab b
+
+def SelectedV7111Glued (l : L₁) (F : List Bool → I₁) (x : I₁) :=
+  ∀ s (b : B₁₁ n), SelectedV7111Fits b l s → x.val.lab b = (F s).val.lab b
+
+include h in
+theorem selectedV7111Build (l : L₁) (F : List Bool → I₁) (bounds : ∀ t ∈ l, t.2 ≤ m t.1)
+    (axes : (l.map _root_.Prod.fst).Nodup) (p : SelectedV7111Cover D l F) :
+    ∃ x, SelectedV7111Glued D l F x := by
+  induction l generalizing F with
+  | nil =>
+    refine ⟨F [],?_⟩
+    rintro (_|⟨b,s⟩) a e
+    · rfl
+    · contradiction
+  | cons t l ih =>
+    obtain ⟨j,k⟩ := t
+    have tail : ∀ t ∈ l, t.2 ≤ m t.1 := fun t e => bounds t (List.mem_cons_of_mem _ e)
+    rw [List.map,List.nodup_cons] at axes
+    let G (c : Bool) (s : List Bool) := selectedV7111Cap D j k c (F (c::s))
+    have q (c : Bool) : SelectedV7111Cover D l (G c) := by
+      intro s t b u v
+      let r := selectedV7104BoxMap (selectedV7111Clamp j k c) b
+      have w (a : List Bool) (e : SelectedV7111Fits b l a) :
+          SelectedV7111Fits r ((j,k)::l) (c::a) := by
+        have g := selectedV7111Away j k c l axes.1 b a e
+        cases c <;> refine ⟨?_,g⟩ <;> simp [r,selectedV7104BoxMap,selectedV7111Clamp]
+      exact p (c::s) (c::t) r (w s u) (w t v)
+    obtain ⟨x,a⟩ := ih _ tail axes.2 (q false)
+    obtain ⟨y,b⟩ := ih _ tail axes.2 (q true)
+    have seam : SelectedV7104Agree D x.val y.val j k := by
+      intro z
+      let w := Function.update z j (SelectedV7104Span.mk k k le_rfl)
+      apply selectedV7111Local D l x.val y.val w
+      intro r g s f
+      have t := g j
+      simp only [w,Function.update_self] at t
+      exact (a s r f).trans ((selectedV7111Same D j k false (F (false::s)) r t.2).trans
+        ((p (false::s) (true::s) r ⟨t.2,f⟩ ⟨t.1,f⟩).trans
+        ((selectedV7111Same D j k true (F (true::s)) r t.1).symm.trans (b s r f).symm)))
+    obtain ⟨z,e,_⟩ := (selectedV7104FiniteIff D h x y j k (bounds (j,k) (by simp))).mp seam
+    refine ⟨z,?_⟩
+    rintro (_|⟨c,s⟩) r t
+    · contradiction
+    · cases c
+      · simp only [SelectedV7111Fits] at t
+        exact ((e.1 r t.1).trans (a s r t.2)).trans (selectedV7111Same D j k false _ r t.1)
+      · simp only [SelectedV7111Fits] at t
+        exact ((e.2 r t.1).trans (b s r t.2)).trans (selectedV7111Same D j k true _ r t.1)
+
+include h in
+theorem selectedV7111Multi (l : L₁) (F : List Bool → I₁) (bounds : ∀ t ∈ l, t.2 ≤ m t.1)
+    (axes : (l.map _root_.Prod.fst).Nodup) :
+    SelectedV7111Cover D l F ↔ ∃! x, SelectedV7111Glued D l F x := by
+  constructor
+  · intro p
+    obtain ⟨x,e⟩ := selectedV7111Build D h l F bounds axes p
+    refine ⟨x,e,?_⟩
+    intro y q
+    apply Subtype.ext
+    apply selectedV7104Ext
+    intro z
+    exact selectedV7111Local D l y.val x.val z (fun r _ s t => (q s r t).trans (e s r t).symm)
+  · rintro ⟨x,e,_⟩ s t b u v
+    exact (e s b u).symm.trans (e t b v)
+end Multiple
+
+#print axioms selectedV7111Change
+#print axioms selectedV7111Decode
+#print axioms selectedV7111Preserve
+#print axioms selectedV7111Unique
+#print axioms selectedV7111Identity
+#print axioms selectedV7111Cocycle
+#print axioms selectedV7111Descent
+#print axioms selectedV7111Factor
+#print axioms SelectedV7111Family
+#print axioms selectedV7111All
+#print axioms selectedV7111Five
+#print axioms selectedV7111Forget
+#print axioms SelectedV7111Cone
+#print axioms selectedV7111Cone
+#print axioms selectedV7111Lift
+#print axioms selectedV7111Represent
+#print axioms selectedV7111Universal
+#print axioms selectedV7111Pull
+#print axioms selectedV7111Natural
+#print axioms selectedV7111IsoFibre
+#print axioms selectedV7111Comparison
+#print axioms selectedV7111FibreRead
+#print axioms selectedV7111Exact
+#print axioms SelectedV7111Fits
+#print axioms SelectedV7111Inside
+#print axioms selectedV7111Inside
+#print axioms selectedV7111Local
+#print axioms selectedV7111Clamp
+#print axioms selectedV7111Cap
+#print axioms selectedV7111Away
+#print axioms selectedV7111Same
+#print axioms SelectedV7111Cover
+#print axioms SelectedV7111Glued
+#print axioms selectedV7111Build
+#print axioms selectedV7111Multi
+end
+end KUOS.Architecture.QiC60SharedEdgeV7111
