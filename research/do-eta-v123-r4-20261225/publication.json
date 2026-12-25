@@ -1,0 +1,734 @@
+{
+  "pr": 4064,
+  "main": "267456d6824f80abb4fc549188ca3693ce72712c",
+  "base": "af0bc6b0146202a9624480de5b8a79380836078b",
+  "premerge": "6b55df3f3154117c46eeb38670d8ca11fd680e6e",
+  "formal": "38b4aba2f085d5a891c2420d39a10710a15c0393",
+  "candidate": "4c82c4bae3524a76717a99e14715818626ab15da",
+  "blob": "6dcda9654342696c11cc2c8297f9e09a9cb6f9a9",
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 63,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Five": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Place": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "available": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "baseObject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeSeq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "carried": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chartStack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chosen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonCoherent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "component": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentComm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentSeq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conjugate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "crossAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "crossDown": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "down": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fiberAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifthExchange": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fifthInterchange": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fiveSize": [
+        "Quot.sound",
+        "propext"
+      ],
+      "flat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fourOrders": [
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalFour": [
+        "Quot.sound",
+        "propext"
+      ],
+      "initialSide": [
+        "Quot.sound",
+        "propext"
+      ],
+      "joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localChart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pushLeft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pushLeftPaste": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pushRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pushRightPaste": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rawComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseFour": [
+        "Quot.sound",
+        "propext"
+      ],
+      "row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameRow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sandwich": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sequential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sizeFour": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sizeLeft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sizePaste": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sizeRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "slot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spread": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spreadAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spreadComm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "switchSide": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitSeq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "af0bc6b0146202a9624480de5b8a79380836078b",
+    "candidate_blob": "6dcda9654342696c11cc2c8297f9e09a9cb6f9a9",
+    "candidate_head": "4c82c4bae3524a76717a99e14715818626ab15da",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "ea772bcfe4c852b20e58b9cda76a1937a11faf78faf615c4875a708dcda67acc",
+      "candidate-blob.txt": "86e66a7b154a485ac1cd5fabd7109baf5ecda44b26a78d78f1c0414a7c75b02e",
+      "candidate.lean": "6b51cc996f6840c26a557e490808e6ba51eb6ddb0e5fd24e6140bc8976e21c90",
+      "closure.txt": "fd4172ee6de68cd1891c4c6237b48d7271aa7d3c2b71187b3722287af4b5fad3",
+      "direct-axioms.json": "9758587cdcaabc17dc804ae6d3043077b28a3789efaf1c542e1bffb2371f9cf2",
+      "direct-receipt.json": "b9aa8e407cc74c99207fc66937aa9e6da32b8a1f5b3cd6c74223e9722d4041cc",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "7dc7a8fabab583cd9c306936084435da25591d3c054982b8b73f43feda8936d6",
+      "parents.json": "aaefd85fe2d1a5bc23f349bc4336a5bf34386b9024d6a9c536cf4580b13e9954",
+      "proposal.txt": "86ef374205d6dc410ef7ba1cd1b0e3d0541d6a9e49f4f094f6bb5e65c2f3158e"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000462936,
+    "mcp_axioms": {
+      "available": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bridgeSeq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chartStack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonCoherent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentComm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "componentSeq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conjugate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "crossDown": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fiveSize": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fourOrders": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pushLeftPaste": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pushRightPaste": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rawComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameRow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sandwich": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sizeLeft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sizePaste": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sizeRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "spreadAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spreadComm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitSeq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transitSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "fdd65d3a0d19cf252da186fbaf4e85cea2a8f8819e47cf4b01aee833e4944a69",
+    "sandbox_runner": 1000462930,
+    "sandbox_zip_sha256": "31ba0445b98d1542b68c3f8dde07a6f58576795bb46f50d8fd19c297baf0d85a",
+    "source_sha256": "6b51cc996f6840c26a557e490808e6ba51eb6ddb0e5fd24e6140bc8976e21c90",
+    "status": "DO_ETA_V123_R4_INDEPENDENT_GREEN"
+  },
+  "validation_metrics": {
+    "reuse": [
+      "seeSeq",
+      "strictComp",
+      "compositeCover",
+      "pullSeq",
+      "pullMap",
+      "pasteAssoc",
+      "finerIso",
+      "chartStackIff",
+      "twiceHom",
+      "changeRaw"
+    ],
+    "closure": 9241,
+    "lake": "bd3b253f5df42aa7d9177dac3ac874a255cc8554c38947d61bec340eea3d39de",
+    "direct": "37d213d039466e127fe8745747b0a99dc8ed8cea0e1e1bb429aa2a84a2133ed7",
+    "parent_olean": "982426f0dde95e102acc4bd52b60bc314089ef997f2e1a76d81cb42e44400147"
+  },
+  "validation_run": 51721722681,
+  "validation_artifacts": [
+    {
+      "id": 17823417646,
+      "name": "do-eta-v123-r4-20261225-independent-51721722681-1",
+      "size_in_bytes": 4748298,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17823417646",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17823417646/zip",
+      "expired": false,
+      "created_at": "2026-12-25T04:15:21Z",
+      "expires_at": "2027-01-24T04:15:19Z",
+      "updated_at": "2026-12-25T04:15:21Z",
+      "digest": "sha256:b1a58a0052ad46869cd7c89c8eb385786ae78c93d45736b35992475c9ad6752a",
+      "workflow_run": {
+        "id": 51721722681,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v123-r4-20261225",
+        "head_sha": "4c82c4bae3524a76717a99e14715818626ab15da"
+      }
+    },
+    {
+      "id": 17823143026,
+      "name": "do-eta-v123-r4-20261225-sandbox-51721722681-1",
+      "size_in_bytes": 1626734,
+      "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17823143026",
+      "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17823143026/zip",
+      "expired": false,
+      "created_at": "2026-12-25T04:10:02Z",
+      "expires_at": "2027-01-24T04:10:01Z",
+      "updated_at": "2026-12-25T04:10:02Z",
+      "digest": "sha256:31ba0445b98d1542b68c3f8dde07a6f58576795bb46f50d8fd19c297baf0d85a",
+      "workflow_run": {
+        "id": 51721722681,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "validation/do-eta-v123-r4-20261225",
+        "head_sha": "4c82c4bae3524a76717a99e14715818626ab15da"
+      }
+    }
+  ],
+  "governance_run": 51723028143,
+  "test_merge": "2f8622f60b9e4f0075908531e2b1fe5d0136b07d",
+  "governance": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 159893981160,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 159894243179,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 159894243198,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 159894243257,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 159896522100,
+      "conclusion": "success"
+    }
+  ],
+  "failures": [
+    {
+      "revision": 1,
+      "sha": "d2360c65f6798cdb5b880b0de71ebab7d308603c",
+      "run": 51720046137,
+      "job": 159884267369,
+      "artifacts": [
+        {
+          "id": 17822772352,
+          "name": "do-eta-v123-r1-20261225-sandbox-51720046137-1",
+          "size_in_bytes": 14999,
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17822772352",
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17822772352/zip",
+          "expired": false,
+          "created_at": "2026-12-25T03:55:23Z",
+          "expires_at": "2027-01-24T03:55:21Z",
+          "updated_at": "2026-12-25T03:55:23Z",
+          "digest": "sha256:a7a7b9dd698280b2cffba5d950be5c44de69a643fc10169212ec305cdb4990f5",
+          "workflow_run": {
+            "id": 51720046137,
+            "repository_id": 1235298309,
+            "head_repository_id": 1235298309,
+            "head_branch": "validation/do-eta-v123-r1-20261225",
+            "head_sha": "d2360c65f6798cdb5b880b0de71ebab7d308603c"
+          }
+        }
+      ],
+      "base": "af0bc6b0146202a9624480de5b8a79380836078b",
+      "diagnostics": [
+        "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"31585b7644bedbb60e53211e72262cc632c830a43af6c6da6706e5e664274898\", \"artifact_id\": 17822835828, \"artifact_size\": 1178485449, \"job_id\": 159878598493, \"run_attempt\": 1, \"run_id\": 51718313133, \"scope_digest\": \"25ff058de72c6e75677d7b5f67021f79f6e954de1820bfb5d71620d867ebadee\", \"source_head\": \"af0bc6b014620",
+        "##[error]Process completed with exit code 1."
+      ],
+      "diagnosis": "Gate pinned diagnostic artifact 17823075236 instead of verified Lean cache 17822835828. No Lean result."
+    },
+    {
+      "revision": 2,
+      "sha": "3e0dd3ddc47d49a1fbbdf986fe8bdc98cb9392bb",
+      "run": 51720528484,
+      "job": 159885855680,
+      "artifacts": [
+        {
+          "id": 17822634115,
+          "name": "do-eta-v123-r2-20261225-sandbox-51720528484-1",
+          "size_in_bytes": 162605,
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17822634115",
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17822634115/zip",
+          "expired": false,
+          "created_at": "2026-12-25T04:00:14Z",
+          "expires_at": "2027-01-24T04:00:13Z",
+          "updated_at": "2026-12-25T04:00:14Z",
+          "digest": "sha256:0a8443e1cb4d8bb63a6f39f85a364def7cc35c7aaef2d6e9470e6a2cf478a95e",
+          "workflow_run": {
+            "id": 51720528484,
+            "repository_id": 1235298309,
+            "head_repository_id": 1235298309,
+            "head_branch": "validation/do-eta-v123-r2-20261225",
+            "head_sha": "3e0dd3ddc47d49a1fbbdf986fe8bdc98cb9392bb"
+          }
+        }
+      ],
+      "base": "af0bc6b0146202a9624480de5b8a79380836078b",
+      "diagnostics": [
+        "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"31585b7644bedbb60e53211e72262cc632c830a43af6c6da6706e5e664274898\", \"artifact_id\": 17822835828, \"artifact_size\": 1178485449, \"job_id\": 159878598493, \"run_attempt\": 1, \"run_id\": 51718313133, \"scope_digest\": \"25ff058de72c6e75677d7b5f67021f79f6e954de1820bfb5d71620d867ebadee\", \"source_head\": \"af0bc6b014620",
+        "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"31585b7644bedbb60e53211e72262cc632c830a43af6c6da6706e5e664274898\", \"artifact_id\": 17822835828, \"artifact_size\": 1178485449, \"job_id\": 159878598493, \"run_attempt\": 1, \"run_id\": 51718313133, \"scope_digest\": \"25ff058de72c6e75677d7b5f67021f79f6e954de1820bfb5d71620d867ebadee\", \"source_head\": \"af0bc6b014620",
+        "@227:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@251:18: error: Application type mismatch: The argument",
+        "@251:15: error: Application type mismatch: The argument",
+        "@279:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@288:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@312:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@357:9: error: Type mismatch",
+        "@426:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@498:17: error: don't know how to synthesize implicit argument `f`",
+        "@498:17: error: don't know how to synthesize implicit argument `e`",
+        "@498:17: error: don't know how to synthesize implicit argument `d`",
+        "@498:17: error: don't know how to synthesize implicit argument `c`",
+        "@498:17: error: don't know how to synthesize implicit argument `b`",
+        "@498:17: error: don't know how to synthesize implicit argument `a`",
+        "@498:17: error: don't know how to synthesize implicit argument `z`",
+        "@510:32: error: Type mismatch",
+        "##[error]Process completed with exit code 1."
+      ],
+      "diagnosis": "Component rewrite, reversed factor order and intersection, dependent substitution and switch contexts."
+    },
+    {
+      "revision": 3,
+      "sha": "dee81142668d2b5dff6900649000d9a9995c35e6",
+      "run": 51721123261,
+      "job": 159887794778,
+      "artifacts": [
+        {
+          "id": 17823561153,
+          "name": "do-eta-v123-r3-20261225-sandbox-51721123261-1",
+          "size_in_bytes": 161605,
+          "url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17823561153",
+          "archive_download_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/artifacts/17823561153/zip",
+          "expired": false,
+          "created_at": "2026-12-25T04:05:06Z",
+          "expires_at": "2027-01-24T04:05:05Z",
+          "updated_at": "2026-12-25T04:05:06Z",
+          "digest": "sha256:097ed13d67a0701d57dfc84b9cee646df3319ab72dc4758e0ca938387e2c0b4d",
+          "workflow_run": {
+            "id": 51721123261,
+            "repository_id": 1235298309,
+            "head_repository_id": 1235298309,
+            "head_branch": "validation/do-eta-v123-r3-20261225",
+            "head_sha": "dee81142668d2b5dff6900649000d9a9995c35e6"
+          }
+        }
+      ],
+      "base": "af0bc6b0146202a9624480de5b8a79380836078b",
+      "diagnostics": [
+        "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"31585b7644bedbb60e53211e72262cc632c830a43af6c6da6706e5e664274898\", \"artifact_id\": 17822835828, \"artifact_size\": 1178485449, \"job_id\": 159878598493, \"run_attempt\": 1, \"run_id\": 51718313133, \"scope_digest\": \"25ff058de72c6e75677d7b5f67021f79f6e954de1820bfb5d71620d867ebadee\", \"source_head\": \"af0bc6b014620",
+        "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"31585b7644bedbb60e53211e72262cc632c830a43af6c6da6706e5e664274898\", \"artifact_id\": 17822835828, \"artifact_size\": 1178485449, \"job_id\": 159878598493, \"run_attempt\": 1, \"run_id\": 51718313133, \"scope_digest\": \"25ff058de72c6e75677d7b5f67021f79f6e954de1820bfb5d71620d867ebadee\", \"source_head\": \"af0bc6b014620",
+        "@279:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@363:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "@369:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "##[error]Process completed with exit code 1."
+      ],
+      "diagnosis": "Explicit functor map identity and both inverse laws after restricting to intersection."
+    }
+  ],
+  "catalog": 17821757517,
+  "verified_cache": 17822835828,
+  "lean": "4.30.0-rc2",
+  "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+  "status": "merged",
+  "chart_stack_for_prestack": true,
+  "unconditional_arbitrary_stackification": false,
+  "extension_notes_lean_checked": false,
+  "main_ci": [
+    {
+      "id": 51723872848,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51723872950,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51723872907,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51723872873,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51723872947,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ]
+}
