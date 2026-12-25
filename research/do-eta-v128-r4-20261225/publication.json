@@ -1,0 +1,821 @@
+{
+  "pr": 4076,
+  "main": "c297f495285e6d469cefe1775bf07a1edc129d68",
+  "base": "96ac0d51df5681d557b36e886f402af63b0a03bf",
+  "premerge": "96ac0d51df5681d557b36e886f402af63b0a03bf",
+  "formal": "67dda1ad9abe4865d2aa5d212d57bd27362d419b",
+  "candidate": "6aecfc60ec917e6a86a18619e6fe1687e3aa992a",
+  "blob": "d671eafbced72b9938cc3c7c7b347fef15bed0a0",
+  "validation_run": 51761428349,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 101,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Pattern": [],
+      "Rule": [],
+      "Wide": [],
+      "actCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionCoherent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionProduct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionStack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionWhitehead": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "addTo": [],
+      "assocJoin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atPath": [],
+      "attemptBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "attempts": [
+        "Quot.sound",
+        "propext"
+      ],
+      "biAction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "biComposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "biLegs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "biTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "biUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundaryProfile": [
+        "Quot.sound",
+        "propext"
+      ],
+      "branchBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cellUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chooseAction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closedRegion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collapsedByShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "columnLeft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "columnRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "confluentBelow": [
+        "Quot.sound",
+        "propext"
+      ],
+      "confluentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "controlProbe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coreWide": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cutBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyGreatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "faithfulHistory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fits": [],
+      "fiveOverlaps": [
+        "Quot.sound",
+        "propext"
+      ],
+      "flatBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "forgetAction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestSafe": [],
+      "historyKernelAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexReflection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joinCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "level": [
+        "Quot.sound",
+        "propext"
+      ],
+      "levelBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "levelExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lhs": [],
+      "mark": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "markFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "markInjective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maximalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maximalLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maximalSafe": [],
+      "mixedProbe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveCone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noGreatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nodes": [
+        "Quot.sound",
+        "propext"
+      ],
+      "nodesFixed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "overlaps": [],
+      "phaseMark": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "phaseOrderTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "phaseReturnTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "position": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positionCovariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positionsCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prestackGreatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probeShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reaches": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reachesTrans": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectBicolimit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rowRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safe": [],
+      "safeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameProbe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameSearch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separatedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminal": [
+        "Quot.sound",
+        "propext"
+      ],
+      "terminates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "testEverywhere": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportBi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueDepth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueLevel": [
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueSearch": [
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueSearchExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viable": [],
+      "viableId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viableReflects": [],
+      "visibleAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "visibleCovariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "weightedStackTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "whole": [],
+      "within": [],
+      "work": [
+        "Quot.sound",
+        "propext"
+      ],
+      "workBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "96ac0d51df5681d557b36e886f402af63b0a03bf",
+    "candidate_blob": "d671eafbced72b9938cc3c7c7b347fef15bed0a0",
+    "candidate_head": "6aecfc60ec917e6a86a18619e6fe1687e3aa992a",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "aa9cb196e130af86fccd6b452cfb8a9ee575f4aefb772eb2329fe52b79e0efc7",
+      "candidate-blob.txt": "5cfa0ef4eeea14b221a7e8c2c8cf9b3554f3b39634b084fd65cfb62133b35687",
+      "candidate.lean": "bddac516ad709ed1b46eaa7eedab340b16e139cb11b3cf001640806064e70184",
+      "closure.txt": "4e52480dbec8debfa330e7e228e3af665712ff0bc7bff385050f6f063cd683b4",
+      "direct-axioms.json": "c47532cd4601e2e8777bdcbebfaae54244822b7c30732edc96f188547fc70e63",
+      "direct-receipt.json": "a289aac764a1ec7f6bdce12608bbb64bcc99ac6e4cde7fe2626517f7b4a129a7",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "e37617d5590c6637b7d878159a084ad220d3cb8ed40ddfc237393baab83c414f",
+      "parents.json": "1cbd1d2e8c20cb81827c8071db07a854a9baa37c861e584569da4ff7c5220793",
+      "proposal.txt": "692ba408fd962271168d6eef48e8a4075a464eb683254def6a5efc2981027ce4"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463434,
+    "mcp_axioms": {
+      "actionCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actionStack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assocJoin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "attemptBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branchBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cellUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closedRegion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collapsedByShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "columnLeft": [
+        "Quot.sound",
+        "propext"
+      ],
+      "columnRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "confluentIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "controlProbe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cutBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "emptyGreatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "faithfulHistory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fiveOverlaps": [
+        "Quot.sound",
+        "propext"
+      ],
+      "flatBound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "greatestIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "historyKernelAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexReflection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joinCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "levelBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "levelExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "markFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "markInjective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maximalIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maximalLocal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedProbe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noGreatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nodesFixed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "phaseOrderTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "phaseReturnTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positionCovariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positionsCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prestackGreatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probeShift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachesTrans": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reflectBicolimit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rowRight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "safeIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameSearch": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separatedIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "terminates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "testEverywhere": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportBi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueDepth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueLevel": [
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueSearchExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viableId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viableReflects": [],
+      "visibleCovariant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "workBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "b62a7f1cf163db2ed113605469cf8b8830dcff2e18997d03ab06ebdbff376e07",
+    "sandbox_runner": 1000463431,
+    "sandbox_zip_sha256": "3af1ef847d6c28173e3c619362c1074f0f3f6237f69f9c22ee61e4e677a66320",
+    "source_sha256": "bddac516ad709ed1b46eaa7eedab340b16e139cb11b3cf001640806064e70184",
+    "status": "DO_ETA_V128_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "changeFrame",
+      "mixed_typed_paths_distinct",
+      "observedKernel",
+      "reversibleIff",
+      "liftEquiv",
+      "arbitraryMonad",
+      "detect",
+      "mixed_typed_paths_same_shift",
+      "sixIff",
+      "sevenOrder",
+      "belowStop"
+    ],
+    "closure": 15067,
+    "lake": "5f4b8fbabf6033b4fbf9d91654404c45a38a86a44c7d445a8e0b9d16ef54082d",
+    "direct": "c140e65476fed8fbee2e686b5de6797df061ef6a9215569d05a576b1a47ad0c6",
+    "parent_olean": "94e4e287c50eaa0d5e3d548ddb7d266690a4ab50712f3286463813b0cc7a0066"
+  },
+  "governance": 51762929650,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160022124851,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160022494342,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160022494364,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160022494533,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160024538725,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51763754348,
+      "conclusion": "success"
+    },
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51763754329,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51763754325,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51763754290,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51763754345,
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "9366e47a50cc36019f7d98bd462b3b51e6bd46aa",
+      "run": 51759393447,
+      "repair": "冪等擬モナドの局所記法を展開し、比較関手と部分圏の引数を明示"
+    },
+    {
+      "revision": 2,
+      "commit": "fb7cf263a7d25cfe4ee44a9f6bcd4bad07277333",
+      "run": 51760157265,
+      "repair": "誘導双圏の単位律と恒等同値、標識の非零性、回転名の衝突、探索リストの宇宙と重複除去の補題を修復"
+    },
+    {
+      "revision": 3,
+      "commit": "7908aa4e716a603adf7832fe27d56178e0d45f51",
+      "run": 51760946081,
+      "repair": "標識値1と0の分離を FivePhase 上の閉じた decide に変更し、抽象 NeZero インスタンスの探索を除去"
+    }
+  ]
+}
