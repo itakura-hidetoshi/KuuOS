@@ -1,0 +1,548 @@
+import KUOS.Architecture.QiC60KanV7_123
+import Mathlib.AlgebraicTopology.Quasicategory.Nerve
+
+/-! Based simplices, signed dual graph normal forms and a directed product.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.QiC60KanV7124
+open KUOS.Architecture.QiC60KanV7123
+open KUOS.Architecture.QiC60SharedEdgeV7122
+
+open KUOS.Architecture.QiC60SharedEdgeV7120
+open KUOS.Architecture.QiC60SharedEdgeV7119
+open KUOS.Architecture.QiC60SharedEdgeV7107
+open KUOS.Architecture.QiC60SharedEdgeV7118
+open KUOS.Architecture.QiC60SharedEdgeV7117
+open KUOS.Architecture.QiC60SharedEdgeV7116
+open KUOS.Architecture.QiC60SharedEdgeV7115
+open KUOS.Architecture.QiC60SharedEdgeV761
+open KUOS.Architecture.QiC60SharedEdgeV7114
+open KUOS.Architecture.QiC60SharedEdgeV7113
+open KUOS.Architecture.QiC60SharedEdgeV7112
+open KUOS.Architecture.QiC60SharedEdgeV7110
+open KUOS.Architecture.QiC60SharedEdgeV7109
+open KUOS.Architecture.QiC60SharedEdgeV764
+open KUOS.Architecture.QiC60SharedEdgeV763
+open KUOS.Architecture.QiC60SharedEdgeV754
+open KUOS.Architecture.QiC60SharedEdgeV679
+open KUOS.Architecture.QiC60SharedEdgeV677
+open KUOS.Architecture.QiC60SharedEdgeV676
+open CategoryTheory
+open Kuu.F112.Physical
+open KUOS.Architecture.QiC60SharedEdgeV621
+open KUOS.Architecture.QiC60SharedEdgeV622
+open KUOS.Architecture.QiC60SharedEdgeV623
+open KUOS.Architecture.QiC60SharedEdgeV658
+open KUOS.Architecture.QiC60SharedEdgeV664
+open KUOS.Architecture.QiC60SharedEdgeV665
+open KUOS.Architecture.QiC60SharedEdgeV666
+open KUOS.Architecture.QiC60SharedEdgeV671
+open KUOS.Architecture.QiC60SharedEdgeV672
+open KUOS.Architecture.QiC60SharedEdgeV673
+open KUOS.Architecture.QiC60SharedEdgeV674
+open KUOS.Architecture.QiC60SharedEdgeV675
+
+open KUOS.Architecture.QiC60SharedEdgeV7121
+open Simplicial SSet Opposite CategoryTheory.Limits
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 16384
+set_option maxHeartbeats 16000000
+noncomputable section
+
+section Dual
+local notation "root₄" => Polygon.pentagon Vertex.north
+local notation "δ₄" => selectedV7123Cob
+local notation "E₄" => (Edge → ℤ)
+
+def selectedV7124Slot (i : ZMod 5) : Slot :=
+  match i.val with
+  | 0 => .s0
+  | 1 => .s1
+  | 2 => .s2
+  | 3 => .s3
+  | _ => .s4
+
+/-- One distinguished edge per polygon. At the root this closes the odd cycle. -/
+def selectedV7124Pivot : Polygon → Edge
+  | .pentagon .north => .cross (.northSpoke 0)
+  | .hexagon (.top i) => .around ⟨.north,selectedV7124Slot i⟩
+  | .pentagon (.upper i) => .around ⟨.upper i,.s0⟩
+  | .hexagon (.beltUpper i) => .around ⟨.upper i,.s1⟩
+  | .hexagon (.beltLower i) => .cross (.crossShifted i)
+  | .hexagon (.bottom i) => .cross (.lowerRing i)
+  | .pentagon (.lower i) => .around ⟨.lower i,.s0⟩
+  | .pentagon .south => .around ⟨.south,.s0⟩
+
+def selectedV7124Up : Polygon → Polygon
+  | .pentagon .north => root₄
+  | .hexagon (.top _) => root₄
+  | .pentagon (.upper i) => .hexagon (.top i)
+  | .hexagon (.beltUpper i) => .pentagon (.upper i)
+  | .hexagon (.beltLower i) => .hexagon (.beltUpper i)
+  | .hexagon (.bottom i) => .hexagon (.beltLower i)
+  | .pentagon (.lower i) => .hexagon (.bottom i)
+  | .pentagon .south => .hexagon (.bottom 0)
+
+def selectedV7124Depth : Polygon → ℕ
+  | .pentagon .north => 0
+  | .hexagon (.top _) => 1
+  | .pentagon (.upper _) => 2
+  | .hexagon (.beltUpper _) => 3
+  | .hexagon (.beltLower _) => 4
+  | .hexagon (.bottom _) => 5
+  | .pentagon (.lower _) => 6
+  | .pentagon .south => 6
+
+local notation "pv₄" => selectedV7124Pivot
+local notation "up₄" => selectedV7124Up
+local notation "dp₄" => selectedV7124Depth
+local notation "t₀" => Polygon.hexagon (Triangle.top 0)
+local notation "t₄" => Polygon.hexagon (Triangle.top 4)
+
+theorem selectedV7124Tree :
+    ∀ p : Polygon, p ≠ root₄ → dp₄ (up₄ p) < dp₄ p ∧
+      ((faceAt (pv₄ p) false = p ∧ faceAt (pv₄ p) true = up₄ p) ∨
+       (faceAt (pv₄ p) true = p ∧ faceAt (pv₄ p) false = up₄ p)) := by decide
+
+theorem selectedV7124Step (a : Polygon → ℤ) (p : Polygon) (h : p ≠ root₄) :
+    δ₄ a (pv₄ p) = a p + a (up₄ p) := by
+  unfold selectedV7123Cob
+  rcases (selectedV7124Tree p h).2 with ⟨u,v⟩|⟨u,v⟩
+  · rw [u,v]
+  · rw [u,v,add_comm]
+
+def selectedV7124Free := {e : Edge // ¬ ∃ p, pv₄ p = e}
+local notation "L₄" => selectedV7124Free
+
+theorem selectedV7124Count : Fintype.card {e : Edge // ¬ ∃ p, pv₄ p = e} = 58 := by
+  have inj : Function.Injective pv₄ := by
+    have t : ∀ x y, pv₄ x = pv₄ y → x = y := by decide
+    exact fun {x y} => t x y
+  have e : Polygon ≃ {e : Edge // ∃ p, pv₄ p = e} :=
+    Equiv.ofInjective pv₄ inj
+  rw [Fintype.card_subtype_compl,← Fintype.card_congr e,edge_card,face_card]
+
+def selectedV7124Index (w : E₄) : ℤ := w (pv₄ t₀) + w (pv₄ t₄) - w (pv₄ root₄)
+local notation "ix₄" => selectedV7124Index
+
+theorem selectedV7124Root (a : Polygon → ℤ) : ix₄ (δ₄ a) = 2 * a root₄ := by
+  change a root₄ + a t₀ + (a root₄ + a t₄) - (a t₀ + a t₄) = _
+  omega
+
+def selectedV7124Potential (w : E₄) (p : Polygon) : ℤ :=
+  if h : p = root₄ then ix₄ w / 2
+  else w (pv₄ p) - selectedV7124Potential w (up₄ p)
+termination_by dp₄ p
+decreasing_by exact (selectedV7124Tree p h).1
+
+local notation "pot₄" => selectedV7124Potential
+
+theorem selectedV7124Fit (w : E₄) (h : ix₄ w % 2 = 0) (p : Polygon) :
+    δ₄ (pot₄ w) (pv₄ p) = w (pv₄ p) := by
+  have k (x : Polygon) (t : x ≠ root₄) : δ₄ (pot₄ w) (pv₄ x) = w (pv₄ x) := by
+    rw [selectedV7124Step _ x t,selectedV7124Potential w x,dif_neg t,sub_add_cancel]
+  by_cases u : p = root₄
+  · subst p
+    have a := selectedV7124Root (pot₄ w)
+    unfold selectedV7124Index at a
+    rw [k t₀ (by decide),k t₄ (by decide),selectedV7124Potential w root₄,dif_pos rfl] at a
+    unfold selectedV7124Index at *
+    omega
+  exact k p u
+
+theorem selectedV7124Rigid (a : Polygon → ℤ) (z : ℤ)
+    (h : ∀ p, δ₄ a (pv₄ p) = z) : ∀ p, 2 * a p = z := by
+  intro p
+  by_cases u : p = root₄
+  · subst p
+    have r := selectedV7124Root a
+    unfold selectedV7124Index at r
+    rw [h,h,h] at r
+    omega
+  have b := h p
+  rw [selectedV7124Step a p u] at b
+  have r := selectedV7124Rigid a z h (up₄ p)
+  omega
+termination_by p => dp₄ p
+decreasing_by exact (selectedV7124Tree p u).1
+
+def selectedV7124Rep (f : L₄ → ℤ) (z : ℤ) (e : Edge) : ℤ :=
+  if h : ¬ ∃ p, pv₄ p = e then f ⟨e,h⟩ + z else z
+
+local notation "rep₄" => selectedV7124Rep
+
+theorem selectedV7124PivotValue (f : L₄ → ℤ) (z : ℤ) (p : Polygon) :
+    rep₄ f z (pv₄ p) = z :=
+  dif_neg (not_not.mpr ⟨p,rfl⟩)
+
+theorem selectedV7124Normal (w : E₄) :
+    ∃ (a : Polygon → ℤ) (f : L₄ → ℤ), w = δ₄ a + rep₄ f (ix₄ w % 2) := by
+  let z := ix₄ w % 2
+  let v : E₄ := fun e => w e - z
+  have h : ix₄ v % 2 = 0 := by
+    dsimp only [v,z,selectedV7124Index]
+    omega
+  refine ⟨pot₄ v,fun e => v e.val - δ₄ (pot₄ v) e.val,?_⟩
+  funext e
+  rw [Pi.add_apply,selectedV7124Rep]
+  split
+  · change w e = δ₄ (pot₄ v) e + (w e - z - δ₄ (pot₄ v) e + z)
+    omega
+  · rename_i k
+    obtain ⟨p,rfl⟩ := not_not.mp k
+    rw [selectedV7124Fit v h p]
+    exact sub_add_cancel _ _
+
+theorem selectedV7124Classify (f g : L₄ → ℤ) (z t : ℤ) :
+    (∃ a, δ₄ a = rep₄ f z - rep₄ g t) ↔ f = g ∧ z % 2 = t % 2 := by
+  constructor
+  · rintro ⟨a,h⟩
+    have u (p : Polygon) : δ₄ a (pv₄ p) = z-t := by
+      rw [h,Pi.sub_apply,selectedV7124PivotValue,selectedV7124PivotValue]
+    have v := selectedV7124Rigid a (z-t) u
+    have r := v root₄
+    refine ⟨?_,by omega⟩
+    funext e
+    have b := congrFun h e.val
+    rw [Pi.sub_apply,selectedV7124Rep,selectedV7124Rep,dif_pos e.property,dif_pos e.property] at b
+    unfold selectedV7123Cob at b
+    have i := v (faceAt e.val false)
+    have j := v (faceAt e.val true)
+    omega
+  · rintro ⟨rfl,k⟩
+    obtain ⟨a,h⟩ := (selectedV7123Torsion (z-t)).mpr (by omega)
+    refine ⟨a,?_⟩
+    rw [h]
+    funext e
+    rw [Pi.sub_apply,selectedV7124Rep,selectedV7124Rep]
+    split <;> omega
+
+theorem selectedV7124Sum (f g : L₄ → ℤ) (z t : ℤ) :
+    rep₄ f z + rep₄ g t = rep₄ (f+g) (z+t) := by
+  funext e
+  simp only [Pi.add_apply,selectedV7124Rep]
+  split <;> omega
+end Dual
+
+local notation "N₄" => selectedV7120Nerve
+local notation "D₄" => SelectedV7120Data
+local notation "V₄" => selectedV7120Vector
+local notation "P₄" => (ℤ × ℤ)
+local notation "tr₄" => SelectedV7120Triangle
+local notation "tet₄" => SelectedV7120Tetra
+
+section Spheres
+
+def selectedV7124Base (n : ℕ) : D₄ (Fin (n+1)) :=
+  ⟨(fun _ _ => 0,fun _ _ _ => 0),fun _ _ _ => rfl,fun _ _ _ _ => rfl,
+    fun _ _ _ _ _ => (selectedV7120Spheres _).mpr ⟨0,rfl,fun _ e => congrArg Prod.snd e⟩,
+    fun _ _ _ _ _ _ _ => (selectedV7120Based 0 0).mpr rfl⟩
+
+local notation "B₄" => selectedV7124Base
+
+def SelectedV7124Based {n : ℕ} (q : D₄ (Fin (n+2))) : Prop :=
+  ∀ i : Fin (n+2), N₄.δ i q = B₄ n
+
+theorem selectedV7124BaseFaces (n : ℕ) : SelectedV7124Based (B₄ (n+1)) := fun _ => rfl
+
+theorem selectedV7124FaceZero {n : ℕ} (q : D₄ (Fin (n+2))) (h : SelectedV7124Based q)
+    (i j k r : Fin (n+2)) (a : i ≠ r) (b : j ≠ r) (c : k ≠ r) :
+    q.val.1 i j = 0 ∧ q.val.2 i j k = 0 := by
+  obtain ⟨x,rfl⟩ := Fin.exists_succAbove_eq a
+  obtain ⟨y,rfl⟩ := Fin.exists_succAbove_eq b
+  obtain ⟨z,rfl⟩ := Fin.exists_succAbove_eq c
+  exact ⟨congrArg (fun f : D₄ (Fin (n+1)) => f.val.1 x y) (h r),
+    congrArg (fun f : D₄ (Fin (n+1)) => f.val.2 x y z) (h r)⟩
+
+theorem selectedV7124Omit {n : ℕ} (hn : 2 ≤ n) (i j k : Fin (n+2)) :
+    ∃ r, i ≠ r ∧ j ≠ r ∧ k ≠ r := by
+  by_contra h
+  have t : ({i,j,k} : Finset (Fin (n+2))) = Finset.univ := by
+    ext r
+    simp only [Finset.mem_univ,iff_true,Finset.mem_insert,Finset.mem_singleton]
+    by_contra u
+    exact h ⟨r,fun e => u (.inl e.symm),fun e => u (.inr (.inl e.symm)),
+      fun e => u (.inr (.inr e.symm))⟩
+  have l : ({i,j,k} : Finset (Fin (n+2))).card ≤ 3 := by
+    exact le_trans (Finset.card_insert_le _ _) (Nat.succ_le_succ
+      (le_trans (Finset.card_insert_le _ _) (by simp)))
+  rw [t,Finset.card_univ,Fintype.card_fin] at l
+  omega
+
+theorem selectedV7124Higher {n : ℕ} (hn : 2 ≤ n) (q : D₄ (Fin (n+2))) :
+    SelectedV7124Based q ↔ q = B₄ (n+1) := by
+  constructor
+  · intro h
+    apply Subtype.ext
+    apply Prod.ext
+    · funext i j
+      obtain ⟨r,u,v,w⟩ := selectedV7124Omit hn i j j
+      exact (selectedV7124FaceZero q h i j j r u v w).1
+    · funext i j k
+      obtain ⟨r,u,v,w⟩ := selectedV7124Omit hn i j k
+      exact (selectedV7124FaceZero q h i j k r u v w).2
+  · rintro rfl
+    exact selectedV7124BaseFaces n
+
+theorem selectedV7124SphereFaces (z : ℤ) : SelectedV7124Based (selectedV7120Sphere z) := by
+  intro i
+  apply Subtype.ext
+  apply Prod.ext
+  · rfl
+  · funext a b c
+    have t : b ≤ a ∨ c ≤ b := by omega
+    exact (show D₄ (Fin 2) from N₄.δ i (selectedV7120Sphere z)).property.2.1 a b c t
+
+theorem selectedV7124Two (q : D₄ (Fin 3)) :
+    SelectedV7124Based q ↔ ∃! z, selectedV7120Sphere z = q := by
+  constructor
+  · intro h
+    have e (i j : Fin 3) : q.val.1 i j = 0 := by
+      obtain ⟨r,u,v⟩ := (show ∀ i j : Fin 3, ∃ r, i ≠ r ∧ j ≠ r from by decide) i j
+      exact (selectedV7124FaceZero q h i j j r u v v).1
+    have t := q.property.2.2.1 0 1 2 (by decide) (by decide)
+    rw [e,e,e] at t
+    obtain ⟨z,k,_⟩ := (selectedV7120Spheres _).mp t
+    have u : selectedV7120Sphere z = q := by
+      apply Subtype.ext
+      apply Prod.ext
+      · funext i j
+        exact (e i j).symm
+      · funext i j l
+        by_cases v : i < j ∧ j < l
+        · obtain ⟨rfl,rfl,rfl⟩ := (show ∀ i j l : Fin 3, i < j ∧ j < l →
+            i = 0 ∧ j = 1 ∧ l = 2 from by decide) i j l v
+          exact k
+        have w : j ≤ i ∨ l ≤ j := by omega
+        exact ((selectedV7120Sphere z).property.2.1 i j l w).trans (q.property.2.1 i j l w).symm
+    exact ⟨z,u,fun _ v => selectedV7120SphereInj (v.trans u.symm)⟩
+  · rintro ⟨z,rfl,_⟩
+    exact selectedV7124SphereFaces z
+
+def selectedV7124PiTwo : ℤ ≃ {q : D₄ (Fin 3) // SelectedV7124Based q} :=
+  Equiv.ofBijective (fun z => ⟨selectedV7120Sphere z,selectedV7124SphereFaces z⟩)
+    ⟨fun _ _ e => selectedV7120SphereInj (congrArg Subtype.val e),by
+      intro q
+      obtain ⟨z,k,_⟩ := (selectedV7124Two q.val).mp q.property
+      exact ⟨z,Subtype.ext k⟩⟩
+
+theorem selectedV7124Loop (q : D₄ (Fin 2)) :
+    SelectedV7124Based q ∧ ∃! b : Bool, ∃ a, tr₄ (q.val.1 0 1) 0 (selectedV7120Section b) a := by
+  constructor
+  · intro i
+    let d : D₄ (Fin 1) := N₄.δ i q
+    apply Subtype.ext
+    apply Prod.ext
+    · funext x y
+      exact d.property.1 x y (by omega)
+    · funext x y z
+      exact d.property.2.1 x y z (by left; omega)
+  · refine ⟨selectedV7120Parity (q.val.1 0 1),?_,?_⟩
+    · apply (selectedV7120Paths _ _).mpr
+      exact (selectedV7120SectionLaw _ false).1.symm
+    · intro b h
+      exact (selectedV7120SectionLaw b false).1.symm.trans ((selectedV7120Paths _ _).mp h).symm
+
+theorem selectedV7124Triangle (g h k : ℤ) :
+    (∃ q : D₄ (Fin 3), q.val.1 0 1 = g ∧ q.val.1 1 2 = h ∧ q.val.1 0 2 = k) ↔
+    selectedV7120Parity k = xor (selectedV7120Parity g) (selectedV7120Parity h) := by
+  constructor
+  · rintro ⟨q,rfl,rfl,rfl⟩
+    exact selectedV7123LoopProduct _ _ _ _ (q.property.2.2.1 0 1 2 (by decide) (by decide))
+  · intro e
+    rw [← selectedV7121Parity] at e
+    obtain ⟨a,u⟩ := (selectedV7120Paths (g+h) k).mpr e.symm
+    let b := fun i j : Fin 3 => if i = 1 then h else if j = 1 then g else k
+    have t : tr₄ g h k a := by
+      unfold SelectedV7120Triangle at *
+      omega
+    obtain ⟨q,r,_⟩ := selectedV7123Normalize (n := 2) b (fun _ _ _ => a) (by
+      intro i j l v w
+      obtain ⟨rfl,rfl,rfl⟩ := (show ∀ i j l : Fin 3, i < j → j < l →
+        i = 0 ∧ j = 1 ∧ l = 2 from by decide) i j l v w
+      exact t) (by intros; omega)
+    exact ⟨q,r 0 1 (by decide),r 1 2 (by decide),r 0 2 (by decide)⟩
+
+theorem selectedV7124Tetra (x y z : ℤ) :
+    (∃ q : D₄ (Fin 4), (∀ i j, i < j → q.val.1 i j = 0) ∧
+      q.val.2 0 1 2 = V₄ x ∧ q.val.2 0 2 3 = V₄ y ∧
+      q.val.2 1 2 3 = V₄ z ∧ q.val.2 0 1 3 = 0) ↔ x+y = z := by
+  constructor
+  · rintro ⟨q,e,u,v,w,d⟩
+    have t := q.property.2.2.2 0 1 2 3 (by decide) (by decide) (by decide)
+    rw [e 0 1 (by decide),u,v,w,d] at t
+    exact (selectedV7123SphereProduct x y z).mp t
+  · intro h
+    let a := fun i j k : Fin 4 => V₄ (if i = 1 then z else if j = 2 then y else if k = 2 then x else 0)
+    obtain ⟨q,b,c⟩ := selectedV7123Normalize (n := 3) (fun _ _ => 0) a (by
+      intro i j k _ _
+      exact (selectedV7120Spheres _).mpr ⟨_,rfl,fun _ e => congrArg Prod.snd e⟩) (by
+      intro i j k l u v w
+      obtain ⟨rfl,rfl,rfl,rfl⟩ := (show ∀ i j k l : Fin 4, i < j → j < k → k < l →
+        i = 0 ∧ j = 1 ∧ k = 2 ∧ l = 3 from by decide) i j k l u v w
+      exact (selectedV7123SphereProduct x y z).mpr h)
+    exact ⟨q,b,c 0 1 2 (by decide) (by decide),c 0 2 3 (by decide) (by decide),
+      c 1 2 3 (by decide) (by decide),c 0 1 3 (by decide) (by decide)⟩
+
+theorem selectedV7124Type :
+    SSet.KanComplex N₄ ∧ (∀ n : ℕ, 2 ≤ n → ∀ q : D₄ (Fin (n+2)),
+      SelectedV7124Based q → q = B₄ (n+1)) ∧
+      ∃ q : D₄ (Fin 3), SelectedV7124Based q ∧ q ≠ B₄ 2 := by
+  refine ⟨selectedV7123Kan,fun _ h q => (selectedV7124Higher h q).mp,selectedV7120Sphere 1,
+    selectedV7124SphereFaces 1,?_⟩
+  intro e
+  have t : (1 : ℤ) = 0 := congrArg (fun q : D₄ (Fin 3) => (q.val.2 0 1 2).2) e
+  omega
+end Spheres
+
+/-- The actual unit into singular simplices sends every based simplex
+to a singular simplex with all faces at the chosen base. -/
+theorem selectedV7124Realize {n : ℕ} (q : D₄ (Fin (n+2))) (h : SelectedV7124Based q)
+    (i : Fin (n+2)) :
+    (TopCat.toSSet.obj (SSet.toTop.obj N₄)).δ i
+        ((sSetTopAdj.unit.app N₄).app (op ⦋n+1⦌) q) =
+      (sSetTopAdj.unit.app N₄).app (op ⦋n⦌) (B₄ n) := by
+  rw [← h i]
+  exact (ConcreteCategory.congr_hom
+    ((sSetTopAdj.unit.app N₄).naturality (SimplexCategory.δ i).op) q).symm
+
+/-- Groupoidal Segal diagram before Reedy replacement. -/
+def selectedV7124Space : SimplexCategoryᵒᵖ ⥤ SSet.{0} :=
+  (Functor.const _).obj N₄
+
+theorem selectedV7124Rows (i : SimplexCategoryᵒᵖ) :
+    SSet.KanComplex (selectedV7124Space.obj i) ∧
+    (∀ j (f : i ⟶ j), IsIso (selectedV7124Space.map f)) ∧
+    (¬ ∃ b, selectedV7120Diff b = selectedV7120Class 1) := by
+  refine ⟨selectedV7123Kan,?_,selectedV7120Odd.2.1⟩
+  intro j f
+  change IsIso (𝟙 N₄)
+  infer_instance
+
+theorem selectedV7124Spine (n : ℕ) (X : SSet.{0})
+    (b : Fin (n+1) → (X ⟶ N₄)) (h : ∀ i : Fin n, b i.castSucc = b i.succ) :
+    ∃! f : X ⟶ selectedV7124Space.obj (op ⦋n+1⦌), ∀ i, f = b i := by
+  have k (i : Fin (n+1)) : b 0 = b i := by
+    induction i using Fin.induction with
+    | zero => rfl
+    | succ i ih => exact ih.trans (h i)
+  exact ⟨b 0,k,fun _ t => t 0⟩
+
+section Product
+variable (C : Type) [Category.{0} C]
+
+def selectedV7124Mixed : SSet.{0} := CategoryTheory.nerve C ⨯ N₄
+
+theorem selectedV7124Inner : SSet.Quasicategory (selectedV7124Mixed C) := by
+  constructor
+  intro n i u a b
+  obtain ⟨f,h⟩ := SSet.Quasicategory.hornFilling (S := CategoryTheory.nerve C) a b
+    (u ≫ prod.fst)
+  obtain ⟨g,k⟩ := selectedV7123Fill (m := i) (u ≫ prod.snd)
+  refine ⟨prod.lift f g,?_⟩
+  apply prod.hom_ext
+  · rw [Category.assoc,prod.lift_fst]
+    exact h
+  · rw [Category.assoc,prod.lift_snd]
+    exact k.symm
+
+def selectedV7124Point (X : SSet.{0}) : X ⟶ N₄ where
+  app i := TypeCat.ofHom (fun _ => B₄ i.unop.len)
+  naturality := by intros; rfl
+
+def selectedV7124Include : CategoryTheory.nerve C ⟶ selectedV7124Mixed C :=
+  prod.lift (𝟙 _) (selectedV7124Point _)
+
+theorem selectedV7124Retract :
+    selectedV7124Include C ≫ prod.fst = 𝟙 (CategoryTheory.nerve C) :=
+  prod.lift_fst _ _
+
+theorem selectedV7124Reflect {A B : SSet.{0}} (u : A ⟶ B)
+    (f : A ⟶ CategoryTheory.nerve C) :
+    (∃ g : B ⟶ selectedV7124Mixed C, u ≫ g = f ≫ selectedV7124Include C) ↔
+      ∃ g : B ⟶ CategoryTheory.nerve C, u ≫ g = f := by
+  constructor
+  · rintro ⟨g,h⟩
+    refine ⟨g ≫ prod.fst,?_⟩
+    rw [← Category.assoc,h,Category.assoc,selectedV7124Retract,Category.comp_id]
+  · rintro ⟨g,rfl⟩
+    exact ⟨g ≫ selectedV7124Include C,(Category.assoc _ _ _).symm⟩
+end Product
+
+section Native
+
+
+variable {D : Type} [Category.{0} D]
+variable {E : Type} [Category.{0} E]
+variable {a b : D} {x y : E} {p : Polygon} {n n' m m' : Nat}
+variable {ma mb : KuuNativeBlocks a b} {pa pb : KuuNativeBlocks x y}
+variable {first : KuuNativeF45Tree p n m ma pa mb pb}
+variable {last : KuuNativeF45Tree p n' m' ma pa mb pb}
+local notation "Rte" => KuuNativeF45Tree.DepthRotationRoute p first last
+local notation "Tri" => NativeF55StructuralComparison p (first := first) (last := last)
+local notation "Four" => NativeV621Four (p := p) (first := first) (last := last)
+local notation "Five" => NativeV621Five (p := p) (first := first) (last := last)
+local notation "S" => SelectedV675Space
+local notation "step" => selectedV675Step
+
+local notation "π₅" => selectedV675Project
+
+
+
+theorem selectedV7124Five {r s : Rte} (f : Tri r s) :
+    SSet.Quasicategory (selectedV7124Mixed (S f f)) ∧
+    (∃ (X : S f f) (u v : X ⟶ X),
+      selectedV763Genuine f f u ∧ selectedV763Genuine f f v ∧
+      (¬ ∃ (T : S f f) (w : X ⟶ T), selectedV763Upper f f u v w) ∧
+      u ≫ v ≠ v ≫ u) ∧
+    ∀ {A B : SSet.{0}} (i : A ⟶ B) (a : A ⟶ CategoryTheory.nerve (S f f)),
+      (∃ g : B ⟶ selectedV7124Mixed (S f f), i ≫ g = a ≫ selectedV7124Include (S f f)) ↔
+        ∃ g : B ⟶ CategoryTheory.nerve (S f f), i ≫ g = a := by
+  obtain ⟨X,u,v,hu,hv,bad,_,_,ne,_⟩ := selectedV7118Conflict f
+  exact ⟨selectedV7124Inner _,⟨X,u,v,hu,hv,bad,ne⟩,fun i a => selectedV7124Reflect _ i a⟩
+end Native
+
+#print axioms selectedV7124Slot
+#print axioms selectedV7124Pivot
+#print axioms selectedV7124Up
+#print axioms selectedV7124Depth
+#print axioms selectedV7124Tree
+#print axioms selectedV7124Step
+#print axioms selectedV7124Free
+#print axioms selectedV7124Count
+#print axioms selectedV7124Index
+#print axioms selectedV7124Root
+#print axioms selectedV7124Potential
+#print axioms selectedV7124Fit
+#print axioms selectedV7124Rigid
+#print axioms selectedV7124Rep
+#print axioms selectedV7124PivotValue
+#print axioms selectedV7124Normal
+#print axioms selectedV7124Classify
+#print axioms selectedV7124Sum
+#print axioms selectedV7124Base
+#print axioms SelectedV7124Based
+#print axioms selectedV7124BaseFaces
+#print axioms selectedV7124FaceZero
+#print axioms selectedV7124Omit
+#print axioms selectedV7124Higher
+#print axioms selectedV7124SphereFaces
+#print axioms selectedV7124Two
+#print axioms selectedV7124PiTwo
+#print axioms selectedV7124Loop
+#print axioms selectedV7124Triangle
+#print axioms selectedV7124Tetra
+#print axioms selectedV7124Type
+#print axioms selectedV7124Realize
+#print axioms selectedV7124Space
+#print axioms selectedV7124Rows
+#print axioms selectedV7124Spine
+#print axioms selectedV7124Mixed
+#print axioms selectedV7124Inner
+#print axioms selectedV7124Point
+#print axioms selectedV7124Include
+#print axioms selectedV7124Retract
+#print axioms selectedV7124Reflect
+#print axioms selectedV7124Five
+end
+end KUOS.Architecture.QiC60KanV7124
