@@ -1,0 +1,487 @@
+{
+  "pr": 4080,
+  "main": "89ae4c53dd397e059e0be094734da9db5fb8db4c",
+  "base": "6ab49434519986b5e167f93ba3a7c26fc409f2a1",
+  "premerge": "6ab49434519986b5e167f93ba3a7c26fc409f2a1",
+  "formal": "a051b28be4e6f85634453adaa6dc64ce983d206c",
+  "candidate": "3b1b21a3ba31cc71a67ba20c4f0cad13dcd964c7",
+  "blob": "9a2ea7b6143c7dca222538f856acba45a40cceb8",
+  "validation_run": 51772325381,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 51,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Flow": [],
+      "account": [
+        "propext"
+      ],
+      "allEdges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ambiguity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "amplify": [
+        "Quot.sound",
+        "propext"
+      ],
+      "anchored": [
+        "Quot.sound",
+        "propext"
+      ],
+      "balance": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cancellation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "closedAt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "closedFlow": [
+        "Quot.sound",
+        "propext"
+      ],
+      "compileShift": [
+        "Quot.sound",
+        "propext"
+      ],
+      "compiled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defect": [
+        "Quot.sound",
+        "propext"
+      ],
+      "defectTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "distinctHex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faceEdges": [
+        "Quot.sound",
+        "propext"
+      ],
+      "falseStability": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedTree": [
+        "Quot.sound",
+        "propext"
+      ],
+      "gradient": [
+        "Quot.sound",
+        "propext"
+      ],
+      "gradientClosed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "instruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "integrate": [
+        "Quot.sound",
+        "propext"
+      ],
+      "integrateExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noLetterFlip": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noncommutingWords": [
+        "Quot.sound",
+        "propext"
+      ],
+      "orderWitness": [
+        "Quot.sound",
+        "propext"
+      ],
+      "physical": [
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalFrame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordedStep": [
+        "Quot.sound",
+        "propext"
+      ],
+      "relax": [
+        "Quot.sound",
+        "propext"
+      ],
+      "ringConstant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "send": [],
+      "signLaw": [
+        "Quot.sound",
+        "propext"
+      ],
+      "signRelax": [
+        "Quot.sound",
+        "propext"
+      ],
+      "signed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "signedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signedGradient": [
+        "Quot.sound",
+        "propext"
+      ],
+      "singleFault": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stableObservation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "suppress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "threeRounds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "translation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transmit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "twoHex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twoNotEnough": [
+        "Quot.sound",
+        "propext"
+      ],
+      "update": [
+        "Quot.sound",
+        "propext"
+      ],
+      "updateFrame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "updateLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "updateThree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "6ab49434519986b5e167f93ba3a7c26fc409f2a1",
+    "candidate_blob": "9a2ea7b6143c7dca222538f856acba45a40cceb8",
+    "candidate_head": "3b1b21a3ba31cc71a67ba20c4f0cad13dcd964c7",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "3b6ed0bf91e344653bace696001898239b54e95f5d2576f412d004fbd04ffa28",
+      "candidate-blob.txt": "7bea782d91a226a65e5997656c1f7680e2478f6df151ca57053d6d20eff079ec",
+      "candidate.lean": "4972d110e5ff7d3096c3b60e4852e24e71e64d363e00413056ef0e729368cb63",
+      "closure.txt": "9cfa7332fa9c8cd1cb7e552801a83d6ce158a34c51c69bc2ed8d7bb7b16aec80",
+      "direct-axioms.json": "133187925687dcda3b1abb3fa0e5d1e6e4ec0bc0d6212cf7d723963c8dcfd3fc",
+      "direct-receipt.json": "e282fcdfc1cdbc5ad362c44b73aa2f0cf6de5e92d7286175e5360c08e340cc8c",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "2c309f5033e19b3eb8c5d1d81851f7344584932b936a226315d89582e5a99294",
+      "parents.json": "452343d20ca631a408191d4029ef16f6b657ce968f60922859bcc7009ac0ccfe",
+      "proposal.txt": "4ad4e455211817df41a127d08551e397e00ea89835952f8e8f4d860ae9354cd7"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463587,
+    "mcp_axioms": {
+      "account": [
+        "propext"
+      ],
+      "allEdges": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ambiguity": [
+        "Quot.sound",
+        "propext"
+      ],
+      "amplify": [
+        "Quot.sound",
+        "propext"
+      ],
+      "anchored": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cancellation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "compiled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defectTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "distinctHex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faceEdges": [
+        "Quot.sound",
+        "propext"
+      ],
+      "falseStability": [
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedTree": [
+        "Quot.sound",
+        "propext"
+      ],
+      "gradientClosed": [
+        "Quot.sound",
+        "propext"
+      ],
+      "integrateExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noLetterFlip": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noncommutingWords": [
+        "Quot.sound",
+        "propext"
+      ],
+      "orderWitness": [
+        "Quot.sound",
+        "propext"
+      ],
+      "physicalFrame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recordedStep": [
+        "Quot.sound",
+        "propext"
+      ],
+      "ringConstant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "saturation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "signLaw": [
+        "Quot.sound",
+        "propext"
+      ],
+      "signRelax": [
+        "Quot.sound",
+        "propext"
+      ],
+      "signedDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "signedGradient": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stableObservation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "suppress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "threeRounds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "translation": [
+        "Quot.sound",
+        "propext"
+      ],
+      "twoHex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twoNotEnough": [
+        "Quot.sound",
+        "propext"
+      ],
+      "updateFrame": [
+        "Quot.sound",
+        "propext"
+      ],
+      "updateLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "updateThree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "7b8c6183a7ce21d6e82770ec50e0581096ca7eaa1ba12b6a7d2fb258d32835f6",
+    "sandbox_runner": 1000463586,
+    "sandbox_zip_sha256": "64e050c9159b87f90d9d8163f78cb8d42c22ac80d0fcf77127397a1d880ab113",
+    "source_sha256": "4972d110e5ff7d3096c3b60e4852e24e71e64d363e00413056ef0e729368cb63",
+    "status": "DO_ETA_V130_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "edgeFace_endpoints",
+      "each_edge_on_faces",
+      "frameAction",
+      "boardTest",
+      "recordAppend",
+      "mixed_relation_words_distinct",
+      "admitted_plus_held_eq_total",
+      "relationWordShift",
+      "composeParity",
+      "runBoard"
+    ],
+    "closure": 9648,
+    "lake": "cc08e80b10966929f14ace74fe899ed9b274e3ed52c7c1485db517939476c9f5",
+    "direct": "f725007e80fcb27f06698c62d12583a5a059d820c7980c8c2b3b3a5fabb6130a",
+    "parent_olean": "675f2c4ff8e9884ec0d8a2b4e94f6b4cd205bc34300d6b0c051339917dc4ef81"
+  },
+  "governance": 51773323645,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160055686134,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160055917268,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160055917284,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160055917336,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160058652483,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51774304361,
+      "conclusion": "success"
+    },
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51774304251,
+      "conclusion": "success"
+    },
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51774304261,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51774304302,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51774304299,
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "13423673739647010586a6afbfbe8188507c6bab",
+      "run": 51771686640,
+      "repair": "南側経路の関数適用を展開。配置の平行移動の一意性、2回では不足する例、容量飽和時の整合性を追加。"
+    }
+  ]
+}
