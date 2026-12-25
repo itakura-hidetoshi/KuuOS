@@ -1,0 +1,1021 @@
+{
+  "pr": 4068,
+  "main": "ef4c24fd9c1aeea7b83fedfc2e3f4a6d01be5a50",
+  "base": "e17bbf798dca229b022e102f52da1a21817604fc",
+  "premerge": "de34f60becade57cb0e19d8a5d9f1ba6f888242d",
+  "formal": "1c6b7d1c4f17d12aa22cefdc2ac1b7e09146a5dc",
+  "candidate": "eabb9e4afe60f3c3649d4886fdfcbff7a45f5126",
+  "blob": "041994131aa14ad7ba0b95a298b191afbc40d5bd",
+  "validation_run": 51739583745,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 111,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Six": [
+        "Quot.sound",
+        "propext"
+      ],
+      "act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actCompare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allSections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "anchor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitraryRaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitrarySite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assembleValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "balance": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cellAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comparisonAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constantLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constantMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constructed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "costSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "densityFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "evaluateAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "evaluated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeObstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "extendedModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extension": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extensionIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedLength": [
+        "Quot.sound",
+        "propext"
+      ],
+      "forks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "globalPrestack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "globalSystem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueRestrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedNaturality": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedSpec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "homIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "idFF": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "idIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "idSections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "legPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lengthSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "liftModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lifted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localLift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modifyAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveEq": [
+        "propext"
+      ],
+      "mutualSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "objectUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onHomComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onHomMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onHomMod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "padSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairInvAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pasted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pasting": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postRaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preRaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongedAtLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullEval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawIdAux": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTransport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondComponent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondData": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondEssential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondRealizes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionIndependent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "splitLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tipComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tipPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedSections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "turn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twoSteps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "units": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universalHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valuePull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroSix": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "e17bbf798dca229b022e102f52da1a21817604fc",
+    "candidate_blob": "041994131aa14ad7ba0b95a298b191afbc40d5bd",
+    "candidate_head": "eabb9e4afe60f3c3649d4886fdfcbff7a45f5126",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "43a9742998ab5e92a5ccc8cf5b310b559766e0826bac5e665ee4629a66d42cae",
+      "candidate-blob.txt": "65c309ce9e5ca0b6c525b47fde47a933e6d1712c5dd5c6c9cddaa63942a035f7",
+      "candidate.lean": "ae1cc864b9de2510ac39d7dd5b3f748125e22832c222d71c6df645ca4b162368",
+      "closure.txt": "d8aee7c8ca1eeca78606d709b9936be6b4bd442901d240178f3067de1d0f5602",
+      "direct-axioms.json": "d86a6279a9c8aad806a76e148160dcd735261512deb0f2a9e1db38e4b3c5a7c5",
+      "direct-receipt.json": "fd5f4c76bbda96a0ab8cff0c9f0cd667f7b3b0514b6f33beba5e43e122ae1be4",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "36e9cb58e81236e4a3f613d0cecbcb5989dcaadf2df465203f3dfa66100660e2",
+      "parents.json": "6fd7062f29847745306efc0bdca2e27d169723657ab383e1bf020c9b6e6263ce",
+      "proposal.txt": "151c6fd370052bed9ffee5b14cc696dee33c2b89e6b4b82d13682c37f12d2dce"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463139,
+    "mcp_axioms": {
+      "actEquation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actMove": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allSections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitraryRaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitrarySite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assembleValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "balance": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cellAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constantMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "costSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "densityFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "evaluated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeObstruction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "extendedModification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedLength": [
+        "Quot.sound",
+        "propext"
+      ],
+      "globalPrestack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glueRestrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedNaturality": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gluedSpec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "idSections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "legPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localLift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "modifyAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveEq": [
+        "propext"
+      ],
+      "mutualSix": [
+        "Quot.sound",
+        "propext"
+      ],
+      "onHomComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onHomMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onHomMod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "padSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairInvAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pasting": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongChange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prolongedAtLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullEval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawIdAux": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawTransport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondEssential": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondFaithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondFixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondFull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondId": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionIndependent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sectionPull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "splitLeg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tipComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tipPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportedSections": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twoSteps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valueNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "valuePull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "zeroSix": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "21dca80e91012ed3801b44c82e77f18ed96b7565ecd515f1e2dee94b03da7f3f",
+    "sandbox_runner": 1000463134,
+    "sandbox_zip_sha256": "bdcbc91173d52734259b7a33ac0c6e8108a2ef97118e4f4246fd9647ebf963bd",
+    "source_sha256": "ae1cc864b9de2510ac39d7dd5b3f748125e22832c222d71c6df645ca4b162368",
+    "status": "DO_ETA_V125_R8_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "comparisonUnit",
+      "comparisonCoherent",
+      "changeMap",
+      "localExt",
+      "seqMap",
+      "reindexUnit",
+      "exchangeCost",
+      "distinctPastes"
+    ],
+    "closure": 11750,
+    "lake": "f46ed86775606284d7b137826f4ce52fe536ca5060ec3367c2fec70e50bacdf2",
+    "direct": "6bb7fffb9c4f9020a713c99316ec121145a0b2d08a6fab8c690ae6f04bcaf3a7",
+    "parent_olean": "c6841128f97cdd2261559dbbe2dd39f034a36f92b0afd236b1ed22a51ccdb57d"
+  },
+  "governance": 51741186395,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 159952254348,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 159952539500,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 159952539569,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 159952539693,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 159954259938,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51741881756,
+      "conclusion": "success"
+    },
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51741881736,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51741881830,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51741881766,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51741881700,
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "c676d5fdb95c8462412563bc446cc32104c1224d",
+      "run": 51733796973,
+      "repair": "恒等脚の型、引戻し比較、単位の向き"
+    },
+    {
+      "revision": 2,
+      "commit": "a240350be961c474e6a7fbfed377f8c3a90c16aa",
+      "run": 51734519884,
+      "repair": "切片の添字、恒等・合成比較の書換え"
+    },
+    {
+      "revision": 3,
+      "commit": "6b8497917e4db506e49e483d885c9dec4147ec7b",
+      "run": 51735129218,
+      "repair": "チャート合成の型指定、修正の向き"
+    },
+    {
+      "revision": 4,
+      "commit": "bdea0b9a316f02f202d7d0df98e1590ff122e67b",
+      "run": 51735776556,
+      "repair": "Lean の時間切れに対しチャート作用の比較を分割"
+    },
+    {
+      "revision": 5,
+      "commit": "caa8af6844776ff87854d9db0602b8f2f1329208",
+      "run": 51737319756,
+      "repair": "チャート作用の単位・合成、局所像篩、修正の自然性"
+    },
+    {
+      "revision": 6,
+      "commit": "157cd232a2f05cc565ea62f35627d0193cf2fca8",
+      "run": 51738301560,
+      "repair": "像篩の基点と降下修正の共役・結合則"
+    },
+    {
+      "revision": 7,
+      "commit": "f32990dc4075fa04cb583bec655a04539ae36ea7",
+      "run": 51739039624,
+      "repair": "pasting の証明完了後に余った rfl を除去"
+    }
+  ],
+  "global_units_constructed": true
+}
