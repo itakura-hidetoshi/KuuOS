@@ -1,0 +1,578 @@
+{
+  "pr": 4086,
+  "main": "fdcdc104491ef7882b7c426a816adf8d69c84213",
+  "base": "b6604a08779ba826e05f6599f6d46f6882d1199f",
+  "premerge": "62bef918475d2f7a0b54641364f82433bc52761b",
+  "formal": "e4b7e4e32b0e3131970209ddcb90c0c722f93787",
+  "candidate": "c028b2ba6461ebea433d2b207e2c3b837689354c",
+  "blob": "be028c1624a754450341aa25d08983e4e833bb31",
+  "validation_run": 51785660925,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 62,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Cell": [],
+      "Clocks": [],
+      "Inflow": [],
+      "Network": [],
+      "Supply": [],
+      "Votes": [],
+      "archive": [
+        "Quot.sound",
+        "propext"
+      ],
+      "archiveEquality": [
+        "Quot.sound",
+        "propext"
+      ],
+      "archiveLength": [
+        "Quot.sound",
+        "propext"
+      ],
+      "asyncPeriod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "asyncReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundedClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeCycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleTable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "demand": [
+        "Quot.sound",
+        "propext"
+      ],
+      "detour": [
+        "Quot.sound",
+        "propext"
+      ],
+      "dissent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "drive": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exactClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactThree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faces": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fairClock": [],
+      "faults": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gateFair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gateLaw": [
+        "Quot.sound",
+        "propext"
+      ],
+      "gated": [
+        "Quot.sound",
+        "propext"
+      ],
+      "identified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interaction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "irregular": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lengths": [
+        "Quot.sound",
+        "propext"
+      ],
+      "localPaths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localRepair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "major": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "majorLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "message": [
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedSix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orbit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "orbitAdd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "outputLaws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period": [
+        "Quot.sound",
+        "propext"
+      ],
+      "periodStable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readyTime": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reconverge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "replies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "restart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "returnLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameOutput": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separatePaths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "settles": [],
+      "snapshot": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stepCell": [
+        "Quot.sound",
+        "propext"
+      ],
+      "syncReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "telescope": [
+        "Quot.sound",
+        "propext"
+      ],
+      "tripleA": [
+        "Quot.sound",
+        "propext"
+      ],
+      "tripleB": [
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueOutput": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "b6604a08779ba826e05f6599f6d46f6882d1199f",
+    "candidate_blob": "be028c1624a754450341aa25d08983e4e833bb31",
+    "candidate_head": "c028b2ba6461ebea433d2b207e2c3b837689354c",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "7d0e640e220b7dd05f26d4638f5cd60943c99c79509e603c6e238cdf157bc468",
+      "candidate-blob.txt": "4e4497d6514075dd203dc6888518bb48e93605ede9468ef93ed31d13ea0da32f",
+      "candidate.lean": "e4b0fa2e08f164b40c52e99285d78724286a0ea74a6ea4c436ebf7aa5f85e032",
+      "closure.txt": "79156b9701153bfffab4efb3a4b0b068626a9817cb045fe4931b03a32de6bbdb",
+      "direct-axioms.json": "3f202a96f931b5ae4f71a9a8afba23a72523586b09fe77a33f13cd0144d0491c",
+      "direct-receipt.json": "7631e61e53177ac82a1beb01acc459cea8fea16bcb82143b1d6a74122957c87d",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "25e2127fcf536f94fb74ae9ff8c517dd4552c08863855ec9bc4b424bf0d45d54",
+      "parents.json": "a7a8478a628d118d8fedf6f9a1d3c7a3db27b1bc8a310545ab8a27c84842e749",
+      "proposal.txt": "e7d08c432bf5d92f4657049642b66cec60f35fad429c0460fa04c4d60bb7c9a4"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000463805,
+    "mcp_axioms": {
+      "archiveEquality": [
+        "Quot.sound",
+        "propext"
+      ],
+      "archiveLength": [
+        "Quot.sound",
+        "propext"
+      ],
+      "asyncPeriod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "asyncReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundedClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classification": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "completeCycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cycleTable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactThree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faces": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gateFair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gateLaw": [
+        "Quot.sound",
+        "propext"
+      ],
+      "interaction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "irregular": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localPaths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localRepair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "majorLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixedSix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orbitAdd": [
+        "Quot.sound",
+        "propext"
+      ],
+      "outputLaws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "periodStable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readyTime": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reconverge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "returnLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sameOutput": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separatePaths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "syncReturn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "telescope": [
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueOutput": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "0307c96b0d83b77696fb21cd826cf8a211a043fb14a27b9feb1c3eac49a3999b",
+    "sandbox_runner": 1000463801,
+    "sandbox_zip_sha256": "90838cca8ca2c234ad4c5d7a3ccd820a8c09a707ab63cc344a46ca36c9579631",
+    "source_sha256": "e4b0fa2e08f164b40c52e99285d78724286a0ea74a6ea4c436ebf7aa5f85e032",
+    "status": "DO_ETA_V133_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "follow",
+      "integrateExact",
+      "recoverTwo",
+      "ambiguityTest",
+      "sharp",
+      "formula",
+      "totalChoice",
+      "distributedMean",
+      "backlog",
+      "advance",
+      "cornerTriangle"
+    ],
+    "closure": 6145,
+    "lake": "6314d300f329e63886fb51c39cf869596656a0cd4bbb4087c926755f4d39e782",
+    "direct": "1273d7f12850b8849f32261596a2d293ed135814bcaba8d0d5e7c2e847f738eb",
+    "parent_olean": "4f20ab694950a61bac54b33c45bfa0c02af23cdd74ee1fd41897ffe2b8b93895"
+  },
+  "governance_run": 51786740682,
+  "governance_jobs": [
+    {
+      "name": "Select impacted audit checks",
+      "id": 160098507337,
+      "conclusion": "success"
+    },
+    {
+      "name": "Strict Lean formal validation",
+      "id": 160098672699,
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent Kuu core and retained public proof API",
+      "id": 160098672734,
+      "conclusion": "success"
+    },
+    {
+      "name": "Workflow consolidation integrity",
+      "id": 160098672793,
+      "conclusion": "success"
+    },
+    {
+      "name": "Governance gate and audit summary",
+      "id": 160100965900,
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "id": 51787586650,
+      "conclusion": "success"
+    },
+    {
+      "name": "Sharded Full Governance Audit v0.2",
+      "id": 51787586579,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS Lean Formal Validation",
+      "id": 51787586612,
+      "conclusion": "cancelled"
+    },
+    {
+      "name": "KuuOS Runtime Full Check",
+      "id": 51787586653,
+      "conclusion": "success"
+    },
+    {
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "id": 51787586595,
+      "conclusion": "success"
+    }
+  ],
+  "cancelled_at": "Restore Lake workspace cache",
+  "followup": {
+    "main": "5b51e35ef84ada52f459b90a6a9bdb771d72f732",
+    "checks": [
+      {
+        "name": "KuuOS Runtime Full Check",
+        "id": 51787705833,
+        "conclusion": "success"
+      },
+      {
+        "name": "CodeAI repository-wide prior-proof library index v0.3",
+        "id": 51787705691,
+        "conclusion": "success"
+      },
+      {
+        "name": "Sharded Full Governance Audit v0.2",
+        "id": 51787705745,
+        "conclusion": "success"
+      },
+      {
+        "name": "KuuOS Lean Formal Validation",
+        "id": 51787705771,
+        "conclusion": "success"
+      },
+      {
+        "name": "KuuOS canonical certified Lean project cache v1",
+        "id": 51787705756,
+        "conclusion": "success"
+      }
+    ],
+    "identical_source": true,
+    "added": [
+      "formal/KUOS/Architecture/QiC60SimplicialEvidenceV7_117.lean"
+    ]
+  },
+  "repairs": [
+    {
+      "revision": 1,
+      "commit": "8db38e06006d047c1ba6b8f95465deaf26153e78",
+      "run": 51784975355,
+      "repair": "集合の分解を明示し、反復の加法則を関数適用の合同性で証明。五角形の更新機会と周期を妨げる条件を追加。"
+    }
+  ]
+}
