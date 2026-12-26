@@ -1,0 +1,184 @@
+def check(v):
+    if not v:raise ValueError('R85CD invariant')
+
+def mix(seed,i,t):
+    n=(seed*100003+i*1009+t+17)&0xffffffff
+    n=((n^(n>>16))*0x7feb352d)&0xffffffff
+    n=((n^(n>>15))*0x846ca68b)&0xffffffff
+    return n^(n>>16)
+
+def H(p):return -p*log2(p)-(1-p)*log2(1-p)
+
+def predict(w):
+    m=sum(w)
+    p=(w[0]+2*w[1]+3*w[2])/(4*m)
+    return p,H(p)-((w[0]+w[2])*H(.25)+w[1])/m
+
+def update(w,y):
+    a=[v*(1 if y is None else j if y else 4-j) for j,v in enumerate(w,1)]
+    return tuple(21*x+sum(a) for x in a)
+
+def decide(arm,w,skips):
+    if arm=='always' or skips==3:return True
+    if arm=='joint' and skips:return False
+    p,ig=predict(w)
+    return p+(0 if arm=='cost' else ig)>=.6
+
+from itertools import permutations,product
+from collections import Counter,deque
+from math import log2,gcd
+import json,sys,time,hashlib
+start=time.process_time_ns()
+
+def replay():
+    results={}
+    for rule in ['largest','prefix','individual']:
+        schedules=late=dup=cost=0
+        for seq in permutations(range(8)):
+            if any(seq.index(i)>seq.index(i+4) for i in range(4)):continue
+            schedules+=1
+            seen=set()
+            frontier=-1
+            applied=set()
+            for event in seq:
+                i=event%4
+                if i in seen or i<=frontier:
+                    late+=int(event<4)
+                else:
+                    dup+=int(i in applied)
+                    applied.add(i)
+                    seen.add(i)
+                    if rule=='largest':frontier=max(seen)
+                    elif rule=='prefix':
+                        while frontier+1 in seen:frontier+=1
+                    seen={n for n in seen if n>frontier}
+                cost+=len(seen)
+            if rule!='largest':check(applied==set(range(4)))
+        results[rule]=dict(schedules=schedules,falseFirstReject=late,duplicates=dup,recordEvents=cost)
+    return results
+
+def authority():
+    out={}
+    # Two successive changes. Prior certificates of generations 0 and 1
+    # compete with generation 2 on a single operation. Retry after restart.
+    for mode in ['adjacent','floor','both']:
+        z=Counter()
+        for seq in permutations('AB012R'):
+            if seq.index('A')>seq.index('B'):continue
+            epoch=0
+            spent=False
+            for ev in seq:
+                if ev in 'AB':
+                    epoch+=1
+                    if mode!='both':spent=False
+                elif ev=='R':
+                    if mode!='both':spent=False
+                else:
+                    e=int(ev)
+                    if e>epoch:continue
+                    if e<epoch and (mode!='adjacent' or e+1<epoch):continue
+                    if spent:continue
+                    spent=True
+                    z['old']+=e<epoch
+                    z['accepted']+=1
+            z['schedules']+=1
+            z['multi']+=z['accepted']-z['prior']>1
+            z['prior']=z['accepted']
+        del z['prior']
+        out[mode]=dict(z)
+    return out
+
+def plan(u,opts,slots):
+    q=deque([(u,[])])
+    seen=set()
+    while q:
+        p,path=q.popleft()
+        for i in opts[p]:
+            if i in seen:continue
+            seen.add(i)
+            proposal=path+[(i,slots[i],p)]
+            if slots[i]==None:return proposal
+            q.append((slots[i],proposal))
+    return []
+
+def maximum(opts):
+    states={0}
+    for row in opts:
+        states|={s|1<<i for s in states for i in row if not s>>i&1}
+    return max(s.bit_count() for s in states)
+
+def augment(retry):
+    z=Counter()
+    for seed in range(256):
+        opts=[[i for i in range(6) if mix(seed,p,i)%4==0 or i==p%3] for p in range(8)]
+        slots=[None]*6
+        target=maximum(opts)
+        for wave in range(8 if retry else 1):
+            pending=[]
+            for u in range(8):
+                if u in slots:continue
+                path=plan(u,opts,slots)
+                if path:pending.append((mix(seed,u,wave+9)%11,u,path))
+            if not pending:break
+            z['waves']+=1
+            for delay,u,path in sorted(pending):
+                z['delay']+=delay
+                if wave==0 and mix(seed,u,50)%7==0:
+                    z['interrupted']+=1
+                    continue
+                if any(slots[i]!=old for i,old,p in path):
+                    z['stale']+=1
+                    continue
+                before=slots.count(None)
+                for i,old,p in path:slots[i]=p
+                check(slots.count(None)==before-1 and len(set(slots)-{None})==7-before)
+                check(all(p is None or i in opts[p] for i,p in enumerate(slots)))
+                z['long']+=len(path)>1
+        gap=target-(6-slots.count(None))
+        check(gap>=0 and (not retry or gap==0))
+        z['maximum']+=gap==0
+        z['gap']+=gap
+    return dict(z)
+
+def normalize(w):
+    g=gcd(*w)
+    return tuple(x//g for x in w)
+
+def controller(arm,mode):
+    z=Counter()
+    digest=hashlib.sha256()
+    for seed in range(64):
+        w=base=(1,1,1)
+        skips=bs=0
+        saved=None
+        for t in range(128):
+            if saved is not None:
+                w,skips=saved
+                saved=None
+                z['wakes']+=1
+            on=decide(arm,w,skips)
+            ref=decide(arm,base,bs)
+            z['checks']+=not (arm=='joint' and skips in (1,2))
+            z['different']+=on!=ref
+            digest.update(bytes([on]))
+            y=int(mix(seed,0,t)%4<(3 if t//32%2 else 1))
+            cut=40<=t<72
+            direct=on and not cut
+            z['demand']+=y
+            z['missedDirect']+=y and not direct
+            base=update(base,y if ref and not cut else None)
+            bs=0 if ref else bs+1
+            w=update(w,y if direct else None)
+            skips=0 if on else skips+1
+            if mode=='exact':check(normalize(w)==normalize(base) and skips==bs)
+            if not direct and mode!='keep':
+                saved=(normalize(w) if mode=='exact' else (1,1,1),skips)
+                w=skips=None
+            weights=w if saved is None else saved[0]
+            z['weightBits']+=sum(i.bit_length() for i in weights)
+    return dict(z,trace=digest.hexdigest())
+
+out=dict(replay=replay(),authority=authority(),augment=[augment(False),augment(True)],
+         arms={a:{m:controller(a,m) for m in ('keep','exact','lossy')} for a in ('active','joint')})
+with open(sys.argv[1],'w') as f:json.dump(dict(cpu_ns=time.process_time_ns()-start),f)
+print(json.dumps(out,sort_keys=True))
