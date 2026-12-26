@@ -1,0 +1,35 @@
+name: K4 endpoint audit
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k4-endpoint.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      matrix:
+        mode: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          d=research/minimal_core/integration
+          mkdir result
+          cat /proc/sys/kernel/random/boot_id > result/boot
+          git rev-parse HEAD > result/head
+          python -I "$d/kansho_k4_endpoint.py" ${{ matrix.mode }} > result/trial.json
+          python -I -O "$d/kansho_k4_endpoint.py" ${{ matrix.mode }} > result/optimized.json
+          cmp result/trial.json result/optimized.json
+          echo '72de785f4b27e83a5f3fea2731c23eaeaec5de95352e60d67129d453da434cc6  result/trial.json' | sha256sum -c -
+          sha256sum result/trial.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: k4-endpoint-${{ matrix.mode }}
+          path: result
