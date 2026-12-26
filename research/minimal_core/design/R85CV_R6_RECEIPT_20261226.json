@@ -1,0 +1,811 @@
+{
+  "root": "68f2b542027daa5bdbba4d21c0f57e4861336a3b",
+  "plan": "fc8db964e45765907e2ab59647ac5bfb9b2a68d7",
+  "prior": "R85CU_RECEIPT_20261226.json",
+  "runs": [
+    {
+      "sha": "6cc68693c2d5edce209fd29ff308601a76650c4e",
+      "run": 51957081998,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160641732207,
+          "conclusion": "success",
+          "worker": "3b42204c-f349-4e7f-a6ca-48f04130c959"
+        },
+        {
+          "name": "independent",
+          "id": 160641732372,
+          "conclusion": "success",
+          "worker": "2e149bd4-a727-4c1f-8ec0-9a9d67fd9d09"
+        }
+      ],
+      "axioms": [
+        "'R85CV.patchIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.generate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.authorized' depends on axioms: [propext]",
+        "'R85CV.revoked' depends on axioms: [propext]",
+        "'R85CV.secondOrder' does not depend on any axioms",
+        "'R85CV.abstain' depends on axioms: [propext]",
+        "'R85CV.delayed' does not depend on any axioms",
+        "'R85CV.siteTop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.inverts' depends on axioms: [propext]",
+        "'R85CV.factors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.irreversible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.lost' depends on axioms: [propext, Classical.choice]",
+        "'R85CV.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.cycle' depends on axioms: [propext]",
+        "'R85CV.extendHistory' depends on axioms: [propext]",
+        "'R85CV.iterateSibling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.noReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.localComparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.triple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.sectionSensor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.relative' does not depend on any axioms",
+        "'R85CV.atMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.exactAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CV.compareNatural' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85cv-r6-independent",
+          "id": 17915338218,
+          "digest": "sha256:4ed2b0d6fa6e0b8fe597c02feb772fec3e75debb3e62112ed240d92d638f3ace"
+        },
+        {
+          "name": "r85cv-r6-sandbox",
+          "id": 17914719049,
+          "digest": "sha256:5366fc945b2b6e19b92785ef78cbc450ba5b204dd82d65676ba9997e2b9bbd95"
+        }
+      ]
+    },
+    {
+      "sha": "665f91a2f3b3e33c6f299f0082f2f15bb9f26bb4",
+      "run": 51955693448,
+      "jobs": [
+        {
+          "name": "verify (reference)",
+          "id": 160637411764,
+          "conclusion": "success",
+          "worker": "f18445f4-380e-4260-87ec-47ede8dadc63",
+          "hash": true
+        },
+        {
+          "name": "verify (candidate)",
+          "id": 160637412164,
+          "conclusion": "success",
+          "worker": "b5151783-c82d-407d-98d4-1da23fd98cda",
+          "hash": true
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    },
+    {
+      "sha": "5a6081e38279f6a0e81cf9280e6121afebd6b84e",
+      "run": 51956333756,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160639404425,
+          "conclusion": "success",
+          "worker": "fdec7f28-1f7d-40ce-bd87-170c0610ca03",
+          "hash": true
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160639404842,
+          "conclusion": "success",
+          "worker": "79ef69f1-5c78-40ef-a251-13e9c26ddc2a",
+          "hash": true
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    },
+    {
+      "sha": "b831c589e3eac5a892b8b2a0be7f67e42fe983df",
+      "run": 51956839716,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160640988075,
+          "conclusion": "success",
+          "worker": "ee8f5fa7-9683-45cf-8dd7-8e1cf51de844",
+          "hash": true
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160640988250,
+          "conclusion": "success",
+          "worker": "41e8c171-13cd-42a3-81dd-83b2153d9c68",
+          "hash": true
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    }
+  ],
+  "sha256": {
+    "vcand": "e2cead9d2d8c9bc2dd083dcba7d257f77eab0d2615ec8ba8f9d6e0acfaf3094c",
+    "cc": "ee30b2ebeae9dc2b877fdc903cc99c909809e23aa49060ca456d25e1dfa6eef5",
+    "ac": "9fd3680993397c8ee1666d2c97e59792bf43197bc350b1a05bed87d6dcfeb6d7"
+  },
+  "cpu": [
+    {
+      "job": 160637411764,
+      "ns": {
+        "Falsenew": 1144219639,
+        "Falseold": 1152793838,
+        "Truenew": 1185235157,
+        "Trueold": 1230088109
+      }
+    },
+    {
+      "job": 160637412164,
+      "ns": {
+        "Falseold": 1278748500,
+        "Falsenew": 1285507868,
+        "Trueold": 1314774909,
+        "Truenew": 1319937931
+      }
+    }
+  ],
+  "priorGreen": {
+    "sha": "59529bf00c23bd642a6112d975f1704e255ab7dd",
+    "run": 51956309502,
+    "jobs": [
+      {
+        "name": "independent",
+        "id": 160639335052,
+        "conclusion": "success",
+        "worker": "674a7915-8d68-46c9-9218-5a672423abd8"
+      },
+      {
+        "name": "sandbox",
+        "id": 160639335336,
+        "conclusion": "success",
+        "worker": "e16014da-41b9-4d80-84a7-f3c578b79b59"
+      }
+    ],
+    "axioms": [
+      "'R85CV.patchIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.generate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.authorized' depends on axioms: [propext]",
+      "'R85CV.revoked' depends on axioms: [propext]",
+      "'R85CV.secondOrder' does not depend on any axioms",
+      "'R85CV.abstain' depends on axioms: [propext]",
+      "'R85CV.delayed' does not depend on any axioms",
+      "'R85CV.siteTop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.inverts' depends on axioms: [propext]",
+      "'R85CV.factors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.irreversible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.lost' depends on axioms: [propext, Classical.choice]",
+      "'R85CV.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.cycle' depends on axioms: [propext]",
+      "'R85CV.extendHistory' depends on axioms: [propext]",
+      "'R85CV.iterateSibling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.noReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.localComparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.triple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.sectionSensor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CV.relative' does not depend on any axioms",
+      "'R85CV.atMaximal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "artifacts": [
+      {
+        "name": "r85cv-r4-independent",
+        "id": 17915302155,
+        "digest": "sha256:b78024f9c1704805dd88adc36406111d1b149eef6e097f6ef07cb4d4ccb107cb"
+      },
+      {
+        "name": "r85cv-r4-sandbox",
+        "id": 17915107489,
+        "digest": "sha256:e31c04d782b512dabdcef013aa44ca01790c16de285363bb9cd8288fe9a3bd51"
+      }
+    ]
+  },
+  "inheritance": {
+    "R85BC": {
+      "p": "R85BC_r1.lean",
+      "imports": [
+        "Init"
+      ],
+      "suspicious": false
+    },
+    "R85AX": {
+      "p": "R85AX_r2.lean",
+      "imports": [
+        "Init"
+      ],
+      "suspicious": false
+    },
+    "R85BD": {
+      "p": "R85BD_r1.lean",
+      "imports": [
+        "R85BC",
+        "WCore"
+      ],
+      "suspicious": false
+    },
+    "R85BE": {
+      "p": "R85BE_r1.lean",
+      "imports": [
+        "R85AX",
+        "R85BD"
+      ],
+      "suspicious": false
+    },
+    "R85BF": {
+      "p": "R85BF_r2.lean",
+      "imports": [
+        "R85BE"
+      ],
+      "suspicious": false
+    },
+    "R85BG": {
+      "p": "R85BG_r1.lean",
+      "imports": [
+        "R85BF"
+      ],
+      "suspicious": false
+    },
+    "R85BH": {
+      "p": "R85BH_r2.lean",
+      "imports": [
+        "R85BG"
+      ],
+      "suspicious": false
+    },
+    "R85BI": {
+      "p": "R85BI_r1.lean",
+      "imports": [
+        "R85BH"
+      ],
+      "suspicious": false
+    },
+    "R85BJ": {
+      "p": "R85BJ_r1.lean",
+      "imports": [
+        "R85BI"
+      ],
+      "suspicious": false
+    },
+    "R85BK": {
+      "p": "R85BK_r1.lean",
+      "imports": [
+        "R85BJ"
+      ],
+      "suspicious": false
+    },
+    "R85BL": {
+      "p": "R85BL_r2.lean",
+      "imports": [
+        "R85BK"
+      ],
+      "suspicious": false
+    },
+    "R85BM": {
+      "p": "R85BM_r1.lean",
+      "imports": [
+        "R85BL"
+      ],
+      "suspicious": false
+    },
+    "R85BN": {
+      "p": "R85BN_r1.lean",
+      "imports": [
+        "R85BM"
+      ],
+      "suspicious": false
+    },
+    "R85BO": {
+      "p": "R85BO_r1.lean",
+      "imports": [
+        "R85BN"
+      ],
+      "suspicious": false
+    },
+    "R85BP": {
+      "p": "R85BP_r1.lean",
+      "imports": [
+        "R85BO"
+      ],
+      "suspicious": false
+    },
+    "R85BQ": {
+      "p": "R85BQ_r2.lean",
+      "imports": [
+        "R85BP"
+      ],
+      "suspicious": false
+    },
+    "R85BR": {
+      "p": "R85BR_r1.lean",
+      "imports": [
+        "R85BQ"
+      ],
+      "suspicious": false
+    },
+    "R85BS": {
+      "p": "R85BS_r1.lean",
+      "imports": [
+        "R85BR"
+      ],
+      "suspicious": false
+    },
+    "R85BT": {
+      "p": "R85BT_r1.lean",
+      "imports": [
+        "R85BS"
+      ],
+      "suspicious": false
+    },
+    "R85BU": {
+      "p": "R85BU_r1.lean",
+      "imports": [
+        "R85BT"
+      ],
+      "suspicious": false
+    },
+    "R85BV": {
+      "p": "R85BV_r2.lean",
+      "imports": [
+        "R85BU"
+      ],
+      "suspicious": false
+    },
+    "R85BW": {
+      "p": "R85BW_r1.lean",
+      "imports": [
+        "R85BV"
+      ],
+      "suspicious": false
+    },
+    "R85BX": {
+      "p": "R85BX_r1.lean",
+      "imports": [
+        "R85BW"
+      ],
+      "suspicious": false
+    },
+    "R85BY": {
+      "p": "R85BY_r2.lean",
+      "imports": [
+        "R85BX"
+      ],
+      "suspicious": false
+    },
+    "R85BZ": {
+      "p": "R85BZ_r2.lean",
+      "imports": [
+        "R85BY"
+      ],
+      "suspicious": false
+    },
+    "R85CA": {
+      "p": "R85CA_r1.lean",
+      "imports": [
+        "R85BZ"
+      ],
+      "suspicious": false
+    },
+    "R85CB": {
+      "p": "R85CB_r1.lean",
+      "imports": [
+        "R85CA"
+      ],
+      "suspicious": false
+    },
+    "R85CC": {
+      "p": "R85CC_r1.lean",
+      "imports": [
+        "R85CB"
+      ],
+      "suspicious": false
+    },
+    "R85CD": {
+      "p": "R85CD_r1.lean",
+      "imports": [
+        "R85CC"
+      ],
+      "suspicious": false
+    },
+    "R85CE": {
+      "p": "R85CE_r2.lean",
+      "imports": [
+        "R85CD"
+      ],
+      "suspicious": false
+    },
+    "R85CF": {
+      "p": "R85CF_r2.lean",
+      "imports": [
+        "R85CE"
+      ],
+      "suspicious": false
+    },
+    "R85CG": {
+      "p": "R85CG_r1.lean",
+      "imports": [
+        "R85CF"
+      ],
+      "suspicious": false
+    },
+    "R85CH": {
+      "p": "R85CH_r1.lean",
+      "imports": [
+        "R85CG"
+      ],
+      "suspicious": false
+    },
+    "R85CI": {
+      "p": "R85CI_r1.lean",
+      "imports": [
+        "R85CH"
+      ],
+      "suspicious": false
+    },
+    "R85CJ": {
+      "p": "R85CJ_r1.lean",
+      "imports": [
+        "R85CI"
+      ],
+      "suspicious": false
+    },
+    "R85CK": {
+      "p": "R85CK_r3.lean",
+      "imports": [
+        "R85CJ"
+      ],
+      "suspicious": false
+    },
+    "R85CL": {
+      "p": "R85CL_r1.lean",
+      "imports": [
+        "R85CK"
+      ],
+      "suspicious": false
+    },
+    "R85CM": {
+      "p": "R85CM_r2.lean",
+      "imports": [
+        "R85CL"
+      ],
+      "suspicious": false
+    },
+    "R85CN": {
+      "p": "R85CN_r2.lean",
+      "imports": [
+        "R85CM"
+      ],
+      "suspicious": false
+    },
+    "R85CO": {
+      "p": "R85CO_r2.lean",
+      "imports": [
+        "R85CN"
+      ],
+      "suspicious": false
+    },
+    "R85CP": {
+      "p": "R85CP_r1.lean",
+      "imports": [
+        "R85CO"
+      ],
+      "suspicious": false
+    },
+    "R85CQ": {
+      "p": "R85CQ_r2.lean",
+      "imports": [
+        "R85CP"
+      ],
+      "suspicious": false
+    },
+    "R85CR": {
+      "p": "R85CR_r3.lean",
+      "imports": [
+        "R85CQ"
+      ],
+      "suspicious": false
+    },
+    "R85CRLocal": {
+      "p": "R85CR_phase_p1.lean",
+      "imports": [
+        "R85CR"
+      ],
+      "suspicious": false
+    },
+    "R85CS": {
+      "p": "R85CS_r3.lean",
+      "imports": [
+        "R85CRLocal"
+      ],
+      "suspicious": false
+    },
+    "R85CT": {
+      "p": "R85CT_r2.lean",
+      "imports": [
+        "R85CS"
+      ],
+      "suspicious": false
+    },
+    "R85CTActions": {
+      "p": "R85CT_a1.lean",
+      "imports": [
+        "Std"
+      ],
+      "suspicious": false
+    },
+    "R85CFSite": {
+      "p": "R85CF_site_r1.lean",
+      "imports": [
+        "R85CF",
+        "Mathlib.CategoryTheory.Sites.Grothendieck"
+      ],
+      "suspicious": false
+    },
+    "R85CGSite": {
+      "p": "R85CG_site_r1.lean",
+      "imports": [
+        "R85CG",
+        "R85CFSite"
+      ],
+      "suspicious": false
+    },
+    "R85CHSite": {
+      "p": "R85CH_site_r3.lean",
+      "imports": [
+        "R85CH",
+        "R85CGSite",
+        "Mathlib.CategoryTheory.Types.Basic"
+      ],
+      "suspicious": false
+    },
+    "R85CISite": {
+      "p": "R85CI_site_r1.lean",
+      "imports": [
+        "R85CI",
+        "R85CHSite"
+      ],
+      "suspicious": false
+    },
+    "R85CJSite": {
+      "p": "R85CJ_site_r1.lean",
+      "imports": [
+        "R85CJ",
+        "R85CISite"
+      ],
+      "suspicious": false
+    },
+    "R85CKSite": {
+      "p": "R85CK_site_r3.lean",
+      "imports": [
+        "R85CK",
+        "R85CJSite"
+      ],
+      "suspicious": false
+    },
+    "R85CLSite": {
+      "p": "R85CL_site_r1.lean",
+      "imports": [
+        "R85CL",
+        "R85CKSite"
+      ],
+      "suspicious": false
+    },
+    "R85CMSite": {
+      "p": "R85CM_site_r2.lean",
+      "imports": [
+        "R85CM",
+        "R85CLSite"
+      ],
+      "suspicious": false
+    },
+    "R85CNSite": {
+      "p": "R85CN_site_r2.lean",
+      "imports": [
+        "R85CMSite",
+        "R85CN",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.EquivFin"
+      ],
+      "suspicious": false
+    },
+    "R85COSite": {
+      "p": "R85CO_site_r2.lean",
+      "imports": [
+        "R85CO",
+        "R85CNSite"
+      ],
+      "suspicious": false
+    },
+    "R85CPSite": {
+      "p": "R85CP_site_r1.lean",
+      "imports": [
+        "R85CP",
+        "R85COSite"
+      ],
+      "suspicious": false
+    },
+    "R85CRSite": {
+      "p": "R85CR_site_r3.lean",
+      "imports": [
+        "R85CR",
+        "R85CPSite",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "suspicious": false
+    },
+    "R85CSSite": {
+      "p": "R85CS_site_r3.lean",
+      "imports": [
+        "R85CS",
+        "R85CRSite"
+      ],
+      "suspicious": false
+    },
+    "R85CTSite": {
+      "p": "R85CT_site_r2.lean",
+      "imports": [
+        "R85CT",
+        "R85CSSite"
+      ],
+      "suspicious": false
+    },
+    "R85CTX": {
+      "p": "R85CT_x3.lean",
+      "imports": [
+        "R85CTSite",
+        "Mathlib.CategoryTheory.Types.Basic"
+      ],
+      "suspicious": false
+    },
+    "R85CU": {
+      "p": "R85CU_r4.lean",
+      "imports": [
+        "R85CT",
+        "R85CTActions"
+      ],
+      "suspicious": false
+    },
+    "R85CUSite": {
+      "p": "R85CU_site_r4.lean",
+      "imports": [
+        "R85CU",
+        "R85CTX"
+      ],
+      "suspicious": false
+    },
+    "R85CUGuards": {
+      "p": "R85CU_g1.lean",
+      "imports": [
+        "Std"
+      ],
+      "suspicious": false
+    },
+    "WCore": {
+      "p": "formal/KUOS/DependentOriginationAbstractPresentationDescentV4_49.lean (fragment)",
+      "imports": [
+        "Init"
+      ],
+      "suspicious": false
+    }
+  },
+  "failures": [
+    {
+      "sha": "7a903b7aa1b78f4ef2270a4be6f2b50476309ca2",
+      "run": 51955459693,
+      "jobs": [
+        160636658940,
+        160636659341
+      ],
+      "issue": "blocked の定義を展開せず Decidable を探索"
+    },
+    {
+      "sha": "9ba851fafe1822303aafe437e8c003ceb13e4c2c",
+      "run": 51955648323,
+      "jobs": [
+        160637262521,
+        160637262824
+      ],
+      "issue": "比較同型の IsIso 推論"
+    },
+    {
+      "sha": "6dacf290958dc76f73173594ab5445549b124e15",
+      "run": 51955998406,
+      "jobs": [
+        160638355332,
+        160638355614
+      ],
+      "issue": "IsIso の型の明示だけでは解消せず。r4で成分同型を構成してから関手合成の終点に渡す"
+    },
+    {
+      "sha": "dff4d160c47dae8ac89b1dcf754996a3260bbbf1",
+      "run": 51956113744,
+      "jobs": [
+        160638719179,
+        160638719416
+      ],
+      "issue": "独立ビルドで既存lakefileのlinter設定が欠けたためP76で停止。f2はリポジトリのオプションとwarningAsErrorを適用。"
+    },
+    {
+      "sha": "1479676c6ba5d6ebda393a90601035ba64b6aaa9",
+      "run": 51956764230,
+      "jobs": [
+        160640747856,
+        160640748026
+      ],
+      "issue": "復元器の第一座標だけを移す修正。全体のrewriteでは依存するファイバー型も変化。"
+    }
+  ],
+  "other_R58": [
+    [
+      "fc8db964e45765907e2ab59647ac5bfb9b2a68d7",
+      51955029191,
+      "failure"
+    ],
+    [
+      "7a903b7aa1b78f4ef2270a4be6f2b50476309ca2",
+      51955457524,
+      "failure"
+    ],
+    [
+      "9ba851fafe1822303aafe437e8c003ceb13e4c2c",
+      51955646579,
+      "failure"
+    ],
+    [
+      "665f91a2f3b3e33c6f299f0082f2f15bb9f26bb4",
+      51955691069,
+      "failure"
+    ],
+    [
+      "6dacf290958dc76f73173594ab5445549b124e15",
+      51955996171,
+      "failure"
+    ],
+    [
+      "dff4d160c47dae8ac89b1dcf754996a3260bbbf1",
+      51956111651,
+      "failure"
+    ],
+    [
+      "59529bf00c23bd642a6112d975f1704e255ab7dd",
+      51956307340,
+      "failure"
+    ],
+    [
+      "5a6081e38279f6a0e81cf9280e6121afebd6b84e",
+      51956331469,
+      "failure"
+    ],
+    [
+      "15bf7e9b2cd99f469988fa9de40ee01305a3b9b8",
+      51956648664,
+      "failure"
+    ],
+    [
+      "1479676c6ba5d6ebda393a90601035ba64b6aaa9",
+      51956761864,
+      "failure"
+    ],
+    [
+      "b831c589e3eac5a892b8b2a0be7f67e42fe983df",
+      51956837156,
+      "failure"
+    ],
+    [
+      "6cc68693c2d5edce209fd29ff308601a76650c4e",
+      51957079132,
+      "failure"
+    ]
+  ],
+  "F112": [
+    "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+    "GrayGrade source matches []"
+  ]
+}
