@@ -1,0 +1,78 @@
+name: R85CU g1 cycle and policy guards
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cu-g1.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: research/minimal_core/integration
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          p=sandbox
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          "$name/bin/lean" -s 65536 "$d/R85CU_g1.lean" 2>&1 | tee "$p/cover"
+          test "$(grep -c 'axioms' "$p/cover")" = 9
+          if grep -E 'sorry|error:|warning:' "$p/cover"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85cu-g1-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: research/minimal_core/integration
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          p=independent
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          "$name/bin/lean" -s 65536 "$d/R85CU_g1.lean" 2>&1 | tee "$p/cover"
+          test "$(grep -c 'axioms' "$p/cover")" = 9
+          if grep -E 'sorry|error:|warning:' "$p/cover"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85cu-g1-independent
+          path: independent
+          if-no-files-found: error
