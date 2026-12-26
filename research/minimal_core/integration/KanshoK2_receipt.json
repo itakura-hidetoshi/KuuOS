@@ -1,0 +1,193 @@
+{
+  "plan": "ddbcbd053e93fea8536f205561bb2c6f2859909a",
+  "runs": [
+    {
+      "commit": "f44bbce3716657b9c8d45b033e8afbb99b12bca8",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51960569217",
+      "jobs": [
+        {
+          "job": 160652641059,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "hashes": []
+        },
+        {
+          "job": 160652641403,
+          "name": "check (independent)",
+          "status": "failure",
+          "hashes": []
+        }
+      ]
+    },
+    {
+      "commit": "79e21e977f8b43297422a6527a8018fa66939c78",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51961063809",
+      "jobs": [
+        {
+          "job": 160654211986,
+          "name": "check (independent)",
+          "status": "failure",
+          "hashes": []
+        },
+        {
+          "job": 160654212247,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "hashes": []
+        }
+      ]
+    },
+    {
+      "commit": "a3820dfee2928e093f66d49553a79496e6070dce",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51961358230",
+      "jobs": [
+        {
+          "job": 160655159632,
+          "name": "check (independent)",
+          "status": "success",
+          "hashes": [
+            "380841e0a595f03a6e1f6c7690a83cd825309f601f382327f1ce5411a971306f  independent/inputs",
+            "74327edb3188da05483748e38c2bc98878642bf4bbff958c5649bc07dac9cc75  independent/audit"
+          ]
+        },
+        {
+          "job": 160655160112,
+          "name": "check (sandbox)",
+          "status": "success",
+          "hashes": [
+            "380841e0a595f03a6e1f6c7690a83cd825309f601f382327f1ce5411a971306f  sandbox/inputs",
+            "74327edb3188da05483748e38c2bc98878642bf4bbff958c5649bc07dac9cc75  sandbox/audit"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "5f6c85b854bc1350ae45e9d7e6eac923a551f77a",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51960761805",
+      "jobs": [
+        {
+          "job": 160653254294,
+          "name": "trial (candidate)",
+          "status": "success",
+          "hashes": [
+            "335307937794de7ed311baf86df47388b9aa66a0b1eb514871f22ad6d195e652  result/trial.json"
+          ]
+        },
+        {
+          "job": 160653254553,
+          "name": "trial (reference)",
+          "status": "success",
+          "hashes": [
+            "335307937794de7ed311baf86df47388b9aa66a0b1eb514871f22ad6d195e652  result/trial.json"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "7890f53c6b662de421b160bf9abb5ef1f645d367",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51961188677",
+      "jobs": [
+        {
+          "job": 160654613937,
+          "name": "trial (candidate)",
+          "status": "success",
+          "hashes": [
+            "a977a5d4e9d96b9eb3430bd0818dd582cb87b301ef4c6861cd5a9b285e3af77c  result/trial.json"
+          ]
+        },
+        {
+          "job": 160654614120,
+          "name": "trial (reference)",
+          "status": "success",
+          "hashes": [
+            "a977a5d4e9d96b9eb3430bd0818dd582cb87b301ef4c6861cd5a9b285e3af77c  result/trial.json"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "dd0f3feca1e18a552ab6166c18f5d5aab9c4054d",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51961745133",
+      "jobs": [
+        {
+          "job": 160656344049,
+          "name": "trial (reference)",
+          "status": "success",
+          "hashes": [
+            "354abf544ae47be4e11d4eaed4202d7509948972c0155e5b9e5cb090d78cef63  result/trial.json"
+          ]
+        },
+        {
+          "job": 160656344435,
+          "name": "trial (candidate)",
+          "status": "success",
+          "hashes": [
+            "354abf544ae47be4e11d4eaed4202d7509948972c0155e5b9e5cb090d78cef63  result/trial.json"
+          ]
+        }
+      ]
+    },
+    {
+      "commit": "64b9a28ecd500bd8b055bf4583e2cb6b995a1153",
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51961637800",
+      "jobs": [
+        {
+          "job": 160656001263,
+          "name": "check (sandbox)",
+          "status": "success",
+          "hashes": [
+            "0ab836ab33a74ab964b0b0d4398e7e9803751f2149c8dfca3e4b2b6c43971951  sandbox/inputs",
+            "ed44b4c862fd26983f5cec6aca14b60c8732d8e2d854216b7f9a747bf62ed55c  sandbox/audit"
+          ]
+        },
+        {
+          "job": 160656001759,
+          "name": "check (independent)",
+          "status": "success",
+          "hashes": [
+            "0ab836ab33a74ab964b0b0d4398e7e9803751f2149c8dfca3e4b2b6c43971951  independent/inputs",
+            "ed44b4c862fd26983f5cec6aca14b60c8732d8e2d854216b7f9a747bf62ed55c  independent/audit"
+          ]
+        }
+      ]
+    }
+  ],
+  "axioms": [
+    "'KanshoK2.fixed' does not depend on any axioms",
+    "'KanshoK2.twoSteps' does not depend on any axioms",
+    "'KanshoK2.stableRead' depends on axioms: [propext]",
+    "'KanshoK2.transport' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK2.returnPath' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK2.cycleTest' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK2.lostOrder' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK2.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.noteEta' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.noteCell' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.recoverReview' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK2.executeIff' depends on axioms: [propext]",
+    "'KanshoK2.noAuthority' depends on axioms: [propext]",
+    "'KanshoK2.masked' does not depend on any axioms",
+    "'KanshoK2.bounded' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK2.preserve' depends on axioms: [propext]",
+    "'KanshoK2.noHistory' depends on axioms: [propext]",
+    "'KanshoK2.bitCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.changeLoss' depends on axioms: [propext]",
+    "'KanshoK2.collapse' depends on axioms: [propext]",
+    "'KanshoK2.pairedBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.emptySupport' does not depend on any axioms",
+    "'KanshoK2.observerConflict' does not depend on any axioms",
+    "'KanshoK2.selfReview' does not depend on any axioms",
+    "'KanshoK2.noPrivilegedReader' does not depend on any axioms",
+    "'KanshoK2.siteReview' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.fillAlarm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.lostReader' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.sectionRound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.viaDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.supportedNote' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.noSelfValidation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.derivedConflict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.derivedEnough' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.distinctEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK2.obstructionCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
