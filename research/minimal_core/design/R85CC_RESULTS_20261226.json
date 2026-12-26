@@ -1,0 +1,264 @@
+{
+  "13": {
+    "arms": {
+      "cut": {
+        "branched": 0,
+        "deleted": 47,
+        "distinct": 3616,
+        "false": 0,
+        "hold1": 410,
+        "hold10": 0,
+        "hold2": 122,
+        "hold3": 122,
+        "hold4": 122,
+        "hold5": 122,
+        "hold6": 0,
+        "hold7": 0,
+        "hold8": 0,
+        "hold9": 0,
+        "probes": 3616,
+        "records": 17604
+      },
+      "fixed": {
+        "branched": 0,
+        "deleted": 4614,
+        "distinct": 8243,
+        "false": 0,
+        "hold1": 2173,
+        "hold2": 1344,
+        "hold3": 914,
+        "hold4": 484,
+        "hold5": 0,
+        "probes": 8243,
+        "records": 13498
+      },
+      "frozen": {
+        "branched": 0,
+        "deleted": 109,
+        "distinct": 3738,
+        "false": 0,
+        "hold1": 410,
+        "hold2": 0,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 3738,
+        "records": 17844
+      },
+      "intact": {
+        "branched": 0,
+        "deleted": 109,
+        "distinct": 3738,
+        "false": 0,
+        "hold1": 410,
+        "hold2": 0,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 3738,
+        "records": 17844
+      },
+      "keep": {
+        "branched": 0,
+        "deleted": 0,
+        "distinct": 3738,
+        "false": 0,
+        "hold1": 410,
+        "hold2": 0,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 3738,
+        "records": 18280
+      },
+      "sham": {
+        "branched": 0,
+        "deleted": 109,
+        "distinct": 3738,
+        "false": 0,
+        "hold1": 410,
+        "hold2": 0,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 3738,
+        "records": 17844
+      }
+    },
+    "examples": {
+      "branch": null,
+      "current": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        0,
+        5,
+        [
+          2,
+          2,
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          4,
+          4,
+          4
+        ]
+      ],
+      "loss": [
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        4,
+        [
+          0,
+          2
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "trace": "844dd8aa98193d228fdd6fdef92c74ea840beef1968dbb6eee0ed5ab4c5235c3"
+  },
+  "9": {
+    "arms": {
+      "cut": {
+        "branched": 3,
+        "deleted": 56,
+        "distinct": 2789,
+        "false": 0,
+        "hold1": 348,
+        "hold10": 0,
+        "hold2": 163,
+        "hold3": 160,
+        "hold4": 160,
+        "hold5": 160,
+        "hold6": 9,
+        "hold7": 0,
+        "hold8": 0,
+        "hold9": 0,
+        "probes": 2804,
+        "records": 13521
+      },
+      "fixed": {
+        "branched": 0,
+        "deleted": 3469,
+        "distinct": 6253,
+        "false": 0,
+        "hold1": 1643,
+        "hold2": 1093,
+        "hold3": 659,
+        "hold4": 266,
+        "hold5": 0,
+        "probes": 6253,
+        "records": 10927
+      },
+      "frozen": {
+        "branched": 0,
+        "deleted": 174,
+        "distinct": 2958,
+        "false": 0,
+        "hold1": 348,
+        "hold2": 18,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 2958,
+        "records": 13713
+      },
+      "intact": {
+        "branched": 0,
+        "deleted": 174,
+        "distinct": 2958,
+        "false": 0,
+        "hold1": 348,
+        "hold2": 18,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 2958,
+        "records": 13713
+      },
+      "keep": {
+        "branched": 0,
+        "deleted": 0,
+        "distinct": 2958,
+        "false": 0,
+        "hold1": 348,
+        "hold2": 18,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 2958,
+        "records": 14406
+      },
+      "sham": {
+        "branched": 0,
+        "deleted": 174,
+        "distinct": 2958,
+        "false": 0,
+        "hold1": 348,
+        "hold2": 18,
+        "hold3": 0,
+        "hold4": 0,
+        "hold5": 0,
+        "probes": 2958,
+        "records": 13713
+      }
+    },
+    "examples": {
+      "branch": null,
+      "current": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        0,
+        5,
+        [
+          2,
+          2,
+          4,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          4,
+          4,
+          4
+        ]
+      ],
+      "loss": [
+        [
+          0,
+          0,
+          0,
+          2
+        ],
+        4,
+        [
+          1,
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "trace": "a4b4767a4b04f254c3fbe4644b6fe6447e6eec1e4eea0cad5b0513105707b752"
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:337dd78cf62155ae47492614073d5f632af1dc7000f87efcd86d4577319c6709",
+      "files": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+        "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+        "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+        "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+        "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+        "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+        "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+        "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+        "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+        "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+        "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+        "boot": "1dc84710cdcbb1f4fbbd8f1298e3a16cf009760399b1f342f04fc932438f9c57",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "c70805e40048a6d54af906ebd5db23c565a885bf2b4c7adf2f611e321398339d",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "eb5a495131e83c3c663ba8351e4ee6cd90cd2c5f180c37b48a6fb726a4b8d911",
+        "normal.cost": "2d530f0a115ee3935dbd0f45597da2cc48ec653c39416283d19eeb8f40692235",
+        "normal.json": "e77216b8d4f92b33d83b69b39b9983e69f26f3393a2d8de604ed655af26186c6",
+        "normal.phases": "4c0e74ca1e9fc6727be795e5423397db14082b5e883b9466115f90d21c1be354",
+        "optimized.cost": "147550f41c0311549a36cb1c4e16cccf3bca4483b7ed5a8279e7a218f81cc1ce",
+        "optimized.json": "e77216b8d4f92b33d83b69b39b9983e69f26f3393a2d8de604ed655af26186c6",
+        "optimized.phases": "726192505db4ffab1b98cb3512335aefd2cc87409c4f3bea3041432cc1f558eb",
+        "source.lean": "40cd9ad051f55799c177a067771cc48d7b7b4cd67f756fa6aa2daab124e83c15",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "id": 17898658838,
+      "name": "r85cc-r1-independent",
+      "size_in_bytes": 12899,
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "300e687a569ef16f509c32da513514b3b66499a0",
+        "id": 51914242328,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:0b0424e90dc6c030079bc4367b95497e28f3ca626f1d667af8bc38aaf6bfd821",
+      "files": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+        "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+        "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+        "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+        "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+        "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+        "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+        "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+        "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+        "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+        "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+        "boot": "80190618528359d0334177f26ca5f13bec7240717c41862e6fa3764e4118775b",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "c70805e40048a6d54af906ebd5db23c565a885bf2b4c7adf2f611e321398339d",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "cb017b01a0fd6545f07be9b8bd0d1d066883d9f711e272057cb2b6e9143f4711",
+        "normal.cost": "e9f7f045ddd26dd6b6ce78b9a5855cb07b0db124883194c4fa84d696cc86fa73",
+        "normal.json": "e77216b8d4f92b33d83b69b39b9983e69f26f3393a2d8de604ed655af26186c6",
+        "normal.phases": "ad54073524bbcb9dfc40ef9a9ce44a9f363b0195857fba09a0baa60bfb62586c",
+        "optimized.cost": "6d2923d1d7d9ad1a8c7d3bd6223d0d3bd97ab74f4cb2c9fa6c0af8cf9ea3fb08",
+        "optimized.json": "e77216b8d4f92b33d83b69b39b9983e69f26f3393a2d8de604ed655af26186c6",
+        "optimized.phases": "5979beea3e3e1863f00df2e9fd64f88fefac74328d4a84c1369626db9a89db4c",
+        "source.lean": "40cd9ad051f55799c177a067771cc48d7b7b4cd67f756fa6aa2daab124e83c15",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "id": 17898269658,
+      "name": "r85cc-r1-sandbox",
+      "size_in_bytes": 12902,
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "300e687a569ef16f509c32da513514b3b66499a0",
+        "id": 51914242328,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "axioms": "'R85CC.scanSound' does not depend on any axioms\n'R85CC.scanNone' depends on axioms: [propext, Quot.sound]\n'R85CC.picked' does not depend on any axioms\n'R85CC.needsRecord' depends on axioms: [propext, Quot.sound]\n'R85CC.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CC.stopIff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CC.update' does not depend on any axioms\n'R85CC.progress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CC.pruneFuture' does not depend on any axioms",
+  "boots": [
+    "1013906a-817f-4df5-a22e-462265ec3cdb",
+    "6137b86c-c9b9-41c2-9763-ab14086fdda6"
+  ],
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 160506315919,
+      "name": "independent"
+    },
+    {
+      "conclusion": "success",
+      "id": 160506316191,
+      "name": "sandbox"
+    }
+  ],
+  "main_reference": "abf1853ef8c4718387d5e0ead49b794d5b748f19",
+  "outputs": {
+    "R85CC_COSTS_20261226.json": "a6df7f30db4260a757851bda70767f17a89d6ccc505acddad9a1374dfe442dbb",
+    "R85CC_RESULTS_20261226.json": "7004ee2eab4ebfdf04b8d19231b257e3f7e1addcc2395f28c1885156faa26288"
+  },
+  "prereg": "c7e624eb3bc8bc56e17cb5e6b55c17c6fb2788a3",
+  "presentation_blob": "452b8485f401478bc11c642f463786efa3c1fc5e",
+  "root": "2820ef8b3cb7842ac79627fede559c7971f8a2f2",
+  "run_id": 51914242328,
+  "scan": {
+    "blob": "141d3549a3b736747bf064a7cfe87eefcaf47a4f",
+    "section": "70c1843fa50f2d99b8098912d361f2b1a7f7d9a62fc6ccbf907c1689ed366583"
+  },
+  "schema": "R85CC-r1",
+  "support": {
+    "R85AX": {
+      "blob": "fc5d20123e8cd9853a7fbbd04015f0a16b8ed97f",
+      "file": "R85AX_r2.lean",
+      "flag": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "R85BC": {
+      "blob": "3d418117968e7d06a6b58d56aa5cea1b8f2e8a35",
+      "file": "R85BC_r1.lean",
+      "flag": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "R85BD": {
+      "blob": "04428845422897e33d3090524318d32781b0ab51",
+      "file": "R85BD_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BC",
+        "WCore"
+      ]
+    },
+    "R85BE": {
+      "blob": "dac3c49ef9a2869ea270546fe31b14e969960665",
+      "file": "R85BE_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85AX",
+        "R85BD"
+      ]
+    },
+    "R85BF": {
+      "blob": "5bf2d48976edf41af9206ef5bfceac8afb0e958b",
+      "file": "R85BF_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BE"
+      ]
+    },
+    "R85BG": {
+      "blob": "4b844b02db2b76dc29ecf04af09af960059fd95a",
+      "file": "R85BG_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BF"
+      ]
+    },
+    "R85BH": {
+      "blob": "dd757251243097b9cbaed2041c5d8c00e3fa5b4e",
+      "file": "R85BH_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BG"
+      ]
+    },
+    "R85BI": {
+      "blob": "ff4cd7bdeb800f66719764864a3dba637408f28a",
+      "file": "R85BI_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BH"
+      ]
+    },
+    "R85BJ": {
+      "blob": "37ec3829641aefc9485454dd461c33b329833e68",
+      "file": "R85BJ_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BI"
+      ]
+    },
+    "R85BK": {
+      "blob": "5bc2a1da2bffdb11f75f33395543e7a87ef54abf",
+      "file": "R85BK_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BJ"
+      ]
+    },
+    "R85BL": {
+      "blob": "cd91c448327e801d177ed7ff50e326b576bc9594",
+      "file": "R85BL_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BK"
+      ]
+    },
+    "R85BM": {
+      "blob": "fa79e486607b9ddae4979b932043b72b6ad70c20",
+      "file": "R85BM_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BL"
+      ]
+    },
+    "R85BN": {
+      "blob": "1a59b6ec756b305a0d22c88bbaf97a58fdf53daf",
+      "file": "R85BN_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BM"
+      ]
+    },
+    "R85BO": {
+      "blob": "2f83a4ea0dca1e7f5bf27ef9ddcca920a48925d0",
+      "file": "R85BO_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BN"
+      ]
+    },
+    "R85BP": {
+      "blob": "afea901b90071a8b53ee78c9dad4cc9833792230",
+      "file": "R85BP_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BO"
+      ]
+    },
+    "R85BQ": {
+      "blob": "3feb6556c3ccbd201738635977d3f01e730f2721",
+      "file": "R85BQ_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BP"
+      ]
+    },
+    "R85BR": {
+      "blob": "35083d29212794b1617af174925912533077c3fd",
+      "file": "R85BR_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BQ"
+      ]
+    },
+    "R85BS": {
+      "blob": "0b4721172bcae084126c8344d604883266855fef",
+      "file": "R85BS_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BR"
+      ]
+    },
+    "R85BT": {
+      "blob": "2d038b917a0c03a453077f00034be63b099a18b6",
+      "file": "R85BT_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BS"
+      ]
+    },
+    "R85BU": {
+      "blob": "3b0501d46070e77a1a2248288e2bc7ef83cfe144",
+      "file": "R85BU_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BT"
+      ]
+    },
+    "R85BV": {
+      "blob": "b59139cbc4b1896313ccd559c06a4bcc87d420d1",
+      "file": "R85BV_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BU"
+      ]
+    },
+    "R85BW": {
+      "blob": "3e6ddfe4c9da64fa01426d91ffa3025d4beb1745",
+      "file": "R85BW_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BV"
+      ]
+    },
+    "R85BX": {
+      "blob": "cb6889357d593561a87913e6b4b583f6156512ed",
+      "file": "R85BX_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BW"
+      ]
+    },
+    "R85BY": {
+      "blob": "ac496e0f0b95118256f99c3c7282f0d8ebbc72e9",
+      "file": "R85BY_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BX"
+      ]
+    },
+    "R85BZ": {
+      "blob": "19812fd5b7060e5175634eb1c4e1a24211703e4f",
+      "file": "R85BZ_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BY"
+      ]
+    },
+    "R85CA": {
+      "blob": "b55eb67645e8501a971f60b7b3eac7858cd34eca",
+      "file": "R85CA_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BZ"
+      ]
+    },
+    "R85CB": {
+      "blob": "4663e12d944c886be07bf3c78735ca4685da3e61",
+      "file": "R85CB_r1.lean",
+      "imports": [
+        "R85CA"
+      ]
+    }
+  },
+  "target": "300e687a569ef16f509c32da513514b3b66499a0"
+}
