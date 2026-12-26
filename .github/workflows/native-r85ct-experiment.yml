@@ -1,0 +1,30 @@
+name: R85CT no-go, contention and storage
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85ct-experiment.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        variant: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python -I -B r85ct_trial.py ${{ matrix.variant }} > normal.json
+          python -I -B -O r85ct_trial.py ${{ matrix.variant }} > optimized.json
+          cmp normal.json optimized.json
+          echo "f147a7d1844dde9f711e3be6235eca5569f21e86972e0217be2d45d3d2483830  normal.json" | sha256sum -c -
+          cat normal.json
+          python -I -B r85ct_measure.py ${{ matrix.variant }}
