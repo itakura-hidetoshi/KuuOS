@@ -1,0 +1,1173 @@
+{
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "mainObserved": "c56f727e23ee5994f101adc91cdfb0c23e28294c",
+  "certifiedBase": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+  "verifiedFiles": {
+    "ref": "8804d9e766aa95d465269b20cc1058e7f006aff0",
+    "files": [
+      [
+        ".github/workflows/native-kansho-k5-a2.yml",
+        "6af9e9e745a5d1ad299fe08fc7ed7b07e5720b46"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-bind-b2.yml",
+        "42394ffa3ace349322e5e34e07689487b9352bbf"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-do-d1.yml",
+        "c4b9a87b242551aeced23d94b5d5d4f9ee22d2a1"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-e2.yml",
+        "d13ec32f297e75b2241f1919923e75fcd97e6fcc"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-five-r1.yml",
+        "a3b1a33414f097d2c116b68b547c805eb8e43f76"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-five-r2.yml",
+        "359b7851d07a7ffe07f43b1853500b215112179b"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-r5.yml",
+        "114c3d3a2c201ce7d38691e485b37c2e227a9717"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-scope-s2.yml",
+        "1daa773cf16007b68936d15a417db1c2d237f1c6"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-trial1.yml",
+        "c23b5a7b7c20ee0691b405899a679a97ac17d6f5"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-trial2.yml",
+        "4f8e4002b9ade96c71b0889d47cc489fc210823d"
+      ],
+      [
+        ".github/workflows/native-kansho-k5-trial3.yml",
+        "7ad5690ad0d761993bc1c53a62ea1043f872d985"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5Audit_a2.lean",
+        "30c42bcd3c10f195a8a6cf0bd7cac141f22f7e7f"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5Binding_b2.lean",
+        "b3bfc503fb3de5ab807c60e5525c7503620522ae"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5Five_r1.lean",
+        "600be72c2db8bcabb698fa4615fc1e98724e483c"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5Five_r2.lean",
+        "1af468a9ee9a3dbe87dc1a267b9496cdeec2432d"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5Replay_e2.lean",
+        "5366eb0ddb0fb4934a08add54cf1d9d12472aefb"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5Stack_d1.lean",
+        "e8095f1a3402aede30040d0d5f1590b68bcbe780"
+      ],
+      [
+        "research/minimal_core/integration/KanshoK5_r5.lean",
+        "de27397758562fbfb96a3d31a5c4cf799ca56fb9"
+      ],
+      [
+        "research/minimal_core/integration/kansho_k5_replay_e2.py",
+        "d360a6819eb85545a407e54abaa73769caa000a1"
+      ],
+      [
+        "research/minimal_core/integration/kansho_k5_scope_s2.py",
+        "c35267202e53f163a31e119e71dedc6746b4482c"
+      ],
+      [
+        "research/minimal_core/integration/kansho_k5_trial1.py",
+        "c719976acd7a44870d0c43b8ab66bd5352c4985b"
+      ],
+      [
+        "research/minimal_core/integration/kansho_k5_trial2.py",
+        "c8d3ec9c97c9f525a526a758d05eb32a63893292"
+      ],
+      [
+        "research/minimal_core/integration/kansho_k5_trial3.py",
+        "960dc44db1e5159179712efffeb46c80dd98571c"
+      ]
+    ]
+  },
+  "audits": [
+    "'Kuu.F112.Physical.k5Observe' depends on axioms: [propext, Quot.sound]",
+    "'Kuu.F112.Physical.k5Balanced' depends on axioms: [propext, Quot.sound]",
+    "'Kuu.F112.Physical.k5Faithful' depends on axioms: [propext, Quot.sound]",
+    "'Kuu.F112.Physical.k5Original' depends on axioms: [propext, Quot.sound]",
+    "'Kuu.F112.Physical.k5Difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Kuu.F112.Physical.k5NoInteger' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5Stack.readCover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5Stack.recover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5Stack.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5Stack.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5Stack.changeCover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5Stack.irreversibleRead' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Kuu.F112.Physical.k5Occurrences' depends on axioms: [propext]",
+    "'Kuu.F112.Physical.k5Add' depends on axioms: [propext]",
+    "'Kuu.F112.Physical.k5Triple' depends on axioms: [propext]",
+    "'Kuu.F112.Physical.k5NoBoundaryOnly' depends on axioms: [propext, Quot.sound]",
+    "'Kuu.F112.Physical.k5One' depends on axioms: [propext]",
+    "'Kuu.F112.Physical.k5Three' depends on axioms: [propext]",
+    "'K5Binding.forward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'K5Binding.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'K5Binding.allEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'K5Replay.survives' depends on axioms: [propext, Quot.sound]",
+    "'K5Replay.clipped' depends on axioms: [propext, Quot.sound]",
+    "'K5Replay.valid' depends on axioms: [propext, Quot.sound]",
+    "'K5Replay.stable' depends on axioms: [propext, Quot.sound]",
+    "'K5Replay.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.observerCover' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK5.liveIff' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK5.noPhantom' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK5.prune' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.fullPool' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.selfPlan' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.settled' does not depend on any axioms",
+    "'KanshoK5.after' does not depend on any axioms",
+    "'KanshoK5.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.stableRead' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.changesIff' does not depend on any axioms",
+    "'KanshoK5.currentOnly' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK5.noSkip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.joint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.repair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.stableRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.reinspection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.readBack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.earlyConflict' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK5.phaseBlock' depends on axioms: [propext, Quot.sound]",
+    "'KanshoK5.safeIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.fromLocal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'KanshoK5.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "closures": [
+    {
+      "digest": "db1c10bb9e13433ce98ef9fb0d575ddc3dc32ac8e096029313cee00b9831c509",
+      "external": [
+        "Mathlib",
+        "Mathlib.Algebra.Category.ModuleCat.Basic",
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas",
+        "Mathlib.Algebra.Homology.HomologicalComplex",
+        "Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex",
+        "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+        "Mathlib.AlgebraicTopology.Quasicategory.Nerve",
+        "Mathlib.AlgebraicTopology.Quasicategory.StrictSegal",
+        "Mathlib.AlgebraicTopology.SimplicialSet.Nerve",
+        "Mathlib.Analysis.Normed.Group.AddTorsor",
+        "Mathlib.Analysis.Real.OfDigits",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.CategoryTheory.Bicategory.Adjunction.Adj",
+        "Mathlib.CategoryTheory.Bicategory.Adjunction.Basic",
+        "Mathlib.CategoryTheory.Bicategory.Adjunction.Cat",
+        "Mathlib.CategoryTheory.Bicategory.Adjunction.Mate",
+        "Mathlib.CategoryTheory.Bicategory.Coherence",
+        "Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete",
+        "Mathlib.CategoryTheory.Bicategory.Functor.Prelax",
+        "Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor",
+        "Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor",
+        "Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo",
+        "Mathlib.CategoryTheory.Bicategory.InducedBicategory",
+        "Mathlib.CategoryTheory.Bicategory.LocallyDiscrete",
+        "Mathlib.CategoryTheory.Bicategory.Modification.Oplax",
+        "Mathlib.CategoryTheory.Bicategory.Modification.Pseudo",
+        "Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo",
+        "Mathlib.CategoryTheory.Bicategory.Strict.Basic",
+        "Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor",
+        "Mathlib.CategoryTheory.Bicategory.Yoneda",
+        "Mathlib.CategoryTheory.Category.Cat",
+        "Mathlib.CategoryTheory.Category.Preorder",
+        "Mathlib.CategoryTheory.CodiscreteCategory",
+        "Mathlib.CategoryTheory.Comma.Basic",
+        "Mathlib.CategoryTheory.Comma.Over.Basic",
+        "Mathlib.CategoryTheory.ComposableArrows.Basic",
+        "Mathlib.CategoryTheory.ConnectedComponents",
+        "Mathlib.CategoryTheory.Discrete.Basic",
+        "Mathlib.CategoryTheory.EffectiveEpi.Basic",
+        "Mathlib.CategoryTheory.Elementwise",
+        "Mathlib.CategoryTheory.EpiMono",
+        "Mathlib.CategoryTheory.Equivalence",
+        "Mathlib.CategoryTheory.Functor.Category",
+        "Mathlib.CategoryTheory.Functor.Const",
+        "Mathlib.CategoryTheory.Functor.FullyFaithful",
+        "Mathlib.CategoryTheory.Generator.Basic",
+        "Mathlib.CategoryTheory.Grothendieck",
+        "Mathlib.CategoryTheory.Groupoid",
+        "Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory",
+        "Mathlib.CategoryTheory.Limits.IsLimit",
+        "Mathlib.CategoryTheory.Localization.Construction",
+        "Mathlib.CategoryTheory.Localization.Predicate",
+        "Mathlib.CategoryTheory.Localization.Prod",
+        "Mathlib.CategoryTheory.Monoidal.Braided.Basic",
+        "Mathlib.CategoryTheory.Monoidal.Category",
+        "Mathlib.CategoryTheory.Monoidal.Functor",
+        "Mathlib.CategoryTheory.Monoidal.Transport",
+        "Mathlib.CategoryTheory.MorphismProperty.Composition",
+        "Mathlib.CategoryTheory.NatIso",
+        "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory",
+        "Mathlib.CategoryTheory.PathCategory.Basic",
+        "Mathlib.CategoryTheory.Pi.Basic",
+        "Mathlib.CategoryTheory.Pi.Monoidal",
+        "Mathlib.CategoryTheory.Products.Associator",
+        "Mathlib.CategoryTheory.Products.Basic",
+        "Mathlib.CategoryTheory.Products.Unitor",
+        "Mathlib.CategoryTheory.Quotient",
+        "Mathlib.CategoryTheory.SingleObj",
+        "Mathlib.CategoryTheory.Sites.Descent.Precoverage",
+        "Mathlib.CategoryTheory.Sites.LocallyBijective",
+        "Mathlib.CategoryTheory.Thin",
+        "Mathlib.CategoryTheory.Whiskering",
+        "Mathlib.Combinatorics.Quiver.Path",
+        "Mathlib.Combinatorics.Quiver.Path.Weight",
+        "Mathlib.Data.Bool.AllAny",
+        "Mathlib.Data.Bool.Basic",
+        "Mathlib.Data.ENNReal.Real",
+        "Mathlib.Data.Fin.Tuple.Basic",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Sets",
+        "Mathlib.Data.List.FinRange",
+        "Mathlib.Data.List.Pairwise",
+        "Mathlib.Data.List.Rotate",
+        "Mathlib.Data.List.Sort",
+        "Mathlib.Data.Nat.Basic",
+        "Mathlib.Data.Quot",
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Data.Set.Finite.Lattice",
+        "Mathlib.Data.Set.Finite.Range",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.GroupTheory.FreeGroup.Basic",
+        "Mathlib.GroupTheory.QuotientGroup.Defs",
+        "Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic",
+        "Mathlib.LinearAlgebra.Finsupp.Defs",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Logic.Relation",
+        "Mathlib.MeasureTheory.Measure.Hausdorff",
+        "Mathlib.Order.Atoms",
+        "Mathlib.Order.Closure",
+        "Mathlib.Order.CompleteBooleanAlgebra",
+        "Mathlib.Order.Hom.CompleteLattice",
+        "Mathlib.Tactic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.CategoryTheory.Bicategory.Basic",
+        "Mathlib.Tactic.CategoryTheory.BicategoryCoherence",
+        "Mathlib.Tactic.CategoryTheory.Slice",
+        "Mathlib.Tactic.CategoryTheory.ToApp",
+        "Mathlib.Tactic.Choose",
+        "Mathlib.Tactic.Convert",
+        "Mathlib.Tactic.DeriveFintype",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Group",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Instances.CantorSet",
+        "Mathlib.Topology.MetricSpace.HausdorffAlexandroff",
+        "Mathlib.Topology.MetricSpace.HausdorffDimension",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance",
+        "Mathlib.Topology.MetricSpace.Holder",
+        "Mathlib.Topology.MetricSpace.PiNat",
+        "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas"
+      ],
+      "gray": [
+        "KUOS.DependentOriginationC60NativeQuotientHorizontalTensorV5_234",
+        "KUOS.DependentOriginationGrayC60GrayThreeCategoryCoherenceV5_197",
+        "KUOS.DependentOriginationGrayC60GradedGrayThreeCategoryV5_197",
+        "KUOS.DependentOriginationGrayC60WangBiGlobalGrayDescentV5_174",
+        "KUOS.DependentOriginationGrayC60CyclicGlobalPastingV5_156",
+        "KUOS.DependentOriginationGrayNativeSymmetricPhaseV5_156",
+        "KUOS.DependentOriginationGrayNativeBraidedCategoryV5_156",
+        "KUOS.DependentOriginationGrayKernelHexagonSixCellPastingV5_157",
+        "KUOS.DependentOriginationGrayC60WangBiGaugeCollarSixQiCoherenceV5_173",
+        "KUOS.DependentOriginationGrayC60MixedBoundaryThreeHomV5_195",
+        "KUOS.DependentOriginationGrayC60CalibratedFaceF55BridgeV5_194",
+        "KUOS.DependentOriginationGrayC60OriginalF55ThreeHomV5_192",
+        "KUOS.DependentOriginationGrayC60ThreeHomCategoriesV5_192",
+        "KUOS.DependentOriginationGrayC60F55SourcePhaseLockedAtlasV5_175",
+        "KUOS.DependentOriginationGrayC60PresentedInterchangerV5_191",
+        "KUOS.DependentOriginationGrayC60WangBiNativeGrayTwoCellsV5_171",
+        "KUOS.DependentOriginationGrayC60NativePathFunctorV5_189",
+        "KUOS.DependentOriginationGrayC60BraidedThreeSectorV5_188",
+        "KUOS.DependentOriginationGrayC60WangBiCoherentHigherAtlasV5_171",
+        "KUOS.DependentOriginationGrayC60F55ParityMonoidalProjectionV5_179",
+        "KUOS.DependentOriginationGrayC60PhysicalFlagF55BridgeV5_194",
+        "KUOS.DependentOriginationGrayC60OriginalFaceDecoratedThreeHomV5_198",
+        "KUOS.DependentOriginationGrayC60GrayThreeCategoryCompositionFunctorsV5_197",
+        "KUOS.DependentOriginationC60NativeChargeQuotientEquivalenceV5_233",
+        "KUOS.DependentOriginationC60NativeExchangeCongruenceQuotientV5_231",
+        "KUOS.DependentOriginationC60StrictChargeHorizontalInterchangeV5_230",
+        "KUOS.DependentOriginationC60NativeGrayVertexFaceCollarV5_226",
+        "KUOS.DependentOriginationC60InterchangerStrictChargeQuotientV5_229",
+        "KUOS.DependentOriginationC60ExplicitChargeQuotientSectionV5_244",
+        "KUOS.DependentOriginationC60ObstructionFourGradeReductionV5_243"
+      ],
+      "links": 2306,
+      "modules": 1101,
+      "root": "KUOS.Architecture.DependentOriginationEtaV126"
+    },
+    {
+      "digest": "b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3",
+      "external": [
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.CategoryTheory.Category.Preorder",
+        "Mathlib.CategoryTheory.Comma.Over.Basic",
+        "Mathlib.CategoryTheory.ComposableArrows.Basic",
+        "Mathlib.CategoryTheory.Functor.Category",
+        "Mathlib.CategoryTheory.Grothendieck",
+        "Mathlib.CategoryTheory.Groupoid",
+        "Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory",
+        "Mathlib.CategoryTheory.Localization.Construction",
+        "Mathlib.CategoryTheory.Localization.Predicate",
+        "Mathlib.CategoryTheory.PathCategory.Basic",
+        "Mathlib.CategoryTheory.Quotient",
+        "Mathlib.Combinatorics.Quiver.Path.Weight",
+        "Mathlib.Data.Bool.AllAny",
+        "Mathlib.Data.List.FinRange",
+        "Mathlib.Data.List.Rotate",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.GroupTheory.FreeGroup.Basic",
+        "Mathlib.GroupTheory.QuotientGroup.Defs",
+        "Mathlib.Tactic",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.DeriveFintype"
+      ],
+      "gray": [],
+      "links": 329,
+      "modules": 192,
+      "root": "Kuu.F112.PolygonNativeF55P94DK5PentagonatorThirteenCellNecessity"
+    }
+  ],
+  "comparison": {
+    "changes": 1518,
+    "paths": 31458,
+    "rows": 2048,
+    "sha256": "b1657a97e39ac163d8c55a0b2721b3cbd36e4d442e693f6e2ab73764938cb37a"
+  },
+  "runs": [
+    {
+      "key": "f1",
+      "sha": "48014473a9dda2c2c75d0ed73d33b22894e8e6e5",
+      "id": 51991732029,
+      "jobs": [
+        {
+          "job": 160751315577,
+          "name": "five (sandbox)",
+          "status": "success",
+          "checks": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ],
+          "errors": [],
+          "extra": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ]
+        },
+        {
+          "job": 160751316142,
+          "name": "five (independent)",
+          "status": "success",
+          "checks": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ],
+          "errors": [],
+          "extra": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ]
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51991730091,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51991732029"
+    },
+    {
+      "key": "d1",
+      "sha": "2f328860f7f5069526e1e80e8c5f560059e02344",
+      "id": 51991855637,
+      "jobs": [
+        {
+          "job": 160751716277,
+          "name": "binding (independent)",
+          "status": "success",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876"
+          ],
+          "errors": [],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}"
+          ]
+        },
+        {
+          "job": 160751716574,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876"
+          ],
+          "errors": [],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}"
+          ]
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51991853024,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51991855637"
+    },
+    {
+      "key": "m1",
+      "sha": "e308e4796237de808b4a37b969e0a30bd0982c86",
+      "id": 51992018617,
+      "jobs": [
+        {
+          "job": 160752220046,
+          "name": "check (independent)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "support/KanshoK5.lean:2:41: error: unexpected token '('; expected command",
+            "support/KanshoK5.lean:8:48: error: Ambiguous term",
+            "support/KanshoK5.lean:11:27: error: Ambiguous term",
+            "support/KanshoK5.lean:16:4: error: Ambiguous term",
+            "support/KanshoK5.lean:25:10: error: Ambiguous term",
+            "support/KanshoK5.lean:25:10: error: Ambiguous term",
+            "support/KanshoK5.lean:30:37: error: Ambiguous term",
+            "support/KanshoK5.lean:34:8: warning: declaration uses `sorry`",
+            "support/KanshoK5.lean:54:29: error: Ambiguous term",
+            "support/KanshoK5.lean:75:41: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but"
+          ],
+          "extra": []
+        },
+        {
+          "job": 160752220501,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "support/KanshoK5.lean:2:41: error: unexpected token '('; expected command",
+            "support/KanshoK5.lean:8:48: error: Ambiguous term",
+            "support/KanshoK5.lean:11:27: error: Ambiguous term",
+            "support/KanshoK5.lean:16:4: error: Ambiguous term",
+            "support/KanshoK5.lean:25:10: error: Ambiguous term",
+            "support/KanshoK5.lean:25:10: error: Ambiguous term",
+            "support/KanshoK5.lean:30:37: error: Ambiguous term",
+            "support/KanshoK5.lean:34:8: warning: declaration uses `sorry`",
+            "support/KanshoK5.lean:54:29: error: Ambiguous term",
+            "support/KanshoK5.lean:75:41: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but"
+          ],
+          "extra": []
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51992016055,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992018617"
+    },
+    {
+      "key": "m2",
+      "sha": "f32f36ce35064a9f3306728ed581ba807dd54a2c",
+      "id": 51992363324,
+      "jobs": [
+        {
+          "job": 160753322084,
+          "name": "check (independent)",
+          "status": "success",
+          "checks": [
+            "ba4d322fb11eb8f967bcb0e6535482d7595dc3ebd5814a87345f1627c8c4304d  independent/inputs",
+            "51c1680e4457bc4b274d2e4f266380e00ab7eb2dd94065c412152c89f021e665  independent/audit"
+          ],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160753322315,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checks": [
+            "ba4d322fb11eb8f967bcb0e6535482d7595dc3ebd5814a87345f1627c8c4304d  sandbox/inputs",
+            "51c1680e4457bc4b274d2e4f266380e00ab7eb2dd94065c412152c89f021e665  sandbox/audit"
+          ],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51992361240,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992363324"
+    },
+    {
+      "key": "trial1",
+      "sha": "7293811611aec3cda0e3f8017126a91a5245c772",
+      "id": 51992405406,
+      "jobs": [
+        {
+          "job": 160753456098,
+          "name": "trial (reference)",
+          "status": "success",
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "a89f15a3a57ac4ac0fc7dec040d3b9a7c4550a1a5da92575eaccb009beae7afc  reference/result.json"
+          ],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160753456502,
+          "name": "trial (candidate)",
+          "status": "success",
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "a89f15a3a57ac4ac0fc7dec040d3b9a7c4550a1a5da92575eaccb009beae7afc  candidate/result.json"
+          ],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51992402964,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992405406"
+    },
+    {
+      "key": "b1",
+      "sha": "5c4df3a2d76b9033fa56b6dd18f04d609505b906",
+      "id": 51992587132,
+      "jobs": [
+        {
+          "job": 160754030732,
+          "name": "binding (independent)",
+          "status": "failure",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876"
+          ],
+          "errors": [
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}",
+            "input file '/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/KanshoK5Stack_d1.lean' must be contained in root directory (/home/runner/work/KuuOS/KuuOS/certified/)"
+          ]
+        },
+        {
+          "job": 160754031071,
+          "name": "binding (sandbox)",
+          "status": "failure",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876"
+          ],
+          "errors": [
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}",
+            "input file '/home/runner/work/KuuOS/KuuOS/research/minimal_core/integration/KanshoK5Stack_d1.lean' must be contained in root directory (/home/runner/work/KuuOS/KuuOS/certified/)"
+          ]
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51992584957,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992587132"
+    },
+    {
+      "key": "m3",
+      "sha": "bda5aebd86735678a16ee01262b0eec8e6526e87",
+      "id": 51992757227,
+      "jobs": [
+        {
+          "job": 160754570083,
+          "name": "check (independent)",
+          "status": "success",
+          "checks": [
+            "51d27e3b7f98548124a33f4e08207d67be2f640bd3255a3b897dfbf4f5da3c15  independent/inputs",
+            "0630e3b0d152bca3370974a01d1e97c619874f0f3db155319f16e9559d5d1a7d  independent/audit"
+          ],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160754570403,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checks": [
+            "51d27e3b7f98548124a33f4e08207d67be2f640bd3255a3b897dfbf4f5da3c15  sandbox/inputs",
+            "0630e3b0d152bca3370974a01d1e97c619874f0f3db155319f16e9559d5d1a7d  sandbox/audit"
+          ],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51992754988,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992757227"
+    },
+    {
+      "key": "trial2",
+      "sha": "c009514bd2f1d073799e49ac8f39954e31295e11",
+      "id": 51992774115,
+      "jobs": [
+        {
+          "job": 160754623752,
+          "name": "trial (candidate)",
+          "status": "success",
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "73270ab75e74c768c95c77be5f3a080fc93c0ca65ab836d28f5af1f86b9f1321  research/minimal_core/integration/kansho_k5_trial2.py",
+            "c42685b7365911eadf637bb7abe5fdc6a4bec0cebc806515ec78b49c1e4919a3  candidate/result.json"
+          ],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160754624106,
+          "name": "trial (reference)",
+          "status": "success",
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "73270ab75e74c768c95c77be5f3a080fc93c0ca65ab836d28f5af1f86b9f1321  research/minimal_core/integration/kansho_k5_trial2.py",
+            "c42685b7365911eadf637bb7abe5fdc6a4bec0cebc806515ec78b49c1e4919a3  reference/result.json"
+          ],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51992771869,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992774115"
+    },
+    {
+      "key": "f2",
+      "sha": "9c0263c86f05bc8dd12511c886a30a84bbdaadc3",
+      "id": 51992854308,
+      "jobs": [
+        {
+          "job": 160754878043,
+          "name": "five (sandbox)",
+          "status": "success",
+          "checks": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ],
+          "errors": [],
+          "extra": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ]
+        },
+        {
+          "job": 160754878234,
+          "name": "five (independent)",
+          "status": "success",
+          "checks": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ],
+          "errors": [],
+          "extra": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []"
+          ]
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51992852445,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992854308"
+    },
+    {
+      "key": "e1",
+      "sha": "e7e339695ec74cdd591e030acaa30c34d9d3380f",
+      "id": 51992992665,
+      "jobs": [
+        {
+          "job": 160755323840,
+          "name": "check (independent)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "support/K5Replay.lean:29:42: error: Application type mismatch: The argument",
+            "support/K5Replay.lean:69:38: error(lean.unknownIdentifier): Unknown identifier `three`",
+            "support/K5Replay.lean:70:13: error(lean.unknownIdentifier): Unknown identifier `up`",
+            "support/K5Replay.lean:71:21: error(lean.unknownIdentifier): Unknown identifier `mark`",
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": []
+        },
+        {
+          "job": 160755324184,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "support/K5Replay.lean:29:42: error: Application type mismatch: The argument",
+            "support/K5Replay.lean:69:38: error(lean.unknownIdentifier): Unknown identifier `three`",
+            "support/K5Replay.lean:70:13: error(lean.unknownIdentifier): Unknown identifier `up`",
+            "support/K5Replay.lean:71:21: error(lean.unknownIdentifier): Unknown identifier `mark`",
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": []
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51992990448,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992992665"
+    },
+    {
+      "key": "b2",
+      "sha": "cc9e51d34b6aeed24e1fa21e32c23351e62d912c",
+      "id": 51993148977,
+      "jobs": [
+        {
+          "job": 160755825668,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -"
+          ],
+          "errors": [],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}"
+          ]
+        },
+        {
+          "job": 160755825890,
+          "name": "binding (independent)",
+          "status": "success",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -"
+          ],
+          "errors": [],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}"
+          ]
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51993146495,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993148977"
+    },
+    {
+      "key": "m4",
+      "sha": "f9cf47cf8187f1e22f3b53dbc629df64d3f79010",
+      "id": 51993233322,
+      "jobs": [
+        {
+          "job": 160756097439,
+          "name": "check (independent)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "support/KanshoK5.lean:215:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": []
+        },
+        {
+          "job": 160756097797,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "support/KanshoK5.lean:215:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": []
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51993231116,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993233322"
+    },
+    {
+      "key": "e2",
+      "sha": "64134051f9f627604c081796c0a6b35a5f65db3f",
+      "id": 51993332484,
+      "jobs": [
+        {
+          "job": 160756430225,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checks": [
+            "546f09951e78b4e0679c4518d6eaef502a1c6aedb02bd6bfe513e7e56f9a512c  sandbox/traceAudit",
+            "9ed868d08ce44f302f52e3460e5037c9b654fb6c7c9bf5e4c8efe949c3a59963  sandbox/rows",
+            "54d8d29238bf4ff528afa7a41cd27edcbfb5e1c5b723700272aac0fbefdbb0ee  sandbox/comparison.json"
+          ],
+          "errors": [],
+          "extra": [
+            "{\"changes\": 1518, \"paths\": 31458, \"rows\": 2048, \"sha256\": \"b1657a97e39ac163d8c55a0b2721b3cbd36e4d442e693f6e2ab73764938cb37a\"}"
+          ]
+        },
+        {
+          "job": 160756430348,
+          "name": "check (independent)",
+          "status": "success",
+          "checks": [
+            "546f09951e78b4e0679c4518d6eaef502a1c6aedb02bd6bfe513e7e56f9a512c  independent/traceAudit",
+            "9ed868d08ce44f302f52e3460e5037c9b654fb6c7c9bf5e4c8efe949c3a59963  independent/rows",
+            "54d8d29238bf4ff528afa7a41cd27edcbfb5e1c5b723700272aac0fbefdbb0ee  independent/comparison.json"
+          ],
+          "errors": [],
+          "extra": [
+            "{\"changes\": 1518, \"paths\": 31458, \"rows\": 2048, \"sha256\": \"b1657a97e39ac163d8c55a0b2721b3cbd36e4d442e693f6e2ab73764938cb37a\"}"
+          ]
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51993330570,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993332484"
+    },
+    {
+      "key": "trial3",
+      "sha": "dadfab24590f0f8a1d3b70817572840ee2e9e1a7",
+      "id": 51993339113,
+      "jobs": [
+        {
+          "job": 160756451694,
+          "name": "trial (reference)",
+          "status": "success",
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "5903fa1f8e90e0f86342395083196d7235142864864070c7a271e0e5653fd4c2  research/minimal_core/integration/kansho_k5_trial3.py",
+            "60905485dad4b7c2a0b151faadbee39aef8192089bd5ac092d165f6e297c15ae  reference/result.json"
+          ],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160756451979,
+          "name": "trial (candidate)",
+          "status": "success",
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "5903fa1f8e90e0f86342395083196d7235142864864070c7a271e0e5653fd4c2  research/minimal_core/integration/kansho_k5_trial3.py",
+            "60905485dad4b7c2a0b151faadbee39aef8192089bd5ac092d165f6e297c15ae  candidate/result.json"
+          ],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51993337104,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993339113"
+    },
+    {
+      "key": "s1",
+      "sha": "4490e1dfb11ea5be14d12e6ed0341684f0c95a29",
+      "id": 51993404352,
+      "jobs": [
+        {
+          "job": 160756662083,
+          "name": "binding (independent)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": [
+            "AssertionError"
+          ]
+        },
+        {
+          "job": 160756662392,
+          "name": "binding (sandbox)",
+          "status": "failure",
+          "checks": [],
+          "errors": [
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": [
+            "AssertionError"
+          ]
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51993402496,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993404352"
+    },
+    {
+      "key": "m5",
+      "sha": "91369aef5331dbc63b1e6bc065aa5954713e7117",
+      "id": 51993530255,
+      "jobs": [
+        {
+          "job": 160757063327,
+          "name": "check (independent)",
+          "status": "success",
+          "checks": [
+            "0ef01c4577d259ee83a107e47d4c8b0a1482c7dfbc4e6c20f60990e44156068d  independent/inputs",
+            "d7169698bc6d465b72dd0ae790962ae9049badf8efdb0c19ddde717d9adb0ff7  independent/audit"
+          ],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160757063654,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checks": [
+            "0ef01c4577d259ee83a107e47d4c8b0a1482c7dfbc4e6c20f60990e44156068d  sandbox/inputs",
+            "d7169698bc6d465b72dd0ae790962ae9049badf8efdb0c19ddde717d9adb0ff7  sandbox/audit"
+          ],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51993528203,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993530255"
+    },
+    {
+      "key": "s2",
+      "sha": "8dd7950179f766fc47e80f8e37fecd9a1d963b59",
+      "id": 51993599126,
+      "jobs": [
+        {
+          "job": 160757288868,
+          "name": "binding (independent)",
+          "status": "success",
+          "checks": [],
+          "errors": [],
+          "extra": []
+        },
+        {
+          "job": 160757289295,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "checks": [],
+          "errors": [],
+          "extra": []
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51993596259,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993599126"
+    },
+    {
+      "key": "a1",
+      "sha": "13a95784ccd9c64a0c80e706a69b402aa6e125af",
+      "id": 51993653544,
+      "jobs": [
+        {
+          "job": 160757466646,
+          "name": "binding (sandbox)",
+          "status": "failure",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -"
+          ],
+          "errors": [
+            "../research/minimal_core/integration/KanshoK5Audit_a1.lean:36:16: error(lean.invalidField): Invalid field `getUsedConstants`: The environment does not contain `Lean.ConstantInfo.getUsedConstants`, so it is not possible to project the field `getUsedConstants` from an expression",
+            "../research/minimal_core/integration/KanshoK5Audit_a1.lean:36:4: error: failed to construct 'ForIn' instance for collection",
+            "../research/minimal_core/integration/KanshoK5Audit_a1.lean:46:0: error: Aborting evaluation since the expression depends on the 'sorry' axiom, which can lead to runtime instability and crashes.",
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}"
+          ]
+        },
+        {
+          "job": 160757466902,
+          "name": "binding (independent)",
+          "status": "failure",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -"
+          ],
+          "errors": [
+            "../research/minimal_core/integration/KanshoK5Audit_a1.lean:36:16: error(lean.invalidField): Invalid field `getUsedConstants`: The environment does not contain `Lean.ConstantInfo.getUsedConstants`, so it is not possible to project the field `getUsedConstants` from an expression",
+            "../research/minimal_core/integration/KanshoK5Audit_a1.lean:36:4: error: failed to construct 'ForIn' instance for collection",
+            "../research/minimal_core/integration/KanshoK5Audit_a1.lean:46:0: error: Aborting evaluation since the expression depends on the 'sorry' axiom, which can lead to runtime instability and crashes.",
+            "##[error]Process completed with exit code 1."
+          ],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}"
+          ]
+        }
+      ],
+      "accepted": false,
+      "related": [
+        [
+          51993651060,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993653544"
+    },
+    {
+      "key": "a2",
+      "sha": "c1a0de7f118010249e653f7a4b8a495d566058ff",
+      "id": 51994195158,
+      "jobs": [
+        {
+          "job": 160759150912,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -"
+          ],
+          "errors": [],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}",
+            "K5CLOSURE roots=9 declarations=10873 modules=414 project=734 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=9 declarations=10873 modules=414 project=734 watched=0 GrayGrade=0"
+          ]
+        },
+        {
+          "job": 160759151243,
+          "name": "binding (independent)",
+          "status": "success",
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -"
+          ],
+          "errors": [],
+          "extra": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}",
+            "K5CLOSURE roots=9 declarations=10873 modules=414 project=734 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=9 declarations=10873 modules=414 project=734 watched=0 GrayGrade=0"
+          ]
+        }
+      ],
+      "accepted": true,
+      "related": [
+        [
+          51994192707,
+          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ],
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51994195158"
+    }
+  ]
+}
