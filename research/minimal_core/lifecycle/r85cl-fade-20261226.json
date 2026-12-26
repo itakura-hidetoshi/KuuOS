@@ -1,0 +1,10 @@
+{
+  "stage": "R85CL R1",
+  "prefix": "KEEP_HOLES_EXPLICIT",
+  "generation": "KEEP_FLOOR_AND_COMPLETION",
+  "controller": "BEHAVIORAL_FACTOR_ONLY",
+  "history": "REQUIRE_FIBER_COMPARISON",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
