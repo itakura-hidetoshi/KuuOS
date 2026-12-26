@@ -1,0 +1,11 @@
+{
+  "stage": "R85CP R1",
+  "votes": "SHARED_DURABLE_SERIALIZATION",
+  "retry": "CONDITIONAL_BOUNDED",
+  "augment": "NO_UNIFORM_GAIN",
+  "original_finiteness": "HOLD",
+  "history": "DEPENDENT_TRANSPORT",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
