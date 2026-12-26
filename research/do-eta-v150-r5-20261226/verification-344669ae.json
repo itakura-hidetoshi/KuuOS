@@ -1,0 +1,70 @@
+{
+  "pr": 4132,
+  "main": "344669ae3dc2dc3d14a267e7e033a54bd712e039",
+  "publication_snapshot": "956ed521df7f0367b1f733904b726c52e94f2946",
+  "receipt_digest": "fac7ba237c09357f6fda4eb01f5e69e53c5ac99eb6db65d072e6550c3d59940e",
+  "matched_lean_blob": "09d42eedd094d146cfc5c1aac8b6e5ae2197443f",
+  "repairs": [
+    {
+      "run": 51911621473,
+      "sha": "419823d95ae14392e5f7df251b2c8bb02848369c",
+      "reason": "Kernel timeout at directRaw and unitLink. Made native projections explicit and supplied implicit endpoints."
+    },
+    {
+      "run": 51913751248,
+      "sha": "ea4307e993c2f96018938376880902e60968a615",
+      "reason": "Avoid unfolding projections by proving equalities at function level and applying congrFun."
+    },
+    {
+      "run": 51914666915,
+      "sha": "bfe567b98b4f67956f8592ed932375d0082b64ac",
+      "reason": "Kept each raw transfer projection aligned with its contraction and used prePair on the first two branches."
+    },
+    {
+      "run": 51915411676,
+      "sha": "b8b5ed2b645faf4cb34ac730ad0c3cfc32b3d553",
+      "reason": "Applied prePair to the inner early composite on branch three."
+    }
+  ],
+  "final_validation": 51915951819,
+  "main_checks": [
+    {
+      "id": 51918264055,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51918264063,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51918264129,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51918264083,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51918264113,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "scope": "Compatible site maps and small-cocomplete target. The triangle and pentagon concern the constructed conjugate modifications on the original paths. No uniqueness of arbitrary modifications or higher coherence for unrestricted site 2-cells is asserted.",
+  "prior_checks": {
+    "cells_merge": "505eb8c079c2f355603cbdcab6d8a4d0bbc4586e",
+    "successor": "abf1853ef8c4718387d5e0ead49b794d5b748f19",
+    "successor_formal_run": 51908048734,
+    "successor_formal_outcome": "cancelled",
+    "integrated_check": 51918264113
+  }
+}
