@@ -1,0 +1,406 @@
+{
+  "pr": 4158,
+  "main": "c56f727e23ee5994f101adc91cdfb0c23e28294c",
+  "premerge": "7f243870f13ecc2c988c2bdaa76f407509ed1cc4",
+  "base": "504fbc30671b7eef67ed84ca662f8d891c147fa6",
+  "formal_parent": "504fbc30671b7eef67ed84ca662f8d891c147fa6",
+  "formal": "85800b2d5872343c172295bc3c0eea50861b77b6",
+  "candidate": "7069f47b44efb31e4d0feb92f4e212dce7fcc7dc",
+  "blob": "f759f1a40ae91c259e56a9442f0bf3e5c4d5aeb2",
+  "validation_run": 51994448934,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 34,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Cone160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Mods160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Route160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Tests160": [],
+      "actual160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allocated160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assemble160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareRotations160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coneCat160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detection160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "family160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fork160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lifecycle160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loops160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "online160": [],
+      "original160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pack160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "packFork160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "plain160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "plainEq160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "potential160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectAll160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projectCone160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repair160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retired160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "safe160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "same160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scan160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stage160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "towerCriterion160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "via160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viaEq160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "504fbc30671b7eef67ed84ca662f8d891c147fa6",
+    "candidate_blob": "f759f1a40ae91c259e56a9442f0bf3e5c4d5aeb2",
+    "candidate_head": "7069f47b44efb31e4d0feb92f4e212dce7fcc7dc",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "d3db5bf204e4f9ce8816878e7086bdf9f228c6565c6a5ceb3ad0208f7ac6156f",
+      "candidate-blob.txt": "9d14892b0eb2680d0733031cae7f7c279de28ef623b85c96a9c0fd8a90781efe",
+      "candidate.lean": "439118080b987574c02b707a18fa07793807a912f5b5a1dd1c1a2c1fd609515a",
+      "closure.txt": "ee1c2ceae9545b0c282430443ad4e8925ef525f7191f5a9bd9ea9af4fa05e507",
+      "direct-axioms.json": "2f6106aa3a3574aa7c0ba3af40c00bf288657110ef55abd663f8c02823e9e022",
+      "direct-receipt.json": "bf95aceed503ffa6c6db16f9b85a7a02c6d13fd5ba92b3d587f021769da04041",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "36a11ca61fc0eed7b5870cc1cf5737363615de4742d9c5726d459ec188fb6c89",
+      "parents.json": "b85e2732019e1aba685d9b807aa3ca2035ffb87c4a849c6dd86d023a1eec892e",
+      "proposal.txt": "310377a721b6127288e65381efe8f8ba2f8f3a8d1a6d155be3bf749e6c4f5011"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000466786,
+    "mcp_axioms": {
+      "actual160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareRotations160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detection160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "family160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fork160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lifecycle160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "loops160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "original160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "packFork160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "plainEq160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "potential160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repair160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retired160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "same160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stage160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "towerCriterion160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viaEq160": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "1018cbf5f8e601c869fdee27b40c6a31c30bfb8646acff71bb9f5f7cdf6ee8f2",
+    "sandbox_runner": 1000466779,
+    "sandbox_zip_sha256": "85f2779fbfdf7ad7b6d48777eb8efb5ce43402971af84aa9096c379567000a9e",
+    "source_sha256": "439118080b987574c02b707a18fa07793807a912f5b5a1dd1c1a2c1fd609515a",
+    "status": "DO_ETA_V160_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "common158",
+      "gatherFork159",
+      "compare159",
+      "observed159",
+      "routeEdge157",
+      "project159",
+      "lift159",
+      "genuineJoint",
+      "forkEvidence",
+      "imageBudget158",
+      "delivered159"
+    ],
+    "closure": 14509,
+    "lake": "b165c29ea7f11b1932678c99b4ef30be12eaf949eb68a0fc6d76a8f9fb790ad3",
+    "direct": "6a5d22758c1238fae604127230f2d2e312e849773dbd9d2d9e90300e10f1febe",
+    "parent_olean": "88592ca75cf7898c457e88508d7b32977105c90047888241781e4fbd05acd6f8"
+  },
+  "scope": "Identify the recursive v158 and assembled v159 paths and recover a frame for the original interval. Independent routes agree iff loops are trivial. The site-specific criterion needs agreement of observed steps. Unrestricted raw rotation coherence and full tricategorical universality remain open.\n\nProve the category equivalence for cones with invertible adjacent comparisons on a countable tower of small categories. Characterize retention of the selected genuine Five fork by absence of compatible fillings, without initial recovery. Detect filling witnesses by finite enumeration and select a minimum-cost safe observer from a supplied finite pool if feasible. Bound active relay allocation under per-time lifetime, readability and capacity premises. No unrestricted observer synthesis or transport liveness claim.",
+  "governance_run": 51995615842,
+  "governance_jobs": [
+    {
+      "id": 160763654471,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160763855645,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160763855668,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160763855686,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160766097724,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51996473149,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51996473175,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51996473211,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51996473186,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51996473183,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51991704113,
+      "candidate": "a4e888d5a2d3991b44e7515b602274e5b4e7ead1",
+      "evidence": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV160.lean:239:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV160.lean:436:54: error: This simp argument is unused:",
+        "##[error]Process completed with exit code 124.",
+        "SHA256 digest of uploaded artifact is 8a439adc92e34e0008daacc2f1e62f27f9184ed08d095258c292a7b1760d91e4",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51991704113/artifacts/17929201597"
+      ],
+      "fix": "Explicit map_id and unit laws; remove unused simplifier argument. Timeout remained."
+    },
+    {
+      "run": 51992616796,
+      "candidate": "d5e4160c4632758b7f6443a692f857e9aade6351",
+      "evidence": [
+        "##[error]Process completed with exit code 124.",
+        "SHA256 digest of uploaded artifact is f46e100f2c25d04904d9fde17f7050e437a1dade3a695cb371e0cf2f6598812a",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51992616796/artifacts/17929646117"
+      ],
+      "fix": "Isolate the recursive fork and compare the two composites directly. Timeout persisted after packFork160."
+    },
+    {
+      "run": 51993425394,
+      "candidate": "edae5529069fe7a2ccfda845549f0016fdab8bab",
+      "evidence": [
+        "##[error]Process completed with exit code 124.",
+        "SHA256 digest of uploaded artifact is 623d7b3a39e34653aca4d57d5b1911da3118fc2d8b53311ceded0c3d4c02f5a1",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51993425394/artifacts/17929452668"
+      ],
+      "fix": "Abstract the strong transformation composition and specialize the v150 directFamily equality. R4 passed."
+    }
+  ]
+}
