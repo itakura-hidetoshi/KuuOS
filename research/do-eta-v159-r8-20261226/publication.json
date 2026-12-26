@@ -1,0 +1,537 @@
+{
+  "pr": 4155,
+  "main": "7a1bb1e2fdd2f2e30f6c688b55ce1b4447d059cd",
+  "premerge": "c447f93b52fff9d5fd5e07e72826019d2c4b3580",
+  "base": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+  "formal_parent": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+  "formal": "08e85d8a3d08ecd0204542bc9c9a526f186e0376",
+  "candidate": "c022b22c6a162b5618918844621312b5ff8c6717",
+  "blob": "0631aa565cd93f1c98db4e2a67dc3ae7dba1896f",
+  "validation_run": 51970274957,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 53,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Arrows159": [],
+      "Bundle159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Tower159": [],
+      "absent159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "across159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "active159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allRaw159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "async159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "base159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beside159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blind159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blindLoss159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidates159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cat159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cofinal159": [],
+      "coherent159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "combine159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compare159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "connected159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decision159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "delivered159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "error159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frame159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fuse159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gather159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gatherFork159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inverse159": [
+        "Quot.sound"
+      ],
+      "lift159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mediate159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mpr159": [],
+      "noGo159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observed159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "owner159": [],
+      "path159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pathLink159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "peel159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserve159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "project159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "projection159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "related159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rotate159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "single159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "strict159": [],
+      "stripA159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stripB159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stripC159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stripD159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "turn159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "turned159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+    "candidate_blob": "0631aa565cd93f1c98db4e2a67dc3ae7dba1896f",
+    "candidate_head": "c022b22c6a162b5618918844621312b5ff8c6717",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "7dafb5a84caf0b18d3797d97b7e5c15e05a4f0bf245300777a097b6979a4c119",
+      "candidate-blob.txt": "64c5f83187754643427c215de15da83d0a4d5fceb4a5294dc6e721d833b204fb",
+      "candidate.lean": "36a11ca61fc0eed7b5870cc1cf5737363615de4742d9c5726d459ec188fb6c89",
+      "closure.txt": "7052046fb22d3e85352cf6c7ac32bd9ea621801d97c6005ac2b779d56ffd3bbd",
+      "direct-axioms.json": "f27553dbfa9d0fbedbc46d8c223ffd93a795fbeb5c8b175652765bd1545efd48",
+      "direct-receipt.json": "b5525a87a45ba4e8f8612db129d2a0164448107cad236032a7e42d3f094019be",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "17b671383f358914216b11502f76b8ac3d4a67abf09429c1ee2b0df9c543c82a",
+      "parents.json": "f28e62fca7db4ecb8309d446b3ce487abaee3d5bf1e23b24fceef0d42eef9a5c",
+      "proposal.txt": "95aa6465a2a797e9d3e60964d40fc58b1f81c2b853b53af00ea713633742dd61"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000466631,
+    "mcp_axioms": {
+      "absent159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "allRaw159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "async159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "base159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beside159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blindLoss159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cofinal159": [],
+      "coherent159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "connected159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decision159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "delivered159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "error159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gatherFork159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inverse159": [
+        "Quot.sound"
+      ],
+      "mediate159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mpr159": [],
+      "noGo159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observed159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "peel159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserve159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "single159": [
+        "Quot.sound",
+        "propext"
+      ],
+      "source159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "turn159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal159": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "d0812567d81153642728d19db198bcbcba2b4e7605cbf069a8ead45c8f1e09a5",
+    "sandbox_runner": 1000466630,
+    "sandbox_zip_sha256": "eefb0846f8b5b2fc61ff999e732483411b287e37546cfe354e194d987ed3b57f",
+    "source_sha256": "36a11ca61fc0eed7b5870cc1cf5737363615de4742d9c5726d459ec188fb6c89",
+    "status": "DO_ETA_V159_R8_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "directStrip",
+      "swapCell",
+      "contract",
+      "framedUnique",
+      "uniqueObserved",
+      "recover158",
+      "imageBudget158",
+      "newDescent",
+      "genuineJoint",
+      "forkTransport",
+      "reflectFill"
+    ],
+    "closure": 14299,
+    "lake": "88592ca75cf7898c457e88508d7b32977105c90047888241781e4fbd05acd6f8",
+    "direct": "605c24e2c811d9bd02a2b71d0df6a9fce7ff8a1cae9cc1ab8985e1c65a11fcdc",
+    "parent_olean": "a8a09b7eb500369095745d09b5c33a12d037004705d8acb58654898985757bf8"
+  },
+  "scope": "Use the actual transfer comparison and exchange cells to rotate any three bundled subtrees. Connect bracketings by contextual rotations and construct a common frame without observed comparison input. Prove coherence of its generated edges. Independence of arbitrary raw rotation histories and a full tricategorical universal property remain open. Include finite local tests, asynchronous relays, variable delay bounds, an inverse limit of types, a category of compatible towers, genuine Five preservation under initial local recovery and a constant-observation counterexample.",
+  "governance_run": 51971317330,
+  "governance_jobs": [
+    {
+      "id": 160686657970,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160686831499,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160686831600,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160686831609,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160688404563,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51971951508,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51971951512,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51971951466,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51971951452,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51971951366,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "fix": "Qualify the bracketing type, trim unused simp lemmas and supply site changes.",
+      "run": 51964265777,
+      "candidate": "480a6d523145728b4a14c49e3356f4abfe4f5b44",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is b8bc14eeb160abf33e9d19964f4faaa36d5c52e57b7537967d2ebe9a0e2b7abd",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51964265777/artifacts/17918498880"
+      ]
+    },
+    {
+      "fix": "Separate the applied comparison from expansion of the path.",
+      "run": 51965541811,
+      "candidate": "437763152376c706cc22545dd62e9c098ef4b5ab",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is fdd432af35db8d0de48e1a441616b980706f6dc7f1481a1c56549592ea041bf4",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51965541811/artifacts/17919395896"
+      ]
+    },
+    {
+      "fix": "Bundle the source, change and path to isolate nested definitional equality.",
+      "run": 51966487002,
+      "candidate": "59f591b912ecbb13a8547c167a680c7ed7deb409",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 79a39a947eecc8ed5746fb2aec7f50ae4a89582e9a33d73df146010993dd399c",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51966487002/artifacts/17918609724"
+      ]
+    },
+    {
+      "fix": "Specify both transport equalities and separate rotation from recursion.",
+      "run": 51967336436,
+      "candidate": "9ae790ced9f0139ca48bdcc50888ed44b99ed819",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 4327c3d31a0460bdc406312d5648089912b7309d2036d8ddd2e4eb201bee1aab",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51967336436/artifacts/17918778934"
+      ]
+    },
+    {
+      "fix": "Give all pseudofunctor arguments to the rotation and use transparency-aware elaboration.",
+      "run": 51968159633,
+      "candidate": "ad0edd817c98bb2d7ecff49401d05cc6279e39ce",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 62f3777f9388cf5724b454f9711db90db99ae86596831b7d5f555444400974c6",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51968159633/artifacts/17919373142"
+      ]
+    },
+    {
+      "fix": "Use recursive bundles and explicit parameters for congruence.",
+      "run": 51968975850,
+      "candidate": "545ce3d32535c253fd47d1333e9ae35596f69b87",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 3ef14270c0c5215fecbe02a414b73e64450324f63b23a05917d9bd30ae2321cc",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51968975850/artifacts/17920168657"
+      ]
+    },
+    {
+      "fix": "Supply the identity at the postcomposition target. Add the constant-observation obstruction and inverse limit of types.",
+      "run": 51969844740,
+      "candidate": "31c5b6359453924ae36dc3e3dafb959474ba5dc3",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 9c0ba67dcab5452680f910228fc2d4e64a6c4126dbb35a51cf9847aee9e0b32a",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51969844740/artifacts/17920775636"
+      ]
+    }
+  ],
+  "limitations": [
+    "The bundled paths use the actual transferComp and v158 endpoints. A pointwise equality with the separately recursive raw158 implementation is not claimed. Existence of comparisons and uniqueness for frame-generated cells do not imply that every independently chosen rotation agrees with the frame. Full tricategorical universality is open.",
+    "Decision requires a finite hom type and a decidable predicate agreeing with local readings. The relay model assumes a live witness in each phase and the weighted budget bound. The error estimate needs a per-step variation bound.",
+    "The inverse limit of types and the category of compatible towers with projection, lift and unique compatible modifications are constructed. A full arbitrary bicategorical pseudolimit equivalence is not claimed. Initial local recovery suffices for preservation. Constant observations disprove unconditional preservation."
+  ]
+}
