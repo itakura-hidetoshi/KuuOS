@@ -1,0 +1,242 @@
+{
+  "13": {
+    "examples": {
+      "larger": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        63,
+        1991
+      ],
+      "reroute": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          15
+        ],
+        1088,
+        6,
+        63,
+        [
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "tie": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          63,
+          455
+        ]
+      ]
+    },
+    "stats": {
+      "Jchanges": 731,
+      "activate": 1962,
+      "active": 2473,
+      "activeBranchPanels": 15,
+      "allPairs": 121160,
+      "allPorts": 11844,
+      "branchPanels": 16,
+      "budgetHolds": 731,
+      "cacheMiss": 332,
+      "changedProbe": 111,
+      "chosenPairs": 54436,
+      "chosenPorts": 2473,
+      "disjointFalseSilent": 167,
+      "disjointPairs": 8474,
+      "disjointPorts": 3948,
+      "faults": 2473,
+      "largerMinimal": 567,
+      "largerRepair": 634,
+      "panels": 16,
+      "pointGap": 482,
+      "pointPairs": 22391,
+      "pointPorts": 1601,
+      "queries": 731,
+      "release": 1962,
+      "repairLinks": 12313,
+      "sixPairs": 59151,
+      "sixPorts": 5922,
+      "snapshots": 987,
+      "switch": 824,
+      "ties": 407,
+      "trials": 256,
+      "unavailableHolds": 731
+    },
+    "trace": "7b79c0b73856699e726a174fe967f3c35864c0ee9b5c09e21c45cd86d3064381"
+  },
+  "9": {
+    "examples": {
+      "larger": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        63,
+        2039
+      ],
+      "reroute": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          4,
+          7,
+          8,
+          11,
+          12
+        ],
+        256,
+        8,
+        63,
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "tie": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        [
+          63,
+          455
+        ]
+      ]
+    },
+    "stats": {
+      "Jchanges": 731,
+      "activate": 1949,
+      "active": 2415,
+      "activeBranchPanels": 14,
+      "allPairs": 120058,
+      "allPorts": 11844,
+      "branchPanels": 16,
+      "budgetHolds": 731,
+      "cacheMiss": 341,
+      "changedProbe": 187,
+      "chosenPairs": 53380,
+      "chosenPorts": 2415,
+      "disjointFalseSilent": 173,
+      "disjointPairs": 8358,
+      "disjointPorts": 3948,
+      "faults": 2415,
+      "largerMinimal": 612,
+      "largerRepair": 665,
+      "panels": 16,
+      "pointGap": 483,
+      "pointPairs": 21821,
+      "pointPorts": 1554,
+      "queries": 731,
+      "release": 1949,
+      "repairLinks": 11959,
+      "sixPairs": 58529,
+      "sixPorts": 5922,
+      "snapshots": 987,
+      "switch": 839,
+      "ties": 386,
+      "trials": 256,
+      "unavailableHolds": 731
+    },
+    "trace": "a1fc89b963dedeea4d4236360be55aad97818b2bdc617660214f43f78e7fae43"
+  }
+}
