@@ -1,0 +1,33 @@
+name: R85CX inverse replay
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cx-inverse.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python -I -B r85cx_inverse.py ${{ matrix.variant }} > result.json
+          echo 'a1d842a9b97ec462b1d500a84ce9ab9a30dca869f9f146fbaec0e13802fc8eac  result.json' | sha256sum -c -
+          sha256sum result.json
+          cat result.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cx-inverse-${{ matrix.variant }}
+          path: research/minimal_core/integration/result.json
