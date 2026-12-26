@@ -1,0 +1,354 @@
+{
+  "pr": 4121,
+  "main": "56bc3acd9dcd29d970f82c2ca2d10f64b933f5e9",
+  "base": "4d88b75f6a37d1e24e87be1fd51b4062d5e70545",
+  "formal_parent": "4d88b75f6a37d1e24e87be1fd51b4062d5e70545",
+  "premerge": "f890f7d9d1b6e6e8b56d07bee77dedc4c51fe7a7",
+  "formal": "cf5cdaa077bd3d16e208c4c64e5f27ea39bcaa90",
+  "candidate": "e90dd5132efaa73d55d50482c8720fb33ebd90e8",
+  "blob": "1a5780588e356d42857dd26cdddf9de4a4c029d9",
+  "validation_run": 51885014659,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 31,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "EndCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Observed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "autoSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonicalFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonicalValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compositionCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descendRestrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edgeCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactEdge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardSiteCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forwardSiteFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fromObserved": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observedEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pasteCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pasteThree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readComponents": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictDescend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseSiteCell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverseSiteFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "4d88b75f6a37d1e24e87be1fd51b4062d5e70545",
+    "candidate_blob": "1a5780588e356d42857dd26cdddf9de4a4c029d9",
+    "candidate_head": "e90dd5132efaa73d55d50482c8720fb33ebd90e8",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "641a5a14b4bb9a8ce82e1d0432961de5f1873895e4ca0f7d88f564fbd7c43fec",
+      "candidate-blob.txt": "dd266104cccecdf803192cd5512679946fd2a0bfb0f1c6993b5066dd71392aee",
+      "candidate.lean": "56d5f2ae53e6592b0ee4ea698f09b2b1d757b03356688b029dfa0dbe9fe4552a",
+      "closure.txt": "1566f12bc5a2fb16bf5eed05c966781274c0451e492d2786cf2a4f331bc87b4d",
+      "direct-axioms.json": "3b5e996b38b84ec6d659bf924f17c8c29e65880a6e71d72b3f4d0da441cb0149",
+      "direct-receipt.json": "702bc75bf08310fe40a0d046ebd99c49eabb0c4db768237e41557c46cf82d617",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "b84817df916900164af925a54cec5e3cb63e3325ab390c6bf2a45b420baf9783",
+      "parents.json": "c732c7d57152ee14f7c7bbc83a4aa0b3d5205aa6424826cf30c41807a182b69c",
+      "proposal.txt": "d09df4aa72801c5c52fded3592cccb6709d0644926ddbb7b43b3a68c1d62ef15"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000465107,
+    "mcp_axioms": {
+      "autoSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonicalValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compositionCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descendRestrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edgeCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactEdge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalAgreement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictDescend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "3972c1299d56f5f731a9ba4e595e18e28d3533f8e0e843bfd46163b8b606fbc4",
+    "sandbox_runner": 1000465103,
+    "sandbox_zip_sha256": "fe79b3fcc2d9e91e2f8bf8de97bc990c1d68e410f5817b5990c4b57de0a102ad",
+    "source_sha256": "56d5f2ae53e6592b0ee4ea698f09b2b1d757b03356688b029dfa0dbe9fe4552a",
+    "status": "DO_ETA_V146_R5_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "liftedMap",
+      "componentForced",
+      "globalIso",
+      "forwardModification",
+      "reverseModification",
+      "transferComp",
+      "transferUnit",
+      "baseSquare",
+      "completeUniversal"
+    ],
+    "closure": 11266,
+    "lake": "3a04ec0beeb561e1ab4aece80524f9473e16b4a8e9ca7e0acbf450a5b71a2a43",
+    "direct": "ccba348e20b44e10ea2ddfad18bbdcad390ec40f13dd68fd1898896c7840e8ab",
+    "parent_olean": "84ba35282cfa2cd6c9ef950c8d533cd0000e247242cecb8f4579ff9d7e7095be"
+  },
+  "governance_run": 51886304361,
+  "governance_jobs": [
+    {
+      "id": 160417181928,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160417343844,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160417343863,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160417343899,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160418726872,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51886839138,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51886839142,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51886839139,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51886839105,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    },
+    {
+      "id": 51886839119,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51879721039,
+      "sha": "efa0df5c267a280cbab393b3bed51731973d05a1",
+      "reason": "Ambiguous edge (v25 and v145), then timeout. Narrowed v25 imports."
+    },
+    {
+      "run": 51881117643,
+      "sha": "128c1f628b453d6900c59e96a82109c416f12361",
+      "reason": "StrongTrans category inference, horizontal reduction timeout, redundant simp lemma. Typed the end cells and separated whiskering."
+    },
+    {
+      "run": 51882351043,
+      "sha": "d62b268465f9eed04c4dd6a8292da3aa3f54d7e8",
+      "reason": "Timeout. Generalized pre/postcomposition and pasting over abstract pseudofunctors."
+    },
+    {
+      "run": 51883774767,
+      "sha": "d842a9c2c0ee2ebec02c7b7fd1eb703119b2ed1f",
+      "reason": "Kernel timeout comparing the expanded composite with the named contract. Inferred result directly from pasteCell using the actual transferComp hom."
+    }
+  ]
+}
