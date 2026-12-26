@@ -1,0 +1,189 @@
+{
+  "root": "7fa4fc03a6e37f5311be641e74d7f5fd8af77c4f",
+  "plan": "b7e88547d8671d841fea529329dd61bc2ffdc5e7",
+  "prior": "R85CR_RECEIPT_20261226.json",
+  "failures": [
+    [
+      "b7387e1dd788819562098abf2aac5e634e0883ba",
+      51949784621,
+      "refineTick: expose predecessor projections before omega"
+    ],
+    [
+      "8ea925e2726ae69dd6c54d4e03823d75524d97c8",
+      51949954197,
+      "exactBits: explicitly project Fin (2^b)"
+    ]
+  ],
+  "runs": {
+    "s3": {
+      "sha": "3eedd7873aed9f8dd3b424ffa80f68910b1f0b4e",
+      "id": 51950290234,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160620450676,
+          "conclusion": "success",
+          "worker": "98dbc1d5-da59-4e57-b9ef-b613ce3e850d"
+        },
+        {
+          "name": "sandbox",
+          "id": 160620450997,
+          "conclusion": "success",
+          "worker": "4bd0d086-1997-4907-adee-bbcacef79942"
+        }
+      ]
+    },
+    "se": {
+      "sha": "ac7e1c145a7f23bbb7e9315e779d0a0550d493d4",
+      "id": 51950193497,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160620156013,
+          "conclusion": "success",
+          "worker": "9890692c-835d-4446-8d7c-0e08587379ce",
+          "cost": {
+            "joint": [
+              2073706090,
+              2115123822,
+              2095186194,
+              2197293428
+            ],
+            "learn": [
+              2071274792,
+              2071193882,
+              2064537221,
+              2060900440
+            ]
+          }
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160620156261,
+          "conclusion": "success",
+          "worker": "b48a7d99-5124-4702-80f9-50b5bc708580",
+          "cost": {
+            "joint": [
+              1616495635,
+              1617495735,
+              1599142070,
+              1604562258
+            ],
+            "learn": [
+              1489942930,
+              1498324063,
+              1512065087,
+              1506801709
+            ]
+          }
+        }
+      ]
+    },
+    "sp": {
+      "sha": "309edff0200dac4032542b64cf3222c396ac7d18",
+      "id": 51950441683,
+      "jobs": [
+        {
+          "name": "verify (reference)",
+          "id": 160620918912,
+          "conclusion": "success",
+          "worker": "20bb8483-63d9-4b60-a568-f1609dfbe8cd",
+          "packed": {
+            "tableBytes": 5544,
+            "sha256": "cabd61830b080961eea758f5b49b989d77068ada4523fd67dafc6aa9cfbbe1d9",
+            "packTableNs": 4564047,
+            "cost": {
+              "joint": [
+                1516778278,
+                1525853433,
+                1519288921,
+                1548487173
+              ],
+              "learn": [
+                1547673482,
+                1548321967,
+                1546014867,
+                1561214708
+              ]
+            },
+            "median": {
+              "joint": 1522571177,
+              "learn": 1547997724.5
+            }
+          }
+        },
+        {
+          "name": "verify (candidate)",
+          "id": 160620919175,
+          "conclusion": "success",
+          "worker": "3e70aeae-e1fe-469d-b4cd-50adb7695118",
+          "packed": {
+            "tableBytes": 5544,
+            "sha256": "cabd61830b080961eea758f5b49b989d77068ada4523fd67dafc6aa9cfbbe1d9",
+            "packTableNs": 6416480,
+            "cost": {
+              "joint": [
+                1812229960,
+                1832791969,
+                1833582368,
+                1834934030
+              ],
+              "learn": [
+                1966561945,
+                1990818543,
+                2005621972,
+                1996661029
+              ]
+            },
+            "median": {
+              "joint": 1833187168.5,
+              "learn": 1993739786
+            }
+          }
+        }
+      ]
+    }
+  },
+  "other_R58_failures": [
+    51950288077,
+    51950191643,
+    51950439737
+  ],
+  "artifacts": [
+    {
+      "name": "r85cs-r3-independent",
+      "id": 17913276060,
+      "digest": "sha256:5e0f36a5f5523ed3ce8b8675f1afbdb4c1c2cbcd905b4309da8931652077d4b3"
+    },
+    {
+      "name": "r85cs-r3-sandbox",
+      "id": 17912951885,
+      "digest": "sha256:7316b236e4caa7f433d2953c877a33c5d1b6e99927447777efc8f2fae35744f9"
+    }
+  ],
+  "axioms": [
+    "'R85CS.refineTick' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.bounded' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.traceLimit' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.guarded' depends on axioms: [propext]",
+    "'R85CS.net' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.payback' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.cellRecover' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.cellOffsets' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.sampled' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.sampledBound' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.invariantTail' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.obstruction' depends on axioms: [propext, Quot.sound]",
+    "'R85CS.liftSplits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.exactBits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.paste' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.collapseSquare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.closedLoop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.score' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.decision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.outerMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.logMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CS.belowBreakEven' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "resultSHA256": "6da260e1bfb0ea990e17c0d2e8eb8090244b5b1c9de488f288029b6cec9ef37d"
+}
