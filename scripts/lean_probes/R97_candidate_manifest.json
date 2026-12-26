@@ -1,0 +1,185 @@
+{
+  "status": "R97_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46236370593,
+    "head": "3df3705a2fe70e729956ae49d3c016fb563db9d9",
+    "tree": "01aaca21f41a03a83f0ee87d3836dfaf97cfe09b",
+    "module": "artifacts.«olean-r96».FieldProgressR96",
+    "olean_sha256": "55e6b967826584be1a282259b27a92965b3736b268f5cc8e8d7cd7582415177c",
+    "olean_bytes": 605896,
+    "artifact_local_id": 15299828047,
+    "artifact_local_name": "codeai-olean-r96-local-46236370593-1",
+    "artifact_local_sha256": "f77e983d1ce3a5cf5af34d5e248980e8c0f0c17c0f10a9f98a8aa19379af86f5",
+    "artifact_independent_id": 15300568876,
+    "artifact_independent_name": "codeai-olean-r96-independent-46236370593-1",
+    "artifact_independent_sha256": "17853bd175d0215d0d07fd3c30660ddc224b39f392074f097dcbdd0a983f253a",
+    "direct_digest": "e8bde3cf067df832a90088552d9f964da65f7001bf41b2be254070b48ea8f551",
+    "mcp_digest": "bfb0302f0d9285d26887e84f2cc0cdfbac30c347c9711af22bf1db453d0e55f6",
+    "key": "1e7a322117c3f6bb77427e29d908d7848548174ab5158bd7dca1bc8f37c24b2c",
+    "diagnostics_digest": "3afff991439365c0f4d30833fd3a1c96337b9c13e9591d52a0e78823147d8eaa",
+    "manifest_digest": "211960f2dedee555ac37b23f82d3252b8a52d840a1f9ed9b31871311969acbf2",
+    "replay_digest": "10b080b0d13162b03b33144f06c26d6e5c6c0443cf4e20b816bcca4f40001822",
+    "sandbox_job_id": 141263188886,
+    "independent_job_id": 141265636742,
+    "certified_audits": 616,
+    "complete_proofs": 517,
+    "r82_r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "r91_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r91_r2_failure_evidence_digest": "50e801f7c53d403b45916e8497363d89152234e86970b989b62a0e269b3f9095",
+    "r92_r1_failure_evidence_digest": "4acd732ef83b16e4411e05b90c009b4945397197010226bc8913b1048508aa8a",
+    "r94_r1_failure_evidence_digest": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "r94_r2_failure_evidence_digest": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2",
+    "r95_r1_failure_evidence_digest": "06c0a226933ec1a15cb09c3ac7cf9e18034366c923b9d82621eb94262cd8ffc4"
+  },
+  "new_theorem_candidates": [
+    "KuuOSR97.repair_step_check_iff",
+    "KuuOSR97.repair_step_decreases",
+    "KuuOSR97.repair_step_source_rejected",
+    "KuuOSR97.repair_step_to_reference",
+    "KuuOSR97.no_repair_step_iff_accepted",
+    "KuuOSR97.repair_trace_bound",
+    "KuuOSR97.repair_trace_length_le",
+    "KuuOSR97.repair_trace_le_five",
+    "KuuOSR97.repair_trace_budget_exhausted",
+    "KuuOSR97.repair_trace_of_sequence",
+    "KuuOSR97.no_infinite_repair_sequence",
+    "KuuOSR97.actual_repair_trace_le_five"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "start_five",
+    "row_step",
+    "pending_step",
+    "endpoint_step",
+    "ids_step",
+    "values_step",
+    "all_five_edges",
+    "defect_sequence",
+    "no_step_from_valid",
+    "no_self_step_bad",
+    "local_row_only_rejected",
+    "regression_rejected",
+    "reference_one_step",
+    "blocked_no_step",
+    "actual_repair_step",
+    "actual_accept_no_step"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_conditional_termination_v1.lean",
+      "sha256": "c000fc10cdbdb3dd8a361617608674836f020ce7ce0009a3e8925b66395bd7a5",
+      "bytes": 8929
+    },
+    {
+      "name": "codeai_registry_conditional_termination_v1_tests.lean",
+      "sha256": "14e9312cd8daea0ff38213cbc4f64ab49db1fa3577ec894ff79e378440eeecd8",
+      "bytes": 3691
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 628,
+    "complete_proofs": 529,
+    "new_mcp": 12,
+    "reused_mcp": 616
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure",
+    "r92-r1-failure",
+    "r94-r1-failure",
+    "r94-r2-failure",
+    "r95-r1-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false,
+    "first_obligation_sufficient": false,
+    "globally_minimal_edit_set_proved": false,
+    "global_termination_proved": false,
+    "monotone_progress_proved": false
+  },
+  "required_direct_references": {
+    "KuuOSR97.repair_step_decreases": [
+      "KuuOSR96.field_repair_decreases"
+    ],
+    "KuuOSR97.repair_step_source_rejected": [
+      "KuuOSR94.unified_need_some_iff_rejected"
+    ],
+    "KuuOSR97.repair_step_to_reference": [
+      "KuuOSR94.unified_need_some_iff_rejected",
+      "KuuOSR90.packet_check_iff_expected",
+      "KuuOSR96.mask_complete_iff_packet_check"
+    ],
+    "KuuOSR97.no_repair_step_iff_accepted": [
+      "KuuOSR97.repair_step_to_reference",
+      "KuuOSR97.repair_step_source_rejected"
+    ],
+    "KuuOSR97.repair_trace_bound": [
+      "KuuOSR97.repair_step_decreases"
+    ],
+    "KuuOSR97.repair_trace_length_le": [
+      "KuuOSR97.repair_trace_bound"
+    ],
+    "KuuOSR97.repair_trace_le_five": [
+      "KuuOSR97.repair_trace_length_le",
+      "KuuOSR96.mask_defect_bound"
+    ],
+    "KuuOSR97.repair_trace_budget_exhausted": [
+      "KuuOSR97.repair_trace_bound",
+      "KuuOSR96.packet_defect_zero_iff"
+    ],
+    "KuuOSR97.no_infinite_repair_sequence": [
+      "KuuOSR97.repair_trace_le_five",
+      "KuuOSR97.repair_trace_of_sequence"
+    ],
+    "KuuOSR97.actual_repair_trace_le_five": [
+      "KuuOSR97.repair_trace_le_five"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/lean_probes/codeai_registry_field_progress_v1.lean": "1c096fe235d3b223854336b9ff5e06851a0bb835f5f9dce792d9809b29100a43",
+    "scripts/lean_probes/codeai_registry_field_progress_v1_tests.lean": "7c453c14d3d845e4ec689eddca26ef2d5d37d9332c7dded54d37f54986d3ccfa",
+    "scripts/lean_probes/R96_candidate_manifest.json": "c99a09d157d0a09db0c94e9c2934c99fd47462ed1c00caae57200e7f39858304",
+    "scripts/check_codeai_olean_registry_field_progress_v1_r96.py": "600e8d0f71075b4a1b3f29a70fe4301d4097e0e43d67fb94cd0d0a4feecd2ad8",
+    ".github/workflows/codeai-olean-registry-field-progress-v1-r96.yml": "3f83c77d2ffba7940cab154a6d7d86d4ad09d9b5d3e8c78f02de110586a4eb66"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP workflow/run, both jobs and decoded logs, artifacts and exact Git tree",
+    "workflow_completed_at": "2026-11-29T07:26:37Z",
+    "independent_marker": "R96_INDEPENDENT_FIELD_PROGRESS_GREEN",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false
+  },
+  "scope_note": "R97 targets strict finite and infinite trace bounds for only the R96-qualified step relation. The reference witness proves mathematical extendibility at a fixed context, not availability of a permitted local repair or termination of candidate search. Arbitrary edits, global termination, runtime complexity, operational availability and action authority remain outside scope.",
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT"
+}

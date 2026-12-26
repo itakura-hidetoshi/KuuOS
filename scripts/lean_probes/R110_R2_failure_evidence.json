@@ -1,0 +1,154 @@
+{
+  "schema": "kuuos.codeai.r110.r2.failure-evidence.v1",
+  "head": "04b812a8fd538c6ff75f4606ea8f09ae107ea2d9",
+  "tree": "69382b392d9168d566a71e88170d2d46896fabc8",
+  "run_id": 46357985496,
+  "attempt": 1,
+  "sandbox_job_id": 141646452918,
+  "independent_job_id": 141653767257,
+  "workflow_conclusion": "failure",
+  "failed_step": 15,
+  "failed_step_name": "Actual Lean MCP R110 new declarations and exact prior receipt reuse",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15350032553,
+  "artifact_name": "codeai-olean-r110-r2-local-46357985496-1",
+  "artifact_sha256": "1250e99cb7ebeb74609dcaa3d00b73e18ae9592555bfdd39c7c39f60b032e52d",
+  "artifact_bytes": 475888512,
+  "decoded_log_sha256": "0ad65bd8d0f871c7d12a8f859fbe3d71ea47bc69d593c13cc0caa73d59e62425",
+  "direct_success": true,
+  "direct_marker": {
+    "audits": 836,
+    "comparisons": [
+      {
+        "actual_checked_advance": true,
+        "advance_composition_matrix": true,
+        "advance_identity": true,
+        "advance_matrix": true,
+        "advance_reverse": true,
+        "advance_wrong_count": true,
+        "advance_wrong_mask": true,
+        "advance_wrong_same_observation": true,
+        "advance_wrong_state": true,
+        "advance_zero": true,
+        "count_delta": true,
+        "output_faults": true,
+        "prefix_segment_concat_matrix": true,
+        "resume_after_advance": true,
+        "saturated_segment": true,
+        "segment_length_matrix": true
+      }
+    ],
+    "complete_proofs": 737,
+    "direct_digest": "44b7139b55ddbef174f0cf35c7d44a83280a89b26aeb6b7723c7ea71701b474f",
+    "manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 366816,
+          "name": "ContextAdvanceR110.olean",
+          "sha256": "e2dac67024d296d7f6c4ebba040749910bb2e20ec855fbd6c523207a839ed108"
+        }
+      ],
+      "imported_audits": 836,
+      "imported_complete_proofs": 737,
+      "imported_replay_digest": "b51dc6390e065532a491afe017acb29bcfd1bfaf8740a8e3c02d6619ff22541e",
+      "module": "artifacts.«olean-r110».ContextAdvanceR110",
+      "module_path": "artifacts/olean-r110/ContextAdvanceR110.olean",
+      "parent_imported_replay_digest": "697fd9c8288169d6ff95cc5881a91ee2e2a29f965c87c816387ae3b3080c2f12",
+      "parent_independent_run": 46350717213,
+      "parent_module": "artifacts.«olean-r109».ContextCheckpointR109",
+      "parent_olean_sha256": "882b71e44b6ff62907b651366f80716199726fea86aaacf92b518b70e9a7c16f",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r110.incremental-compiled-proof.v1",
+      "source_sha256": "67d1b3b2cc9c044be3c623d638efa36f5e334d5af24fae930dd9bd2e3c15298f",
+      "view_sha256": "d7f89f62f82a16f94c748c95cbaec34e66dd13a2ff0f223156a99008fc4da5a3"
+    }
+  },
+  "full_source_diagnostics": [
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "error"
+    },
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [
+          {
+            "column": 77,
+            "lean_tags": null,
+            "line": 131,
+            "message": "This simp argument is unused:\n  hc\n\nHint: Omit it from the simp argument list.\n  simp [advance_bad_reject reg routes xs p a b c d n m z hc, ̲ho,̵h̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+            "severity": "warning"
+          },
+          {
+            "column": 74,
+            "lean_tags": null,
+            "line": 132,
+            "message": "This simp argument is unused:\n  hc\n\nHint: Omit it from the simp argument list.\n  simp [advance_valid reg routes xs p a b c d n m z ho hc, ̲ho,̵h̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+            "severity": "warning"
+          },
+          {
+            "column": 77,
+            "lean_tags": null,
+            "line": 144,
+            "message": "This simp argument is unused:\n  hc\n\nHint: Omit it from the simp argument list.\n  simp [advance_bad_reject reg routes xs p a b c d n m z hc, ̲ho,̵h̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+            "severity": "warning"
+          },
+          {
+            "column": 74,
+            "lean_tags": null,
+            "line": 145,
+            "message": "This simp argument is unused:\n  hc\n\nHint: Omit it from the simp argument list.\n  simp [advance_valid reg routes xs p a b c d n m z ho hc, ̲ho,̵h̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+            "severity": "warning"
+          }
+        ],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "warning"
+    }
+  ],
+  "mcp_new_declaration_audit_started": false,
+  "source_sha256": "573588ba5b8695519eae850e5368e7868b592009fa8e07a80d91f463f6284164",
+  "tests_sha256": "b843b5a3d08e50636eddaa5ba2df85c7cce381e42175c9d8b05a7f4a7129b413",
+  "candidate_manifest_sha256": "1256ee9f22a4db42b4c95b8ee793858149fc6ccaeda6cd6b8b1f142b29bc10a8",
+  "repair": {
+    "changes": [
+      {
+        "line": 131,
+        "old": "    | false => simp [advance_bad_reject reg routes xs p a b c d n m z hc,ho,hc]",
+        "new": "    | false => simp [advance_bad_reject reg routes xs p a b c d n m z hc,ho]"
+      },
+      {
+        "line": 132,
+        "old": "    | true => simp [advance_valid reg routes xs p a b c d n m z ho hc,ho,hc]",
+        "new": "    | true => simp [advance_valid reg routes xs p a b c d n m z ho hc,ho]"
+      },
+      {
+        "line": 144,
+        "old": "    | false => simp [advance_bad_reject reg routes xs p a b c d n m z hc,ho,hc]",
+        "new": "    | false => simp [advance_bad_reject reg routes xs p a b c d n m z hc,ho]"
+      },
+      {
+        "line": 145,
+        "old": "    | true => simp [advance_valid reg routes xs p a b c d n m z ho hc,ho,hc]",
+        "new": "    | true => simp [advance_valid reg routes xs p a b c d n m z ho hc,ho]"
+      }
+    ],
+    "proof_statements_unchanged": true,
+    "comparison_source_unchanged": true,
+    "warning_suppression": false
+  },
+  "scope": "GitHub MCP exact run/job/log/artifact metadata. R2 direct Lean passed; MCP warning gate failed before new audits. R2 is not independently certified. Archive bytes not locally rehashed."
+}

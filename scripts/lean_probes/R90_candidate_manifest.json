@@ -1,0 +1,161 @@
+{
+  "status": "R90_R1_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46206111220,
+    "head": "d37f44b7bd291ef2d06724ce26ae3aae582ae6c6",
+    "tree": "ab8d3b790da286f49c0f944b577239f91b92b3fb",
+    "module": "artifacts.«olean-r89».FinitePacketR89",
+    "olean_sha256": "7da59c0b2b8e90b2edab208b8eb22caf9ca35a58d01887ce4688f3b4a6ed193d",
+    "olean_bytes": 412904,
+    "artifact_local_id": 15288216460,
+    "artifact_local_name": "codeai-olean-r89-r3-local-46206111220-1",
+    "artifact_local_sha256": "126dd1e8d47d6f2359f8f4e9fda679f16a052c4201ceb30ba82693ed0de1e00a",
+    "artifact_independent_id": 15287719533,
+    "artifact_independent_name": "codeai-olean-r89-r3-independent-46206111220-1",
+    "artifact_independent_sha256": "03894976d1178fd023b22dd4840ee4982fcf9782f3fbd236cdd3950d735a0498",
+    "direct_digest": "90961dd6880d64f5f99dbde2228af9cd6d9ddabc50c1385e15fa693fbbcec37b",
+    "mcp_digest": "b2d101a2ea87bedce3c1ac9719891fcb65dc33aa77c1a6cfc28b1216fa0055b5",
+    "key": "a6527f287b132ce1e92e5137073175ad556993e904bc881c5408b73db4faf54d",
+    "diagnostics_digest": "14edc847cde472c951309e9816c1c365e81785988dec52340a5bc90168b36595",
+    "manifest_digest": "5a46ffc4fa771701e7f93e105a539ebc53e36f612c93a28b5d4c8ca180dde8df",
+    "replay_digest": "35be469a15532e6a9a3261ca8289935705c8b6947f9520718c4b664244415933",
+    "r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "sandbox_job_id": 141169067621,
+    "independent_job_id": 141171123537,
+    "certified_audits": 526,
+    "complete_proofs": 427
+  },
+  "new_theorem_candidates": [
+    "KuuOSR90.check_rows_exact",
+    "KuuOSR90.check_rows_some_iff",
+    "KuuOSR90.check_rows_none_iff",
+    "KuuOSR90.expected_packet_eq",
+    "KuuOSR90.terminal_check_iff",
+    "KuuOSR90.packet_check_iff_expected",
+    "KuuOSR90.packet_check_iff_canonical",
+    "KuuOSR90.packet_check_reference_equiv",
+    "KuuOSR90.accepted_decode_valid",
+    "KuuOSR90.verify_packet_iff",
+    "KuuOSR90.verify_packet_value",
+    "KuuOSR90.verify_packet_reencode",
+    "KuuOSR90.verify_packet_frontier",
+    "KuuOSR90.actual_packet_check_iff",
+    "KuuOSR90.actual_verified_frontier"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "expected_packet_exact",
+    "reference_free_accept",
+    "typed_restore_reencode",
+    "outside_baseline_preserved",
+    "short_endpoint_reject",
+    "long_endpoint_reject",
+    "changed_endpoint_reject",
+    "short_history_reject",
+    "short_history_row_reject",
+    "pending_change_reject",
+    "cache_change_reject",
+    "blocked_exact_accept",
+    "blocked_suffix_and_extra_row_reject",
+    "empty_packet_accept",
+    "actual_reference_free_restore",
+    "actual_missing_row_reject"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_packet_replay_v1.lean",
+      "sha256": "39a4f8f4f3789784a6ac19f247f74c0027afd6a042cfdc3278bf35f00b09f2d9",
+      "bytes": 13305
+    },
+    {
+      "name": "codeai_registry_packet_replay_v1_tests.lean",
+      "sha256": "08359b68f94f662d7045fd364ffd9633b0619789474058d98fb4b1083d09f2fe",
+      "bytes": 4162
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "required_direct_references": {
+    "KuuOSR90.check_rows_some_iff": [
+      "KuuOSR90.check_rows_exact"
+    ],
+    "KuuOSR90.check_rows_none_iff": [
+      "KuuOSR90.check_rows_exact"
+    ],
+    "KuuOSR90.expected_packet_eq": [
+      "KuuOSR82.checked_chain_cache_exact"
+    ],
+    "KuuOSR90.terminal_check_iff": [
+      "KuuOSR87.cache_projections_injective"
+    ],
+    "KuuOSR90.packet_check_iff_expected": [
+      "KuuOSR90.check_rows_exact",
+      "KuuOSR90.terminal_check_iff"
+    ],
+    "KuuOSR90.packet_check_iff_canonical": [
+      "KuuOSR90.packet_check_iff_expected",
+      "KuuOSR90.expected_packet_eq"
+    ],
+    "KuuOSR90.packet_check_reference_equiv": [
+      "KuuOSR90.packet_check_iff_canonical",
+      "KuuOSR89.restore_packet_iff",
+      "KuuOSR86.valid_iff_canonical"
+    ],
+    "KuuOSR90.accepted_decode_valid": [
+      "KuuOSR90.packet_check_iff_canonical",
+      "KuuOSR89.decode_encode_supported",
+      "KuuOSR88.canonical_supported",
+      "KuuOSR86.canonical_valid"
+    ],
+    "KuuOSR90.verify_packet_iff": [
+      "KuuOSR90.packet_check_iff_expected"
+    ],
+    "KuuOSR90.verify_packet_reencode": [
+      "KuuOSR90.verify_packet_iff",
+      "KuuOSR90.expected_packet_eq",
+      "KuuOSR86.valid_iff_canonical"
+    ],
+    "KuuOSR90.verify_packet_frontier": [
+      "KuuOSR90.verify_packet_reencode",
+      "KuuOSR86.valid_frontier"
+    ],
+    "KuuOSR90.actual_packet_check_iff": [
+      "KuuOSR90.packet_check_iff_expected"
+    ],
+    "KuuOSR90.actual_verified_frontier": [
+      "KuuOSR90.verify_packet_frontier"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 541,
+    "complete_proofs": 442,
+    "new_mcp": 15,
+    "reused_mcp": 526
+  },
+  "authority": {
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "registry_authentication_proved": false,
+    "proof_authority": false,
+    "action_authority": false,
+    "arbitrary_checkpoint_admission": false,
+    "runtime_complexity_proved": false,
+    "partial_observation_global_admission": false,
+    "external_byte_codec_proved": false,
+    "external_reference_authentication": false,
+    "initial_context_authentication": false
+  }
+}

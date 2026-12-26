@@ -1,0 +1,127 @@
+{
+  "schema": "kuuos.codeai.r114.r2.failure-evidence.v1",
+  "head": "25b671f6e0370c3e6bcae67ad33dbbd865ed1d5a",
+  "tree": "b1313ab4077349518b72a07fe033fffaeadfcadc",
+  "run_id": 46418004528,
+  "attempt": 1,
+  "sandbox_job_id": 141845554097,
+  "independent_job_id": 141858850021,
+  "workflow_conclusion": "failure",
+  "failed_step": 15,
+  "failed_step_name": "Actual Lean MCP R114 new declarations and exact prior receipt reuse",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15379186891,
+  "artifact_name": "codeai-olean-r114-r2-local-46418004528-1",
+  "artifact_sha256": "e1d75ff202927bb8bcd609cdcd43e2e86590abc798fd15283ca89057cc0ab347",
+  "artifact_bytes": 582272728,
+  "decoded_log_sha256": "821c6f9ef3e488c60caeb263928115b63eee39d2a1a2335ca5daf1f8bcaed99d",
+  "direct_success": true,
+  "direct_marker": {
+    "audits": 913,
+    "comparisons": [
+      {
+        "actual_next_unit": true,
+        "finish_preserved": true,
+        "next_admitted": true,
+        "priority_left": true,
+        "priority_outside": true,
+        "priority_right": true,
+        "stop_budget": true,
+        "unit_count": true,
+        "unit_empty": true,
+        "unit_head_exact": true,
+        "unit_matches": true,
+        "unit_partition": true,
+        "unit_progress": true,
+        "unit_ready": true,
+        "unit_tail": true,
+        "unit_tail_exact": true
+      }
+    ],
+    "complete_proofs": 814,
+    "direct_digest": "b5b74d1d0e7a7ce366b984ca2729e51d9dedf9d935c37fa472cdaa46e2c9a71e",
+    "manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 604952,
+          "name": "UnitScheduleR114.olean",
+          "sha256": "2df422fe4cd353d4dab39d66dd074521e56ec023449db1cadc615ece710b5895"
+        }
+      ],
+      "imported_audits": 913,
+      "imported_complete_proofs": 814,
+      "imported_replay_digest": "cc6a42e77e8f9eb431e6d9e0c1e7ff49fef234f5c8cf8e9813422655e934741a",
+      "module": "artifacts.«olean-r114».UnitScheduleR114",
+      "module_path": "artifacts/olean-r114/UnitScheduleR114.olean",
+      "parent_imported_replay_digest": "30f99dc44616b77c7e53c14222f06dff6ed8d62b6b65d7adef47136284b4cfb6",
+      "parent_independent_run": 46399049194,
+      "parent_module": "artifacts.«olean-r113».RemainingScheduleR113",
+      "parent_olean_sha256": "9e520fb2d4185ce6f4987491e0559efff960b084af1c325e83aaa7b619a6986c",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r114.incremental-compiled-proof.v1",
+      "source_sha256": "c075083b0e2accea57d68289c05cdd4dd261d60e68fec8697bd29dd0a9d707be",
+      "view_sha256": "428475172aca261add743cf72260c4a269d2ef62c0d1fabca46221117248bb04"
+    }
+  },
+  "full_source_diagnostics": [
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "error"
+    },
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [
+          {
+            "column": 75,
+            "lean_tags": null,
+            "line": 35,
+            "message": "this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`",
+            "severity": "warning"
+          },
+          {
+            "column": 75,
+            "lean_tags": null,
+            "line": 35,
+            "message": "'omega' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+            "severity": "warning"
+          },
+          {
+            "column": 44,
+            "lean_tags": null,
+            "line": 217,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+            "severity": "warning"
+          }
+        ],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "warning"
+    }
+  ],
+  "mcp_new_declaration_audit_started": false,
+  "source_sha256": "54512c1b35ec5aadc57d94300ea0741a947325d3450329eac9fad63b15ec7e2a",
+  "tests_sha256": "fac99bdb406deb2fe8ca0ab6b19bf8cbe382f3a53382d6d80a52c64f562de074",
+  "candidate_manifest_sha256": "d69b075587a15a5609faaa6dafa86e20af1b38d4ed055a2492726d4dd1e89be4",
+  "repair": {
+    "unit_ready_iff_length": "Remove unreachable trailing omega; simp already closes all goals.",
+    "stopped_finish_exact": "Replace unnecessary sequence focus with two sequential tactics.",
+    "theorem_statements_unchanged": true,
+    "comparison_source_unchanged": true,
+    "warning_suppression": false
+  },
+  "scope": "GitHub MCP exact run/job/log/artifact metadata. R2 direct passed, warning gate failed before new declaration MCP audits. Archive bytes not locally rehashed. R2 not independently certified."
+}

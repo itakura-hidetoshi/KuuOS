@@ -1,0 +1,196 @@
+{
+  "status": "R94_R3_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46222612995,
+    "head": "3b3f693405784c2b4c6cc57a9133901638ca3585",
+    "tree": "b46c9f62207367d3bb01e27b334029af4d7bd97c",
+    "module": "artifacts.«olean-r93».TerminalObligationsR93",
+    "olean_sha256": "388a8655347edfb5209ce75091f15edc0572a7a9ab09ea4f154c5743e7eb84d2",
+    "olean_bytes": 505056,
+    "artifact_local_id": 15294184006,
+    "artifact_local_name": "codeai-olean-r93-local-46222612995-1",
+    "artifact_local_sha256": "90eeed4b56f9768fb590243a662447fafe5315456949aa94e417be645546ae71",
+    "artifact_independent_id": 15295381189,
+    "artifact_independent_name": "codeai-olean-r93-independent-46222612995-1",
+    "artifact_independent_sha256": "b3f5fadafe2d75fcff829cce866c32a0b800eafdd2bb4ced0039b653641ea87c",
+    "direct_digest": "92bf4372eaa1a51592c5930f9281958c9f6c51261321fc8a72ae1f7d3f0e8406",
+    "mcp_digest": "d7d50d0ff2840fd53bbc496658e25f5e3baf3a99032f5da046e4b5f02bd90e24",
+    "key": "ca2cd75838d53998c43d849c6a10b00675151ef258e7542ac178586545d86f6c",
+    "diagnostics_digest": "4e7edcefb513d718c4f3f2e54d6b79b3715e3c6592cf6b9aa343e1439d7164cb",
+    "manifest_digest": "f66ef925d771e0df499f9437b9cc5eff35cc89b7f118518a0597e44d41d70f1d",
+    "replay_digest": "46f98ca282fdaeecbcc3839ddb6b99fb0dc5dc15552d4270f2cb03dafd99d0bc",
+    "sandbox_job_id": 141220500402,
+    "independent_job_id": 141222838628,
+    "certified_audits": 583,
+    "complete_proofs": 484,
+    "r82_r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "r91_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r91_r2_failure_evidence_digest": "50e801f7c53d403b45916e8497363d89152234e86970b989b62a0e269b3f9095",
+    "r92_r1_failure_evidence_digest": "4acd732ef83b16e4411e05b90c009b4945397197010226bc8913b1048508aa8a"
+  },
+  "new_theorem_candidates": [
+    "KuuOSR94.unified_need_check_iff",
+    "KuuOSR94.unified_history_priority",
+    "KuuOSR94.unified_terminal_after_history",
+    "KuuOSR94.unified_need_projection",
+    "KuuOSR94.unified_need_none_iff",
+    "KuuOSR94.unified_need_some_iff_rejected",
+    "KuuOSR94.unified_need_necessary",
+    "KuuOSR94.unified_need_no_go",
+    "KuuOSR94.unified_need_reference_satisfied",
+    "KuuOSR94.actual_unified_need_no_go"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "valid_no_need",
+    "history_fault_and_value_retained",
+    "history_priority_over_terminal",
+    "endpoint_exact",
+    "ids_exact",
+    "values_exact",
+    "terminal_priority_retained",
+    "history_issue_projection",
+    "terminal_issue_projection",
+    "all_selected_needs_satisfied_by_reference",
+    "wrong_history_rejected",
+    "wrong_terminal_rejected",
+    "history_need_satisfied_but_terminal_rejected",
+    "terminal_need_satisfied_but_history_rejected",
+    "correctly_blocked_packet_has_no_need",
+    "actual_endpoint_necessary_not_authority"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_unified_obligations_v1_r3.lean",
+      "sha256": "9225efc11a83b27389bbfeca75c9fb362564151b8edcd83d8457a54f31dbf48c",
+      "bytes": 10969
+    },
+    {
+      "name": "codeai_registry_unified_obligations_v1_tests.lean",
+      "sha256": "3ea74d36c90cc9fd20b5962d64b080d53c8b1735b609ae2fe07a4f398107d593",
+      "bytes": 4510
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 593,
+    "complete_proofs": 494,
+    "new_mcp": 10,
+    "reused_mcp": 583
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure",
+    "r92-r1-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false,
+    "first_obligation_sufficient": false,
+    "globally_minimal_edit_set_proved": false
+  },
+  "required_direct_references": {
+    "KuuOSR94.unified_need_check_iff": [
+      "KuuOSR92.need_check_iff",
+      "KuuOSR93.terminal_need_check_iff"
+    ],
+    "KuuOSR94.unified_history_priority": [
+      "KuuOSR92.derived_need_sound"
+    ],
+    "KuuOSR94.unified_need_projection": [
+      "KuuOSR92.derive_need_at_failure",
+      "KuuOSR93.terminal_need_projection"
+    ],
+    "KuuOSR94.unified_need_none_iff": [
+      "KuuOSR94.unified_need_projection",
+      "KuuOSR91.packet_diagnosis_none_iff",
+      "KuuOSR90.packet_check_iff_expected"
+    ],
+    "KuuOSR94.unified_need_some_iff_rejected": [
+      "KuuOSR94.unified_need_none_iff"
+    ],
+    "KuuOSR94.unified_need_necessary": [
+      "KuuOSR92.derive_need_at_failure",
+      "KuuOSR92.packet_repair_obligation_necessary",
+      "KuuOSR91.diagnose_rows_projection",
+      "KuuOSR93.packet_terminal_need_necessary"
+    ],
+    "KuuOSR94.unified_need_no_go": [
+      "KuuOSR94.unified_need_necessary"
+    ],
+    "KuuOSR94.unified_need_reference_satisfied": [
+      "KuuOSR94.unified_need_necessary",
+      "KuuOSR90.packet_check_iff_expected"
+    ],
+    "KuuOSR94.actual_unified_need_no_go": [
+      "KuuOSR94.unified_need_no_go"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/check_codeai_olean_registry_terminal_obligations_v1_r93.py": "58c6143cc11506a05dbfa04460c9995d3a60f5be37ff4c0f6b4cd679cccafe72",
+    ".github/workflows/codeai-olean-registry-terminal-obligations-v1-r93.yml": "eef07942cdd42a9f036d878d2d6c42832e7963372311f4c5d57cad4a14d6a17b",
+    "scripts/lean_probes/R93_candidate_manifest.json": "afa96780625998e74bc359ad4d089f946db3613f85eb941221639e2046c7c642",
+    "scripts/lean_probes/codeai_registry_terminal_obligations_v1.lean": "52c351966a201e40a2442c7f7bdb8a33875e1c74d7bf8e9fbcface7a0108b3b0",
+    "scripts/lean_probes/codeai_registry_terminal_obligations_v1_tests.lean": "049537e7867a9f056c4e8fbe3b6400d60a59db7cbbe91d09fedbb79f355d2cc3",
+    "scripts/lean_probes/codeai_registry_unified_obligations_v1.lean": "df162256f288d47719aced9f6edc4c6cb918f6a82cc078d6c181da414b1c2c98",
+    "scripts/lean_probes/codeai_registry_unified_obligations_v1_tests.lean": "3ea74d36c90cc9fd20b5962d64b080d53c8b1735b609ae2fe07a4f398107d593",
+    "scripts/lean_probes/R94_candidate_manifest.json": "0bf7d959645174eaeb4e215c93bee3f0e6e5756a0b019f879eab4207bc791378",
+    "scripts/check_codeai_olean_registry_unified_obligations_v1_r94.py": "fba59b03ca859634c0c9cc560a01ca6291d1f332be94ade80eeb350444d1dd4d",
+    ".github/workflows/codeai-olean-registry-unified-obligations-v1-r94.yml": "8607f308eeaeb5f3af5e8ccf602c4c83f0b6878e3dd7f03af32cb393ed1f0ca0",
+    "scripts/lean_probes/codeai_registry_unified_obligations_v1_r2.lean": "c8df9d8e04659ed17c31b866a78a0b2345d303475d8c20587be697db7b3101f5",
+    "scripts/lean_probes/R94_R2_candidate_manifest.json": "8adc2b0a322121a03130a96d66081cbfcf95cd78b219dc730da9914cbae654e4",
+    "scripts/check_codeai_olean_registry_unified_obligations_v1_r94_r2.py": "2adaece8675b054c71678a6f8f6b0d82e67753a3c48deebff8dd64e1b3f04cd9",
+    ".github/workflows/codeai-olean-registry-unified-obligations-v1-r94-r2.yml": "9c8ffc18c3565c7807528c4207bf501ded991ce1518712e0118f075485836cbe",
+    "scripts/lean_probes/R94_R1_failure_evidence.json": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP workflow/run, both jobs and decoded logs, artifacts and exact Git tree",
+    "workflow_completed_at": "2026-11-29T04:16:25Z",
+    "independent_marker": "R93_INDEPENDENT_TERMINAL_OBLIGATIONS_GREEN",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false
+  },
+  "scope_note": "The inherited false fields remain unchanged as historical scope flags; qualified R94 assertions must be new fields, emitted only after successful verification. First obligation is not sufficient, not complete fault enumeration and not repair authority. R2 preserves all R1 statements and comparison controls. R1 diagnostic evidence is appended; R1 is not a certified parent. R3 retains R2 direct success and failed MCP warning evidence; R2 is not a certified parent. The theorem statements and comparison controls are unchanged.",
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT",
+  "r94_r1_failure": {
+    "path": "scripts/lean_probes/R94_R1_failure_evidence.json",
+    "sha256": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "run_id": 46227685037,
+    "artifact_id": 15296607707
+  },
+  "r94_r2_failure": {
+    "path": "scripts/lean_probes/R94_R2_failure_evidence.json",
+    "sha256": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2",
+    "run_id": 46228632433,
+    "artifact_id": 15296963886
+  }
+}

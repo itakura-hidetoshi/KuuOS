@@ -1,0 +1,40 @@
+{
+  "schema": "kuuos.codeai.r108.r2.failure-evidence.v1",
+  "head": "1206d49ec1164a43c09be7e0f948fa4ff8173969",
+  "tree": "e4e685d0f88944f5cacae1824724db604469343f",
+  "run_id": 46323829642,
+  "attempt": 1,
+  "sandbox_job_id": 141537908858,
+  "independent_job_id": 141541256032,
+  "workflow_conclusion": "failure",
+  "failed_step": 13,
+  "failed_step_name": "Verify R108 registry context prefix",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15336080035,
+  "artifact_name": "codeai-olean-r108-r2-local-46323829642-1",
+  "artifact_sha256": "f357267c89d327bfb148a48589aca01a9426eda62c286e309f7488af2767c231",
+  "decoded_log_sha256": "fbc0dd33d002001a6b337cd8a5f7bf38192bd4299e20bb68b451e69021db59fb",
+  "diagnostics": [
+    {
+      "line": 69,
+      "column": 2,
+      "log_line": "2026-11-29T23:40:50.4012312Z /home/runner/work/KuuOS/KuuOS/artifacts/olean-r108/ContextPrefixR108.lean:69:2: error: unsolved goals",
+      "context": [
+        "2026-11-29T23:40:50.4019360Z case pos",
+        "2026-11-29T23:40:50.4027103Z n a b : ℕ",
+        "2026-11-29T23:40:50.4031801Z ha : n ≤ a",
+        "2026-11-29T23:40:50.4039089Z hz : n - a = 0",
+        "2026-11-29T23:40:50.4047761Z hab : n ≤ a + b",
+        "2026-11-29T23:40:50.4050167Z ⊢ n + 0 = n",
+        "2026-11-29T23:40:50.4058068Z Traceback (most recent call last):",
+        "2026-11-29T23:40:50.4165257Z   File \"/home/runner/work/KuuOS/KuuOS/pilot/scripts/check_codeai_olean_registry_context_prefix_v1_r108_r2.py\", line 392, in <module>"
+      ]
+    }
+  ],
+  "failed_elaboration_sorryAx_observed": true,
+  "source_sha256": "9fafea2ade17e02a2e3ef653db6e5a830df01ec8afba4386960b5f75f2d2e37e",
+  "tests_sha256": "dd9b279a5599f9a3ae9d67678ef6bbe0b90ac3e5e8b53d768c16cd20c48efc98",
+  "prior_r108_r1_failure_sha256": "31301b34199ccd3bcee39d37104bd06a07ed1a4f05df3f569b95142626a1c52f",
+  "scope": "GitHub MCP observed exact completed failed R2 run, failed direct Lean step, skipped independent job, decoded unsolved-goal diagnostic and artifact metadata. The failed elaboration introduced sorryAx; neither R1 nor R2 is a certified parent. Archive bytes were not rehashed locally.",
+  "repair": "In split_budget_min use the unchanged rw followed by a separate exact Nat.add_zero n proof of the observed residual goal. No sequencing combinator, suppression, theorem weakening or comparison change. Retain both R1 and R2 failure evidence."
+}
