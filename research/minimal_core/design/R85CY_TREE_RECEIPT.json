@@ -1,0 +1,103 @@
+{
+  "t1": {
+    "run_id": 52013198977,
+    "sha": "cbd81c29071085ab343097c42db5c9f2e5739ed9",
+    "jobs": [
+      {
+        "id": 160820138367,
+        "name": "replay (candidate)",
+        "status": "failure",
+        "checkout": true,
+        "worker": "37b6cf42-82ad-4f1b-adf9-116c61c402d8",
+        "ax": [],
+        "details": [
+          "327dca84a59a889ee9ee81e6bc5ec3162cff86c628adce30b1b96b55cd7b08fd  tree.txt"
+        ],
+        "artifact": "17936663440",
+        "digest": "2c5e26b7330d5239102e5ececbbfb2b96c2b5c9c59b03ec200556c66355aa2b2"
+      },
+      {
+        "id": 160820138590,
+        "name": "replay (reference)",
+        "status": "failure",
+        "checkout": true,
+        "worker": "3498779d-0f4d-416b-8f55-e8c471945b75",
+        "ax": [],
+        "details": [
+          "327dca84a59a889ee9ee81e6bc5ec3162cff86c628adce30b1b96b55cd7b08fd  tree.txt"
+        ],
+        "artifact": "17936453964",
+        "digest": "339ec7bf9094a3adc750ce83d97aceca902e11183a216a3bbb328a1189910d8d"
+      }
+    ]
+  },
+  "t2": {
+    "run_id": 52013384509,
+    "sha": "f69c59ab74dab26ff64b9c7bd225589a81f6e491",
+    "jobs": [
+      {
+        "id": 160820728554,
+        "name": "replay (candidate)",
+        "status": "success",
+        "checkout": true,
+        "worker": "b5f74ecf-1d03-4f9f-a94b-941376e2d27b",
+        "ax": [],
+        "details": [
+          "2510ee4e4772eb0a1ad0ae9de10882debbd2d34332a3a490827c699a92683e7f  tree.txt",
+          "{\"leaves\": 31297, \"minBits\": 15, \"queries\": 23, \"treeDepth\": 36}"
+        ],
+        "artifact": "17938155942",
+        "digest": "0c14b5453d84cacedc315b34c41bb464852d336cd3a451862440570878f2d0cb"
+      },
+      {
+        "id": 160820728845,
+        "name": "replay (reference)",
+        "status": "success",
+        "checkout": true,
+        "worker": "31e964b3-62ca-443a-8069-241034f0283b",
+        "ax": [],
+        "details": [
+          "2510ee4e4772eb0a1ad0ae9de10882debbd2d34332a3a490827c699a92683e7f  tree.txt",
+          "{\"leaves\": 31297, \"minBits\": 15, \"queries\": 23, \"treeDepth\": 36}"
+        ],
+        "artifact": "17937767417",
+        "digest": "a6b3c263b30846e3c5fe8ccb3e58743fd8f6bc024cd00f66e9f068ecda35e46b"
+      }
+    ]
+  },
+  "tree_from": "9b074fe73d0331b990135755b484f6ae24c4eb11",
+  "t4": {
+    "run_id": 52014814017,
+    "sha": "72ecd0634afa34deefbf9f59a60c920534cbe27e",
+    "jobs": [
+      {
+        "id": 160825324302,
+        "name": "replay (decimal)",
+        "status": "success",
+        "checkout": true,
+        "worker": "867025b7-dd9f-4494-a4ef-33febafdf836",
+        "ax": [],
+        "details": [
+          "fd79a8262069eb8aa840e758aaf0a26d04b64111d974250c8b77e217ff0c40f2  tree.txt",
+          "{\"leaves\": 40761, \"minBits\": 16, \"queries\": 23, \"treeDepth\": 37}"
+        ],
+        "artifact": "17938057087",
+        "digest": "ca73d6adb5818bb3bb448dc41635d9c385a8db327a5ea0d6c15f695bc3c772eb"
+      },
+      {
+        "id": 160825324710,
+        "name": "replay (candidate)",
+        "status": "success",
+        "checkout": true,
+        "worker": "8e19b269-2b66-487b-a05b-4332035e9168",
+        "ax": [],
+        "details": [
+          "fd79a8262069eb8aa840e758aaf0a26d04b64111d974250c8b77e217ff0c40f2  tree.txt",
+          "{\"leaves\": 40761, \"minBits\": 16, \"queries\": 23, \"treeDepth\": 37}"
+        ],
+        "artifact": "17937877598",
+        "digest": "8352ec7dc220e0bc94b8a2cf110cd21448627a0eecb14649fafdd005c4312978"
+      }
+    ]
+  }
+}
