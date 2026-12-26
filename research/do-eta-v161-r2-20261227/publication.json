@@ -1,0 +1,299 @@
+{
+  "pr": 4160,
+  "main": "6be7b59608a001d79fc01755b0443ba6d8b576a0",
+  "premerge": "8a0f8c0b5b3b198b5632f57508a55a2ed490b225",
+  "base": "8a0f8c0b5b3b198b5632f57508a55a2ed490b225",
+  "formal_parent": "8a0f8c0b5b3b198b5632f57508a55a2ed490b225",
+  "formal": "2985bd80666dded060f5c76ad7b0bd462d6faf8f",
+  "candidate": "9db54a69477383e42b753c367b157343f24dce1b",
+  "blob": "12f998a477b7a06ab3b3c609d772baf85d9d8969",
+  "validation_run": 52002482205,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 27,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Extend161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Local161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Spin161": [],
+      "Walk161": [],
+      "beside161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "change161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "crash161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "flat161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generated161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "integrity161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsic161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftWalk161": [],
+      "move161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reach161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflects161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restored161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rightWalk161": [],
+      "run161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "send161": [],
+      "spin161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spinLink161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "survival161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "surviveCrash161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "transition161": [
+        "propext"
+      ],
+      "universal161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "viable161": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "8a0f8c0b5b3b198b5632f57508a55a2ed490b225",
+    "candidate_blob": "12f998a477b7a06ab3b3c609d772baf85d9d8969",
+    "candidate_head": "9db54a69477383e42b753c367b157343f24dce1b",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "6e420271b5e1e35fad740f180f17fec544d9a92d80b153b6305a554f1bc7a943",
+      "candidate-blob.txt": "1ed7d266ecb66a1fd87807022d9f42c8c4a967d2f96bdcac23a1f9494d7f5bec",
+      "candidate.lean": "0ee3edcc18f7e2ba4a5a5430fe05f5cd7377968f3aee3b64a006617c6255c465",
+      "closure.txt": "e8a16da42146e48fd588cf9ef22098c6c73ccaf77be79a7eb64f8ea54f73bcad",
+      "direct-axioms.json": "7a002e6228fd50d482f9bde7c7844973430035aeca16c79bb9032fd8fdf3890b",
+      "direct-receipt.json": "11817ec4fe6af4d07ff36eb7673de91715c7f1b85d68130b2d63d05cf51329bb",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "439118080b987574c02b707a18fa07793807a912f5b5a1dd1c1a2c1fd609515a",
+      "parents.json": "7941358fe0d7bfca7d20da06a50347c4da3644c394e10db62be7f1cc99fb5673",
+      "proposal.txt": "9e4dda5c4025da1350c671703aacc7ee4de04b519158e89535cd53bd724bfda3"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000466892,
+    "mcp_axioms": {
+      "change161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "integrity161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsic161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftWalk161": [],
+      "obstruction161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reach161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflects161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restored161": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rightWalk161": [],
+      "survival161": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "surviveCrash161": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "956fe75883963865070b0f495b9f6873fe40b6417d7e450ae17b91bbb8dfe4b5",
+    "sandbox_runner": 1000466887,
+    "sandbox_zip_sha256": "693d95983d5aa8704791acc0617e640c3bfe5133a033749563260ba4ec2a16e1",
+    "source_sha256": "0ee3edcc18f7e2ba4a5a5430fe05f5cd7377968f3aee3b64a006617c6255c465",
+    "status": "DO_ETA_V161_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "turned159",
+      "rotate159",
+      "gatherFork159",
+      "overlap158",
+      "shift159",
+      "loops160",
+      "potential160",
+      "towerCriterion160",
+      "universal160",
+      "forkEvidence"
+    ],
+    "closure": 11591,
+    "lake": "516e3bf524c1db8fb5d3aa9c9e2502b5c3c55456df14c3cb1152bd4a1c9d1785",
+    "direct": "74d43123c1f73102194413850b08759fdb95b736c97c5f27ce5e52c4ae7d439f",
+    "parent_olean": "b165c29ea7f11b1932678c99b4ef30be12eaf949eb68a0fc6d76a8f9fb790ad3"
+  },
+  "scope": "Construct actual rotation links recursively through both sides of each fork, prove reachability and characterize path independence by observed loop triviality. Derive the equivalent edge criterion for rooted walks. No unconditional flatness or tricategorical universality claim.\n\nApply the cone equivalence to hom towers in a locally small bicategory. No general representability claim. Characterize failure of global filling by absence of a nonempty successor-closed family of local witnesses. Generate a constant-diagram observer reflecting and preserving fork obstruction without a candidate pool. This construction retains the source, with no physical compression claim. Prove integrity, exact one-step survival under erasure, and stable delivery given a successful send and destination protection, for a single immutable payload. No unconditional scheduling or recovery after total erasure.",
+  "governance_run": 52003779275,
+  "governance_jobs": [
+    {
+      "id": 160789915196,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160790183338,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160790183348,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160790183364,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160791689552,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 52004389927,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 52004389870,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    },
+    {
+      "id": 52004389780,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 52004389788,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 52004389815,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 52001996612,
+      "candidate": "35e009b910eb8c71b63da89a74f2f54fe4807cc8",
+      "evidence": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:178:51: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:180:14: error(lean.unknownIdentifier): Unknown constant `universal161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:298:4: error: Internal error in `split` tactic: Failed to find match-expression discriminants",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:317:6: error: Internal error in `split` tactic: Failed to find match-expression discriminants",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:335:4: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:356:9: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:360:4: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:356:52: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:381:9: error: Only parameters appearing in the declaration header may have their binders kinds be overridden",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:387:14: error(lean.unknownIdentifier): Unknown constant `Spin161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:406:36: error(lean.unknownIdentifier): Unknown identifier `Spin161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:422:44: error(lean.unknownIdentifier): Unknown identifier `Spin161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:429:8: error(lean.unknownIdentifier): Unknown identifier `Spin161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV161.lean:450:16: error(lean.unknownIdentifier): Unknown identifier `Spin161`",
+        "##[error]Process completed with exit code 1.",
+        "SHA256 digest of uploaded artifact is 9c98e01eafb657c7c4569438148e5e9101138625be2e1459d1f857a9ad855460",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52001996612/artifacts/17931884593"
+      ],
+      "fix": "Explicit hom family and typed rotation indices, pointwise send and target equality. Added Walk161 reachability. R2 passed."
+    }
+  ]
+}
