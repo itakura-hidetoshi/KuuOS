@@ -1,0 +1,36 @@
+name: R85CY tree t2
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cy-tree-t2.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          g++ -O3 r85cy_t2.cpp -o t2
+          ./t2 262144 > tree.txt
+          sha256sum tree.txt
+          python -I -B r85cy_t2.py ${{ matrix.role }} tree.txt | tee result.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: cy-tree-${{ matrix.role }}
+          path: |
+            research/minimal_core/integration/tree.txt
+            research/minimal_core/integration/result.json
