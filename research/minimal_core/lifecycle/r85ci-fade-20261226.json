@@ -1,0 +1,9 @@
+{
+ "stage":"R85CI R1","basis":"R85CI_RESULTS_20261226.json",
+ "common_epoch":{"decision":"HOLD","local_substitute":"monotone fixed membership only"},
+ "boundary_retry":{"decision":"KEEP","censored_without":64},
+ "global_matching":{"decision":"KEEP_AS_CONTROL","excess_unserved_local":1872},
+ "raw_bits":{"decision":"LIMITED","retained":"posterior weights, timer and guard evidence"},
+ "joint_sleep":{"decision":"LIMITED","monitor_checks_saved":77455,"extra_detours":797,"transmissions_saved":327},
+ "authority":"NO_CHANGE","GRAVE":"HOLD","SUPERSEDE":"HOLD","reward":"PAUSED","production":"NO_CHANGE"
+}

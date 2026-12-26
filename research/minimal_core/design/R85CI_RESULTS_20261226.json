@@ -1,0 +1,336 @@
+{
+  "capacity": {
+    "fifoEvictions": 6213,
+    "full": 966,
+    "lifoEvictions": 41132,
+    "miss": 6032,
+    "optFull": 1014,
+    "optMiss": 4160,
+    "optimal": 966,
+    "proposals": 109734,
+    "snapshots": 1974,
+    "trials": 512
+  },
+  "certificates": {
+    "allow": 8,
+    "hold": 120,
+    "unsafeTriangle": 1
+  },
+  "learn": {
+    "active": {
+      "alternating": {
+        "brier": 17017.834315,
+        "expectedInfoBits": 3162.320282,
+        "logBits": 67410.221853,
+        "stats": {
+          "constantMistakes": 32623,
+          "edge": 29856,
+          "miss": 19682,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 1918365,
+          "tx": 82161,
+          "wake": 11853
+        },
+        "trace": "c8a6d304ef72e9d564877cf88932ab5bcebfe46a993779e1df11fc726751c839"
+      },
+      "high": {
+        "brier": 14316.558058,
+        "expectedInfoBits": 5018.069704,
+        "logBits": 59412.54309,
+        "stats": {
+          "constantMistakes": 48984,
+          "edge": 57376,
+          "miss": 6160,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 3683360,
+          "tx": 112520,
+          "wake": 2845
+        },
+        "trace": "6b8bc74d3d8dfbb3e34ddc0cace8c4f3bd647ee6190efd46c393ffb01532cfbc"
+      },
+      "low": {
+        "brier": 14564.508244,
+        "expectedInfoBits": 2455.793096,
+        "logBits": 60230.220316,
+        "stats": {
+          "constantMistakes": 16514,
+          "edge": 21675,
+          "miss": 11015,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 1414104,
+          "tx": 49204,
+          "wake": 14442
+        },
+        "trace": "e9a7886b2b6d03f5fcaca49f1643fa15662733490fd4e755f19575e41006f91a"
+      },
+      "switch": {
+        "brier": 15056.399461,
+        "expectedInfoBits": 3674.765261,
+        "logBits": 61639.554839,
+        "stats": {
+          "constantMistakes": 32622,
+          "edge": 37775,
+          "miss": 10317,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 2172026,
+          "tx": 80714,
+          "wake": 9333
+        },
+        "trace": "de738d577b237a481cf17f5d34f9fe2445f8441bc076fa8522574a6bbf18bf1f"
+      }
+    },
+    "always": {
+      "alternating": {
+        "brier": 17253.007685,
+        "expectedInfoBits": 5986.550274,
+        "logBits": 68098.416595,
+        "stats": {
+          "constantMistakes": 32623,
+          "edge": 65536,
+          "miss": 0,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 4227072,
+          "tx": 98159,
+          "wake": 0
+        },
+        "trace": "01a76ba2a404646f8cd2aa8b8f3b4c89987c61af8f8adfb51ee0bb1bca96d247"
+      },
+      "high": {
+        "brier": 13871.09129,
+        "expectedInfoBits": 5669.515224,
+        "logBits": 58107.578863,
+        "stats": {
+          "constantMistakes": 48984,
+          "edge": 65536,
+          "miss": 0,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 4227072,
+          "tx": 114520,
+          "wake": 0
+        },
+        "trace": "ebf7a830a428b593326345fcef95283b513988dd0e40cbb9f855560222fcc64c"
+      },
+      "low": {
+        "brier": 13839.336436,
+        "expectedInfoBits": 5661.700074,
+        "logBits": 58013.412123,
+        "stats": {
+          "constantMistakes": 16514,
+          "edge": 65536,
+          "miss": 0,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 4227072,
+          "tx": 82050,
+          "wake": 0
+        },
+        "trace": "ee4159356cfe7a1569a236ae17be403dde28c2f2cb175f573e6be383ee5b77ea"
+      },
+      "switch": {
+        "brier": 14475.47267,
+        "expectedInfoBits": 5796.858676,
+        "logBits": 59908.483442,
+        "stats": {
+          "constantMistakes": 32622,
+          "edge": 65536,
+          "miss": 0,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 4227072,
+          "tx": 98158,
+          "wake": 0
+        },
+        "trace": "8f9435287f3ca8e2cbf4348b1aa791228f2f21dd1f846b34143e064daa45c7f6"
+      }
+    },
+    "cost": {
+      "alternating": {
+        "brier": 16884.835802,
+        "expectedInfoBits": 1958.260061,
+        "logBits": 67017.609893,
+        "stats": {
+          "constantMistakes": 32623,
+          "edge": 17097,
+          "miss": 26861,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 1123776,
+          "tx": 76581,
+          "wake": 15743
+        },
+        "trace": "3c82f5bac50864cf9c47d483e3a3669b0c2b960bbc0b3bd1eaab63481ee3c5c0"
+      },
+      "high": {
+        "brier": 14991.2496,
+        "expectedInfoBits": 2789.276748,
+        "logBits": 61442.890186,
+        "stats": {
+          "constantMistakes": 48984,
+          "edge": 29541,
+          "miss": 26950,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 1829508,
+          "tx": 105475,
+          "wake": 11820
+        },
+        "trace": "d6b24969670f4cadcda9ffc9f119215812e08977027cf29e163ef6f7266cdf40"
+      },
+      "low": {
+        "brier": 15076.66752,
+        "expectedInfoBits": 1918.062088,
+        "logBits": 61719.658417,
+        "stats": {
+          "constantMistakes": 16514,
+          "edge": 16509,
+          "miss": 12285,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 1048077,
+          "tx": 45308,
+          "wake": 16195
+        },
+        "trace": "8d1b5957e84b736bf43c2403152941e931fc2316211f2495aabd5133540f2849"
+      },
+      "switch": {
+        "brier": 15569.785727,
+        "expectedInfoBits": 2239.649838,
+        "logBits": 63157.402959,
+        "stats": {
+          "constantMistakes": 32622,
+          "edge": 21151,
+          "miss": 21055,
+          "monitor": 65536,
+          "n": 65536,
+          "recordTicks": 1251239,
+          "tx": 74828,
+          "wake": 14625
+        },
+        "trace": "7ef8820f045437e63ae7cde24bb6a9ef6e92c24ddbd0b48c1bf053eacdeab46c"
+      }
+    },
+    "joint": {
+      "alternating": {
+        "brier": 17015.395541,
+        "expectedInfoBits": 3135.471218,
+        "logBits": 67403.090557,
+        "stats": {
+          "constantMistakes": 32623,
+          "edge": 29552,
+          "miss": 19884,
+          "monitor": 41657,
+          "n": 65536,
+          "recordTicks": 0,
+          "tx": 82059,
+          "wake": 11783
+        },
+        "trace": "90632b70d92afa749ca9096195f016ade21b7d547939c17818983c6e3d9788ec"
+      },
+      "high": {
+        "brier": 14336.239423,
+        "expectedInfoBits": 4982.586267,
+        "logBits": 59470.576921,
+        "stats": {
+          "constantMistakes": 48984,
+          "edge": 56954,
+          "miss": 6478,
+          "monitor": 59838,
+          "n": 65536,
+          "recordTicks": 0,
+          "tx": 112416,
+          "wake": 2817
+        },
+        "trace": "fdb7e8563eebb27654a2cbe48b4a5e2b17fb4634a929ce7d1d9df488792700f9"
+      },
+      "low": {
+        "brier": 14567.723205,
+        "expectedInfoBits": 2451.049762,
+        "logBits": 60239.682848,
+        "stats": {
+          "constantMistakes": 16514,
+          "edge": 21626,
+          "miss": 11035,
+          "monitor": 36373,
+          "n": 65536,
+          "recordTicks": 0,
+          "tx": 49175,
+          "wake": 14418
+        },
+        "trace": "08dc4d516df5324f5f48d2eab9a7a942a4838e64eaafa449e050122b6f09f4a8"
+      },
+      "switch": {
+        "brier": 15079.513069,
+        "expectedInfoBits": 3645.231495,
+        "logBits": 61707.61978,
+        "stats": {
+          "constantMistakes": 32622,
+          "edge": 37426,
+          "miss": 10574,
+          "monitor": 46821,
+          "n": 65536,
+          "recordTicks": 0,
+          "tx": 80622,
+          "wake": 9323
+        },
+        "trace": "974f2bcb29053179a0d9b07f7cd0e1309c36e5e13a9bc68ddcbf14477e29f62b"
+      }
+    }
+  },
+  "network": {
+    "False": {
+      "maxTicks": 0,
+      "totals": {
+        "attempts": 52368,
+        "censored": 64,
+        "stale": 52718,
+        "unmerged": 7680
+      }
+    },
+    "True": {
+      "maxTicks": 19,
+      "totals": {
+        "attempts": 62925,
+        "stale": 62448,
+        "ticks": 955
+      }
+    }
+  },
+  "panels": {
+    "13": {
+      "stats": {
+        "fifoEvictions": 3134,
+        "full": 475,
+        "lifoEvictions": 20657,
+        "miss": 3040,
+        "optFull": 507,
+        "optMiss": 2064,
+        "optimal": 475,
+        "proposals": 55276,
+        "snapshots": 987,
+        "trials": 256
+      },
+      "trace": "9f191a5ae894070225af8e81da2ff5184e3ecb7f4b3daac6c688b433f57b010c"
+    },
+    "9": {
+      "stats": {
+        "fifoEvictions": 3079,
+        "full": 491,
+        "lifoEvictions": 20475,
+        "miss": 2992,
+        "optFull": 507,
+        "optMiss": 2096,
+        "optimal": 491,
+        "proposals": 54458,
+        "snapshots": 987,
+        "trials": 256
+      },
+      "trace": "9dee49761fed0c40e0b9de97f68257d27ba4e0deb5888cf6a0604ffaab5f821f"
+    }
+  }
+}
