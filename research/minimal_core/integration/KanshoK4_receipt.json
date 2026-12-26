@@ -1,0 +1,709 @@
+{
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "mainReadOnly": "c447f93b52fff9d5fd5e07e72826019d2c4b3580",
+  "plan": "764f31080aea7d62f0af72f19811dcd2f1ae3338",
+  "verification": "920a8744d040fb312199833fc2cfc4ff55e04b16",
+  "fiveVerification": "428c2ce228d270973ca35252600484e5a6e1d71d",
+  "closure": [
+    [
+      "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+      "GrayGrade source matches []"
+    ],
+    [
+      "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+      "GrayGrade source matches []"
+    ]
+  ],
+  "unsupported": "Governance, production activation, full category-level identification and generalization outside tested environments",
+  "otherFailure": 51966863196,
+  "runs": [
+    {
+      "key": "m41",
+      "sha": "1e2d1ec47733832693a629e33287e5c3d089f32c",
+      "id": 51964383706,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51964383706",
+      "jobs": [
+        {
+          "j": 160664659770,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "errors": [
+            "support/KanshoK4.lean:24:8: error: unsolved goals"
+          ],
+          "accepted": false
+        },
+        {
+          "j": 160664661098,
+          "name": "check (independent)",
+          "status": "failure",
+          "errors": [
+            "support/KanshoK4.lean:24:8: error: unsolved goals"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "key": "m42",
+      "sha": "c4c34dc87c33c4f561807a09d60cbade6cab912f",
+      "id": 51964684712,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51964684712",
+      "jobs": [
+        {
+          "j": 160665623226,
+          "name": "check (independent)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "a56adc466ec80850004712c4fc9b70ce6833066226bf304f4e36989487e8014d",
+            "audit": "053eb6f79e2786c2eb1006ccab5c8dc1cf042d2839a61ef89f9c53d17b228b51"
+          },
+          "comparison": null,
+          "errors": []
+        },
+        {
+          "j": 160665623557,
+          "name": "check (sandbox)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "a56adc466ec80850004712c4fc9b70ce6833066226bf304f4e36989487e8014d",
+            "audit": "053eb6f79e2786c2eb1006ccab5c8dc1cf042d2839a61ef89f9c53d17b228b51"
+          },
+          "comparison": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "m43",
+      "sha": "a085a24a2add4e95a6537c97ef6c6c7fac8524e7",
+      "id": 51965051717,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51965051717",
+      "jobs": [
+        {
+          "j": 160666760861,
+          "name": "check (sandbox)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.atlasDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.fitIff' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.noBootstrap' does not depend on any axioms",
+            "'Replay4.iffDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "a56adc466ec80850004712c4fc9b70ce6833066226bf304f4e36989487e8014d",
+            "audit": "053eb6f79e2786c2eb1006ccab5c8dc1cf042d2839a61ef89f9c53d17b228b51",
+            "traceAudit": "079a17c8b5b31011f5af6584b7c4418d2e2679eb7695c3e4bb09470c4a749f93",
+            "rows": "40adba9269a3a3fa327f4c1442dcaa7871f12236847f945017fb01ce1ed6493a",
+            "comparison.json": "8ee5aa84ccef64cd477e55aea036af1036410d21372d187428a6cbc5c3a4f9ba"
+          },
+          "comparison": {
+            "accepted": 103,
+            "paths": 31458,
+            "rows": 31970,
+            "sha256": "524a822fe1dccccc7c0f6ef336b5d2341fb2e99e9d9e548bed06274a360c8254"
+          },
+          "errors": []
+        },
+        {
+          "j": 160666761128,
+          "name": "check (independent)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.atlasDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.fitIff' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.noBootstrap' does not depend on any axioms",
+            "'Replay4.iffDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "a56adc466ec80850004712c4fc9b70ce6833066226bf304f4e36989487e8014d",
+            "audit": "053eb6f79e2786c2eb1006ccab5c8dc1cf042d2839a61ef89f9c53d17b228b51",
+            "traceAudit": "079a17c8b5b31011f5af6584b7c4418d2e2679eb7695c3e4bb09470c4a749f93",
+            "rows": "40adba9269a3a3fa327f4c1442dcaa7871f12236847f945017fb01ce1ed6493a",
+            "comparison.json": "8ee5aa84ccef64cd477e55aea036af1036410d21372d187428a6cbc5c3a4f9ba"
+          },
+          "comparison": {
+            "accepted": 103,
+            "paths": 31458,
+            "rows": 31970,
+            "sha256": "524a822fe1dccccc7c0f6ef336b5d2341fb2e99e9d9e548bed06274a360c8254"
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "m44",
+      "sha": "b7e264a8ce1ef9cb465fa2d711ffc940eecc70c3",
+      "id": 51965490873,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51965490873",
+      "jobs": [
+        {
+          "j": 160668166232,
+          "name": "check (sandbox)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.endpointMark' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.uniqueMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.hiddenNoGo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.atlasDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.fitIff' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.noBootstrap' does not depend on any axioms",
+            "'Replay4.iffDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "e61bbed04a677c5c14813a9e515dccb2a4f7dba3ad1949ab66c96c7dc1e087f6",
+            "audit": "be5eeb1fbac9eb47396d15292424ea16eac76d0528d8c70a94d4b75169ae9f8d",
+            "traceAudit": "079a17c8b5b31011f5af6584b7c4418d2e2679eb7695c3e4bb09470c4a749f93",
+            "rows": "40adba9269a3a3fa327f4c1442dcaa7871f12236847f945017fb01ce1ed6493a",
+            "comparison.json": "8ee5aa84ccef64cd477e55aea036af1036410d21372d187428a6cbc5c3a4f9ba"
+          },
+          "comparison": {
+            "accepted": 103,
+            "paths": 31458,
+            "rows": 31970,
+            "sha256": "524a822fe1dccccc7c0f6ef336b5d2341fb2e99e9d9e548bed06274a360c8254"
+          },
+          "errors": []
+        },
+        {
+          "j": 160668166486,
+          "name": "check (independent)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.endpointMark' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.uniqueMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.hiddenNoGo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.atlasDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.fitIff' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.noBootstrap' does not depend on any axioms",
+            "'Replay4.iffDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "e61bbed04a677c5c14813a9e515dccb2a4f7dba3ad1949ab66c96c7dc1e087f6",
+            "audit": "be5eeb1fbac9eb47396d15292424ea16eac76d0528d8c70a94d4b75169ae9f8d",
+            "traceAudit": "079a17c8b5b31011f5af6584b7c4418d2e2679eb7695c3e4bb09470c4a749f93",
+            "rows": "40adba9269a3a3fa327f4c1442dcaa7871f12236847f945017fb01ce1ed6493a",
+            "comparison.json": "8ee5aa84ccef64cd477e55aea036af1036410d21372d187428a6cbc5c3a4f9ba"
+          },
+          "comparison": {
+            "accepted": 103,
+            "paths": 31458,
+            "rows": 31970,
+            "sha256": "524a822fe1dccccc7c0f6ef336b5d2341fb2e99e9d9e548bed06274a360c8254"
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "py4sha",
+      "sha": "5036320a2748d60f2d50172e983dbc45adcdfa05",
+      "id": 51964574676,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51964574676",
+      "jobs": [
+        {
+          "j": 160665268149,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "hashes": {
+            "trial.json": "e18d8fc67e20b1b13e13f534e46ebdb18fc9990b3849392ccb555a62417594df"
+          },
+          "comparison": null,
+          "errors": []
+        },
+        {
+          "j": 160665268491,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "hashes": {
+            "trial.json": "e18d8fc67e20b1b13e13f534e46ebdb18fc9990b3849392ccb555a62417594df"
+          },
+          "comparison": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "asha",
+      "sha": "9033e9a8cdc04267fbf327e954d1c713affb2b7f",
+      "id": 51965290365,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51965290365",
+      "jobs": [
+        {
+          "j": 160667533750,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "hashes": {
+            "trial.json": "72de785f4b27e83a5f3fea2731c23eaeaec5de95352e60d67129d453da434cc6"
+          },
+          "comparison": null,
+          "errors": []
+        },
+        {
+          "j": 160667534430,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "hashes": {
+            "trial.json": "72de785f4b27e83a5f3fea2731c23eaeaec5de95352e60d67129d453da434cc6"
+          },
+          "comparison": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "fsha1",
+      "sha": "428c2ce228d270973ca35252600484e5a6e1d71d",
+      "id": 51964187403,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51964187403",
+      "jobs": [
+        {
+          "j": 160664049444,
+          "name": "five (sandbox)",
+          "status": "success",
+          "audit": [
+            "'Kuu.F112.Physical.k4Detect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k4FiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {},
+          "comparison": null,
+          "errors": []
+        },
+        {
+          "j": 160664049833,
+          "name": "five (independent)",
+          "status": "success",
+          "audit": [
+            "'Kuu.F112.Physical.k4Detect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k4FiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {},
+          "comparison": null,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "m45",
+      "sha": "d8f5db77f5922feb069b42d3d9cb349ba01875e9",
+      "id": 51966080248,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51966080248",
+      "jobs": [
+        {
+          "j": 160670024729,
+          "name": "check (independent)",
+          "status": "failure",
+          "errors": [
+            "support/KanshoK4.lean:419:50: error: Function expected at",
+            "support/KanshoK4.lean:422:32: error: Function expected at",
+            "support/KanshoK4.lean:426:44: error: unsolved goals",
+            "support/KanshoK4.lean:430:23: error: Function expected at",
+            "support/KanshoK4.lean:438:8: error: Function expected at",
+            "support/KanshoK4.lean:438:31: error: Function expected at"
+          ],
+          "accepted": false
+        },
+        {
+          "j": 160670024932,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "errors": [
+            "support/KanshoK4.lean:419:50: error: Function expected at",
+            "support/KanshoK4.lean:422:32: error: Function expected at",
+            "support/KanshoK4.lean:426:44: error: unsolved goals",
+            "support/KanshoK4.lean:430:23: error: Function expected at",
+            "support/KanshoK4.lean:438:8: error: Function expected at",
+            "support/KanshoK4.lean:438:31: error: Function expected at"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "key": "m46",
+      "sha": "aad99d6fa06b1b4fbcb43cef9bc07bf7611f1da8",
+      "id": 51966482004,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51966482004",
+      "jobs": [
+        {
+          "j": 160671296014,
+          "name": "check (independent)",
+          "status": "failure",
+          "errors": [
+            "support/KanshoK4.lean:426:44: error: unsolved goals",
+            "support/KanshoK4.lean:431:44: error: unsolved goals",
+            "support/KanshoK4.lean:479:65: error: Application type mismatch: The argument"
+          ],
+          "accepted": false
+        },
+        {
+          "j": 160671296337,
+          "name": "check (sandbox)",
+          "status": "failure",
+          "errors": [
+            "support/KanshoK4.lean:426:44: error: unsolved goals",
+            "support/KanshoK4.lean:431:44: error: unsolved goals",
+            "support/KanshoK4.lean:479:65: error: Application type mismatch: The argument"
+          ],
+          "accepted": false
+        }
+      ]
+    },
+    {
+      "key": "m47",
+      "sha": "920a8744d040fb312199833fc2cfc4ff55e04b16",
+      "id": 51966865101,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51966865101",
+      "jobs": [
+        {
+          "j": 160672538896,
+          "name": "check (independent)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.endpointMark' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.uniqueMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.hiddenNoGo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.recoverAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.presentAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.attestedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.attestedAgain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.missingAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.witnessNoGo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.atlasDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.fitIff' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.noBootstrap' does not depend on any axioms",
+            "'Replay4.iffDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "6c16ebd98f61f468246122049fc6477c5e97ed52e4c910f8211a5cbc0ad9c1da",
+            "audit": "c14e5845c3aecd7466a43cf18ad9b6037ded7b0f95d417649c4d53b23a291111",
+            "traceAudit": "079a17c8b5b31011f5af6584b7c4418d2e2679eb7695c3e4bb09470c4a749f93",
+            "rows": "f4e5ebcc9d967ddc8b3dcd01d82b0a42611827948ff5f3d498c1d9b7072c102b",
+            "comparison.json": "974153db6f6ad2124a411578b5509c4b57f9327e63f3d1ce8076bbc17abe8a6e"
+          },
+          "comparison": {
+            "accepted": 103,
+            "paths": 31458,
+            "rows": 33506,
+            "scenarios": [
+              {
+                "guarded": 103,
+                "naive": 103
+              },
+              {
+                "guarded": 103,
+                "naive": 180
+              },
+              {
+                "guarded": 103,
+                "naive": 127
+              }
+            ],
+            "sha256": "65df78aea98c01c807acbe72062dec05ab167c0ac8b331cb8bbc6a268a47f07a"
+          },
+          "errors": []
+        },
+        {
+          "j": 160672539348,
+          "name": "check (sandbox)",
+          "status": "success",
+          "audit": [
+            "'KanshoK4.joinAppend' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.along' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reframe' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.extendK3' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.triangleValid' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.patchGrows' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.allOff' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.deriveRule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.birthIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.splitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.fixedSupport' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.inversion' does not depend on any axioms",
+            "'KanshoK4.retainHigher' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noReconstruction' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.reverseLink' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.changeObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.mappedEvidence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.noStale' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.revoked' does not depend on any axioms",
+            "'KanshoK4.safeRead' does not depend on any axioms",
+            "'KanshoK4.lagCost' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.endpointMark' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK4.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.uniqueMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.hiddenNoGo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.recoverAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.presentAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.attestedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.attestedAgain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.missingAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK4.witnessNoGo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.atlasDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay4.fitIff' depends on axioms: [propext, Quot.sound]",
+            "'Replay4.noBootstrap' does not depend on any axioms",
+            "'Replay4.iffDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "hashes": {
+            "inputs": "6c16ebd98f61f468246122049fc6477c5e97ed52e4c910f8211a5cbc0ad9c1da",
+            "audit": "c14e5845c3aecd7466a43cf18ad9b6037ded7b0f95d417649c4d53b23a291111",
+            "traceAudit": "079a17c8b5b31011f5af6584b7c4418d2e2679eb7695c3e4bb09470c4a749f93",
+            "rows": "f4e5ebcc9d967ddc8b3dcd01d82b0a42611827948ff5f3d498c1d9b7072c102b",
+            "comparison.json": "974153db6f6ad2124a411578b5509c4b57f9327e63f3d1ce8076bbc17abe8a6e"
+          },
+          "comparison": {
+            "accepted": 103,
+            "paths": 31458,
+            "rows": 33506,
+            "scenarios": [
+              {
+                "guarded": 103,
+                "naive": 103
+              },
+              {
+                "guarded": 103,
+                "naive": 180
+              },
+              {
+                "guarded": 103,
+                "naive": 127
+              }
+            ],
+            "sha256": "65df78aea98c01c807acbe72062dec05ab167c0ac8b331cb8bbc6a268a47f07a"
+          },
+          "errors": []
+        }
+      ]
+    }
+  ]
+}
