@@ -1,0 +1,36 @@
+name: Kansho K5 scope s1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k5-scope-s1.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  binding:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/checkout@v6
+        with:
+          ref: 8619787f25cc0b83b4b19483877c4aad0c1cf67c
+          path: certified
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git -C certified rev-parse HEAD)" = 8619787f25cc0b83b4b19483877c4aad0c1cf67c
+          python -I -B research/minimal_core/integration/kansho_k5_scope_s1.py | tee scope.log
+      - uses: actions/upload-artifact@v6
+        with:
+          name: scope-s1-${{ matrix.role }}
+          path: scope.log
