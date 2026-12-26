@@ -1,0 +1,249 @@
+{
+  "pr": 4133,
+  "main": "b7417a6bcf6b8178b9dee081a641d35365f14491",
+  "base": "344669ae3dc2dc3d14a267e7e033a54bd712e039",
+  "formal_parent": "344669ae3dc2dc3d14a267e7e033a54bd712e039",
+  "formal": "ac4a3f0f7f9b8edd462879dc845ba4fee9400bac",
+  "candidate": "e575bba287c0b236dca33abf21b42913c6f09f06",
+  "blob": "676405573e784eec190c125d0d472f0155961b06",
+  "validation_run": 51918520120,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 14,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "exactExchangeFrames": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactUnitFrames": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exchangeFrames": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frameEquiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexedUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagonPicture": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagonPictureIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trianglePicture": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trianglePictureIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueObserved": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniquelyRecovered": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitFrames": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "344669ae3dc2dc3d14a267e7e033a54bd712e039",
+    "candidate_blob": "676405573e784eec190c125d0d472f0155961b06",
+    "candidate_head": "e575bba287c0b236dca33abf21b42913c6f09f06",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "8a6d704767d25775996a8ac05f24aa8c1e75c453c27534979b66756ec7970cbd",
+      "candidate-blob.txt": "16e3b5cdd968432cf26da4d1b0f219cdf47879638bb5417ac2c8c23c7c245045",
+      "candidate.lean": "93a0be5e51089d4dae64ac40100788cc0e0298d384442e6dd8877ca9fb766c22",
+      "closure.txt": "95f9f432c3ba99e9d2975eddedb096040e354f9fc2affd3096be67597eccb226",
+      "direct-axioms.json": "9e9a84822ab5532a5f7151773fae3355e89225172eed299fadba20ec725eda74",
+      "direct-receipt.json": "d9ddd0e4c8c066efc5c6e057e5e2103c3f1495728858a049d9bfd6df2670568a",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "1deb6a7df5e1bab244661da64bd51b33c3c84d9a0165718faa26bab89538c1a8",
+      "parents.json": "5f0998aa3cb41a235f05512a8bbc2325a7bef48ed80836a233391aa0db7eb01a",
+      "proposal.txt": "973ee0b46bb7067f89667504950922a7c1479a6d9bbfceeeb18ec5d7007784c4"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000465606,
+    "mcp_axioms": {
+      "exactExchangeFrames": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactUnitFrames": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "indexedUniversal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagonPictureIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trianglePictureIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueFrame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniqueObserved": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uniquelyRecovered": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "4ee7a09603550f9e2541d1cc9d8c722f6baab6e4a3ec21d66d20256aec1266c2",
+    "sandbox_runner": 1000465601,
+    "sandbox_zip_sha256": "d0a2e8282619a3d661da35b4c514a672b30348b193fdfd71967391c80b6ecaa2",
+    "source_sha256": "93a0be5e51089d4dae64ac40100788cc0e0298d384442e6dd8877ca9fb766c22",
+    "status": "DO_ETA_V151_FRAMES_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "normalizedTriangle",
+      "normalizedPentagon",
+      "exactEdge",
+      "realizesGlobal",
+      "observedEquiv",
+      "actualTriangle",
+      "actualPentagon",
+      "coherentSiteChange",
+      "siteUniversal",
+      "transported32",
+      "transported21",
+      "transported10",
+      "transported34",
+      "transported40"
+    ],
+    "closure": 11655,
+    "lake": "a9dbcefcbb2f6057b5ad2a00ed1685d2e167dfb896a2971c8d6007bc235e79d0",
+    "direct": "0725e5581bbe86f7f455da3d0057cf20de7117663e145d7f37b820c7f1e49391",
+    "parent_olean": "1aa3b795373ca64b87519dc792f970d7b6c62e115be30eeb89af82d7ee287a37"
+  },
+  "governance_run": 51919870409,
+  "governance_jobs": [
+    {
+      "id": 160524353881,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160524532068,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160524532099,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160524532179,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160526847914,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51920727274,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": null,
+      "status": "queued"
+    },
+    {
+      "id": 51920727244,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": null,
+      "status": "in_progress"
+    },
+    {
+      "id": 51920727233,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": null,
+      "status": "in_progress"
+    },
+    {
+      "id": 51920727295,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": null,
+      "status": "in_progress"
+    },
+    {
+      "id": 51920727257,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": null,
+      "status": "in_progress"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51918071865,
+      "artifact": 17900129489,
+      "digest": "sha256:cfd06c893e4c2d7ff4689da202325c01c19eb631a7ac72370c53d4c8e0e19f1f",
+      "repair": "Removed the unused Iso.inv_hom_id simp argument from pentagonPictureIff. Warning policy retained."
+    }
+  ]
+}
