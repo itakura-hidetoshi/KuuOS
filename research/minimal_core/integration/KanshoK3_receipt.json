@@ -1,0 +1,307 @@
+{
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "parent": "98a25996ec5853f51f36b1c1c6b0e29b38fc0fa0",
+  "plan": "c9a1aa263f570d3f029c5645d4eb0d3c1307f0d0",
+  "inputs": {
+    "Physical": "26b68718d073ba5d9d69e9a4d7eb5f326ce9ab39",
+    "K1": "4dcc29b73ffa856d4b6e487cad075b4d7d1567c2",
+    "K2": "3c4cbd963a6cb1c284b1e4b844ac5f752b30b5c3",
+    "pythonK2": "3adffca3a9964a1601b4c8cff78b60eaf201679b"
+  },
+  "runs": [
+    {
+      "revision": 1,
+      "sha": "21655cf0b1bc8d070dc7668b49806a23b4744d90",
+      "run": 51962551666,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51962551666",
+      "jobs": [
+        {
+          "job": 160658902211,
+          "name": "check (independent)",
+          "status": "success",
+          "hashes": {
+            "inputs": "58f7560d1c80ff7226cd18103ff3ddc88da9d97d275aaf0b198ca0764d048de8",
+            "audit": "c0a088a15874f2e17fc94aa0ec3a049d3d97ad8bd61e21a8829ffeeba95905ef"
+          },
+          "audit": [
+            "'KanshoK3.actual' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.stepRebase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.invariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.readInvariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.veto' depends on axioms: [propext]",
+            "'KanshoK3.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.noInverse' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.tagLoss' depends on axioms: [propext, Quot.sound]"
+          ],
+          "comparison": null
+        },
+        {
+          "job": 160658902576,
+          "name": "check (sandbox)",
+          "status": "success",
+          "hashes": {
+            "inputs": "58f7560d1c80ff7226cd18103ff3ddc88da9d97d275aaf0b198ca0764d048de8",
+            "audit": "c0a088a15874f2e17fc94aa0ec3a049d3d97ad8bd61e21a8829ffeeba95905ef"
+          },
+          "audit": [
+            "'KanshoK3.actual' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.stepRebase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.invariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.readInvariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.veto' depends on axioms: [propext]",
+            "'KanshoK3.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.noInverse' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.tagLoss' depends on axioms: [propext, Quot.sound]"
+          ],
+          "comparison": null
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "sha": "13e05e683f0b984c11d6d75f6af37dea9942c10f",
+      "run": 51962895169,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51962895169",
+      "jobs": [
+        {
+          "job": 160659982869,
+          "name": "check (sandbox)",
+          "status": "success",
+          "hashes": {
+            "inputs": "58f7560d1c80ff7226cd18103ff3ddc88da9d97d275aaf0b198ca0764d048de8",
+            "audit": "c0a088a15874f2e17fc94aa0ec3a049d3d97ad8bd61e21a8829ffeeba95905ef",
+            "traceAudit": "19ecc2d784e9297d9017bafb84ebb0cffaa0c69567023d066414da48ec1241b6",
+            "rows": "5c2fe5def79a63e14940e6fe8ebdb97f395ccccbafac8a884a34d557627ae23a",
+            "comparison.json": "46fef1124bf0b1d72f2f82e8a87de738abb889b02a840c74e1bd990e0cf7b3e9"
+          },
+          "audit": [
+            "'KanshoK3.actual' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.stepRebase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.invariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.readInvariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.veto' depends on axioms: [propext]",
+            "'KanshoK3.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.noInverse' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.tagLoss' depends on axioms: [propext, Quot.sound]",
+            "'Replay.allArc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.outIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.enumeratedNote' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "comparison": {
+            "cases": 17408,
+            "patches": {
+              "0": 64,
+              "5": 120,
+              "6": 6624,
+              "7": 10600
+            },
+            "paths": 192960,
+            "phaseOnlyHidden": 360,
+            "sha256": "e9ea3a526ee179d21cf8ca71acaba481fc59c12d59cebb5c9283daa5ad4a512f",
+            "status": {
+              "missing": 64,
+              "obstructed": 720,
+              "readerConflict": 360,
+              "settled": 16264
+            }
+          }
+        },
+        {
+          "job": 160659983288,
+          "name": "check (independent)",
+          "status": "success",
+          "hashes": {
+            "inputs": "58f7560d1c80ff7226cd18103ff3ddc88da9d97d275aaf0b198ca0764d048de8",
+            "audit": "c0a088a15874f2e17fc94aa0ec3a049d3d97ad8bd61e21a8829ffeeba95905ef",
+            "traceAudit": "19ecc2d784e9297d9017bafb84ebb0cffaa0c69567023d066414da48ec1241b6",
+            "rows": "5c2fe5def79a63e14940e6fe8ebdb97f395ccccbafac8a884a34d557627ae23a",
+            "comparison.json": "46fef1124bf0b1d72f2f82e8a87de738abb889b02a840c74e1bd990e0cf7b3e9"
+          },
+          "audit": [
+            "'KanshoK3.actual' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.stepRebase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.invariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.readInvariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.veto' depends on axioms: [propext]",
+            "'KanshoK3.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.noInverse' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.tagLoss' depends on axioms: [propext, Quot.sound]",
+            "'Replay.allArc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.outIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.enumeratedNote' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "comparison": {
+            "cases": 17408,
+            "patches": {
+              "0": 64,
+              "5": 120,
+              "6": 6624,
+              "7": 10600
+            },
+            "paths": 192960,
+            "phaseOnlyHidden": 360,
+            "sha256": "e9ea3a526ee179d21cf8ca71acaba481fc59c12d59cebb5c9283daa5ad4a512f",
+            "status": {
+              "missing": 64,
+              "obstructed": 720,
+              "readerConflict": 360,
+              "settled": 16264
+            }
+          }
+        }
+      ]
+    },
+    {
+      "revision": 3,
+      "sha": "43277ad24e2281ea8951e9d59116ab8649757a0c",
+      "run": 51963285332,
+      "url": "https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51963285332",
+      "jobs": [
+        {
+          "job": 160661211040,
+          "name": "check (independent)",
+          "status": "success",
+          "hashes": {
+            "inputs": "ac78e72c6cec3e8a09c71640aade780603405e372d0dea8fe2245abbc729a49d",
+            "audit": "ade4cb50bb0195a6e22c2fd1c284424028d1a39602a11c45f34fcee65943d480",
+            "traceAudit": "89eff6408bc8f6da10f6bfc4d76b0aaad15a381c10ec20d0516dd812a9952bc9",
+            "rows": "5c2fe5def79a63e14940e6fe8ebdb97f395ccccbafac8a884a34d557627ae23a",
+            "comparison.json": "46fef1124bf0b1d72f2f82e8a87de738abb889b02a840c74e1bd990e0cf7b3e9"
+          },
+          "audit": [
+            "'KanshoK3.actual' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.stepRebase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.invariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.readInvariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.veto' depends on axioms: [propext]",
+            "'KanshoK3.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.noInverse' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.tagLoss' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.atFaceCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.localAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.sameSection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.separated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.consensusIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.chartIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.allArc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.outIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.enumeratedNote' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "comparison": {
+            "cases": 17408,
+            "patches": {
+              "0": 64,
+              "5": 120,
+              "6": 6624,
+              "7": 10600
+            },
+            "paths": 192960,
+            "phaseOnlyHidden": 360,
+            "sha256": "e9ea3a526ee179d21cf8ca71acaba481fc59c12d59cebb5c9283daa5ad4a512f",
+            "status": {
+              "missing": 64,
+              "obstructed": 720,
+              "readerConflict": 360,
+              "settled": 16264
+            }
+          }
+        },
+        {
+          "job": 160661211275,
+          "name": "check (sandbox)",
+          "status": "success",
+          "hashes": {
+            "inputs": "ac78e72c6cec3e8a09c71640aade780603405e372d0dea8fe2245abbc729a49d",
+            "audit": "ade4cb50bb0195a6e22c2fd1c284424028d1a39602a11c45f34fcee65943d480",
+            "traceAudit": "89eff6408bc8f6da10f6bfc4d76b0aaad15a381c10ec20d0516dd812a9952bc9",
+            "rows": "5c2fe5def79a63e14940e6fe8ebdb97f395ccccbafac8a884a34d557627ae23a",
+            "comparison.json": "46fef1124bf0b1d72f2f82e8a87de738abb889b02a840c74e1bd990e0cf7b3e9"
+          },
+          "audit": [
+            "'KanshoK3.actual' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.stepRebase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.invariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.readInvariant' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.veto' depends on axioms: [propext]",
+            "'KanshoK3.atRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.containsRoot' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.supportIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.decodeEmit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.readingBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.selfGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.unsupported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.noInverse' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.tagLoss' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK3.atFaceCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.localAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.sameSection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK3.separated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.consensusIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.chartIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.allArc' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.outIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Replay.enumeratedNote' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "comparison": {
+            "cases": 17408,
+            "patches": {
+              "0": 64,
+              "5": 120,
+              "6": 6624,
+              "7": 10600
+            },
+            "paths": 192960,
+            "phaseOnlyHidden": 360,
+            "sha256": "e9ea3a526ee179d21cf8ca71acaba481fc59c12d59cebb5c9283daa5ad4a512f",
+            "status": {
+              "missing": 64,
+              "obstructed": 720,
+              "readerConflict": 360,
+              "settled": 16264
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "validatedBlobs": {
+    "model": "80c5b761098a4d788488fed70055cbeef6a95afc",
+    "replay": "77ad68a4c0afa26503cdb7d4a3ab6f3aeb81f33b",
+    "oracle": "ea1c4ab7c23c31214dcdee9420fd7edfa19a4976"
+  },
+  "evidenceParent": "c0b5f9dcbac7fe747902c69aed0b357600106464"
+}
