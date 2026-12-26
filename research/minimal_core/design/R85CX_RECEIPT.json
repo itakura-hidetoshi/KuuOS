@@ -1,0 +1,685 @@
+{
+  "tree": {
+    "sha": "0434ac7dcb6690f807227a671ab4afc8c2baefba",
+    "path": "research/minimal_core/design/R85CX_TREE.txt",
+    "sha256": "fbd286e780a476adcb54fdc63896fa581772de25c12450da2cf9e35a65b5abd0"
+  },
+  "base": "12b04b3997fe5bc5245e1476b87538f7c1311665",
+  "verified": [
+    {
+      "sha": "e289b694d85c72d6363e38e61e449b4a8f136dc6",
+      "run": 51993661854,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160757494372,
+          "worker": "2cb31151-72ce-42b5-a9ba-0409a2469be5",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.undoMove' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.boundedWords' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.branchIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.unboundedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.splitPack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.memoryFloor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.leafFloor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": []
+        },
+        {
+          "name": "independent",
+          "id": 160757494597,
+          "worker": "a6b72e56-d18f-462a-a8ab-65c2325acf8d",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.undoMove' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.boundedWords' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.branchIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.unboundedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.splitPack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.memoryFloor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.leafFloor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "r85cx-r4-sandbox",
+          "id": 17929462426,
+          "digest": "sha256:5be5108d430aab82ce9cc779c6859a963fc1eb2bd27871a9a6cfee7f207d1a5b"
+        },
+        {
+          "name": "r85cx-r4-independent",
+          "id": 17929443480,
+          "digest": "sha256:bc6e38bf775f709dde7cb2568de15d31e555abae635bf9cfa42d3d916c5bf875"
+        }
+      ]
+    },
+    {
+      "sha": "e3505fee4fc310dad39e1f7044312fbdd01caec0",
+      "run": 51991830868,
+      "jobs": [
+        {
+          "name": "binding (sandbox)",
+          "id": 160751634972,
+          "worker": "0321c06f-9d62-4753-bacd-112505c75e4d",
+          "ax": [
+            "'R85CX.comparisonUnique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.invertComparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.effectiveFibre' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.impossibleWithoutObjects' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}",
+            "CX_DECLS 2611 HITS 0",
+            "6cee1c3d815efe35f5d9acfe0f8990abee577a960db5accc9a42be4c4a061d6b  -"
+          ]
+        },
+        {
+          "name": "binding (independent)",
+          "id": 160751635367,
+          "worker": "5c27bd0a-96f1-4e66-9c00-3b0755ab3a30",
+          "ax": [
+            "'R85CX.comparisonUnique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.invertComparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.effectiveFibre' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.impossibleWithoutObjects' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": [
+            "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED {\"artifact_digest\": \"743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311\", \"artifact_id\": 17918265765, \"artifact_size\": 1253041113, \"job_id\": 160658802783, \"run_attempt\": 1, \"run_id\": 51962101353, \"scope_digest\": \"8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876\", \"source_head\": \"8619787f25cc0b83b4b19483877c4aad0c1cf67c\"}",
+            "CX_DECLS 2611 HITS 0",
+            "6cee1c3d815efe35f5d9acfe0f8990abee577a960db5accc9a42be4c4a061d6b  -"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "R85CX-d2-sandbox",
+          "id": 17929335737,
+          "digest": "sha256:10e68aa2471948ab8eb98e5c103fb368fc00b00a435dd16537e680f5c5b61f6d"
+        },
+        {
+          "name": "R85CX-d2-independent",
+          "id": 17929227944,
+          "digest": "sha256:bc9c175468782950b19bc56bad08d871cbd9da227b359d72fb4eaa2e87714710"
+        }
+      ]
+    },
+    {
+      "sha": "eafedd360fcecb9ddc77a0d40ac665b750d06326",
+      "run": 51991996772,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160752150687,
+          "worker": "4bd9ddd4-a01b-450d-a4aa-e73b664c4fb3",
+          "ax": [],
+          "details": [
+            "f594d4809f0c029bb1e62914c776bcc4651dd8d8fa8f925c3f7c752bf9c82d0c  result.json"
+          ]
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160752150945,
+          "worker": "e027d011-21be-47d5-b1f2-35b7434afc8f",
+          "ax": [],
+          "details": [
+            "f594d4809f0c029bb1e62914c776bcc4651dd8d8fa8f925c3f7c752bf9c82d0c  result.json"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "cx-sense-candidate",
+          "id": 17929355675,
+          "digest": "sha256:1d61141e0686b44e7d19a49486d99923a747b163fe3afe3ed3a31249d53b0d96"
+        },
+        {
+          "name": "cx-sense-reference",
+          "id": 17928129122,
+          "digest": "sha256:1d61141e0686b44e7d19a49486d99923a747b163fe3afe3ed3a31249d53b0d96"
+        }
+      ]
+    },
+    {
+      "sha": "8169c6a20a51ab106268bf9332b2fa51703b467f",
+      "run": 51992785989,
+      "jobs": [
+        {
+          "name": "verify (reference)",
+          "id": 160754663841,
+          "worker": "7096096d-ded4-48e9-928f-f6af9b22a965",
+          "ax": [],
+          "details": [
+            "bed03cb305982300a4f33a3d0c141b5ba4febac89cb13e02fee22b9e4f906ffc  result.json"
+          ]
+        },
+        {
+          "name": "verify (candidate)",
+          "id": 160754664197,
+          "worker": "9ab0e49d-e8a6-4eb8-81a1-59cfa430b787",
+          "ax": [],
+          "details": [
+            "bed03cb305982300a4f33a3d0c141b5ba4febac89cb13e02fee22b9e4f906ffc  result.json"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "cx-live-candidate",
+          "id": 17929582352,
+          "digest": "sha256:dfb5e1d5202aad2dcbde8fb5e7366a6cdb28f42bb4782262eebeb07aaf2252af"
+        },
+        {
+          "name": "cx-live-reference",
+          "id": 17928883989,
+          "digest": "sha256:be987317e5b234e90537efde73c5511d13f64af840988779e0fa1dc4a1f52907"
+        }
+      ]
+    },
+    {
+      "sha": "5a78a79a8dfe1a54342fc90fcc5193732a1b5b12",
+      "run": 51992383801,
+      "jobs": [
+        {
+          "name": "verify (reference)",
+          "id": 160753388133,
+          "worker": "1727dec5-176a-485e-bd32-192b68a60a8f",
+          "ax": [],
+          "details": [
+            "a1d842a9b97ec462b1d500a84ce9ab9a30dca869f9f146fbaec0e13802fc8eac  result.json"
+          ]
+        },
+        {
+          "name": "verify (candidate)",
+          "id": 160753388437,
+          "worker": "c1e038da-9349-404c-a433-f22255277361",
+          "ax": [],
+          "details": [
+            "a1d842a9b97ec462b1d500a84ce9ab9a30dca869f9f146fbaec0e13802fc8eac  result.json"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "cx-inverse-candidate",
+          "id": 17929880348,
+          "digest": "sha256:ff5f2c279c3ce5c689ceb6e30eb64b584537cb336b1df795a23c8228349bc1ff"
+        },
+        {
+          "name": "cx-inverse-reference",
+          "id": 17929187310,
+          "digest": "sha256:18de125bb1230dcdcb9aa008a064ad79d25661bd3a4e2846fb98406f48ccfe6e"
+        }
+      ]
+    },
+    {
+      "sha": "4ed74712b2dbb61290c4b31b61fb5c1bf9526ed9",
+      "run": 51991865387,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160751747617,
+          "worker": "e4ee70dc-c1cc-475f-83d9-ae5346b479a6",
+          "ax": [],
+          "details": [
+            "short.json: OK",
+            "f07b1940552e1b62cd6e0d7564c66507582b28934ee3d4f8d51840f762a08ad1  result.json"
+          ]
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160751748053,
+          "worker": "9abe2f93-c121-4109-8384-440d1883d80b",
+          "ax": [],
+          "details": [
+            "short.json: OK",
+            "f07b1940552e1b62cd6e0d7564c66507582b28934ee3d4f8d51840f762a08ad1  result.json"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "cx-chain-candidate",
+          "id": 17929971036,
+          "digest": "sha256:6e3077d2eb023cdfea5e268a5018f2a065b119b27cdbef60ed2eb9f4d1aed43f"
+        },
+        {
+          "name": "cx-chain-reference",
+          "id": 17929558406,
+          "digest": "sha256:dd96c3cc65c6d060d4b5108826d5418ead6a0132a9bca4a3ba3ef4803da34c66"
+        }
+      ]
+    },
+    {
+      "sha": "a9fd7aa3969710f88da878c7f07dd8bbc637b8ed",
+      "run": 51993765643,
+      "jobs": [
+        {
+          "name": "verify (reference)",
+          "id": 160757797939,
+          "worker": "20d46059-ec61-4f08-87e2-275e5c5930eb",
+          "ax": [],
+          "details": [
+            "4048cd71b83e4f96ae7411c4c2531d3790fa982c25ccbcfadfd0e950930f36f7  result.json"
+          ]
+        },
+        {
+          "name": "verify (candidate)",
+          "id": 160757798259,
+          "worker": "bbab9b86-2821-4c34-adcc-9dfb775468db",
+          "ax": [],
+          "details": [
+            "4048cd71b83e4f96ae7411c4c2531d3790fa982c25ccbcfadfd0e950930f36f7  result.json"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "cx-tree-candidate",
+          "id": 17930180499,
+          "digest": "sha256:2cfcba5303cc58e80ef3fcdffbaa040fc0af8e999abe8a6be401e5986ab04ada"
+        },
+        {
+          "name": "cx-tree-reference",
+          "id": 17929433757,
+          "digest": "sha256:b6fdb456b155ea136d496b717a2bcd95a50df6bfb04ade347f7977798294a19f"
+        }
+      ]
+    }
+  ],
+  "history": [
+    [
+      "512b4895e523a3a9c3f41c43c8198618d6081793",
+      [
+        [
+          "R85CX Five f1",
+          51991105379,
+          null
+        ],
+        [
+          "R58",
+          51991102011,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "2f4c39d9c43e1f60d4b3a19e83d1a061b588ecd3",
+      [
+        [
+          "R85CX DO d1 stack binding",
+          51991324116,
+          null
+        ],
+        [
+          "R58",
+          51991320834,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "63d9e5468a47a4a7adae38b7e150d48734eff302",
+      [
+        [
+          "R85CX r1 raw updates and sensors",
+          51991715137,
+          "success"
+        ],
+        [
+          "R58",
+          51991712831,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "e3505fee4fc310dad39e1f7044312fbdd01caec0",
+      [
+        [
+          "R85CX DO d2 stack binding",
+          51991830868,
+          "success"
+        ],
+        [
+          "R58",
+          51991828816,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "4ed74712b2dbb61290c4b31b61fb5c1bf9526ed9",
+      [
+        [
+          "R85CX chain replay",
+          51991865387,
+          "success"
+        ],
+        [
+          "R58",
+          51991862351,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "eafedd360fcecb9ddc77a0d40ac665b750d06326",
+      [
+        [
+          "R85CX sense replay",
+          51991996772,
+          "success"
+        ],
+        [
+          "R58",
+          51991994639,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "d98592651996bbbfe415de81f3ab8dec1bffa82f",
+      [
+        [
+          "R85CX r2 raw updates and sensors",
+          51992160451,
+          "success"
+        ],
+        [
+          "R58",
+          51992158163,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "5a78a79a8dfe1a54342fc90fcc5193732a1b5b12",
+      [
+        [
+          "R85CX inverse replay",
+          51992383801,
+          "success"
+        ],
+        [
+          "R58",
+          51992381105,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "8169c6a20a51ab106268bf9332b2fa51703b467f",
+      [
+        [
+          "R85CX live replay",
+          51992785989,
+          "success"
+        ],
+        [
+          "R58",
+          51992783746,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "c6581b4e066f0a31709ade4829dc671490830113",
+      [
+        [
+          "R85CX r3 raw updates and sensors",
+          51993019399,
+          "success"
+        ],
+        [
+          "R58",
+          51993017337,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "e289b694d85c72d6363e38e61e449b4a8f136dc6",
+      [
+        [
+          "R85CX r4 raw updates and sensors",
+          51993661854,
+          "success"
+        ],
+        [
+          "R58",
+          51993660077,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "a9fd7aa3969710f88da878c7f07dd8bbc637b8ed",
+      [
+        [
+          "R85CX tree replay",
+          51993765643,
+          "success"
+        ],
+        [
+          "R58",
+          51993762303,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "0434ac7dcb6690f807227a671ab4afc8c2baefba",
+      [
+        [
+          "R58",
+          51994075115,
+          "failure"
+        ]
+      ]
+    ]
+  ],
+  "repairs": {
+    "d1": "All four theorems compiled and 2611 declarations passed. The inherited shell count expected two. D2 checked four unchanged statements."
+  },
+  "prior": [
+    {
+      "sha": "63d9e5468a47a4a7adae38b7e150d48734eff302",
+      "run": 51991715137,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160751258145,
+          "worker": "301bb9fa-f04f-41f8-9d24-f231ddb552ff",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": []
+        },
+        {
+          "name": "independent",
+          "id": 160751258517,
+          "worker": "ba6ec9d0-8a0f-44aa-ab17-d9372d4f0af2",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "r85cx-r1-independent",
+          "id": 17929142853,
+          "digest": "sha256:f61c5bfec23a44d8d1968f0275baa2e5ca62dd0de9699f4c73e2587e3f0ad5c9"
+        },
+        {
+          "name": "r85cx-r1-sandbox",
+          "id": 17928548940,
+          "digest": "sha256:c19e8c16565829673981e82f33908e6f74efea2ff084189902d3570159068a66"
+        }
+      ]
+    },
+    {
+      "sha": "d98592651996bbbfe415de81f3ab8dec1bffa82f",
+      "run": 51992160451,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160752675612,
+          "worker": "2fde18fb-a024-4da0-8963-8b64306a935d",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.undoMove' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.boundedWords' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.branchIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.unboundedIff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": []
+        },
+        {
+          "name": "independent",
+          "id": 160752676034,
+          "worker": "6215d932-55f9-4c57-8979-993e3a5ebb96",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.undoMove' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.boundedWords' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.branchIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.unboundedIff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "r85cx-r2-independent",
+          "id": 17928883574,
+          "digest": "sha256:b22d71f8acdc422e5d130196a8671d547b9967381b96aa9edf1e7022b21bf500"
+        },
+        {
+          "name": "r85cx-r2-sandbox",
+          "id": 17928348884,
+          "digest": "sha256:a96e31def40d267aa19b33e871051d45b382f113e14ee41e6e0197355cc0d6d4"
+        }
+      ]
+    },
+    {
+      "sha": "c6581b4e066f0a31709ade4829dc671490830113",
+      "run": 51993019399,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160755407763,
+          "worker": "d71c599e-bd0f-418b-a9a8-3cc89e71e386",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.undoMove' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.boundedWords' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.branchIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.unboundedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.splitPack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.memoryFloor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": []
+        },
+        {
+          "name": "independent",
+          "id": 160755408294,
+          "worker": "67350714-7768-4d3d-beb7-fd9184a2af37",
+          "ax": [
+            "'R85CX.readMix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.growth' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.inverseBound' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noPositiveBackward' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.safe' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.abstainNecessary' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.undoMove' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.boundedWords' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.noClosedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.varyingSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.exactFallback' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.branchIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CX.unboundedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.expand' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.splitPack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.memoryFloor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "r85cx-r3-sandbox",
+          "id": 17929163509,
+          "digest": "sha256:61a519e71d583d891a262dd28bd6680916657f8af81620398a7fd575e6b8b0d0"
+        },
+        {
+          "name": "r85cx-r3-independent",
+          "id": 17928964519,
+          "digest": "sha256:be11d52bf3895f16c484b1d9c19c74bd5a274ad3b9a0c31ce3cf58e432da2370"
+        }
+      ]
+    }
+  ]
+}
