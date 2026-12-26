@@ -1,0 +1,33 @@
+name: R85CX live replay
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cx-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python -I -B r85cx_live_check.py ${{ matrix.variant }} > result.json
+          echo 'bed03cb305982300a4f33a3d0c141b5ba4febac89cb13e02fee22b9e4f906ffc  result.json' | sha256sum -c -
+          sha256sum result.json
+          cat result.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cx-live-${{ matrix.variant }}
+          path: research/minimal_core/integration/result.json
