@@ -1,0 +1,82 @@
+name: R85CC S1 endogenous probes and memory pruning
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cc-s1.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a7b8e816fba93e2560d25b801408ef418bda6622
+          git merge-base --is-ancestor a7b8e816fba93e2560d25b801408ef418bda6622 HEAD
+          test "$(git rev-parse a7b8e816fba93e2560d25b801408ef418bda6622^)" = 0d1f852ec10ec0af48e16c95ccf1d3ba7f5ed672
+          test "$(git diff --no-renames --name-status 0d1f852ec10ec0af48e16c95ccf1d3ba7f5ed672 HEAD | cut -f1 | sort -u)" = A
+          p=sandbox
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85cc_s1_candidate.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          cp "$d/R85CC_r1.lean" "$p/source.lean"
+          if [ "$p" = sandbox ]; then arm=candidate; else arm=reference; fi
+          cp "$d/r85cc_s1_$arm.py" "$p/code.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85cc-s1-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a7b8e816fba93e2560d25b801408ef418bda6622
+          git merge-base --is-ancestor a7b8e816fba93e2560d25b801408ef418bda6622 HEAD
+          test "$(git rev-parse a7b8e816fba93e2560d25b801408ef418bda6622^)" = 0d1f852ec10ec0af48e16c95ccf1d3ba7f5ed672
+          test "$(git diff --no-renames --name-status 0d1f852ec10ec0af48e16c95ccf1d3ba7f5ed672 HEAD | cut -f1 | sort -u)" = A
+          p=independent
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          for m in normal optimized; do
+            flag=""
+            if [ "$m" = optimized ]; then flag=-O; fi
+            /usr/bin/time -f '%U %S %e %M' -o "$p/$m.cost" python -I $flag -B "$d/r85cc_s1_reference.py" "$p/$m.phases" > "$p/$m.json"
+          done
+          cmp "$p/normal.json" "$p/optimized.json"
+          cp "$d/R85CC_r1.lean" "$p/source.lean"
+          if [ "$p" = sandbox ]; then arm=candidate; else arm=reference; fi
+          cp "$d/r85cc_s1_$arm.py" "$p/code.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85cc-s1-independent
+          path: independent
+          if-no-files-found: error
