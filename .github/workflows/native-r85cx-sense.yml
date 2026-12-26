@@ -1,0 +1,35 @@
+name: R85CX sense replay
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cx-sense.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python -I -B r85cx_trial.py ${{ matrix.variant }} > result.json
+          python -I -B -O r85cx_trial.py ${{ matrix.variant }} > second.json
+          cmp result.json second.json
+          echo 'f594d4809f0c029bb1e62914c776bcc4651dd8d8fa8f925c3f7c752bf9c82d0c  result.json' | sha256sum -c -
+          sha256sum result.json
+          cat result.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: cx-sense-${{ matrix.variant }}
+          path: research/minimal_core/integration/result.json
