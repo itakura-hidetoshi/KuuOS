@@ -1,0 +1,48 @@
+{
+  "diff": "--- \n+++ \n@@ -1,8 +1,8 @@\n-name: R85CH r1 pruning, wake-up and coherent cover transfer\n+name: R85CH r2 pruning, wake-up and coherent cover transfer\n on:\n   push:\n     branches: [research/minimal-core-v9-r17-native-cycle-20261208]\n-    paths: [.github/workflows/native-r85ch-r1.yml]\n+    paths: [.github/workflows/native-r85ch-r2.yml]\n permissions:\n   contents: read\n jobs:\n@@ -11,17 +11,18 @@\n     steps:\n       - uses: actions/checkout@v6\n         with:\n-          fetch-depth: 6\n+          fetch-depth: 7\n           persist-credentials: false\n       - uses: actions/setup-python@v6\n         with:\n           python-version: '3.12.10'\n       - run: |\n           set -euo pipefail\n-          test \"$(git rev-parse HEAD^)\" = fa28d5893d9ee3fe5bf85a1dd527d728793391b8\n+          test \"$(git rev-parse HEAD^)\" = 327b2c99805633761b8d5dc51c1eb64f370977b4\n+          test \"$(git rev-parse 327b2c99805633761b8d5dc51c1eb64f370977b4^)\" = fa28d5893d9ee3fe5bf85a1dd527d728793391b8\n           git merge-base --is-ancestor fa28d5893d9ee3fe5bf85a1dd527d728793391b8 HEAD\n-          test \"$(git rev-parse fa28d5893d9ee3fe5bf85a1dd527d728793391b8^)\" = a0c3e2af89eb54436873101c79cafdcf0491c2e6\n-          test \"$(git diff --no-renames --name-status a0c3e2af89eb54436873101c79cafdcf0491c2e6 HEAD | cut -f1 | sort -u)\" = A\n+          test \"$(git rev-parse fa28d5893d9ee3fe5bf85a1dd527d728793391b8^)\" = 1c464d86b0cdff209a1e296d83e5b8b075f740f1\n+          test \"$(git diff --no-renames --name-status 1c464d86b0cdff209a1e296d83e5b8b075f740f1 HEAD | cut -f1 | sort -u)\" = A\n           p=sandbox\n           d=research/minimal_core/integration\n           mkdir \"$p\"\n@@ -107,7 +108,7 @@\n       - uses: actions/upload-artifact@v4\n         if: always()\n         with:\n-          name: r85ch-r1-sandbox\n+          name: r85ch-r2-sandbox\n           path: sandbox\n           if-no-files-found: error\n   independent:\n@@ -115,17 +116,18 @@\n     steps:\n       - uses: actions/checkout@v6\n         with:\n-          fetch-depth: 6\n+          fetch-depth: 7\n           persist-credentials: false\n       - uses: actions/setup-python@v6\n         with:\n           python-version: '3.12.10'\n       - run: |\n           set -euo pipefail\n-          test \"$(git rev-parse HEAD^)\" = fa28d5893d9ee3fe5bf85a1dd527d728793391b8\n+          test \"$(git rev-parse HEAD^)\" = 327b2c99805633761b8d5dc51c1eb64f370977b4\n+          test \"$(git rev-parse 327b2c99805633761b8d5dc51c1eb64f370977b4^)\" = fa28d5893d9ee3fe5bf85a1dd527d728793391b8\n           git merge-base --is-ancestor fa28d5893d9ee3fe5bf85a1dd527d728793391b8 HEAD\n-          test \"$(git rev-parse fa28d5893d9ee3fe5bf85a1dd527d728793391b8^)\" = a0c3e2af89eb54436873101c79cafdcf0491c2e6\n-          test \"$(git diff --no-renames --name-status a0c3e2af89eb54436873101c79cafdcf0491c2e6 HEAD | cut -f1 | sort -u)\" = A\n+          test \"$(git rev-parse fa28d5893d9ee3fe5bf85a1dd527d728793391b8^)\" = 1c464d86b0cdff209a1e296d83e5b8b075f740f1\n+          test \"$(git diff --no-renames --name-status 1c464d86b0cdff209a1e296d83e5b8b075f740f1 HEAD | cut -f1 | sort -u)\" = A\n           p=independent\n           d=research/minimal_core/integration\n           mkdir \"$p\"\n@@ -211,6 +213,6 @@\n       - uses: actions/upload-artifact@v4\n         if: always()\n         with:\n-          name: r85ch-r1-independent\n+          name: r85ch-r2-independent\n           path: independent\n           if-no-files-found: error\n",
+  "jobs": [
+    {
+      "conclusion": "failure",
+      "id": 160532034403,
+      "name": "sandbox"
+    },
+    {
+      "conclusion": "failure",
+      "id": 160532034724,
+      "name": "independent"
+    }
+  ],
+  "logs": [
+    [
+      160532034403,
+      [
+        "2026-12-26T08:32:21.3485226Z [command]/usr/bin/git rev-parse refs/remotes/origin/research/minimal-core-v9-r17-native-cycle-20261208",
+        "2026-12-26T08:32:44.0586078Z \u001b[36;1mtest \"$(git rev-parse HEAD^)\" = fa28d5893d9ee3fe5bf85a1dd527d728793391b8\u001b[0m",
+        "2026-12-26T08:32:44.0587282Z \u001b[36;1mtest \"$(git rev-parse fa28d5893d9ee3fe5bf85a1dd527d728793391b8^)\" = a0c3e2af89eb54436873101c79cafdcf0491c2e6\u001b[0m",
+        "2026-12-26T08:32:44.0588121Z \u001b[36;1mtest \"$(git diff --no-renames --name-status a0c3e2af89eb54436873101c79cafdcf0491c2e6 HEAD | cut -f1 | sort -u)\" = A\u001b[0m",
+        "2026-12-26T08:32:44.0589493Z \u001b[36;1mgit rev-parse HEAD > \"$p/head\"\u001b[0m",
+        "2026-12-26T08:32:44.5378065Z ##[error]Process completed with exit code 1.",
+        "2026-12-26T08:32:44.6741474Z ##[error]No files were found with the provided path: sandbox. No artifacts will be uploaded."
+      ]
+    ],
+    [
+      160532034724,
+      [
+        "2026-12-26T08:32:18.4471274Z [command]/usr/bin/git rev-parse refs/remotes/origin/research/minimal-core-v9-r17-native-cycle-20261208",
+        "2026-12-26T08:32:39.3254450Z \u001b[36;1mtest \"$(git rev-parse HEAD^)\" = fa28d5893d9ee3fe5bf85a1dd527d728793391b8\u001b[0m",
+        "2026-12-26T08:32:39.3255694Z \u001b[36;1mtest \"$(git rev-parse fa28d5893d9ee3fe5bf85a1dd527d728793391b8^)\" = a0c3e2af89eb54436873101c79cafdcf0491c2e6\u001b[0m",
+        "2026-12-26T08:32:39.3256493Z \u001b[36;1mtest \"$(git diff --no-renames --name-status a0c3e2af89eb54436873101c79cafdcf0491c2e6 HEAD | cut -f1 | sort -u)\" = A\u001b[0m",
+        "2026-12-26T08:32:39.3257799Z \u001b[36;1mgit rev-parse HEAD > \"$p/head\"\u001b[0m",
+        "2026-12-26T08:32:39.3501384Z ##[error]Process completed with exit code 1.",
+        "2026-12-26T08:32:39.5355103Z ##[error]No files were found with the provided path: independent. No artifacts will be uploaded."
+      ]
+    ]
+  ],
+  "main_reference": "b7417a6bcf6b8178b9dee081a641d35365f14491",
+  "prereg": "fa28d5893d9ee3fe5bf85a1dd527d728793391b8",
+  "reason": "Wrong parent in R1 workflow. Both jobs failed before output directory creation. No ZIP. Restore actual prereg parent, keep append-only gate and thresholds.",
+  "root": "1c464d86b0cdff209a1e296d83e5b8b075f740f1",
+  "run_id": 51922246789,
+  "schema": "R85CH-r1",
+  "target": "327b2c99805633761b8d5dc51c1eb64f370977b4"
+}
