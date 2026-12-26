@@ -1,0 +1,11 @@
+{
+  "stage": "R85CM R2",
+  "expiry": "REQUIRE_NONISSUANCE",
+  "retry": "KEEP",
+  "fairness": "CONDITIONAL",
+  "controller": "LOWER_BOUND_ONLY_FOR_JOINT",
+  "history": "FIBER_MODEL",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
