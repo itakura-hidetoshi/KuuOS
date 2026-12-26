@@ -1,0 +1,229 @@
+{
+  "pr": 4115,
+  "main": "4a5e4db914a2e8099c2494ce99b9fc0bcce42614",
+  "base": "f7f32edd71bd7b0f8075f118f71c4650f6b755d6",
+  "formal_parent": "f7f32edd71bd7b0f8075f118f71c4650f6b755d6",
+  "premerge": "5125e7520b39cd9b03fb7ae53e5ba0cc1048f970",
+  "formal": "ba928e3d4bee4b70bf69875e57e80a93995779e0",
+  "candidate": "6b36a38c60d6ba663046c4818780fc6be0cb543a",
+  "blob": "28ff2c183cc3e3ac0f3c3c03371ac648df8f0a45",
+  "validation_run": 51872764735,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 17,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Fibre": [],
+      "coverIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coverTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extensionTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibreCriterion": [
+        "propext"
+      ],
+      "fibreLoss": [
+        "propext"
+      ],
+      "liftPentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftedIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftedMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onRepresentatives": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pushFibre": [],
+      "recoverFibre": [],
+      "representativeTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retractFibre": [],
+      "siteComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteComposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "f7f32edd71bd7b0f8075f118f71c4650f6b755d6",
+    "candidate_blob": "28ff2c183cc3e3ac0f3c3c03371ac648df8f0a45",
+    "candidate_head": "6b36a38c60d6ba663046c4818780fc6be0cb543a",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "02cd5a5392d6ebf793f8d624132669459126ed839d47b1dbb58f6d99882b56d1",
+      "candidate-blob.txt": "e4159298f8821f8b9d6a41578d48bcbba44e66e76222b0a701f7ce0a13339987",
+      "candidate.lean": "629730e4eb6b97de47f42fdab2d322e86e426a161e32199e10451aab0dd90ddb",
+      "closure.txt": "7a2aee607b330a3f4de9cb6e38601e0d13af8e35d3d848826398547f0bad4aa0",
+      "direct-axioms.json": "34faf8be0c458c58f20476d72ec631026fa031a7f88d0a93cba477e5767c8f19",
+      "direct-receipt.json": "1e21b51121ca09e7e8b303f96d3ff51b20ec12a57c3c17d570a0bbdfb19398ca",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "8a8f9caf16f1e54c2b1078a35254b0aacac2b1cd5ca16011d090fa1f2ec14a10",
+      "parents.json": "97ab03ea45d397d5e8201c3c6818fff730943229f6b6ae00a229bb3bdb85e351",
+      "proposal.txt": "006861e300b07d7012bf91679b562111a3b8ccf0b5f87c39b419924976b00da3"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000464853,
+    "mcp_axioms": {
+      "coverIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extensionTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fibreCriterion": [
+        "propext"
+      ],
+      "fibreLoss": [
+        "propext"
+      ],
+      "liftPentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftedMap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverFibre": [],
+      "representativeTest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteComposition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "d870f64cc3878019133e9327339ddfa483de5b96b0c9f7474eeb0978bdaf6167",
+    "sandbox_runner": 1000464845,
+    "sandbox_zip_sha256": "dc2c9ecc4243d52ea02dfee2f4f27aaad6688a64f6ec310ef475bcee2aa2e098",
+    "source_sha256": "629730e4eb6b97de47f42fdab2d322e86e426a161e32199e10451aab0dd90ddb",
+    "status": "DO_ETA_V144_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "passesIff",
+      "rawImage",
+      "descentIff",
+      "splitIntermediate",
+      "compatibleComp",
+      "baseSquare",
+      "restrictionLocal"
+    ],
+    "closure": 12101,
+    "lake": "6ad67fb07d57c9afbbfb5cd86abfba0562ab9c583d4023bd43854e9fba5fbd44",
+    "direct": "b43e9bc587dc74efbb029cf9167b4fc075af455d6556338aa9509b45b5beb1e3",
+    "parent_olean": "a288b0f97f0d7bdfa228668515289b2f55635c50bdb197edded60d5f55da0795"
+  },
+  "governance_run": 51873922950,
+  "governance_jobs": [
+    {
+      "id": 160377327999,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160377513303,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160377513348,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160377513355,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160379422452,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51874647539,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51874647551,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51874647542,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51874647480,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    },
+    {
+      "id": 51874647484,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51871900121,
+      "sha": "3e486622adc278c123a753e4f38456ba28cac0f6",
+      "reason": "Independent Lean and Lake passed. Stale v143 runtime grep failed after #check coverIff. R2 also updates MCP probe expectation to extensionTest. Identical Lean blob."
+    }
+  ]
+}
