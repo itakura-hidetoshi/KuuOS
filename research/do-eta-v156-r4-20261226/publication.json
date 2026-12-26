@@ -1,0 +1,393 @@
+{
+  "pr": 4145,
+  "main": "82f6db440eaec5a456dd2c9dc9d0dc3b6e1454bc",
+  "base": "39de7a67433397f691cf9b883d8dc011f9926a91",
+  "formal_parent": "39de7a67433397f691cf9b883d8dc011f9926a91",
+  "premerge": "448b402f348c5297cf55d1f5b138df7a882193ff",
+  "formal": "e98db90b465432f275b96575a60e5d2fc06289e9",
+  "candidate": "fffa521a5741e4ad9f6a345806f865de5e1c7f29",
+  "blob": "b1571ed17d5967a99f0a74e39df1ac557b40ff98",
+  "validation_run": 51944251093,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 29,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Framed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "afterIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beforeIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "deletionWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "earlyIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "earlyStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "framedNormal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "framedUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "gaps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalSquare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lateIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lateStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localRestore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryFloor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "newDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "planExists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reallocate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reorganized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortCollision": [
+        "propext"
+      ],
+      "siteEnd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteRigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "snapshot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal156": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "windowCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "39de7a67433397f691cf9b883d8dc011f9926a91",
+    "candidate_blob": "b1571ed17d5967a99f0a74e39df1ac557b40ff98",
+    "candidate_head": "fffa521a5741e4ad9f6a345806f865de5e1c7f29",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "ec508d3fec7088f8e2c7319b7e239b4e87e815dd8d40b372fc48bf12c675b5a0",
+      "candidate-blob.txt": "5c0586a8605c564e8305c87351c2d9831fc607fd578709fddcc11c880b8ed8e4",
+      "candidate.lean": "915e96791bc4a3d55522aae2daa4c52e1133f037c862f0b2e8ddc6298c5a7606",
+      "closure.txt": "ab9a18153593b8242a577c506d7e4b684056c76f87407c0a2150279078a16f7a",
+      "direct-axioms.json": "b859f7d01902605cd5bc9df65c761125a48cddb5c0ddb2998747f188bd41392c",
+      "direct-receipt.json": "7f36c26d5e899d10f3993005b980f65cf7d281a792e7ea4e88395302b64b1441",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "1818910f96b888ca05cf7082ff6868b5603f9907d09697aa25f709702101b70f",
+      "parents.json": "b648ae4bd42d445d21acc7227313486f63f164ccbbb161eebcb87b0b912eabb8",
+      "proposal.txt": "a64706df41d39f40473cca94987e47be93757111da2815c116a1ab53cad3b17a"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000466063,
+    "mcp_axioms": {
+      "afterIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beforeIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "deletionWitness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "earlyIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "framedNormal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "framedUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalNatural": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lateIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localRestore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "memoryFloor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveIdentity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "newDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "planExists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reallocate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reorganized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortCollision": [
+        "propext"
+      ],
+      "siteEnd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "siteRigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal156": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "windowCriterion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "5e07d0b9cf4c29bc593549f74acfd06e5eee016cb0c6cf5b837e02eec96a3418",
+    "sandbox_runner": 1000466057,
+    "sandbox_zip_sha256": "722ef178e7f296c6eb01f83a3dcc7a16076c03e89aedbcafcab5a5c82f62a64a",
+    "source_sha256": "915e96791bc4a3d55522aae2daa4c52e1133f037c862f0b2e8ddc6298c5a7606",
+    "status": "DO_ETA_V156_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "siteAction",
+      "nativeHorizontal",
+      "siteUniversal155",
+      "finiteWindow",
+      "jointDetection",
+      "normalizedTriangle",
+      "selectedV7135Retract"
+    ],
+    "closure": 13998,
+    "lake": "d288c0ff9bcbd7aac82e1e539a16205e2156a14b8fe4acaf8899706b3286e296",
+    "direct": "20bdb43166d14b3fdcddb77bd7035e8f6e46a1cffb81820c66772f55d5e741d7",
+    "parent_olean": "262c593b09a4d6879fdc3d7ebbd2ade79a606f80e33e7a0968a09fd9060a5ea7"
+  },
+  "governance_run": 51945406805,
+  "governance_jobs": [
+    {
+      "id": 160605126180,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160605304267,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160605304299,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160605304333,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160607168533,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51946119509,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51946119500,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51946119548,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51946119543,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 51946119478,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51942385579,
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 6ea40149c17c9766c6f1a7b4213d80ce9b122247c6f5fb5cd867672f3d4ecd78",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51942385579/artifacts/17910720112"
+      ],
+      "fix": "Correct late whiskering, locally discrete equality, identity typing and section variables"
+    },
+    {
+      "run": 51943073166,
+      "evidence": [
+        "SHA256 digest of uploaded artifact is d006286241cc5d84f76b075a47b794bc4ab1103b5c8eedb9dd579750a573320b",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51943073166/artifacts/17910127041"
+      ],
+      "fix": "Use public induced hom constructor and limit decidable equality scope"
+    },
+    {
+      "run": 51943706601,
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 3cddf8d7653108da622a248b9208d80c96fea9dd6ba22671002d7c6fb17996e3",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51943706601/artifacts/17909878602"
+      ],
+      "fix": "Give the covering observer as existential witness before arithmetic"
+    }
+  ],
+  "scope": "Finite pastings generated by frames to one common reference. Local discreteness for site modifications. Reorganization by recovery up to isomorphism. Minimum number of live observers for bounded binary histories. No unrestricted tricategorical universality or online allocation optimality claimed."
+}
