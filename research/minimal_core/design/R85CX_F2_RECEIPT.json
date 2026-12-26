@@ -1,0 +1,83 @@
+{
+  "previous": "8804d9e766aa95d465269b20cc1058e7f006aff0",
+  "sha": "db0a4712d786e5b4a659879027dae89809592625",
+  "run": 52000259633,
+  "jobs": [
+    {
+      "name": "five (sandbox)",
+      "id": 160778589718,
+      "worker": "d47e69f4-8fde-459b-aa54-8754a362e78c",
+      "ax": [
+        "'Kuu.F112.Physical.cxTransfer' depends on axioms: [Classical.choice]",
+        "'Kuu.F112.Physical.cxKeep' does not depend on any axioms",
+        "'Kuu.F112.Physical.cxFiveStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxFiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "details": [
+        "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+        "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+      ]
+    },
+    {
+      "name": "five (independent)",
+      "id": 160778589966,
+      "worker": "b9a5458d-545c-4f6f-a81b-b73bb0f33788",
+      "ax": [
+        "'Kuu.F112.Physical.cxTransfer' depends on axioms: [Classical.choice]",
+        "'Kuu.F112.Physical.cxKeep' does not depend on any axioms",
+        "'Kuu.F112.Physical.cxFiveStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxFiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "details": [
+        "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+        "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "cx-five-f2-independent",
+      "id": 17935693489,
+      "digest": "sha256:277ae7815f38ff4487bbf9079137f055d469afb6f104e53b7aed622040909115"
+    },
+    {
+      "name": "cx-five-f2-sandbox",
+      "id": 17935552790,
+      "digest": "sha256:c7d7126c8f7bbf2a81a60f5f4e6f2266084a1b6529906b82dc94c0d95ad0761a"
+    }
+  ],
+  "failed": [
+    {
+      "sha": "512b4895e523a3a9c3f41c43c8198618d6081793",
+      "run": 51991105379,
+      "jobs": [
+        [
+          160749305247,
+          "failure",
+          "2026-12-26T19:53:40.1878782Z research/minimal_core/integration/R85CX_five_f1.lean:43:4: error: (kernel) deterministic timeout"
+        ],
+        [
+          160749305540,
+          "failure",
+          "2026-12-26T19:56:18.1820000Z research/minimal_core/integration/R85CX_five_f1.lean:43:4: error: (kernel) deterministic timeout"
+        ]
+      ]
+    },
+    {
+      "sha": "f5cf0c1b2c9f28a7dddf9d345b2aeab484a5b729",
+      "run": 52002272920,
+      "jobs": [
+        [
+          160785069926,
+          "failure",
+          "2026-12-26T20:53:54.9311687Z research/minimal_core/integration/R85CX_five_f3.lean:55:37: error: Application type mismatch: The argument"
+        ],
+        [
+          160785070282,
+          "failure",
+          "2026-12-26T21:15:21.5433687Z research/minimal_core/integration/R85CX_five_f3.lean:55:37: error: Application type mismatch: The argument"
+        ]
+      ]
+    }
+  ]
+}
