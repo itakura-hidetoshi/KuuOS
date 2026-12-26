@@ -1,0 +1,55 @@
+{
+  "run_id": 52014714370,
+  "sha": "9733f3ef160f61d0f7b93b9b10d757af81bc6d51",
+  "jobs": [
+    {
+      "id": 160824996375,
+      "name": "five (sandbox)",
+      "status": "success",
+      "checkout": true,
+      "worker": "19b79022-3f0c-42e3-9e89-2c8fb7b04d76",
+      "ax": [
+        "'Kuu.F112.Physical.cxSide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxOneBit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxGenuineSide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxGenuineBit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "details": [
+        "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+        "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+      ],
+      "artifact": "17940820200",
+      "digest": "989655ae57e57975582234daa1339de9bbff6e29ea6a62dac736b4da3a79f524"
+    },
+    {
+      "id": 160824996682,
+      "name": "five (independent)",
+      "status": "success",
+      "checkout": true,
+      "worker": "28765eb6-c635-4204-b025-3c36be966a94",
+      "ax": [
+        "'Kuu.F112.Physical.cxSide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxOneBit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxGenuineSide' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Kuu.F112.Physical.cxGenuineBit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "details": [
+        "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+        "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+      ],
+      "artifact": "17939193985",
+      "digest": "d5e94355379227ab49ddb5c4a84f783ca30e7b9c8e6089aab3b2ba67169c4fe8"
+    }
+  ],
+  "supersedes": "R85CX_F5_F4_AUDIT.json repair.status_at_submission",
+  "source": "c909e5a07db19e5984234cbb2e74a697b480ef7d",
+  "sameF2Closure": true,
+  "theorems": [
+    "cxSide",
+    "cxOneBit"
+  ],
+  "definitions": [
+    "cxGenuineSide",
+    "cxGenuineBit"
+  ]
+}
