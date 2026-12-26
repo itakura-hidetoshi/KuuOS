@@ -1,0 +1,327 @@
+{
+  "stage": "DO eta v162 R3",
+  "base": "dc6a471b8fe2ff750726d5b25b1d97143e5ed21a",
+  "validation": "849ed272371baa62a1eb369a4dc4d4f12e204d3e",
+  "formal": "1efa0b587e8ad4c0f4086bba0d4cd03887cd27ff",
+  "pr": 4162,
+  "merge": "394766a27d09c0e6f2d3ff9bf377aa2b5e11bb29",
+  "lean": "formal/KUOS/Architecture/DependentOriginationEtaV162.lean",
+  "blob": "dd2606fdf9e2feb2810e1f4d1d19b4c403bdd142",
+  "run": 52013247945,
+  "jobs": [
+    160820290010,
+    160822036397
+  ],
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 30,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Short162": [],
+      "below162": [],
+      "bit162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bounded162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cell162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changeTest162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classify162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "coherence162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compact162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decreases162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depth162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exact162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequent162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftPeak162": [],
+      "localGlobal162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimal162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlap162": [],
+      "peaks162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recover162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "redundancy162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "representing162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restore162": [],
+      "rotations162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortIso162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spanPeak162": [],
+      "square162": [],
+      "swap162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "weight162": []
+    },
+    "base": "dc6a471b8fe2ff750726d5b25b1d97143e5ed21a",
+    "candidate_blob": "dd2606fdf9e2feb2810e1f4d1d19b4c403bdd142",
+    "candidate_head": "849ed272371baa62a1eb369a4dc4d4f12e204d3e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "531a990b745b14400040a563faeefb85bdd476890db87fa86c1d4d4c623781b6",
+      "candidate-blob.txt": "3f0682919be5a8734046421107411e64974df27e3beb5c39d00f38e7c1ec9860",
+      "candidate.lean": "5ed9e1be56d665cf719436205df34aed7ad3174fc7481cb906982c585f837d3d",
+      "closure.txt": "607e68a7e6c087a80a141d2a21896f5fdfee53529fad7d8f766498b48626d681",
+      "direct-axioms.json": "eb15e53394ecf5f44791a220a102b56086934ac632cd76d2bdaf03efcb54494d",
+      "direct-receipt.json": "60259bb27530bcbaa0de9cbf82b5539690c281a210d477ce2e04510ef9e669e2",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "0ee3edcc18f7e2ba4a5a5430fe05f5cd7377968f3aee3b64a006617c6255c465",
+      "parents.json": "4dde1012712be31a09a22438897bd878121f55c2253b9e1ab4fb621ef7144089",
+      "proposal.txt": "6040cd1f17d1cbc1c87ad75816a7858b10f06f8407e14028bc57f73eea0ea38a"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000467057,
+    "mcp_axioms": {
+      "bounded162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cell162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classify162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "coherence162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compact162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "decreases162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exact162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frequent162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftPeak162": [],
+      "localGlobal162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimal162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlap162": [],
+      "recover162": [
+        "Quot.sound",
+        "propext"
+      ],
+      "redundancy162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rotations162": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "square162": [],
+      "swap162": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "99d06606694a11fb6252bd6cba6d8bfe5f712e7fe6f509622fc31a05e33dff95",
+    "sandbox_runner": 1000467037,
+    "sandbox_zip_sha256": "36dde28dd77697277a99958d88be0ef455b137efdd5f73b878ffdf65d53f27e2",
+    "source_sha256": "5ed9e1be56d665cf719436205df34aed7ad3174fc7481cb906982c585f837d3d",
+    "status": "DO_ETA_V162_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "spin161",
+      "reach161",
+      "loops160",
+      "potential160",
+      "survival161",
+      "towerCriterion160",
+      "universal160",
+      "detection160",
+      "send161"
+    ],
+    "closure": 11942,
+    "lake": "b8228112633eebd58d6405b772fc7abc53e8f6e1cac5b16375d89b83d950feb6",
+    "direct": "88751b3c5d1f2d915fc8cfa250f3ab0d8fb32858f10807c6257a13d51ae819ef",
+    "parent_olean": "516e3bf524c1db8fb5d3aa9c9e2502b5c3c55456df14c3cb1152bd4a1c9d1785"
+  },
+  "governance": {
+    "id": 52014441887,
+    "jobs": [
+      [
+        160824104707,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160824284589,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160824284614,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160824284636,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160826332199,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "prior": [
+    {
+      "sha": "50527bf329f690a470c67c4f22f4c942e5667c55",
+      "run": 52012291050,
+      "status": "independent success, smaller scope",
+      "receipt": "fea0a9a2af2396fc19b5d7d055a98632ad08529d3e10cca3167376b1a29ffbb4"
+    },
+    {
+      "sha": "5ec2fde3899fb0e6e043cf5efe9d195bbb4da720",
+      "run": 52012820623,
+      "status": "sandbox failure",
+      "job": 160818933272,
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:335:52: error(lean.unknownIdentifier): Unknown identifier `g`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:336:31: error(lean.unknownIdentifier): Unknown identifier `g`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:336:55: error(lean.unknownIdentifier): Unknown identifier `g`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:343:2: error: Unnecessary `generalizing` argument: Variable `z` is generalized automatically",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:347:49: error(lean.unknownIdentifier): Unknown identifier `d`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:347:60: error(lean.unknownIdentifier): Unknown identifier `d`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:352:49: error(lean.unknownIdentifier): Unknown identifier `d`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:371:33: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:372:6: error: unexpected token '('; expected command",
+        "formal/KUOS/Architecture/DependentOriginationEtaV162.lean:472:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "repair": "Use surviving indices after dependent cases, automatic generalization, correct route layout and direct identity composition."
+    }
+  ],
+  "scope": "Classify directed peaks of Spin161, including the pentagon and both independent and nested exchanges. Prove global triviality conditional on commutation of the observed short comparison diagrams. The actual commuting equations and full tricategorical universality remain open.\n\nConstruct the small-category tower comparison under change of test category. General bicategorical representability needs additional existence hypotheses. Prove limit filling for finite roots and finite branching with arbitrarily long compatible prefixes. Derive a minimal Boolean readout for one fork predicate after finite scanning. Recover an immutable payload with one copy after a bounded finite search if replicas outnumber erasures. No general dynamic network guarantee.\n\nSingle additive Lean module. [Sandbox and independent certification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52013247945). Base dc6a471b8fe2ff750726d5b25b1d97143e5ed21a validation 849ed272371baa62a1eb369a4dc4d4f12e204d3e blob dd2606fdf9e2feb2810e1f4d1d19b4c403bdd142 receipt 99d06606694a11fb6252bd6cba6d8bfe5f712e7fe6f509622fc31a05e33dff95.",
+  "cross_check": {
+    "research": "f69c59ab74dab26ff64b9c7bd225589a81f6e491",
+    "sources": [
+      "R85CY_DO_d1",
+      "KanshoK7Site_s2",
+      "QiC60OrbitV7_144"
+    ],
+    "imported_as_new_dependencies": false
+  },
+  "open": [
+    "actual restricted short diagram equalities",
+    "tricategorical modification and composition laws",
+    "general bicategorical representability",
+    "streaming witness retention",
+    "recurrent erasures and link delays"
+  ]
+}
