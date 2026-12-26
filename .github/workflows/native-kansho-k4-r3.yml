@@ -1,0 +1,205 @@
+name: Kansho K4 r3
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k4-r3.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 16
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a30ed407a31b541c3cc8ce35aa80d1807d1f038a
+          test "$(git diff --name-status HEAD^ HEAD | cut -f1 | sort -u)" = A
+          p=${{ matrix.lane }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          export LEAN_PATH="$PWD/support"
+          cp "$d/R85BC_r1.lean" support/R85BC.lean
+          python -c 'from pathlib import Path; s=Path("formal/KUOS/DependentOriginationAbstractPresentationDescentV4_49.lean").read_text(); Path("support/WCore.lean").write_text("import Init\nnamespace WCore\n"+s[s.index("universe u v"):s.index("/-- Invariant semantics have one unique")]+"end WCore\n")'
+          cp support/WCore.lean "$p/fragment.lean"
+          cp "$d/R85AX_r2.lean" support/R85AX.lean
+          cp "$d/R85BD_r1.lean" support/R85BD.lean
+          cp "$d/R85BE_r1.lean" support/R85BE.lean
+          cp "$d/R85BF_r2.lean" support/R85BF.lean
+          cp "$d/R85BG_r1.lean" support/R85BG.lean
+          cp "$d/R85BH_r2.lean" support/R85BH.lean
+          cp "$d/R85BI_r1.lean" support/R85BI.lean
+          cp "$d/R85BJ_r1.lean" support/R85BJ.lean
+          cp "$d/R85BK_r1.lean" support/R85BK.lean
+          cp "$d/R85BL_r2.lean" support/R85BL.lean
+          cp "$d/R85BM_r1.lean" support/R85BM.lean
+          cp "$d/R85BN_r1.lean" support/R85BN.lean
+          cp "$d/R85BO_r1.lean" support/R85BO.lean
+          cp "$d/R85BP_r1.lean" support/R85BP.lean
+          cp "$d/R85BQ_r2.lean" support/R85BQ.lean
+          cp "$d/R85BR_r1.lean" support/R85BR.lean
+          cp "$d/R85BS_r1.lean" support/R85BS.lean
+          cp "$d/R85BT_r1.lean" support/R85BT.lean
+          cp "$d/R85BU_r1.lean" support/R85BU.lean
+          cp "$d/R85BV_r2.lean" support/R85BV.lean
+          cp "$d/R85BW_r1.lean" support/R85BW.lean
+          cp "$d/R85BX_r1.lean" support/R85BX.lean
+          cp "$d/R85BY_r2.lean" support/R85BY.lean
+          cp "$d/R85BZ_r2.lean" support/R85BZ.lean
+          cp "$d/R85CA_r1.lean" support/R85CA.lean
+          cp "$d/R85CB_r1.lean" support/R85CB.lean
+          cp "$d/R85CC_r1.lean" support/R85CC.lean
+          cp "$d/R85CD_r1.lean" support/R85CD.lean
+          cp "$d/R85CE_r2.lean" support/R85CE.lean
+          for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG R85BH R85BI R85BJ R85BK R85BL R85BM R85BN R85BO R85BP R85BQ R85BR R85BS R85BT R85BU R85BV R85BW R85BX R85BY R85BZ R85CA R85CB R85CC R85CD R85CE; do
+            "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+          done
+          cp "$d/R85CF_r2.lean" support/R85CF.lean
+          "$name/bin/lean" -o support/R85CF.olean support/R85CF.lean | tee "$p/R85CF.log"
+          cp "$d/R85CG_r1.lean" support/R85CG.lean
+          "$name/bin/lean" -o support/R85CG.olean support/R85CG.lean | tee "$p/R85CG.log"
+          cp "$d/R85CH_r1.lean" support/R85CH.lean
+          "$name/bin/lean" -o support/R85CH.olean support/R85CH.lean | tee "$p/R85CH.log"
+          cp "$d/R85CI_r1.lean" support/R85CI.lean
+          "$name/bin/lean" -o support/R85CI.olean support/R85CI.lean | tee "$p/R85CI.log"
+          cp "$d/R85CJ_r1.lean" support/R85CJ.lean
+          "$name/bin/lean" -o support/R85CJ.olean support/R85CJ.lean | tee "$p/R85CJ.log"
+          cp "$d/R85CK_r3.lean" support/R85CK.lean
+          "$name/bin/lean" -o support/R85CK.olean support/R85CK.lean | tee "$p/R85CK.log"
+          cp "$d/R85CL_r1.lean" support/R85CL.lean
+          "$name/bin/lean" -o support/R85CL.olean support/R85CL.lean | tee "$p/R85CL.log"
+          cp "$d/R85CM_r2.lean" support/R85CM.lean
+          "$name/bin/lean" -o support/R85CM.olean support/R85CM.lean | tee "$p/R85CM.log"
+          cp "$d/R85CN_r2.lean" support/R85CN.lean
+          "$name/bin/lean" -o support/R85CN.olean support/R85CN.lean | tee "$p/R85CN.log"
+          cp "$d/R85CO_r2.lean" support/R85CO.lean
+          "$name/bin/lean" -o support/R85CO.olean support/R85CO.lean | tee "$p/R85CO.log"
+          cp "$d/R85CP_r1.lean" support/R85CP.lean
+          "$name/bin/lean" -o support/R85CP.olean support/R85CP.lean | tee "$p/R85CP.log"
+          cp "$d/R85CQ_r2.lean" support/R85CQ.lean
+          "$name/bin/lean" -o support/R85CQ.olean support/R85CQ.lean | tee "$p/R85CQ.log"
+          cp "$d/R85CR_r3.lean" support/R85CR.lean
+          "$name/bin/lean" -o support/R85CR.olean support/R85CR.lean
+          cp "$d/R85CR_phase_p1.lean" support/R85CRLocal.lean
+          "$name/bin/lean" -o support/R85CRLocal.olean support/R85CRLocal.lean
+          cp "$d/R85CS_r3.lean" support/R85CS.lean
+          "$name/bin/lean" -o support/R85CS.olean support/R85CS.lean
+          cp "$d/R85CT_r2.lean" support/R85CT.lean
+          "$name/bin/lean" -o support/R85CT.olean support/R85CT.lean
+          cp "$d/R85CT_a1.lean" support/R85CTActions.lean
+          "$name/bin/lean" -o support/R85CTActions.olean support/R85CTActions.lean
+          cp "$d/R85CU_r4.lean" support/R85CU.lean
+          "$name/bin/lean" -o support/R85CU.olean support/R85CU.lean
+          cp "$d/R85CU_g1.lean" support/R85CUGuards.lean
+          "$name/bin/lean" -o support/R85CUGuards.olean support/R85CUGuards.lean
+          cp "$d/R85CV_r6.lean" support/R85CV.lean
+          "$name/bin/lean" -o support/R85CV.olean support/R85CV.lean
+          cp "$d/Kansho_r3.lean" support/Kansho.lean
+          "$name/bin/lean" -o support/Kansho.olean support/Kansho.lean
+          export PATH="$PWD/$name/bin:$PATH"
+          unset LEAN_PATH
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
+          lake exe cache get Mathlib.Tactic.Abel Mathlib.Data.ZMod.Basic Mathlib.Tactic.DeriveFintype Mathlib.CategoryTheory.Discrete.Basic Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Data.Fintype.Pi Mathlib.Data.Fintype.Prod Mathlib.Data.Fintype.EquivFin Mathlib.CategoryTheory.Sites.Grothendieck Mathlib.CategoryTheory.Types.Basic > cache.log 2>&1 || { tail -c 4096 cache.log | tee "$p/cache.log"; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD > "$p/mathlib"
+          test "$(cat "$p/mathlib")" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          lake env printenv LEAN_PATH > lepath
+          export LEAN_PATH="$PWD/support:$(cat lepath)"
+          cp "$d/R85CF_site_r1.lean" support/R85CFSite.lean
+          "$name/bin/lean" -o support/R85CFSite.olean support/R85CFSite.lean | tee "$p/R85CFSite.log"
+          cp "$d/R85CG_site_r1.lean" support/R85CGSite.lean
+          "$name/bin/lean" -o support/R85CGSite.olean support/R85CGSite.lean | tee "$p/R85CGSite.log"
+          cp "$d/R85CH_site_r3.lean" support/R85CHSite.lean
+          cp support/R85CHSite.lean "$p/previous.lean"
+          "$name/bin/lean" -o support/R85CHSite.olean support/R85CHSite.lean | tee "$p/R85CHSite.log"
+          cp "$d/R85CI_site_r1.lean" support/R85CISite.lean
+          "$name/bin/lean" -o support/R85CISite.olean support/R85CISite.lean | tee "$p/R85CISite.log"
+          cp "$d/R85CJ_site_r1.lean" support/R85CJSite.lean
+          "$name/bin/lean" -o support/R85CJSite.olean support/R85CJSite.lean | tee "$p/R85CJSite.log"
+          cp "$d/R85CK_site_r3.lean" support/R85CKSite.lean
+          "$name/bin/lean" -o support/R85CKSite.olean support/R85CKSite.lean | tee "$p/R85CKSite.log"
+          cp "$d/R85CL_site_r1.lean" support/R85CLSite.lean
+          "$name/bin/lean" -o support/R85CLSite.olean support/R85CLSite.lean | tee "$p/R85CLSite.log"
+          cp "$d/R85CM_site_r2.lean" support/R85CMSite.lean
+          "$name/bin/lean" -o support/R85CMSite.olean support/R85CMSite.lean | tee "$p/R85CMSite.log"
+          cp "$d/R85CN_site_r2.lean" support/R85CNSite.lean
+          "$name/bin/lean" -o support/R85CNSite.olean support/R85CNSite.lean | tee "$p/R85CNSite.log"
+          cp "$d/R85CO_site_r2.lean" support/R85COSite.lean
+          "$name/bin/lean" -o support/R85COSite.olean support/R85COSite.lean | tee "$p/R85COSite.log"
+          cp "$d/R85CP_site_r1.lean" support/R85CPSite.lean
+          "$name/bin/lean" -o support/R85CPSite.olean support/R85CPSite.lean | tee "$p/R85CPSite.log"
+          cp "$d/R85CR_site_r3.lean" support/R85CRSite.lean
+          "$name/bin/lean" -o support/R85CRSite.olean support/R85CRSite.lean
+          cp "$d/R85CS_site_r3.lean" support/R85CSSite.lean
+          "$name/bin/lean" -o support/R85CSSite.olean support/R85CSSite.lean
+          cp "$d/R85CT_site_r2.lean" support/R85CTSite.lean
+          "$name/bin/lean" -o support/R85CTSite.olean support/R85CTSite.lean
+          cp "$d/R85CT_x3.lean" support/R85CTX.lean
+          "$name/bin/lean" -o support/R85CTX.olean support/R85CTX.lean
+          cp "$d/R85CU_site_r4.lean" support/R85CUSite.lean
+          "$name/bin/lean" -o support/R85CUSite.olean support/R85CUSite.lean
+          cp "$d/R85CV_site_r6.lean" support/R85CVSite.lean
+          "$name/bin/lean" -o support/R85CVSite.olean support/R85CVSite.lean
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('formal/Kuu/F112/Physical.lean').read_text()
+          Path('support/Physical.lean').write_text('import Mathlib.Data.ZMod.Basic\nimport Mathlib.Tactic.DeriveFintype\nimport Mathlib.CategoryTheory.Discrete.Basic\n'+s[s.index('namespace Kuu.F112.Physical'):s.index('/-- Real original 60/90/32')]+'end Kuu.F112.Physical\n')
+          PY
+          "$name/bin/lean" -o support/Physical.olean support/Physical.lean
+          cp "$d/KanshoK2_r4.lean" support/KanshoK2.lean
+          "$name/bin/lean" -o support/KanshoK2.olean support/KanshoK2.lean
+          cp "$d/KanshoK3_r3.lean" support/KanshoK3.lean
+          "$name/bin/lean" -o support/KanshoK3.olean support/KanshoK3.lean
+          cp "$d/KanshoK3Replay_r3.lean" support/Replay.lean
+          "$name/bin/lean" -o support/Replay.olean support/Replay.lean
+          cp "$d/KanshoK4_r3.lean" support/KanshoK4.lean
+          if grep -Enw 'axiom|sorry|admit|native_decide|unsafe|GrayGrade' support/KanshoK4.lean; then exit 1; fi
+          if grep -rnw --include='*.lean' GrayGrade support; then exit 1; fi
+          sha256sum support/*.lean > "$p/inputs"
+          "$name/bin/lean" -o support/KanshoK4.olean support/KanshoK4.lean 2>&1 | tee "$p/audit"
+          python - "$p/audit" <<'PY'
+          import re,sys
+          log=open(sys.argv[1]).read()
+          assert not re.search('warning:|error:|sorry', log)
+          names=re.findall(r"'KanshoK4\.(\w+)' (?:does not depend on any axioms|depends on axioms:)",log)
+          assert sorted(names)==sorted(["joinAppend","along","reframe","extendK3","triangleValid","atRoot","containsRoot","supportIff","decodeEmit","readingBridge","selfGenerated","unsupported","patchGrows","allOff","deriveRule","optimal","birthIff","splitIff","fixedSupport","inversion","retainHigher","obstruction","noReconstruction","reverseLink","changeObstruction","mappedEvidence","noStale","revoked","safeRead","lagCost"]),names
+          for deps in re.findall(r'depends on axioms: \[([^\]]*)\]',log):
+              assert set(re.findall(r'[\w.]+',deps)) <= {'Classical.choice','propext','Quot.sound'}
+          PY
+          sha256sum "$p/inputs" "$p/audit"
+          cp "$d/KanshoK4Replay_r3.lean" support/Replay4.lean
+          if grep -Enw 'axiom|sorry|admit|native_decide|unsafe|GrayGrade' support/Replay4.lean; then exit 1; fi
+          "$name/bin/lean" -o support/Replay4.olean support/Replay4.lean 2>&1 | tee "$p/traceAudit"
+          if grep -E 'warning:|error:|sorry' "$p/traceAudit"; then exit 1; fi
+          test "$(grep -c 'axioms' "$p/traceAudit")" = 4
+          printf '%s\n' 'import Replay4' 'def main : IO Unit := Replay4.run' > Driver.lean
+          "$name/bin/lean" --run Driver.lean > "$p/rows"
+          mode=candidate
+          if test "$p" = independent; then mode=reference; fi
+          python -I "$d/kansho_k4_replay_r3.py" "$mode" "$p/rows" | tee "$p/comparison.json"
+          grep -q '524a822fe1dccccc7c0f6ef336b5d2341fb2e99e9d9e548bed06274a360c8254' "$p/comparison.json"
+          sha256sum "$p/traceAudit" "$p/rows" "$p/comparison.json"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kansho-k4-r3-${{ matrix.lane }}
+          path: ${{ matrix.lane }}
