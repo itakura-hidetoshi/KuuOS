@@ -1,0 +1,898 @@
+name: KuuOS Qi validation
+run-name: Qi v7.137 R1 All tours and cyclic frontier
+on:
+  push:
+    branches:
+      - validation/qi-v7137-phase-r1-20261226
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Enumerate unrooted cycles and graph actions
+        run: |
+          python - <<'PY'
+          import itertools as it,collections
+          class Graph(dict):
+           def __init__(self,e=()):
+            for x,y in e:self.add_edge(x,y)
+           def add_edge(self,x,y):
+            self.setdefault(x,set()).add(y);self.setdefault(y,set()).add(x)
+           def has_edge(self,x,y):return y in self[x]
+           def edges(self):return [(x,y) for x in self for y in self[x] if x<y]
+           def number_of_edges(self):return len(self.edges())
+          def aut(g):
+           order=[]
+           while len(order)<len(g):order.append(max(set(g)-set(order),key=lambda x:len(g[x]&set(order))))
+           def go(f):
+            if len(f)==len(g):yield f;return
+            x=order[len(f)];a=g[x]&set(f);b=set(f.values())
+            for y in (g[f[next(iter(a))]] if a else set(g))-b:
+             if g[y]&b=={f[t] for t in a}:yield from go({**f,x:y})
+           yield from go({})
+          V=range(12);U=lambda i:1+i%5;L=lambda i:6+i%5
+          E=[(0,U(i)) for i in range(5)]+[(11,L(i)) for i in range(5)]+[(U(i),U(i+1)) for i in range(5)]+[(L(i),L(i+1)) for i in range(5)]+[(U(i),L(i)) for i in range(5)]+[(U(i+1),L(i)) for i in range(5)]
+          G=Graph(E); T=[frozenset(x) for x in it.combinations(V,3) if all(G.has_edge(a,b) for a,b in it.combinations(x,2))]
+          D=Graph([(i,j) for i,j in it.combinations(range(20),2) if len(T[i]&T[j])==2])
+          def norm(w):
+           j=w.index(0);w=w[j:]+w[:j];return min(w,w[:1]+w[:0:-1])
+          def cycles(g):
+           def loop(w):
+            if len(w)==len(g):
+             if g.has_edge(w[-1],0) and w[1]<w[-1]:yield w
+             return
+            for v in g[w[-1]]:
+             if v not in w:yield from loop(w+(v,))
+           return set(loop((0,)))
+          A=list(aut(G))
+          B=[[T.index(frozenset(a[i] for i in t)) for t in T] for a in A]
+          def classify(g,aa):
+           c=cycles(g); n=len(c); counts=collections.Counter()
+           while c:
+            w=next(iter(c)); orbit={norm(tuple(a[i] for i in w)) for a in aa}
+            assert orbit<=c
+            counts[len(orbit)]+=1;c-=orbit
+           print(len(g),n,sum(counts.values()),counts)
+           assert (n,dict(counts))==({12:(1280,{60:8,120:6,30:2,20:1}),20:(30,{30:1})}[len(g)])
+          print(len(A),len(set(map(tuple,B))))
+          classify(G,A);classify(D,B)
+          P=[0,1,6,7,8,9,11,10,5,4,3,2]
+          def slots(v):
+           i=v-1;j=v-6
+           return [U(k) for k in range(5)] if v==0 else [L(k) for k in range(5)] if v==11 else [0,U(i+1),L(i),L(i-1),U(i-1)] if v<=5 else [11,L(j+1),U(j+1),U(j),L(j-1)]
+          w=[(P[n%12],slots(P[n%12])[n//2%5]) for n in range(60)]
+          H=Graph()
+          for x,y in w:
+           H.add_edge((x,y),(y,x));H.add_edge((x,y),(x,slots(x)[(slots(x).index(y)+1)%5]))
+          assert len(H)==60 and H.number_of_edges()==90
+          print([i for i in range(60) if H.has_edge(w[i],w[(i+1)%60])])
+          print([(d,s) for d in [1,-1] for s in range(60) if all(H.has_edge(w[(d*w.index(x)+s)%60],w[(d*w.index(y)+s)%60]) for x,y in H.edges())])
+          assert len(A)==len(set(map(tuple,B)))==sum(1 for _ in aut(H))==120
+          assert all(H.has_edge((a[x],a[y]),(a[u],a[v])) for a in A for (x,y),(u,v) in H.edges())
+          print('All 120 actions verified on the truncated graph')
+          def turns(p):
+           return [(slots(x).index(p[(i+1)%12])-slots(x).index(p[i-1]))%5 for i,x in enumerate(p)]
+          def best(p):
+           ds=turns(p)
+           return 11+((-sum(ds)-1)%5==0)
+          def orbits(g,aa):
+           c=cycles(g)
+           while c:
+            w=min(c); orbit={norm(tuple(a[i] for i in w)) for a in aa}
+            yield w,orbit
+            c-=orbit
+          def fit(p,flip):
+           ds=turns(p)
+           for signs in (it.product([1,-1],repeat=12) if flip else [[1]*12]):
+            if (sum(a*b for a,b in zip(ds,signs))+1)%5==0:break
+           else:signs=[1]*12
+           k=0; shifts=[]
+           for i,x in enumerate(p):
+            k=(k+ds[i]*signs[i])%5
+            shifts.append((slots(x).index(p[(i+1)%12])-signs[i]*(i//2+k))%5)
+           w=[(p[i%12],slots(p[i%12])[(shifts[i%12]+signs[i%12]*(i//2))%5]) for i in range(60)]
+           assert len(set(w))==60
+           n=sum(H.has_edge(w[i],w[(i+1)%60]) for i in range(60))
+           return n,shifts,signs
+          orbs=list(orbits(G,A))
+          data=[]
+          for w,o in orbs:
+           scores=set()
+           for x in o:
+            for p in [x,x[::-1]]:
+             y=fit(p,False)[0];assert y==best(p)
+             scores.add(y)
+             assert fit(p,True)[0]==12
+           data.append((w,len(o),max(scores)))
+          W=[(P[i%12],slots(P[i%12])[([1,1,1,4,1,4,1,2,0,2,4,1][i%12]+(-1 if i%12==10 else 1)*(i//2))%5]) for i in range(60)]
+          def bfs(t):
+           d={t:0};Q=[t]
+           for u in Q:
+            for v in H[u]:
+             if v not in d:d[v]=d[u]+1;Q.append(v)
+           return d
+          dist={x:bfs(x) for x in H}
+          cost=[dist[x][W[(i+1)%60]] for i,x in enumerate(W)]
+          print(cost,sum(cost),[i for i,x in enumerate(cost) if x==1])
+          print(collections.Counter(sum(dist[(0,a)][(1,b)] for a,b in zip(slots(0),L)) for L in it.permutations(slots(1))))
+
+          def allpairs(u,v):
+           return [[dist[u,x][v,y] for y in slots(v)] for x in slots(u)]
+          hist=collections.Counter()
+          for u,v in it.permutations(P,2):
+           M=allpairs(u,v)
+           totals=[sum(M[i][p[i]] for i in range(5)) for p in it.permutations(range(5))]
+           hist[min(totals),max(totals)]+=1
+           assert min(totals)>=17 and (min(totals)==17)==(v in G[u])
+          print(hist)
+          def opt(p):
+           # maximize hits subject to maximum distance 4, plus find one assignment
+           dp={0:(0,[0])}
+           for j,u in enumerate(p):
+            v=p[(j+1)%12];M=allpairs(u,v)
+            nxt={}
+            for a,(hits,w) in dp.items():
+             for b in range(5):
+              C=[M[(a+i//2)%5][(b+(i+1)//2)%5] for i in range(j,60,12)]
+              if max(C)<=4 and (b not in nxt or hits+C.count(1)>nxt[b][0]):
+               nxt[b]=hits+C.count(1),w+[b]
+            dp=nxt
+           return dp[0]
+          print(opt(P))
+          print(collections.Counter(opt(p)[0] for p in cycles(G)))
+          s=opt(P)[1]
+          def prof(s):
+           X=[(P[i%12],slots(P[i%12])[(s[i%12]+i//2)%5]) for i in range(60)]
+           return collections.Counter(dist[u][v] for u,v in zip(X,X[1:]+X[:1]))
+          print(prof(s),collections.Counter(cost))
+
+          assert prof(s)=={3:36,4:24} and sum(cost)==204
+
+          def mk(u,v):
+           if v in slots(u):return [min((k-slots(u).index(v))%5,(slots(u).index(v)-k)%5) for k in range(5)]
+           l=[min(dist[u,x][v,y] for y in slots(v)) for x in slots(u)]
+           return [1+(k==l.index(max(l))) for k in range(5)]
+          def fee(x,v):return mk(x[0],v)[slots(x[0]).index(x[1])]
+          print(min(dist[x][y]-fee(x,y[0])-fee(y,x[0]) for x in H for y in H if x[0]!=y[0] and y[0] not in slots(x[0])))
+          print([sum(fee((u,x),v)<<(2*(5*u+k)) for u in range(12) for k,x in enumerate(slots(u))) for v in range(12)])
+          dp={tuple(slots(0)):(0,[])}
+          for j,u in enumerate(P):
+           v=P[(j+1)%12];nxt={}
+           for a,(m,w) in dp.items():
+            for b in it.permutations(slots(v)):
+             ds=[dist[u,x][v,y] for x,y in zip(a,b)]
+             if max(ds)>4:continue
+             k=m+ds.count(1)
+             if b not in nxt or nxt[b][0]<k:nxt[b]=(k,w+[a])
+           dp=nxt
+          m,frames=dp[tuple(slots(0)[1:]+slots(0)[:1])]
+          X=[(P[i%12],frames[i%12][i//12]) for i in range(60)]
+          print(m,collections.Counter(dist[x][y] for x,y in zip(X,X[1:]+X[:1])))
+
+          assert m==12 and all(dist[x][y] in (1,4) for x,y in zip(X,X[1:]+X[:1]))
+
+          def validate_tour(p):
+           # Choose fixed matchings on the last ten transitions.
+           rest=[matches[u,v][0] for u,v in zip(p[2:],p[3:]+p[:1])]
+           for a,b in it.product(matches[p[0],p[1]],matches[p[1],p[2]]):
+            x=slots(p[0])[0];seen=set()
+            for _ in range(5):
+             seen.add(x)
+             for fn in [a,b]+rest:x=fn[x]
+            if len(seen)==5:return True
+           return False
+          matches={(u,v):[dict(zip(slots(u),q)) for q in it.permutations(slots(v)) if sorted(dist[u,x][v,y] for x,y in zip(slots(u),q))==[1,4,4,4,4]] for u in G for v in G[u]}
+          assert all(len(L)==4 for L in matches.values())
+          assert sum(validate_tour(p) for p in cycles(G))==1280
+          print('1280 tours with two adjustable matchings')
+
+          print('by orbit',collections.Counter(z for w,n,z in data))
+          print('P',fit(P,False),fit(P,True))
+          print('best',next((x,fit(x,False)) for x in sorted(cycles(G)) if best(x)==12))
+          assert collections.Counter(z for w,n,z in data)=={11:6,12:11}
+          PY
+      - name: Materialize pinned canonical worktree from full omega
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor c52b8e35c35f1647255396be3a2954fb43948d95 HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" c52b8e35c35f1647255396be3a2954fb43948d95
+          test "$(git -C canonical rev-parse HEAD)" = c52b8e35c35f1647255396be3a2954fb43948d95
+      - name: Bind candidate and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD > "$out/base.txt"
+          git -C proposal rev-parse HEAD > "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean > "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 827db218a85012d75de82085c8e3e9d2f59e2ef6
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$(git -C proposal rev-parse c52b8e35c35f1647255396be3a2954fb43948d95^{tree})"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean)" = cbb1de63e881540ee16e144c20289ddeea7e4611
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean)" = 1636b5d72c638560f81bde6aeab3a621a60b0a63
+          cp "proposal/formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean" "$out/candidate.lean"
+          cp "canonical/formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean" "$out/parent.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907463684" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="c52b8e35c35f1647255396be3a2954fb43948d95" and .digest=="sha256:641c3ffbde32ff430eef6d320862b4bd5f5697ac9514ba9825e3216a82bce21c" and .expired==false' "$out/catalog.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51934320455" > "$out/parent-run.json"
+          jq -e '.head_sha=="cfcd7266de15a3e5be6d29e9220197ed14ee50a7" and .status=="completed" and .conclusion=="success"' "$out/parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907491500" > "$out/parent-artifact.json"
+          jq -e '.workflow_run.id==51934320455 and .digest=="sha256:2701accbd708aa48d663a024ae3d24af1ed4d0f0517aa663d7d8859b4d7ef911" and .expired==false' "$out/parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907491500/zip" > "$RUNNER_TEMP/v7136-independent.zip"
+          echo "2701accbd708aa48d663a024ae3d24af1ed4d0f0517aa663d7d8859b4d7ef911  $RUNNER_TEMP/v7136-independent.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v7136-independent.zip"
+          unzip -p "$RUNNER_TEMP/v7136-independent.zip" candidate.lean | cmp - "$out/parent.lean"
+          unzip -p "$RUNNER_TEMP/v7136-independent.zip" independent-receipt.json > "$out/v7136-receipt.json"
+          unzip -p "$RUNNER_TEMP/v7136-independent.zip" locked-dependencies.json > "$out/v7136-pins.json"
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7137"
+          rec=json.loads((out/"v7136-receipt.json").read_bytes())
+          assert rec["status"]=="QI_V7136_INDEPENDENT_GREEN" and rec["actual_mcp_evaluation"] and rec["independent_ci"]
+          assert rec["candidate_blob"]=="cbb1de63e881540ee16e144c20289ddeea7e4611"
+          assert rec["source_sha256"]==hashlib.sha256((out/"parent.lean").read_bytes()).hexdigest()
+          d=rec.pop("receipt_digest")
+          assert d=="8a7c0800280c31253136f8f6713051c6e47f88cabfe473cd5d033aec67a6a0b0"
+          assert hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(",",":")).encode()).hexdigest()==d
+          PY
+
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-c52b8e35c35f1647255396be3a2954fb43948d95
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51936497412" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907613144" > "$out/cache-artifact.json"
+          jq -e '.id == 51936497412 and .head_sha == "c52b8e35c35f1647255396be3a2954fb43948d95" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17907613144 and .size_in_bytes == 1244079606 and .digest == "sha256:5889afd5b911776e708a070e797172f35028b20133cf0cbca803403b0eb6d8f3" and .workflow_run.id == 51936497412 and .workflow_run.head_sha == "c52b8e35c35f1647255396be3a2954fb43948d95" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=c52b8e35c35f1647255396be3a2954fb43948d95 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base c52b8e35c35f1647255396be3a2954fb43948d95 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17907613144
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v7137"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          cmp "$out/v7136-pins.json" "$out/locked-dependencies.json"
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60PhaseUniversalV7_136' 'import Mathlib.Algebra.FreeMonoid.Basic' 'import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete' > "$out/ImportProbe.lean"
+          if ! lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60PhaseUniversalV7_136 Mathlib.Algebra.FreeMonoid.Basic Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60PhaseUniversalV7_136.olean
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          git diff --exit-code
+      - name: Evaluate omega in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          target="formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v7137"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names) == len(set(names)) == 29
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60SharedEdgeV7137."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V7137_R1_DIRECT_LEAN_GREEN","base":"c52b8e35c35f1647255396be3a2954fb43948d95","candidate_blob":"827db218a85012d75de82085c8e3e9d2f59e2ef6","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":29,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"evaluation_omega_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/QiC60PhaseFrontierV7_137.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.QiC60PhaseFrontierV7_137
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Match, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Flip, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Port, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137At, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Side, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137In, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Route, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Roads, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Turn, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Orbit, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Full, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Table, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Close, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Two, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Scan, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Inject, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Complete, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Lap, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Schedule, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Tour, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137All, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Feasible, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Frontier, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Mirror, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Reverse, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Long, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Clocks, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Score, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Demand]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/QiC60PhaseFrontierV7_137.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v7137-r1-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v7137/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Enumerate unrooted cycles and graph actions
+        run: |
+          python - <<'PY'
+          import itertools as it,collections
+          class Graph(dict):
+           def __init__(self,e=()):
+            for x,y in e:self.add_edge(x,y)
+           def add_edge(self,x,y):
+            self.setdefault(x,set()).add(y);self.setdefault(y,set()).add(x)
+           def has_edge(self,x,y):return y in self[x]
+           def edges(self):return [(x,y) for x in self for y in self[x] if x<y]
+           def number_of_edges(self):return len(self.edges())
+          def aut(g):
+           order=[]
+           while len(order)<len(g):order.append(max(set(g)-set(order),key=lambda x:len(g[x]&set(order))))
+           def go(f):
+            if len(f)==len(g):yield f;return
+            x=order[len(f)];a=g[x]&set(f);b=set(f.values())
+            for y in (g[f[next(iter(a))]] if a else set(g))-b:
+             if g[y]&b=={f[t] for t in a}:yield from go({**f,x:y})
+           yield from go({})
+          V=range(12);U=lambda i:1+i%5;L=lambda i:6+i%5
+          E=[(0,U(i)) for i in range(5)]+[(11,L(i)) for i in range(5)]+[(U(i),U(i+1)) for i in range(5)]+[(L(i),L(i+1)) for i in range(5)]+[(U(i),L(i)) for i in range(5)]+[(U(i+1),L(i)) for i in range(5)]
+          G=Graph(E); T=[frozenset(x) for x in it.combinations(V,3) if all(G.has_edge(a,b) for a,b in it.combinations(x,2))]
+          D=Graph([(i,j) for i,j in it.combinations(range(20),2) if len(T[i]&T[j])==2])
+          def norm(w):
+           j=w.index(0);w=w[j:]+w[:j];return min(w,w[:1]+w[:0:-1])
+          def cycles(g):
+           def loop(w):
+            if len(w)==len(g):
+             if g.has_edge(w[-1],0) and w[1]<w[-1]:yield w
+             return
+            for v in g[w[-1]]:
+             if v not in w:yield from loop(w+(v,))
+           return set(loop((0,)))
+          A=list(aut(G))
+          B=[[T.index(frozenset(a[i] for i in t)) for t in T] for a in A]
+          def classify(g,aa):
+           c=cycles(g); n=len(c); counts=collections.Counter()
+           while c:
+            w=next(iter(c)); orbit={norm(tuple(a[i] for i in w)) for a in aa}
+            assert orbit<=c
+            counts[len(orbit)]+=1;c-=orbit
+           print(len(g),n,sum(counts.values()),counts)
+           assert (n,dict(counts))==({12:(1280,{60:8,120:6,30:2,20:1}),20:(30,{30:1})}[len(g)])
+          print(len(A),len(set(map(tuple,B))))
+          classify(G,A);classify(D,B)
+          P=[0,1,6,7,8,9,11,10,5,4,3,2]
+          def slots(v):
+           i=v-1;j=v-6
+           return [U(k) for k in range(5)] if v==0 else [L(k) for k in range(5)] if v==11 else [0,U(i+1),L(i),L(i-1),U(i-1)] if v<=5 else [11,L(j+1),U(j+1),U(j),L(j-1)]
+          w=[(P[n%12],slots(P[n%12])[n//2%5]) for n in range(60)]
+          H=Graph()
+          for x,y in w:
+           H.add_edge((x,y),(y,x));H.add_edge((x,y),(x,slots(x)[(slots(x).index(y)+1)%5]))
+          assert len(H)==60 and H.number_of_edges()==90
+          print([i for i in range(60) if H.has_edge(w[i],w[(i+1)%60])])
+          print([(d,s) for d in [1,-1] for s in range(60) if all(H.has_edge(w[(d*w.index(x)+s)%60],w[(d*w.index(y)+s)%60]) for x,y in H.edges())])
+          assert len(A)==len(set(map(tuple,B)))==sum(1 for _ in aut(H))==120
+          assert all(H.has_edge((a[x],a[y]),(a[u],a[v])) for a in A for (x,y),(u,v) in H.edges())
+          print('All 120 actions verified on the truncated graph')
+          def turns(p):
+           return [(slots(x).index(p[(i+1)%12])-slots(x).index(p[i-1]))%5 for i,x in enumerate(p)]
+          def best(p):
+           ds=turns(p)
+           return 11+((-sum(ds)-1)%5==0)
+          def orbits(g,aa):
+           c=cycles(g)
+           while c:
+            w=min(c); orbit={norm(tuple(a[i] for i in w)) for a in aa}
+            yield w,orbit
+            c-=orbit
+          def fit(p,flip):
+           ds=turns(p)
+           for signs in (it.product([1,-1],repeat=12) if flip else [[1]*12]):
+            if (sum(a*b for a,b in zip(ds,signs))+1)%5==0:break
+           else:signs=[1]*12
+           k=0; shifts=[]
+           for i,x in enumerate(p):
+            k=(k+ds[i]*signs[i])%5
+            shifts.append((slots(x).index(p[(i+1)%12])-signs[i]*(i//2+k))%5)
+           w=[(p[i%12],slots(p[i%12])[(shifts[i%12]+signs[i%12]*(i//2))%5]) for i in range(60)]
+           assert len(set(w))==60
+           n=sum(H.has_edge(w[i],w[(i+1)%60]) for i in range(60))
+           return n,shifts,signs
+          orbs=list(orbits(G,A))
+          data=[]
+          for w,o in orbs:
+           scores=set()
+           for x in o:
+            for p in [x,x[::-1]]:
+             y=fit(p,False)[0];assert y==best(p)
+             scores.add(y)
+             assert fit(p,True)[0]==12
+           data.append((w,len(o),max(scores)))
+          W=[(P[i%12],slots(P[i%12])[([1,1,1,4,1,4,1,2,0,2,4,1][i%12]+(-1 if i%12==10 else 1)*(i//2))%5]) for i in range(60)]
+          def bfs(t):
+           d={t:0};Q=[t]
+           for u in Q:
+            for v in H[u]:
+             if v not in d:d[v]=d[u]+1;Q.append(v)
+           return d
+          dist={x:bfs(x) for x in H}
+          cost=[dist[x][W[(i+1)%60]] for i,x in enumerate(W)]
+          print(cost,sum(cost),[i for i,x in enumerate(cost) if x==1])
+          print(collections.Counter(sum(dist[(0,a)][(1,b)] for a,b in zip(slots(0),L)) for L in it.permutations(slots(1))))
+
+          def allpairs(u,v):
+           return [[dist[u,x][v,y] for y in slots(v)] for x in slots(u)]
+          hist=collections.Counter()
+          for u,v in it.permutations(P,2):
+           M=allpairs(u,v)
+           totals=[sum(M[i][p[i]] for i in range(5)) for p in it.permutations(range(5))]
+           hist[min(totals),max(totals)]+=1
+           assert min(totals)>=17 and (min(totals)==17)==(v in G[u])
+          print(hist)
+          def opt(p):
+           # maximize hits subject to maximum distance 4, plus find one assignment
+           dp={0:(0,[0])}
+           for j,u in enumerate(p):
+            v=p[(j+1)%12];M=allpairs(u,v)
+            nxt={}
+            for a,(hits,w) in dp.items():
+             for b in range(5):
+              C=[M[(a+i//2)%5][(b+(i+1)//2)%5] for i in range(j,60,12)]
+              if max(C)<=4 and (b not in nxt or hits+C.count(1)>nxt[b][0]):
+               nxt[b]=hits+C.count(1),w+[b]
+            dp=nxt
+           return dp[0]
+          print(opt(P))
+          print(collections.Counter(opt(p)[0] for p in cycles(G)))
+          s=opt(P)[1]
+          def prof(s):
+           X=[(P[i%12],slots(P[i%12])[(s[i%12]+i//2)%5]) for i in range(60)]
+           return collections.Counter(dist[u][v] for u,v in zip(X,X[1:]+X[:1]))
+          print(prof(s),collections.Counter(cost))
+
+          assert prof(s)=={3:36,4:24} and sum(cost)==204
+
+          def mk(u,v):
+           if v in slots(u):return [min((k-slots(u).index(v))%5,(slots(u).index(v)-k)%5) for k in range(5)]
+           l=[min(dist[u,x][v,y] for y in slots(v)) for x in slots(u)]
+           return [1+(k==l.index(max(l))) for k in range(5)]
+          def fee(x,v):return mk(x[0],v)[slots(x[0]).index(x[1])]
+          print(min(dist[x][y]-fee(x,y[0])-fee(y,x[0]) for x in H for y in H if x[0]!=y[0] and y[0] not in slots(x[0])))
+          print([sum(fee((u,x),v)<<(2*(5*u+k)) for u in range(12) for k,x in enumerate(slots(u))) for v in range(12)])
+          dp={tuple(slots(0)):(0,[])}
+          for j,u in enumerate(P):
+           v=P[(j+1)%12];nxt={}
+           for a,(m,w) in dp.items():
+            for b in it.permutations(slots(v)):
+             ds=[dist[u,x][v,y] for x,y in zip(a,b)]
+             if max(ds)>4:continue
+             k=m+ds.count(1)
+             if b not in nxt or nxt[b][0]<k:nxt[b]=(k,w+[a])
+           dp=nxt
+          m,frames=dp[tuple(slots(0)[1:]+slots(0)[:1])]
+          X=[(P[i%12],frames[i%12][i//12]) for i in range(60)]
+          print(m,collections.Counter(dist[x][y] for x,y in zip(X,X[1:]+X[:1])))
+
+          assert m==12 and all(dist[x][y] in (1,4) for x,y in zip(X,X[1:]+X[:1]))
+
+          def validate_tour(p):
+           # Choose fixed matchings on the last ten transitions.
+           rest=[matches[u,v][0] for u,v in zip(p[2:],p[3:]+p[:1])]
+           for a,b in it.product(matches[p[0],p[1]],matches[p[1],p[2]]):
+            x=slots(p[0])[0];seen=set()
+            for _ in range(5):
+             seen.add(x)
+             for fn in [a,b]+rest:x=fn[x]
+            if len(seen)==5:return True
+           return False
+          matches={(u,v):[dict(zip(slots(u),q)) for q in it.permutations(slots(v)) if sorted(dist[u,x][v,y] for x,y in zip(slots(u),q))==[1,4,4,4,4]] for u in G for v in G[u]}
+          assert all(len(L)==4 for L in matches.values())
+          assert sum(validate_tour(p) for p in cycles(G))==1280
+          print('1280 tours with two adjustable matchings')
+
+          print('by orbit',collections.Counter(z for w,n,z in data))
+          print('P',fit(P,False),fit(P,True))
+          print('best',next((x,fit(x,False)) for x in sorted(cycles(G)) if best(x)==12))
+          assert collections.Counter(z for w,n,z in data)=={11:6,12:11}
+          PY
+      - name: Materialize pinned canonical worktree from full omega
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor c52b8e35c35f1647255396be3a2954fb43948d95 HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" c52b8e35c35f1647255396be3a2954fb43948d95
+          test "$(git -C canonical rev-parse HEAD)" = c52b8e35c35f1647255396be3a2954fb43948d95
+      - name: Bind candidate and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD > "$out/base.txt"
+          git -C proposal rev-parse HEAD > "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean > "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 827db218a85012d75de82085c8e3e9d2f59e2ef6
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$(git -C proposal rev-parse c52b8e35c35f1647255396be3a2954fb43948d95^{tree})"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean)" = cbb1de63e881540ee16e144c20289ddeea7e4611
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean)" = 1636b5d72c638560f81bde6aeab3a621a60b0a63
+          cp "proposal/formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean" "$out/candidate.lean"
+          cp "canonical/formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean" "$out/parent.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907463684" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="c52b8e35c35f1647255396be3a2954fb43948d95" and .digest=="sha256:641c3ffbde32ff430eef6d320862b4bd5f5697ac9514ba9825e3216a82bce21c" and .expired==false' "$out/catalog.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51934320455" > "$out/parent-run.json"
+          jq -e '.head_sha=="cfcd7266de15a3e5be6d29e9220197ed14ee50a7" and .status=="completed" and .conclusion=="success"' "$out/parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907491500" > "$out/parent-artifact.json"
+          jq -e '.workflow_run.id==51934320455 and .digest=="sha256:2701accbd708aa48d663a024ae3d24af1ed4d0f0517aa663d7d8859b4d7ef911" and .expired==false' "$out/parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907491500/zip" > "$RUNNER_TEMP/v7136-independent.zip"
+          echo "2701accbd708aa48d663a024ae3d24af1ed4d0f0517aa663d7d8859b4d7ef911  $RUNNER_TEMP/v7136-independent.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v7136-independent.zip"
+          unzip -p "$RUNNER_TEMP/v7136-independent.zip" candidate.lean | cmp - "$out/parent.lean"
+          unzip -p "$RUNNER_TEMP/v7136-independent.zip" independent-receipt.json > "$out/v7136-receipt.json"
+          unzip -p "$RUNNER_TEMP/v7136-independent.zip" locked-dependencies.json > "$out/v7136-pins.json"
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7137"
+          rec=json.loads((out/"v7136-receipt.json").read_bytes())
+          assert rec["status"]=="QI_V7136_INDEPENDENT_GREEN" and rec["actual_mcp_evaluation"] and rec["independent_ci"]
+          assert rec["candidate_blob"]=="cbb1de63e881540ee16e144c20289ddeea7e4611"
+          assert rec["source_sha256"]==hashlib.sha256((out/"parent.lean").read_bytes()).hexdigest()
+          d=rec.pop("receipt_digest")
+          assert d=="8a7c0800280c31253136f8f6713051c6e47f88cabfe473cd5d033aec67a6a0b0"
+          assert hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(",",":")).encode()).hexdigest()==d
+          PY
+
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-c52b8e35c35f1647255396be3a2954fb43948d95
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/51936497412" > "$out/cache-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17907613144" > "$out/cache-artifact.json"
+          jq -e '.id == 51936497412 and .head_sha == "c52b8e35c35f1647255396be3a2954fb43948d95" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+          jq -e '.id == 17907613144 and .size_in_bytes == 1244079606 and .digest == "sha256:5889afd5b911776e708a070e797172f35028b20133cf0cbca803403b0eb6d8f3" and .workflow_run.id == 51936497412 and .workflow_run.head_sha == "c52b8e35c35f1647255396be3a2954fb43948d95" and .expired == false' "$out/cache-artifact.json"
+          GITHUB_SHA=c52b8e35c35f1647255396be3a2954fb43948d95 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base c52b8e35c35f1647255396be3a2954fb43948d95 2>&1 | tee "$out/cache-restore.log"
+          grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17907613144
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v7137"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          cmp "$out/v7136-pins.json" "$out/locked-dependencies.json"
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.QiC60PhaseUniversalV7_136' 'import Mathlib.Algebra.FreeMonoid.Basic' 'import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete' > "$out/ImportProbe.lean"
+          if ! lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.QiC60PhaseUniversalV7_136 Mathlib.Algebra.FreeMonoid.Basic Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60PhaseUniversalV7_136.olean
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          git diff --exit-code
+      - name: Evaluate omega in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          target="formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v7137"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms (\w+)$",src)
+          assert len(names) == len(set(names)) == 29
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60SharedEdgeV7137."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V7137_R1_DIRECT_LEAN_GREEN","base":"c52b8e35c35f1647255396be3a2954fb43948d95","candidate_blob":"827db218a85012d75de82085c8e3e9d2f59e2ef6","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":29,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"evaluation_omega_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/QiC60PhaseFrontierV7_137.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.QiC60PhaseFrontierV7_137
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Match, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Flip, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Port, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137At, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Side, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137In, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Route, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Roads, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Turn, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Orbit, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Full, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Table, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Close, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Two, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Scan, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Inject, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Complete, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Lap, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Schedule, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Tour, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137All, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Feasible, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Frontier, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Mirror, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Reverse, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Long, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Clocks, `KUOS.Architecture.QiC60SharedEdgeV7137.SelectedV7137Score, `KUOS.Architecture.QiC60SharedEdgeV7137.selectedV7137Demand]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/QiC60PhaseFrontierV7_137.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Verify 13 actual theorems with pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v7137-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v7137-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v7137-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/qi-v7137-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7137"
+          target=root/"formal/KUOS/Architecture/QiC60PhaseFrontierV7_137.lean"
+          parent=root/"formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean"
+          olean=root/".lake/build/lib/lean/KUOS/Architecture/QiC60PhaseUniversalV7_136.olean"
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p):return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f:json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r=raw["result"];assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,parent,olean,root/"formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean",root/".lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean",root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          before=inputs();save("mcp-inputs-before.json",before)
+          expected=read(out/"direct-axioms.json")
+          names=re.findall(r"(?m)^theorem (selectedV7137\w+)",target.read_text())
+          assert names==["selectedV7137Roads","selectedV7137Turn","selectedV7137Two","selectedV7137Inject","selectedV7137Complete","selectedV7137Schedule","selectedV7137All","selectedV7137Frontier","selectedV7137Mirror","selectedV7137Reverse","selectedV7137Long","selectedV7137Clocks","selectedV7137Demand"]
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"Qi-v7137-independent","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              available=c.request("tools/list");save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(available))
+              rel=str(target.relative_to(root))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.QiC60SharedEdgeV7137."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw);v=structured(raw)
+                  assert axes(v["axioms"])==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes(v["axioms"])
+          finally:c.close()
+          assert inputs()==before
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7137"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7137"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==13 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="QI_V7137_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v7137-r1-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v7137/
+          if-no-files-found: error
+          retention-days: 30
+
+
+
