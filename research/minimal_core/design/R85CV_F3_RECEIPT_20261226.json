@@ -1,0 +1,335 @@
+{
+  "r6": "5ece9099d64d002c0b699c986f1cb9c42a91f60b",
+  "base": "43277ad24e2281ea8951e9d59116ab8649757a0c",
+  "five": {
+    "sha": "3720357ce766752ae0b45884389e7cbde07887d5",
+    "run": 51960469790,
+    "jobs": [
+      {
+        "name": "sandbox",
+        "id": 160652327383,
+        "conclusion": "success",
+        "worker": "94013e88-de3f-4786-b3b4-df1c44059c70"
+      },
+      {
+        "name": "independent",
+        "id": 160652327795,
+        "conclusion": "success",
+        "worker": "eb5d6af3-a86a-4c08-87a1-8f8c9636f38d"
+      }
+    ],
+    "axioms": [
+      "'Kuu.F112.Physical.cvNoRecovery' does not depend on any axioms",
+      "'Kuu.F112.Physical.cvFiveProof' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "artifacts": [
+      {
+        "name": "r85cv-five-f3-independent",
+        "id": 17917995645,
+        "digest": "sha256:c8b8070f6119f44b1137cc8abcf3b28840d2d8082fc1dfd18d04e12721df1152"
+      },
+      {
+        "name": "r85cv-five-f3-sandbox",
+        "id": 17917228785,
+        "digest": "sha256:7b94b40db7227e89bb284afc970d91555854f2becb9663564175adabc88f90b2"
+      }
+    ]
+  },
+  "imports": [
+    "0 Kuu.Presentation",
+    "1 Kuu.Strict",
+    "2 Kuu.Incidence",
+    "3 Kuu.F112.TotalChange",
+    "4 Kuu.F112.Physical",
+    "5 Kuu.F112.Zigzag",
+    "6 Kuu.F112.Localization",
+    "7 Kuu.F112.KernelEquivalence",
+    "8 Kuu.F112.Overlap",
+    "9 Kuu.F112.FaceRewrite",
+    "10 Kuu.F112.PolygonBoundary",
+    "11 Kuu.F112.PolygonRawLoop",
+    "12 Kuu.F112.PolygonFan",
+    "13 Kuu.F112.PolygonDisk",
+    "14 Kuu.F112.PolygonSource",
+    "15 Kuu.F112.PolygonRotation",
+    "16 Kuu.F112.PolygonRotationSound",
+    "17 Kuu.F112.PolygonRotationTransport",
+    "18 Kuu.F112.PolygonRotationNaturality",
+    "19 Kuu.F112.PolygonThreeCell",
+    "20 Kuu.F112.PolygonThreeProof",
+    "21 Kuu.F112.PolygonBracketRoutes",
+    "22 Kuu.F112.PolygonBracketCells",
+    "23 Kuu.F112.PolygonBracketThreeCategory",
+    "24 Kuu.F112.PolygonDepthAxes",
+    "25 Kuu.F112.PolygonDepthRoutes",
+    "26 Kuu.F112.PolygonDepthThreeComparison",
+    "27 Kuu.F112.PolygonDepthPentagon",
+    "28 Kuu.F112.PolygonDepthSquare",
+    "29 Kuu.F112.PolygonDepthGeneralRoutes",
+    "30 Kuu.F112.PolygonDepthTrace",
+    "31 Kuu.F112.PolygonDepthTraceCells",
+    "32 Kuu.F112.NativeBlocks",
+    "33 Kuu.F112.PolygonNativeBlocks",
+    "34 Kuu.F112.NativeAxisTraces",
+    "35 Kuu.F112.PolygonNativeF41ComparisonObstruction",
+    "36 Kuu.F112.PolygonNativeF45PropTraceComparison",
+    "37 Kuu.F112.PolygonNativeF40FunctorComparison",
+    "38 Kuu.F112.PolygonNativeF45Source",
+    "39 Kuu.F112.PolygonNativeF54Rotation",
+    "40 Kuu.F112.PolygonNativeF45FunctorAxes",
+    "41 Kuu.F112.PolygonNativeF54Chains",
+    "42 Kuu.F112.PolygonNativeF54FunctorChains",
+    "43 Kuu.F112.PolygonNativeF54DepthRoutes",
+    "44 Kuu.F112.PolygonNativeF54FunctorDepthRoutes",
+    "45 Kuu.F112.PolygonNativeF55Square",
+    "46 Kuu.F112.PolygonNativeF55Presented",
+    "47 Kuu.F112.PolygonNativeF55Shadow",
+    "48 Kuu.F112.PolygonNativeF55FunctorCells",
+    "49 Kuu.F112.PolygonNativeF55ThreeCategory",
+    "50 Kuu.F112.PolygonNativeF55Target",
+    "51 Kuu.F112.PolygonNativeF55Receivers",
+    "52 Kuu.F112.PolygonNativeF55ChargeRigidity",
+    "53 Kuu.F112.PolygonNativeF55PhaseChoice",
+    "54 Kuu.F112.PolygonNativeF55FunctorReceivers",
+    "55 Kuu.F112.PolygonNativeF55FunctorQuotient",
+    "56 Kuu.F112.PolygonNativeF54PentagonNaturality",
+    "57 Kuu.F112.PolygonNativeF55PentagonBoundaryDescent",
+    "58 Kuu.F112.PolygonNativeF55NorthPentagonTransport",
+    "59 Kuu.F112.PolygonNativeF55UnitDepthPentagonTransport",
+    "60 Kuu.F112.PolygonNativeF55MixedDepthPentagonTransport",
+    "61 Kuu.F112.PolygonNativeF55SymbolicTailPentagon",
+    "62 Kuu.F112.PolygonNativeF54GeneralCastCoherence",
+    "63 Kuu.F112.PolygonNativeF54GeneralRootReduction",
+    "64 Kuu.F112.PolygonNativeF54PackedCastRotation",
+    "65 Kuu.F112.PolygonNativeF54PackedRootNaturality",
+    "66 Kuu.F112.PolygonNativeF54RootStepNormalization",
+    "67 Kuu.F112.PolygonNativeF54RootTransportCancellation",
+    "68 Kuu.F112.PolygonNativeF55HorizontalFunctoriality",
+    "69 Kuu.F112.PolygonNativeF55RawStrictificationBoundary",
+    "70 Kuu.F112.PolygonNativeF55RawVerticalNormalizationP59",
+    "71 Kuu.F112.PolygonNativeF55StrictPathObserverP60",
+    "72 Kuu.F112.PolygonNativeF55RawPathNormalizerFunctorP60",
+    "73 Kuu.F112.PolygonNativeF55HorizontalStrictPathBoundaryP61",
+    "74 Kuu.F112.PolygonNativeF55TypedUnitCongruenceP62",
+    "75 Kuu.F112.PolygonNativeF55ContextPathActionsP63",
+    "76 Kuu.F112.PolygonNativeF55StructuralUnitQuotientP64",
+    "77 Kuu.F112.PolygonNativeF55ContextUnitDescentP65",
+    "78 Kuu.F112.PolygonNativeF55C60InterchangeRouteObstructionP66",
+    "79 Kuu.F112.PolygonNativeF55TypedSquareRouteComparisonP67",
+    "80 Kuu.F112.PolygonNativeF55ContextSquareComparisonP68",
+    "81 Kuu.F112.PolygonNativeF55HigherHomTransportBoundaryP69",
+    "82 Kuu.F112.PolygonNativeF55HigherHomRepresentativeTransportP70",
+    "83 Kuu.F112.PolygonNativeF55HigherTransportQuotientP71",
+    "84 Kuu.F112.PolygonNativeF55TransportShadowCocycleP72",
+    "85 Kuu.F112.PolygonNativeF55PentagonChargeTransportDescentP73",
+    "86 Kuu.F112.PolygonNativeF55LinearChargeDescentP74",
+    "87 Kuu.F112.PolygonNativeF55GradedTransportCoherenceP75",
+    "88 Kuu.F112.PolygonNativeF55BridgeTransportPathCoherenceP76",
+    "89 Kuu.F112.PolygonNativeF55RawVerticalFourCellP77",
+    "90 Kuu.F112.PolygonNativeF55RawFourVerticalCategoryP78",
+    "91 Kuu.F112.PolygonNativeF55RawFourHorizontalUnitObstructionP79",
+    "92 Kuu.F112.PolygonNativeF55P62RelativeUnitFourCellP80",
+    "93 Kuu.F112.PolygonNativeF55P80UnitFourVerticalCategoryP81",
+    "94 Kuu.F112.PolygonNativeF55P80HorizontalContextObstructionP82",
+    "95 Kuu.F112.PolygonNativeF55P62HorizontalContextObstructionP83",
+    "96 Kuu.F112.PolygonNativeF55P80HorizontalPathCongruenceP84",
+    "97 Kuu.F112.PolygonNativeF55P84HorizontalFourCellP85",
+    "98 Kuu.F112.PolygonNativeF55P86ContextPathCongruence",
+    "99 Kuu.F112.PolygonNativeF55P86ContextFourCell",
+    "100 Kuu.F112.PolygonNativeF55P87ClosedFourCellCore",
+    "101 Kuu.F112.PolygonNativeF55P87ClosedPathCongruence",
+    "102 Kuu.F112.PolygonNativeF55P87ClosedHorizontalCategory",
+    "103 Kuu.F112.PolygonNativeF55P88InterchangeWordInvariant",
+    "104 Kuu.F112.PolygonNativeF55P88InterchangeObstruction",
+    "105 Kuu.F112.PolygonNativeF55P89InterchangeFourCell",
+    "106 Kuu.F112.PolygonNativeF55P89StrictHorizontalCategory",
+    "107 Kuu.F112.PolygonNativeF55P90AssociatorSourceBoundary",
+    "108 Kuu.F112.PolygonNativeF55P90TripleRouteNaturalityBoundary",
+    "109 Kuu.F112.PolygonNativeF55P91RotationDefectConstraint",
+    "110 Kuu.F112.PolygonNativeF55P91FullWitnessRouteQuotient",
+    "111 Kuu.F112.PolygonNativeF55P91HorizontalRouteCongruence",
+    "112 Kuu.F112.PolygonNativeF55P92OriginalUnitNaturalityNoGo",
+    "113 Kuu.F112.PolygonNativeF55P92ExplicitAssocNaturalityPresentation",
+    "114 Kuu.F112.PolygonNativeF55P93AssocQuotientHorizontalCoherence",
+    "115 Kuu.F112.PolygonNativeF55P93OriginalToAssocNonfaithfulness",
+    "116 Kuu.F112.PolygonNativeF55P93AssocFourCellCoherence",
+    "117 Kuu.F112.PolygonNativeF55P93FourQuotientStrictInterchange",
+    "118 Kuu.F112.PolygonNativeF55P94UnitFourCellPresentation",
+    "119 Kuu.F112.PolygonNativeF55P94UnitFourQuotientHorizontalCategory",
+    "120 Kuu.F112.PolygonNativeF55P94CPentagonPastingBoundary",
+    "121 Kuu.F112.PolygonNativeF55P94CGroupoidFourPresentation",
+    "122 Kuu.F112.PolygonNativeF55P94CNonabelianWordObstruction",
+    "123 Kuu.F112.PolygonNativeF55P94DK5FiveStageTypedShell",
+    "124 Kuu.F112.PolygonNativeF55P94DK5NineGenuineFaceCells",
+    "125 Kuu.F112.PolygonNativeF55P94DK5NineFaceAnchoredBoundaries",
+    "126 Kuu.F112.PolygonNativeF55P94GroupoidFourCellCompletion",
+    "127 Kuu.F112.PolygonNativeF55P94DK5InterchangeWordNoDescent",
+    "128 Kuu.F112.PolygonNativeF55P94DK5InterchangeNormalClosure",
+    "129 Kuu.F112.PolygonNativeF55P94DK5PeifferInterchangeEnvelope",
+    "130 Kuu.F112.PolygonNativeF55P94DK5PhysicalPairInterchanges",
+    "131 Kuu.F112.PolygonNativeF55P94DK5AllTypedFourCellWordKernel",
+    "132 Kuu.F112.PolygonNativeF55P94DK5GroupoidPeifferDescent",
+    "133 Kuu.F112.PolygonNativeF55P94DK5OrientedNaturalityObstruction",
+    "134 Kuu.F112.PolygonNativeF55P94DK5GlobalNineFaceShelling",
+    "135 Kuu.F112.PolygonNativeF55P94DK5TypedPentagonatorBoundary",
+    "136 Kuu.F112.PolygonNativeF55P94DK5TypedGlobalF54Routes",
+    "137 Kuu.F112.PolygonNativeC60K5TypedGaugeCoherence",
+    "138 Kuu.F112.PolygonNativeF55P94DK5TypedWhiskeredSeams",
+    "139 Kuu.F112.PolygonNativeF55P94DK5TypedStructuralSeam",
+    "140 Kuu.F112.PolygonNativeF55P94DK5MoreTypedPentagonSeams",
+    "141 Kuu.F112.PolygonNativeF55P94DK5ContextTypedPentagonSeams",
+    "142 Kuu.F112.PolygonNativeF55P94DK5NaturalitySquare0TypedSeam",
+    "143 Kuu.F112.PolygonNativeF55P94DK5NaturalitySquare1TypedSeam",
+    "144 Kuu.F112.PolygonNativeF55P94DK5NaturalitySquare2TypedOrientation",
+    "145 Kuu.F112.PolygonNativeF55P94DK5EightFaceTypedParallelBoundary",
+    "146 Kuu.F112.PolygonNativeF55P94DK5ReorientedTypedNineCycle",
+    "147 Kuu.F112.PolygonNativeF55P94DK5ShellingNoncommutativeGap",
+    "148 Kuu.F112.PolygonNativeF55P94DK5ReorientedPentagonatorPeiffer",
+    "149 Kuu.F112.PolygonNativeF55P94DK5ReorientedPentagonatorModThreeObstruction",
+    "150 Kuu.F112.PolygonNativeF55P94DK5TypedFourCellModThreeCongruence",
+    "151 Kuu.F112.PolygonNativeF55P94DK5TypedFourCellPeifferWordBridge",
+    "152 Kuu.F112.PolygonNativeF55P94DK5TypedHorizontalPeifferInterchange",
+    "153 Kuu.F112.PolygonNativeF55P94DK5TypedFiveCellInterchanger",
+    "154 Kuu.F112.PolygonNativeF55P94DK5TypedFiveCellHorizontalNaturality",
+    "155 Kuu.F112.PolygonNativeF55P94DK5TypedSixCellNaturalityCube",
+    "156 Kuu.F112.PolygonNativeF55P94DK5TypedSixCellChargeAndGroupoid",
+    "157 Kuu.F112.PolygonNativeF55P94DK5FiveCellShapeCharge",
+    "158 Kuu.F112.PolygonNativeF55P94DK5PreNaturalitySixCellObstruction",
+    "159 Kuu.F112.PolygonNativeF55P94DK5PentagonatorSixCellNecessity",
+    "160 Kuu.F112.PolygonNativeF55P94DK5HorizontalSquarePermutation",
+    "161 Kuu.F112.PolygonNativeF55P94DK5PreSquareSixCellObstruction",
+    "162 Kuu.F112.PolygonNativeF55P94DK5PentagonatorHorizontalSquareNecessity",
+    "163 Kuu.F112.PolygonNativeF55P94DK5SingleSquareSixCellPolicy",
+    "164 Kuu.F112.PolygonNativeF55P94DK5SingleSquareMutualDerivation",
+    "165 Kuu.F112.PolygonNativeF55P94DK5PentagonatorSingleSquareMinimality",
+    "166 Kuu.F112.PolygonNativeF55P94DK5SixCellSquareProvenance",
+    "167 Kuu.F112.PolygonNativeF55P94DK5CoreSevenCellProvenanceObstruction",
+    "168 Kuu.F112.PolygonNativeF55P94DK5TypedSevenCellSquareComparison",
+    "169 Kuu.F112.PolygonNativeF55P94DK5SevenCellSixGroupoid",
+    "170 Kuu.F112.PolygonNativeF55P94DK5PentagonatorSevenCellNecessity",
+    "171 Kuu.F112.PolygonNativeF55P94DK5SevenCellNonabelianPasting",
+    "172 Kuu.F112.PolygonNativeF55P94DK5TypedEightCellInterchange",
+    "173 Kuu.F112.PolygonNativeF55P94DK5PentagonatorEightCellNecessity",
+    "174 Kuu.F112.PolygonNativeF55P94DK5EightCellUnitCriticalPair",
+    "175 Kuu.F112.PolygonNativeF55P94DK5TypedNineCellUnitObstruction",
+    "176 Kuu.F112.PolygonNativeF55P94DK5NineCellNonabelianPasting",
+    "177 Kuu.F112.PolygonNativeF55P94DK5TypedTenCellSquareComparison",
+    "178 Kuu.F112.PolygonNativeF55P94DK5TenCellNineGroupoid",
+    "179 Kuu.F112.PolygonNativeF55P94DK5PentagonatorTenCellNecessity",
+    "180 Kuu.F112.PolygonNativeF55P94DK5TenCellNonabelianPasting",
+    "181 Kuu.F112.PolygonNativeF55P94DK5TypedElevenCellSquareComparison",
+    "182 Kuu.F112.PolygonNativeF55P94DK5ElevenCellTenGroupoid",
+    "183 Kuu.F112.PolygonNativeF55P94DK5PentagonatorElevenCellNecessity",
+    "184 Kuu.F112.PolygonNativeF55P94DK5ElevenCellNonabelianPasting",
+    "185 Kuu.F112.PolygonNativeF55P94DK5TypedTwelveCellSquareComparison",
+    "186 Kuu.F112.PolygonNativeF55P94DK5TwelveCellElevenGroupoid",
+    "187 Kuu.F112.PolygonNativeF55P94DK5PentagonatorTwelveCellNecessity",
+    "188 Kuu.F112.PolygonNativeF55P94DK5TwelveCellNonabelianPasting",
+    "189 Kuu.F112.PolygonNativeF55P94DK5TypedThirteenCellSquareComparison",
+    "190 Kuu.F112.PolygonNativeF55P94DK5ThirteenCellTwelveGroupoid",
+    "191 Kuu.F112.PolygonNativeF55P94DK5PentagonatorThirteenCellNecessity"
+  ],
+  "digest": "b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3",
+  "failure": {
+    "sha": "15bf7e9b2cd99f469988fa9de40ee01305a3b9b8",
+    "run": 51956650688,
+    "jobs": [
+      160640388078,
+      160640388524
+    ],
+    "issue": "timeout isDefEq at obtain"
+  },
+  "runs": [
+    [
+      "vpartial",
+      "5ece9099d64d002c0b699c986f1cb9c42a91f60b",
+      [
+        [
+          "R58",
+          51959780930,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "vf3",
+      "3720357ce766752ae0b45884389e7cbde07887d5",
+      [
+        [
+          "R85CV f3 Five direct",
+          51960469790,
+          "success"
+        ],
+        [
+          "R58",
+          51960466988,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "v6",
+      "6cc68693c2d5edce209fd29ff308601a76650c4e",
+      [
+        [
+          "R85CV r6 site and metacognition",
+          51957081998,
+          "success"
+        ],
+        [
+          "R58",
+          51957079132,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "ve",
+      "665f91a2f3b3e33c6f299f0082f2f15bb9f26bb4",
+      [
+        [
+          "R85CV synthesis and reaction",
+          51955693448,
+          "success"
+        ],
+        [
+          "R58",
+          51955691069,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "vch",
+      "5a6081e38279f6a0e81cf9280e6121afebd6b84e",
+      [
+        [
+          "R85CV exact reverse chain",
+          51956333756,
+          "success"
+        ],
+        [
+          "R58",
+          51956331469,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "val",
+      "b831c589e3eac5a892b8b2a0be7f67e42fe983df",
+      [
+        [
+          "R85CV finite alphabet synthesis",
+          51956839716,
+          "success"
+        ],
+        [
+          "R58",
+          51956837156,
+          "failure"
+        ]
+      ]
+    ]
+  ]
+}
