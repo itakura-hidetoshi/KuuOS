@@ -1,0 +1,11 @@
+{
+  "stage": "R85CN R2",
+  "votes": "KEEP",
+  "retry": "KEEP",
+  "augment": "NO_UNIFORM_GAIN",
+  "original_finiteness": "HOLD",
+  "history": "INDUCED_FIBERS",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
