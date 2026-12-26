@@ -1,0 +1,32 @@
+name: R85CV synthesis and reaction
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cv-experiment.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        variant: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/minimal_core/integration
+            formal/Kuu
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          python -I -B research/minimal_core/integration/r85cv_five.py
+          cd research/minimal_core/integration
+          python -I -B r85cv_trial.py ${{ matrix.variant }} cost.json > normal.json
+          python -I -B -O r85cv_trial.py ${{ matrix.variant }} > optimized.json
+          cmp normal.json optimized.json
+          echo "e2cead9d2d8c9bc2dd083dcba7d257f77eab0d2615ec8ba8f9d6e0acfaf3094c  normal.json" | sha256sum -c -
+          cat cost.json normal.json
