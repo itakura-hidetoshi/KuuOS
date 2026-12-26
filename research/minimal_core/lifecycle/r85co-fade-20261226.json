@@ -1,0 +1,11 @@
+{
+  "stage": "R85CO R2",
+  "votes": "COMPRESS_AFTER_DURABLE_FENCE",
+  "retry": "KEEP",
+  "augment": "NO_UNIFORM_GAIN",
+  "original_finiteness": "HOLD",
+  "history": "DEPENDENT_TRANSPORT",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
