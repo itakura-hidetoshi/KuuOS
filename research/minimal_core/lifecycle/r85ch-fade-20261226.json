@@ -1,0 +1,10 @@
+{
+ "stage":"R85CH R3",
+ "basis":"R85CH_RESULTS_20261226.json",
+ "simultaneous_stale_deletion":{"decision":"REJECT","disconnect":1462},
+ "full_period4":{"decision":"DOMINATED_ON_REGISTERED_TOTALS","by":"short1"},
+ "sequential_sleep":{"decision":"LIMITED","condition":"detours in final graph for every removed edge","does_not_establish":"failure resilience"},
+ "probe_off":{"decision":"HOLD","right_censored_each_plan":1462},
+ "capacity_truncation":{"decision":"FADE","missing":28855,"maximum_matching_missing":4160,"matching_cpu_advantage":"NO_DATA"},
+ "authority":"NO_CHANGE","GRAVE":"HOLD","SUPERSEDE":"HOLD","reward":"PAUSED","production":"NO_CHANGE"
+}
