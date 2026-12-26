@@ -1,0 +1,39 @@
+name: Kansho K7 trial 4
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k7-trial4.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = c792c7e2345064e9c0e7045a81104372bb5a6181
+          p=${{ matrix.lane }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          sha256sum "$d"/{kansho_k2.py,kansho_k4.py,kansho_k5_trial1.py,kansho_k6_trial1.py,kansho_k7_trial4.py} | tee "$p/inputs"
+          python -I -B "$d/kansho_k7_trial4.py" "$p" > "$p/result.json"
+          sha256sum "$p/result.json"
+          echo "86dbad35b50610b6cdf2a9e30d9ae50517fac1770286b9641631f1046455a473  $p/result.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kansho-k7-trial4-${{ matrix.lane }}
+          path: ${{ matrix.lane }}
