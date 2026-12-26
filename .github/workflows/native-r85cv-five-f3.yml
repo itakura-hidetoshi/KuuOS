@@ -1,0 +1,102 @@
+name: R85CV f3 Five direct
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cv-five-f3.yml]
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ddbcbd053e93fea8536f205561bb2c6f2859909a
+          git merge-base --is-ancestor fc8db964e45765907e2ab59647ac5bfb9b2a68d7 HEAD
+          test "$(git rev-parse fc8db964e45765907e2ab59647ac5bfb9b2a68d7^)" = 68f2b542027daa5bdbba4d21c0f57e4861336a3b
+          test "$(git diff --no-renames --name-status 68f2b542027daa5bdbba4d21c0f57e4861336a3b HEAD | cut -f1 | sort -u)" = A
+          p=sandbox
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH"
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
+          python -I -B "$d/r85cv_build_f3.py" | tee "$p/imports"
+          git -C .lake/packages/mathlib rev-parse HEAD > "$p/mathlib"
+          test "$(cat "$p/mathlib")" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          export LEAN_PATH="$PWD/support:$(lake env printenv LEAN_PATH)"
+          lean "$d/R85CV_five_f3.lean" | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 2
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85cv-five-f3-sandbox
+          path: sandbox
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ddbcbd053e93fea8536f205561bb2c6f2859909a
+          git merge-base --is-ancestor fc8db964e45765907e2ab59647ac5bfb9b2a68d7 HEAD
+          test "$(git rev-parse fc8db964e45765907e2ab59647ac5bfb9b2a68d7^)" = 68f2b542027daa5bdbba4d21c0f57e4861336a3b
+          test "$(git diff --no-renames --name-status 68f2b542027daa5bdbba4d21c0f57e4861336a3b HEAD | cut -f1 | sort -u)" = A
+          p=independent
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH"
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
+          python -I -B "$d/r85cv_build_f3.py" | tee "$p/imports"
+          git -C .lake/packages/mathlib rev-parse HEAD > "$p/mathlib"
+          test "$(cat "$p/mathlib")" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          export LEAN_PATH="$PWD/support:$(lake env printenv LEAN_PATH)"
+          lean "$d/R85CV_five_f3.lean" | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 2
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r85cv-five-f3-independent
+          path: independent
+          if-no-files-found: error
