@@ -1,0 +1,183 @@
+{
+  "root": "4e6cc7c0f4f73bc2b48400946ce2664791387a9d",
+  "plan": "f9fe6aaae8cd5c8a48f32685265df8687e9c7576",
+  "prior": "R85CT_RECEIPT_20261226.json",
+  "runs": [
+    {
+      "sha": "ef68a1931e39304a34bb7f0292b2bd68424794e2",
+      "run": 51954310061,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160633056952,
+          "conclusion": "success",
+          "worker": "8531273b-af65-4be4-ac1a-e92c4a888ef6"
+        },
+        {
+          "name": "sandbox",
+          "id": 160633057238,
+          "conclusion": "success",
+          "worker": "1d63c26a-b215-4c7d-a84a-3a2d7db1d804"
+        }
+      ],
+      "axioms": [
+        "'R85CU.hitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.preserveAll' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.cascade' does not depend on any axioms",
+        "'R85CU.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.glue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.arity' does not depend on any axioms",
+        "'R85CU.noGreatest' does not depend on any axioms",
+        "'R85CU.diagonal' does not depend on any axioms",
+        "'R85CU.selfIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.diagonalTotal' does not depend on any axioms",
+        "'R85CU.protectedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.returnIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.largest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.domainIso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.onDomainComponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.liftMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.uniqueObject' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.siblingIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.sectionRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.retainRoute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CU.leastCost' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85cu-r4-independent",
+          "id": 17914072819,
+          "digest": "sha256:238c980f79efd3f72274daf40401d11b8210c496c70d2d6eacb2b1fc343cf41b"
+        },
+        {
+          "name": "r85cu-r4-sandbox",
+          "id": 17913424717,
+          "digest": "sha256:d68f1ef82265804f3d0e296f28cfca1ab60073f2b6dc699e665b855a4a89f260"
+        }
+      ]
+    },
+    {
+      "sha": "3523639fc7d87c918e3a69d4adfb2cc12a4ce7fa",
+      "run": 51953815112,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160631446267,
+          "conclusion": "success",
+          "worker": "37680f28-ac27-4f3d-8b16-441ebfc57b10"
+        },
+        {
+          "name": "independent",
+          "id": 160631446737,
+          "conclusion": "success",
+          "worker": "84ce67cc-c57f-4a13-9cd6-7fec879537af"
+        }
+      ],
+      "axioms": [
+        "'R85CU.Guards.flipCommutes' does not depend on any axioms",
+        "'R85CU.Guards.loopIff' does not depend on any axioms",
+        "'R85CU.Guards.triangle' does not depend on any axioms",
+        "'R85CU.Guards.anyTwo' does not depend on any axioms",
+        "'R85CU.Guards.repairLast' does not depend on any axioms",
+        "'R85CU.Guards.versionGuard' depends on axioms: [propext]",
+        "'R85CU.Guards.noSingleBit' does not depend on any axioms",
+        "'R85CU.Guards.noConstant' does not depend on any axioms",
+        "'R85CU.Guards.delayedFlip' does not depend on any axioms"
+      ],
+      "artifacts": [
+        {
+          "name": "r85cu-g1-independent",
+          "id": 17914845235,
+          "digest": "sha256:70859e679fb0dc27e22b416ed0ce56d2a8dcc89ad87bfd006dc2dad0f8653506"
+        },
+        {
+          "name": "r85cu-g1-sandbox",
+          "id": 17914520685,
+          "digest": "sha256:7f1dcc1f2e6c7f464856e056648d3433d762ad11257122cc658bb6a382a3b5c6"
+        }
+      ]
+    },
+    {
+      "sha": "fe10d7d4664f766ceb3130a717a48ddcbbc87cd2",
+      "run": 51953739059,
+      "jobs": [
+        {
+          "name": "verify (reference)",
+          "id": 160631184194,
+          "conclusion": "success",
+          "worker": "82b2347c-1797-40b3-bc62-0ff992d297ce",
+          "hash": true
+        },
+        {
+          "name": "verify (candidate)",
+          "id": 160631184566,
+          "conclusion": "success",
+          "worker": "22e2b02d-ee28-4f0b-8ce5-d6221d5045bf",
+          "hash": true
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    }
+  ],
+  "uniqueAxioms": [
+    "'R85CU.hitIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.preserveAll' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.cascade' does not depend on any axioms",
+    "'R85CU.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.glue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.arity' does not depend on any axioms",
+    "'R85CU.noGreatest' does not depend on any axioms",
+    "'R85CU.diagonal' does not depend on any axioms",
+    "'R85CU.selfIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.diagonalTotal' does not depend on any axioms",
+    "'R85CU.protectedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.returnIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.largest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.domainIso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.onDomainComponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.liftMap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.uniqueObject' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.siblingIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.sectionRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.retainRoute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.leastCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CU.Guards.flipCommutes' does not depend on any axioms",
+    "'R85CU.Guards.loopIff' does not depend on any axioms",
+    "'R85CU.Guards.triangle' does not depend on any axioms",
+    "'R85CU.Guards.anyTwo' does not depend on any axioms",
+    "'R85CU.Guards.repairLast' does not depend on any axioms",
+    "'R85CU.Guards.versionGuard' depends on axioms: [propext]",
+    "'R85CU.Guards.noSingleBit' does not depend on any axioms",
+    "'R85CU.Guards.noConstant' does not depend on any axioms",
+    "'R85CU.Guards.delayedFlip' does not depend on any axioms"
+  ],
+  "sha256": "9696da2c7437a76497e371b08382d172427de606a2063ba6481d745abb174894",
+  "failures": [
+    {
+      "sha": "d9406039dc9aee1e489525c23c4021d06d26fa26",
+      "run": 51953433129,
+      "fix": "R2 explicit Classical.byContradiction in hitIff; base imports lack by_contra."
+    },
+    {
+      "sha": "fa8352574fe986b94cc706080578e52aa15a6793",
+      "run": 51953641100,
+      "fix": "R3 replace unavailable whiskerLeft with explicit component isomorphisms and a direct NatIso construction."
+    },
+    {
+      "sha": "06bf2f87dfbb4e8879e6438988ff539226aa2f87",
+      "run": 51953987133,
+      "fix": "R4 infer asIso at its original component type before changing endpoints, add component equality."
+    }
+  ],
+  "other_R58": [
+    51953431112,
+    51953638921,
+    51953736494,
+    51953812938,
+    51953984992,
+    51954307889
+  ]
+}
