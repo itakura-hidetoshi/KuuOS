@@ -1,0 +1,10 @@
+{
+  "stage": "R85CK R3",
+  "retained_votes": "REQUIRE_BRIDGE_FOR_ALL_LIVE_CONFIGURATIONS",
+  "spent": "KEEP_UNLESS_REPLAY_EXCLUDED",
+  "stale_plan": "REVALIDATE",
+  "common": "REQUIRE_COVER_AND_DIRECTIONAL_W",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
