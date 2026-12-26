@@ -1,0 +1,26 @@
+name: R85CS packed table and replay correspondence
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cs-packed.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        variant: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python -I -B r85cs_packed.py ${{ matrix.variant }} | tee packed.json
+          grep -F cabd61830b080961eea758f5b49b989d77068ada4523fd67dafc6aa9cfbbe1d9 packed.json
