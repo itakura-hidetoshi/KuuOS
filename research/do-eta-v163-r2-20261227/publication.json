@@ -1,0 +1,324 @@
+{
+  "stage": "do-eta-v163-r2-20261227",
+  "parallel": {
+    "current": "d8c5771ed1586e118fbd1969eceacaf04edd00e1",
+    "changes": [
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_140.lean",
+        "added"
+      ]
+    ]
+  },
+  "base": "394766a27d09c0e6f2d3ff9bf377aa2b5e11bb29",
+  "validation": "e7b04755aa08de9244036d5bfee396bb5b0dd4ce",
+  "formal": "d09effc57aed88e0bc0324ccb6311e0e745bf51a",
+  "pr": 4164,
+  "merge": "d7fefa2c44d5ee6ce67176e705c27ed6e69508f3",
+  "lean": "formal/KUOS/Architecture/DependentOriginationEtaV163.lean",
+  "blob": "b9d2bae100b1a00ea3a346b72c68a4c6e8914748",
+  "run": 52016435255,
+  "jobs": [
+    160830456109,
+    160832310171
+  ],
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 25,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "ascend163": [
+        "Classical.choice"
+      ],
+      "capacity163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compact163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "deadline163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "determined163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactTest163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "genuine163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independent163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftArrow163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "limit163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimal163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noFixed163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "point163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "propagate163": [
+        "Classical.choice"
+      ],
+      "record163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeated163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "represent163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rounds163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "section163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "simultaneous163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "steady163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "test163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "thin163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "394766a27d09c0e6f2d3ff9bf377aa2b5e11bb29",
+    "candidate_blob": "b9d2bae100b1a00ea3a346b72c68a4c6e8914748",
+    "candidate_head": "e7b04755aa08de9244036d5bfee396bb5b0dd4ce",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "6720d3926eff93d76036ff16470949d0042ff3534bf2aff8fdb1ba85e01279cb",
+      "candidate-blob.txt": "efe9420eccf5b7d3e43109f671ada9c778999efa1d1e7608b10e98b68b82eef3",
+      "candidate.lean": "67bc9151b242f2712d3a6b1b047f624da2f775849b3907732bc74b85d1265fab",
+      "closure.txt": "dfb47b1d735a793ffc759457bfa106dd593cd77197c050e7b14fb531bce770b0",
+      "direct-axioms.json": "69d3e0c6e4231b7d5ceb88670f5d3a8352dc1252b32e55ba63f6a4cc95af5f35",
+      "direct-receipt.json": "04e20f3e3a63c856d8d8da9c8c3663e8700a371d91da555be177600eaa1bca72",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "5ed9e1be56d665cf719436205df34aed7ad3174fc7481cb906982c585f837d3d",
+      "parents.json": "eec582db67c08251659563547081616e264d69ec095bed6f67c8bf3d684cafd5",
+      "proposal.txt": "6e92966cca5357f274f392c07bde5b6fb0732a443b58f7139c1d383e9191eb64"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000467136,
+    "mcp_axioms": {
+      "capacity163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compact163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "deadline163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "determined163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exactTest163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "genuine163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimal163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noFixed163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeated163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "simultaneous163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "steady163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "thin163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal163": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "7506768300e322dda6e49e43ec3a3279bc2936741f0c809194e638d8f466a7ff",
+    "sandbox_runner": 1000467112,
+    "sandbox_zip_sha256": "596f6ba60a49a43aa766a959665f1fd5b995831f5134e2346105d9edca9979ae",
+    "source_sha256": "67bc9151b242f2712d3a6b1b047f624da2f775849b3907732bc74b85d1265fab",
+    "status": "DO_ETA_V163_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "coherence162",
+      "reach161",
+      "integrated",
+      "survival161",
+      "genuineJoint",
+      "localRestore",
+      "exact162",
+      "redundancy162",
+      "delivered159"
+    ],
+    "closure": 15579,
+    "lake": "4761c16fd510673fe6c0259838a9998bbc4f46cfc741e3fc9853d81933f278c6",
+    "direct": "38358db50e063bf114134e8ec2d095f4f7046574bb66ebc821f08043f4404a53",
+    "parent_olean": "b8228112633eebd58d6405b772fc7abc53e8f6e1cac5b16375d89b83d950feb6"
+  },
+  "governance": {
+    "id": 52017757328,
+    "jobs": [
+      [
+        160834688422,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160834991511,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160834991554,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160834991602,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160837226050,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "prior": [
+    {
+      "run": 52015999277,
+      "sha": "01b6abf6f7f7ea4c91135cdc9d0ebd8d5f27d8b0",
+      "job": 160829079353,
+      "step": [
+        "Verify the reflection and universal comparison in Lean"
+      ],
+      "diagnostics": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:286:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `propagate163 H P Q a",
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:378:26: error(lean.unknownIdentifier): Unknown identifier `Rte`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:378:26: error(lean.unknownIdentifier): Unknown identifier `Rte`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:378:36: error(lean.unknownIdentifier): Unknown identifier `Tri`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:379:11: error(lean.unknownIdentifier): Unknown identifier `Space₅`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:386:14: error(lean.unknownIdentifier): Unknown constant `genuine163`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV163.lean:448:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "repair": "Rewrite by the propagation equation, import the exact local native F45/F55 binder context from v160 and beta-reduce the post-crash update before selecting its branch."
+    }
+  ],
+  "scope": "Prove equivalence between path independence for actual rotations and the short diagram tests at individual generators. Establish the locally thin special case and combine the criterion with non-groupoid admissibility, the restriction equivalence and the two swallowtails. General short diagram equality and full tricategorical universality remain open.\n\nRepresent a Hom tower with equivalence transitions at stage zero. Derive filling via compact parameters with closed extension conditions. Construct simultaneous finite-window observations and the genuine Five instance. Give an obstruction for uniformly bounded memory, and an exact multi-bit state bound under full pattern realization. Prove stable round-boundary data under repeated budgeted erasures and an N times D handover bound under scheduled sends and bounded acknowledgements. No arbitrary asynchronous liveness claim.\n\nSingle additive Lean module. [Sandbox and independent certification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52016435255). Validation base 394766a27d09c0e6f2d3ff9bf377aa2b5e11bb29 formal base d8c5771ed1586e118fbd1969eceacaf04edd00e1 validation e7b04755aa08de9244036d5bfee396bb5b0dd4ce blob b9d2bae100b1a00ea3a346b72c68a4c6e8914748 receipt 7506768300e322dda6e49e43ec3a3279bc2936741f0c809194e638d8f466a7ff.",
+  "open": [
+    "actual short generator equalities in general targets",
+    "full tricategorical coherence",
+    "pseudonaturality for varying Hom tests and general representability",
+    "streaming arbitrary witnesses",
+    "unbounded communication outages and actual process quiescence"
+  ]
+}
