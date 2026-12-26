@@ -1,0 +1,66 @@
+#include <cmath>
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <random>
+using namespace std;
+struct S {
+ double a=1,b=1,c=1; int k=0;
+ bool on() const {
+ if(k)return k==3;
+ double m=a+b+c,p=(a+2*b+3*c)/(4*m);
+ return p-p*log2(p)-(1-p)*log2(1-p)-((a+c)*.8112781244591328+b)/m>=.6;
+ }
+ S step(int i,bool g)const{
+ double x=a*(g?(i?1:3):1),y=b*(g?2:1),z=c*(g?(i?3:1):1),m=x+y+z;
+ return {21*x+m,21*y+m,21*z+m,g?0:k+1};
+ }
+};
+S reach(string p){S x;for(char i:p)x=x.step(i-'0',x.on());return x;}
+
+struct Sample { S s; string h; };
+int maxq=0,leaves=0;
+
+bool search_word(const vector<S>&v,int n,string &w){
+ bool g=v[0].on();
+ for(size_t j=1;j<v.size();j++)if(g!=v[j].on())return true;
+ if(!n)return false;
+ vector<S> z(v.size());
+ for(int i=0;i<=g;i++){
+   for(size_t j=0;j<v.size();j++)z[j]=v[j].step(i,g);
+   w+=char(48+i);
+   if(search_word(z,n-1,w))return true;
+   w.pop_back();
+ }
+ return false;
+}
+void partition(const vector<Sample>&v){
+ if(v.size()>1){
+  vector<S> vv;
+  for(auto &u:v)vv.push_back(u.s);
+  string arg;
+  if(search_word(vv,6,arg)||search_word(vv,12,arg)||search_word(vv,16,arg)||search_word(vv,19,arg)||search_word(vv,21,arg)){
+   vector<Sample>a,b;
+   for(auto &u:v){
+    auto z=u.s;
+    for(char bit:arg)z=z.step(bit-48,z.on());
+    (z.on()?b:a).push_back(u);
+   }
+   cout<<"? "<<arg<<"\n";maxq=max(maxq,(int)arg.size());
+   partition(a);partition(b);return;
+  }
+ }
+ cout<<"= "<<v[0].h<<"\n";leaves++;
+}
+int main(int argc,char**argv){
+ mt19937 gen(177);
+ vector<Sample> v;
+ for(int i=0;i<atoi(argv[1]);i++){
+  string h;
+  for(int j=0;j<26;j++)h+=char(48+gen()%2);
+  v.push_back({reach(h),h});
+ }
+ partition(v);
+ cerr<<leaves<<" "<<maxq<<endl;
+}

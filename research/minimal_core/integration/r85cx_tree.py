@@ -1,0 +1,27 @@
+from pathlib import Path
+import sys
+exec(Path(__file__).with_name("r85cx_37.py").read_text().split("left=")[0])
+sys.setrecursionlimit(4000)
+lines=Path(sys.argv[2]).read_text().splitlines()
+check(lines)
+def replay(q,s,bit):
+    for c in q:
+        s=move(s,c,exact(s))
+    check(exact(s)==bit)
+def visit(i,path):
+    line=lines[i]
+    if line.startswith('? '):
+        word=line[2:]
+        check(len(word)<=21 and set(word)<=set("01"))
+        j,n,u=visit(i+1,path+[(word,False)])
+        k,m,v=visit(j,path+[(word,True)])
+        return k,n+m,max(u,v)
+    check(line.startswith('= '))
+    history=line[2:]
+    check(len(history)==26 and set(history)<=set("01"))
+    s=reach(history)
+    for q,b in path:replay(q,s,b)
+    return i+1,1,len(path)
+last,n,depth=visit(0,[])
+check(last==len(lines)==2*n-1)
+print(json.dumps(dict(leaves=n,minBits=(n-1).bit_length(),queries=max(len(q)-2 for q in lines if q[0]=='?'),treeDepth=depth),sort_keys=True))
