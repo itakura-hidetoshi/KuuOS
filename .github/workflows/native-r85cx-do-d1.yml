@@ -1,0 +1,66 @@
+name: R85CX DO d1 stack binding
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cx-do-d1.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  binding:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/checkout@v6
+        with:
+          ref: 8619787f25cc0b83b4b19483877c4aad0c1cf67c
+          path: certified
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Verify certified dependency scope
+        working-directory: certified
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8619787f25cc0b83b4b19483877c4aad0c1cf67c
+          python - <<'PY'
+          import scripts.ci_verified_lean_project_cache_v1 as c
+          sha='8619787f25cc0b83b4b19483877c4aad0c1cf67c'
+          s=c.local_scope(c.ROOT,sha)
+          e=c.find_artifact(c.api,s,sha)
+          print(c.digest(s))
+          c.restore(c.ROOT,s,e)
+          PY
+      - name: Verify live representables
+        working-directory: certified
+        run: |
+          set -euo pipefail
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          echo '5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH" MATHLIB_NO_CACHE_ON_UPDATE=1
+          test -f .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV117.olean
+          lake exe cache get >cache.log 2>&1 || { tail -c 1500 cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD
+          lake env lean ../research/minimal_core/integration/R85CX_DO_d1.lean 2>&1 | tee ../binding.log
+          test "$(grep -c 'axioms' ../binding.log)" = 2
+          if grep -E 'sorry|warning:|error:' ../binding.log; then exit 1; fi
+          LC_ALL=C sort ../cx-names.txt | sha256sum
+      - uses: actions/upload-artifact@v4
+        with:
+          name: R85CX-d1-${{ matrix.role }}
+          path: |
+            binding.log
+            cx-names.txt
