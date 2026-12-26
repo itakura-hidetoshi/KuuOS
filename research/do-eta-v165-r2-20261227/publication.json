@@ -1,0 +1,441 @@
+{
+  "stage": "do-eta-v165-r2-20261227",
+  "parallel": {
+    "current": "3e7369690ec20d79365c5dc86279865fab72d6fa",
+    "changes": []
+  },
+  "base": "3e7369690ec20d79365c5dc86279865fab72d6fa",
+  "validation": "19a3dc4889a70e9bdbb842cfa7203119fea3299e",
+  "formal": "a4866ac777a9c76f8dd0afa9edf3fe90d081450c",
+  "pr": 4168,
+  "merge": "8608263bb2e57ca70b92cc6b3d7d4757a4915f1c",
+  "lean": "formal/KUOS/Architecture/DependentOriginationEtaV165.lean",
+  "blob": "42d4dd993460f1595e9aa4ccc144311dee38e195",
+  "run": 52023641216,
+  "jobs": [
+    160853515218,
+    160855369230
+  ],
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 39,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "acknowledged165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "balance165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branchBound165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branchOnly165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cell165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "charge165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choice165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choose165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coded165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codedStage165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "competitive165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "composite165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "composition165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "defect165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "delivered165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "elementary165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finish165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "natural165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normal165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "online165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onlineRestore165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outgoing165": [],
+      "queue165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quiet165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "remaining165": [
+        "Quot.sound",
+        "propext"
+      ],
+      "route165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "short165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spend165": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stable165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "total165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unit165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "vertical165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "walk165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "width165": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "3e7369690ec20d79365c5dc86279865fab72d6fa",
+    "candidate_blob": "42d4dd993460f1595e9aa4ccc144311dee38e195",
+    "candidate_head": "19a3dc4889a70e9bdbb842cfa7203119fea3299e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "73887064a34dd63117e277dd04ff70bfc54daae27e298c00862612c0532e8ffe",
+      "candidate-blob.txt": "b97c2a384d7521516c68586047651a592fbb01ab8430d3b2d4379cc18fb0ce89",
+      "candidate.lean": "a8185d6ff8a9e2755f545f943e76b1b798228858c1ab577d009d6204b9acffd8",
+      "closure.txt": "913d5976b896a2bc553448ded0f4bffc055e2b77b4f4b791c38dbdf700b481c6",
+      "direct-axioms.json": "219cf4d733750f607f0cf255246a016334c362f1857ac6f48e7c74d6b25ffdd5",
+      "direct-receipt.json": "6d7479f29bcb3d7583690209c714233db83e7e90197a266476b78d4369d536c4",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "0585deedbe3916c56d0cab9b0e1e4a09d62b5b78b7b9caccd43991e7236b12f7",
+      "parents.json": "dcc62c97566d03e62e01be957693729018d56b884dad33f7737b3c38f6aa9ea3",
+      "proposal.txt": "a9d6db420956413ac9f00817f13c0d8b87b2141e9ef5e17daf0765ad34744b3f"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000467321,
+    "mcp_axioms": {
+      "acknowledged165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "balance165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branchBound165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "branchOnly165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choice165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "codedStage165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "competitive165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "composite165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "composition165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "delivered165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "elementary165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finish165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "natural165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "onlineRestore165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "quiet165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "short165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "spend165": [
+        "Quot.sound",
+        "propext"
+      ],
+      "stable165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unit165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "vertical165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "walk165": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "width165": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "de1e0c02241fa7faa516e0a0395302b23fa91f57c3cb24728e9147866cd4fec9",
+    "sandbox_runner": 1000467318,
+    "sandbox_zip_sha256": "6e2eecb3d873f336063afe4950bfebe1d635ea3425d73659e58734d36cfd1d97",
+    "source_sha256": "a8185d6ff8a9e2755f545f943e76b1b798228858c1ab577d009d6204b9acffd8",
+    "status": "DO_ETA_V165_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "site164",
+      "oneRoot164",
+      "rotations162",
+      "reach161",
+      "intrinsic161",
+      "compactStage164",
+      "genuineJoint",
+      "changeTest162",
+      "windowCriterion",
+      "bounded164",
+      "protected164"
+    ],
+    "closure": 27208,
+    "lake": "5145b435a77401e1a8e23f40a44a6420efc798fa7dacdabf1c71c5a249448e35",
+    "direct": "e3f299ac5db385a30348d3f097986a6ee3fcf5201173d215c89113dcd522e593",
+    "parent_olean": "ff822fe504b94a21b632ad1210a2072bcbeb670e4d36d66d94903dbdeaa45214"
+  },
+  "governance": {
+    "id": 52024924330,
+    "jobs": [
+      [
+        160857610804,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160857808367,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160857808400,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160857808405,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160859730282,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "prior": [
+    {
+      "run": 52023044018,
+      "sha": "2ff8f098ad76fdc8b9a854fe4c211de354392550",
+      "job": 160851596777,
+      "step": [
+        "Verify the reflection and universal comparison in Lean"
+      ],
+      "diagnostics": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV165.lean:582:35: error: Function expected at",
+        "formal/KUOS/Architecture/DependentOriginationEtaV165.lean:582:55: error: Application type mismatch: The argument"
+      ],
+      "repair": "Type the card inequality explicitly and let Finset.sdiff_subset infer both sets from the goal."
+    }
+  ],
+  "scope": "Eliminate rigidity for actual intervals of width at most three. Reduce arbitrary interval coherence to branching sources, detect an elementary generator defect and prove route composition. The general pentagon and full tricategorical universality remain open.\n\nProve test-change compatibility for 2-cells and composites in arbitrary small-category towers. Derive compactness and closed extension conditions for genuine Five towers given closed stream codes and continuous matching. Give a causal cost bound with fixed prices and nonnegative communication charges. Derive queue termination and actual delivery for finite lost slots and protected endpoints.\n\nSingle additive Lean module. [Sandbox and independent certification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52023641216). Validation base 3e7369690ec20d79365c5dc86279865fab72d6fa formal base 3e7369690ec20d79365c5dc86279865fab72d6fa validation 19a3dc4889a70e9bdbb842cfa7203119fea3299e blob 42d4dd993460f1595e9aa4ccc144311dee38e195 receipt de1e0c02241fa7faa516e0a0395302b23fa91f57c3cb24728e9147866cd4fec9.",
+  "open": [
+    "actual generator holonomy in general targets",
+    "full tricategorical coherence",
+    "pseudonaturality for varying Hom tests and general representability",
+    "streaming arbitrary witnesses",
+    "unprotected sources and destinations, unbounded repeated failures"
+  ]
+}
