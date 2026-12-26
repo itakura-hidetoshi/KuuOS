@@ -1,0 +1,12 @@
+{
+  "stage": "R85CF",
+  "basis": "R85CF_RESULTS_20261226.json",
+  "simultaneous_individual_release": {"decision":"REJECT", "lost_sites":1462},
+  "release_before_activation": {"decision":"REJECT", "priority_switch_lost_sites":1462},
+  "global_minimum_solver": {"retirement":"HOLD","minimum_port_epochs":4888,"local_ascending":6821,"local_descending":5212,"role":"query trajectory and independent baseline"},
+  "local_mailbox": {"decision":"LIMITED","status":179654,"ack":66140,"network_cost":"NO_DATA","capacity_contention":"NO_DATA"},
+  "reward_optimization":"PAUSED",
+  "production":"NO_CHANGE",
+  "GRAVE":"HOLD",
+  "SUPERSEDE":"HOLD"
+}

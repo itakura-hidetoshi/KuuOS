@@ -1,0 +1,120 @@
+{
+  "13": {
+    "examples": {
+      "simultaneous": [
+        [
+          0,
+          0
+        ],
+        0,
+        0,
+        4095,
+        63,
+        4032
+      ]
+    },
+    "stats": {
+      "ack": 33421,
+      "different": 731,
+      "doubleHold": 11841,
+      "doubleLostPairs": 367631,
+      "doubleOK": 36405,
+      "doubleRepairedPairs": 346177,
+      "localActive": 3451,
+      "lossStep10": 60,
+      "lossStep11": 18,
+      "lossStep12": 43,
+      "lossStep7": 398,
+      "lossStep8": 147,
+      "lossStep9": 65,
+      "minimum": 2473,
+      "missingHold": 33421,
+      "nonterminal": 731,
+      "orderMatch": 33421,
+      "ownerChanged": 0,
+      "plannedGaps": 0,
+      "priorityGrantGapsIfReleaseFirst": 33421,
+      "prioritySiteGapsIfReleaseFirst": 731,
+      "recoverStep13": 6,
+      "recoverStep14": 2,
+      "recoverStep15": 76,
+      "recoverStep16": 38,
+      "recoverStep17": 84,
+      "recoverStep18": 525,
+      "restored": 731,
+      "reverseActive": 2624,
+      "safeSingles": 8772,
+      "serialHold": 6871,
+      "serialLostPairs": 90776,
+      "setChanged": 0,
+      "simultaneousLoss": 731,
+      "singleLostPairs": 33421,
+      "singleOK": 8772,
+      "singleRepairedPairs": 33421,
+      "snapshots": 987,
+      "staleHold": 33421,
+      "status": 90776,
+      "trials": 256
+    },
+    "trace": "ed426e6797379c8f8b584e2c91081f2472a18888baeeea7ceca81bd0b0eda038"
+  },
+  "9": {
+    "examples": {
+      "simultaneous": [
+        [
+          0,
+          0
+        ],
+        0,
+        0,
+        4095,
+        63,
+        4032
+      ]
+    },
+    "stats": {
+      "ack": 32719,
+      "different": 731,
+      "doubleHold": 11476,
+      "doubleLostPairs": 359909,
+      "doubleOK": 36770,
+      "doubleRepairedPairs": 338910,
+      "localActive": 3370,
+      "lossStep10": 55,
+      "lossStep11": 34,
+      "lossStep12": 58,
+      "lossStep7": 374,
+      "lossStep8": 129,
+      "lossStep9": 81,
+      "minimum": 2415,
+      "missingHold": 32719,
+      "nonterminal": 731,
+      "orderMatch": 32719,
+      "ownerChanged": 0,
+      "plannedGaps": 0,
+      "priorityGrantGapsIfReleaseFirst": 32719,
+      "prioritySiteGapsIfReleaseFirst": 731,
+      "recoverStep13": 4,
+      "recoverStep14": 7,
+      "recoverStep15": 70,
+      "recoverStep16": 46,
+      "recoverStep17": 97,
+      "recoverStep18": 507,
+      "restored": 731,
+      "reverseActive": 2588,
+      "safeSingles": 8772,
+      "serialHold": 6712,
+      "serialLostPairs": 88878,
+      "setChanged": 0,
+      "simultaneousLoss": 731,
+      "singleLostPairs": 32719,
+      "singleOK": 8772,
+      "singleRepairedPairs": 32719,
+      "snapshots": 987,
+      "staleHold": 32719,
+      "status": 88878,
+      "trials": 256
+    },
+    "trace": "e1b49ac03e40e388dca0457666561585acdb70b89c0fc755f7fe8a8b6e8c3373"
+  }
+}
