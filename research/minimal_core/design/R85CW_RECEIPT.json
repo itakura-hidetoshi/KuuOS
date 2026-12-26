@@ -1,0 +1,585 @@
+{
+  "base": "8fcd3c245ee38945e51c3a800e74d05c470154d5",
+  "plan": "8e69382ebc9478edbc043fa2c8a2975666c04a5b",
+  "runs": [
+    {
+      "sha": "58cbb8e679a3cd6ab66c44584da012a4f932535a",
+      "run": 51965113885,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160666959283,
+          "conclusion": "success",
+          "worker": "8c50f1e1-6695-4d06-92f9-09e9ecbb4a66"
+        },
+        {
+          "name": "sandbox",
+          "id": 160666959669,
+          "conclusion": "success",
+          "worker": "1b986891-1b84-4ac6-bd48-54cb3eab26e4"
+        }
+      ],
+      "axioms": [
+        "'R85CW.cvNoRecovery' does not depend on any axioms",
+        "'R85CW.allHeights' does not depend on any axioms",
+        "'R85CW.higherNoGo' does not depend on any axioms",
+        "'R85CW.splice' depends on axioms: [propext, Quot.sound]",
+        "'R85CW.classify' does not depend on any axioms",
+        "'R85CW.delayedCycle' does not depend on any axioms",
+        "'R85CW.constantReset' depends on axioms: [propext, Quot.sound]",
+        "'R85CW.noEnergyClaim' does not depend on any axioms",
+        "'R85CW.blockLaw' depends on axioms: [propext, Quot.sound]",
+        "'R85CW.periodicBlock' depends on axioms: [propext]",
+        "'R85CW.returnBound' depends on axioms: [propext, Quot.sound]",
+        "'R85CW.twoEnds' does not depend on any axioms",
+        "'R85CW.liveRepresentable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.stackTest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.reflectedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.liveStackProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.surviving' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.glueGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.seed' does not depend on any axioms",
+        "'R85CW.closedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.uniqueGlue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.allPatches' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.finiteNoLift' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85cw-r4-independent",
+          "id": 17918852105,
+          "digest": "sha256:8fe775eceeffb8c84f2a97d1b2f4e5f2f6ca7566092f78a0bd27ae70273e38b9"
+        },
+        {
+          "name": "r85cw-r4-sandbox",
+          "id": 17918409423,
+          "digest": "sha256:d0bbfaa3b62d0fa1aca353353a1e744eee46138c95fabde98e5589f0818d53fb"
+        }
+      ]
+    },
+    {
+      "sha": "8c649f7b8386bd01b03445da21ae23a342cfb739",
+      "run": 51965911727,
+      "jobs": [
+        {
+          "name": "binding (sandbox)",
+          "id": 160669503677,
+          "conclusion": "success",
+          "worker": "4efc1404-4e74-41f6-bf01-9eb6ed69ea39"
+        },
+        {
+          "name": "binding (independent)",
+          "id": 160669503984,
+          "conclusion": "success",
+          "worker": "248fce5e-60c6-461e-a599-a973587381a9"
+        }
+      ],
+      "axioms": [
+        "'R85CW.stackComponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CW.stackIrreversible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "R85CW-d3-sandbox",
+          "id": 17919101348,
+          "digest": "sha256:e63e5e18aa924b557f51563e74d38875c0cf1fe8498d86b53c84fa5734db571c"
+        },
+        {
+          "name": "R85CW-d3-independent",
+          "id": 17918872645,
+          "digest": "sha256:f68cb66dcc7249f60325f64ca702c2abf6f0a4fef5a83ba1cc22a843413b15f2"
+        }
+      ]
+    },
+    {
+      "sha": "09b33b9a8a44818a22001cc974cea4d6df9b9013",
+      "run": 51964522603,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160665101648,
+          "conclusion": "success",
+          "worker": "5c7877ec-6838-471f-8844-6c886a0e54b6",
+          "hash": true,
+          "result": {
+            "chains": 1025,
+            "delays": {
+              "fixed0": 120,
+              "fixed1": 2480,
+              "fixed2": 128,
+              "period1": 158356,
+              "period10": 450,
+              "period12": 900,
+              "period14": 1890,
+              "period16": 3840,
+              "period2": 248,
+              "period3": 192,
+              "period4": 504,
+              "period5": 480,
+              "period6": 954,
+              "period7": 2016,
+              "period8": 4080
+            },
+            "glue": 243,
+            "probes": {
+              "lost": 182,
+              "seen": 196
+            },
+            "telemetry": {
+              "all": [
+                [
+                  2
+                ]
+              ],
+              "medians": {
+                "ctFalse": [
+                  1452928094,
+                  33444,
+                  896,
+                  3
+                ],
+                "ctTrue": [
+                  1378373985,
+                  33444,
+                  897,
+                  3
+                ],
+                "cuFalse": [
+                  1428975307.5,
+                  33444,
+                  1356,
+                  2
+                ],
+                "cuTrue": [
+                  1455262004,
+                  33444,
+                  1356,
+                  2
+                ]
+              },
+              "over": 16,
+              "test": {
+                "right": 11,
+                "unknown": 13
+              },
+              "ticks": 1179648,
+              "train": [
+                [
+                  2
+                ]
+              ]
+            },
+            "tower": {
+              "missingMap": 63,
+              "propagate": 1
+            }
+          }
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160665102116,
+          "conclusion": "success",
+          "worker": "d9ad3b52-cdbe-4a22-ad63-edfdf2fb7392",
+          "hash": true,
+          "result": {
+            "chains": 1025,
+            "delays": {
+              "fixed0": 120,
+              "fixed1": 2480,
+              "fixed2": 128,
+              "period1": 158356,
+              "period10": 450,
+              "period12": 900,
+              "period14": 1890,
+              "period16": 3840,
+              "period2": 248,
+              "period3": 192,
+              "period4": 504,
+              "period5": 480,
+              "period6": 954,
+              "period7": 2016,
+              "period8": 4080
+            },
+            "glue": 243,
+            "probes": {
+              "lost": 182,
+              "seen": 196
+            },
+            "telemetry": {
+              "all": [
+                [
+                  2
+                ]
+              ],
+              "medians": {
+                "ctFalse": [
+                  1452928094,
+                  33444,
+                  896,
+                  3
+                ],
+                "ctTrue": [
+                  1378373985,
+                  33444,
+                  897,
+                  3
+                ],
+                "cuFalse": [
+                  1428975307.5,
+                  33444,
+                  1356,
+                  2
+                ],
+                "cuTrue": [
+                  1455262004,
+                  33444,
+                  1356,
+                  2
+                ]
+              },
+              "over": 16,
+              "test": {
+                "right": 11,
+                "unknown": 13
+              },
+              "ticks": 1179648,
+              "train": [
+                [
+                  2
+                ]
+              ]
+            },
+            "tower": {
+              "missingMap": 63,
+              "propagate": 1
+            }
+          }
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    },
+    {
+      "sha": "39d4e03cc0c3b6aafd381ecf560f8d45cd1a67af",
+      "run": 51965082582,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160666859450,
+          "conclusion": "success",
+          "worker": "f95777c6-0cff-47f7-a906-ca8f50ce5198",
+          "hash": true,
+          "result": {
+            "periodic": {
+              "cases": 318008,
+              "double": 16550,
+              "ones": 11897968,
+              "transient": 277006
+            }
+          }
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160666859900,
+          "conclusion": "success",
+          "worker": "aed5252b-60bc-4069-b8c6-d9dc0e8b4167",
+          "hash": true,
+          "result": {
+            "periodic": {
+              "cases": 318008,
+              "double": 16550,
+              "ones": 11897968,
+              "transient": 277006
+            }
+          }
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    }
+  ],
+  "proofs": 27,
+  "prior": {
+    "sha": "e63b37c10ade61b4fe46932839820074011ef249",
+    "run": 51964501767,
+    "jobs": [
+      {
+        "name": "independent",
+        "id": 160665034415,
+        "conclusion": "success",
+        "worker": "82a6168e-361d-4ff3-9c44-ea76204c2ea9"
+      },
+      {
+        "name": "sandbox",
+        "id": 160665034601,
+        "conclusion": "success",
+        "worker": "51ea0761-1ff6-4667-b200-86846fbaa541"
+      }
+    ],
+    "axioms": [
+      "'R85CW.cvNoRecovery' does not depend on any axioms",
+      "'R85CW.allHeights' does not depend on any axioms",
+      "'R85CW.higherNoGo' does not depend on any axioms",
+      "'R85CW.splice' depends on axioms: [propext, Quot.sound]",
+      "'R85CW.classify' does not depend on any axioms",
+      "'R85CW.delayedCycle' does not depend on any axioms",
+      "'R85CW.constantReset' depends on axioms: [propext, Quot.sound]",
+      "'R85CW.noEnergyClaim' does not depend on any axioms",
+      "'R85CW.twoEnds' does not depend on any axioms",
+      "'R85CW.liveRepresentable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.stackTest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.reflectedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.liveStackProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.surviving' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.glueGlobal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.physical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.seed' does not depend on any axioms",
+      "'R85CW.closedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'R85CW.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "artifacts": [
+      {
+        "name": "r85cw-r2-sandbox",
+        "id": 17918567390,
+        "digest": "sha256:94092109895ed0107d904e111b615c5e51c3bd581cbc359be6329379ac4c6c51"
+      },
+      {
+        "name": "r85cw-r2-independent",
+        "id": 17917404648,
+        "digest": "sha256:4b1a8b5dde08d946dd9a4e612d93569eccd319c7720ac0c47c7c86b988ede222"
+      }
+    ]
+  },
+  "verifiedDO": {
+    "artifact_digest": "743821b87dd640fd760db2e0e9fd972cafe48c1e237a6d0ffacff2e32cf5e311",
+    "artifact_id": 17918265765,
+    "artifact_size": 1253041113,
+    "job_id": 160658802783,
+    "run_attempt": 1,
+    "run_id": 51962101353,
+    "scope_digest": "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+    "source_head": "8619787f25cc0b83b4b19483877c4aad0c1cf67c"
+  },
+  "replaySHA256": [
+    "ae8d77923272b19df8f6dc0bfd827001c797f8c34c8f8ab9bbf4ba45d2d3489a",
+    "8a855dcc862411a5fca2310b705cb9552cf8e0bf38014b9aff8270dd257d9d13"
+  ],
+  "dependencyInventory": {
+    "sha": "74b60cb5b27beb7f17bbf7dd63f8fa78a2709e70",
+    "job": 160668825639,
+    "run": 51965697568,
+    "summary": [
+      "2026-12-26T15:07:31.9263818Z research 70",
+      "2026-12-26T15:07:31.9264157Z combined 1159",
+      "2026-12-26T15:07:31.9273454Z GrayGrade literal hits ['KUOS.DependentOriginationGrayKernelHexagonSixCellPastingV5_157', 'KUOS.DependentOriginationGrayC60CyclicGlobalPastingV5_156', 'KUOS.DependentOriginationGrayNativeSymmetricPhaseV5_156', 'KUOS.DependentOriginationGrayNativeBraidedCategoryV5_156', 'KUOS.DependentOriginationGrayC60MixedBoundaryThreeHomV5_195', 'KUOS.DependentOriginationGrayC60CalibratedFaceF55BridgeV5_194', 'KUOS.DependentOriginationGrayC60PhysicalFlagF55BridgeV5_194', 'KUOS.DependentOriginationGrayC60OriginalF55WhiskeringV5_193', 'KUOS.DependentOriginationGrayC60OriginalF55ThreeHomV5_192', 'KUOS.DependentOriginationGrayC60ThreeHomCategoriesV5_192', 'KUOS.DependentOriginationGrayC60PresentedInterchangerV5_191', 'KUOS.DependentOriginationGrayC60NativePathFunctorV5_189', 'KUOS.DependentOriginationGrayC60BraidedThreeSectorV5_188', 'KUOS.DependentOriginationGrayC60F55ParityMonoidalProjectionV5_179', 'KUOS.DependentOriginationGrayC60F55SourcePhaseLockedAtlasV5_175', 'KUOS.DependentOriginationGrayC60WangBiGlobalGrayDescentV5_174', 'KUOS.DependentOriginationGrayC60WangBiGaugeCollarSixQiCoherenceV5_173', 'KUOS.DependentOriginationGrayC60WangBiCoherentHigherAtlasV5_171', 'KUOS.DependentOriginationGrayC60WangBiNativeGrayTwoCellsV5_171', 'KUOS.DependentOriginationC60KuuOnlyOriginalIncidenceDescentV5_291', 'KUOS.DependentOriginationC60ExplicitChargeQuotientSectionV5_244', 'KUOS.DependentOriginationC60ObstructionFourGradeReductionV5_243', 'KUOS.DependentOriginationC60NativeQuotientHorizontalTensorV5_234', 'KUOS.DependentOriginationC60NativeChargeQuotientEquivalenceV5_233', 'KUOS.DependentOriginationC60NativeExchangeCongruenceQuotientV5_231', 'KUOS.DependentOriginationC60StrictChargeHorizontalInterchangeV5_230', 'KUOS.DependentOriginationC60InterchangerStrictChargeQuotientV5_229', 'KUOS.DependentOriginationC60NativeGrayVertexFaceCollarV5_226', 'KUOS.DependentOriginationGrayC60GradedGrayThreeCategoryV5_197', 'KUOS.DependentOriginationGrayC60OriginalAllNinetyF55FaceLiftV5_198']",
+      "2026-12-26T15:07:31.9356169Z a531ecc25c24e98a5d114db4b688ac6ed9007807dee954929b39879bdf1ae103  cw-closure.json"
+    ],
+    "artifacts": [
+      {
+        "id": 17919081586,
+        "digest": "sha256:3098d7681274b366e687676325ec12a51a0da7863ec85d03a9dcd6332867d7e0"
+      }
+    ],
+    "declarations": [
+      "CW_DECLS 1692 HITS 0",
+      "8384d906a66d131f277af0cc1f7c913ceef17ce5bc32bace3aaba3879d66571e  -"
+    ]
+  },
+  "runHistory": [
+    [
+      "wp",
+      "8e69382ebc9478edbc043fa2c8a2975666c04a5b",
+      [
+        [
+          "R58",
+          51964022148,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "w1",
+      "f4e58e3adf0109b9ad91789622773417cf865b86",
+      [
+        [
+          "R85CW r1 directed probes and delayed systems",
+          51964334578,
+          "failure"
+        ],
+        [
+          "R58",
+          51964332376,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "w2",
+      "e63b37c10ade61b4fe46932839820074011ef249",
+      [
+        [
+          "R85CW r2 directed probes and delayed systems",
+          51964501767,
+          "success"
+        ],
+        [
+          "R58",
+          51964499237,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "we",
+      "09b33b9a8a44818a22001cc974cea4d6df9b9013",
+      [
+        [
+          "R85CW controls and telemetry replay",
+          51964522603,
+          "success"
+        ],
+        [
+          "R58",
+          51964520741,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "wdd1",
+      "26660e2b3f70f5c28618e1aba26dbdf7866eebd3",
+      [
+        [
+          "R85CW DO d1 stack binding",
+          51964796075,
+          "failure"
+        ],
+        [
+          "R58",
+          51964793992,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "w3",
+      "a30ed407a31b541c3cc8ce35aa80d1807d1f038a",
+      [
+        [
+          "R85CW r3 directed probes and delayed systems",
+          51964943774,
+          "failure"
+        ],
+        [
+          "R58",
+          51964941491,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "wph",
+      "39d4e03cc0c3b6aafd381ecf560f8d45cd1a67af",
+      [
+        [
+          "R85CW periodic schedules",
+          51965082582,
+          "success"
+        ],
+        [
+          "R58",
+          51965080348,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "w4",
+      "58cbb8e679a3cd6ab66c44584da012a4f932535a",
+      [
+        [
+          "R85CW r4 directed probes and delayed systems",
+          51965113885,
+          "success"
+        ],
+        [
+          "R58",
+          51965111582,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "wdd2",
+      "656e382bd33cabf78f05cbd999274c7bb7059d77",
+      [
+        [
+          "R85CW DO d2 stack binding",
+          51965325715,
+          "success"
+        ],
+        [
+          "R58",
+          51965323134,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "wdep",
+      "ed262f21e8ae9655a782fc199eecbcf42241ec85",
+      [
+        [
+          "R85CW dependency inventory",
+          51965569667,
+          "failure"
+        ],
+        [
+          "R58",
+          51965567006,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "wdep2",
+      "74b60cb5b27beb7f17bbf7dd63f8fa78a2709e70",
+      [
+        [
+          "R85CW dependency inventory",
+          51965697568,
+          "success"
+        ],
+        [
+          "R58",
+          51965694636,
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "wdd3",
+      "8c649f7b8386bd01b03445da21ae23a342cfb739",
+      [
+        [
+          "R85CW DO d3 stack binding",
+          51965911727,
+          "success"
+        ],
+        [
+          "R58",
+          51965909273,
+          "failure"
+        ]
+      ]
+    ]
+  ],
+  "repairs": {
+    "w1": "StdでNonempty.map未提供。証拠の分解と明示的な再構成に変更。",
+    "w3": "再帰定義の適用項を等式としてrewriteしていた。構成子方程式をsimp onlyで展開。",
+    "wdd1": "V4/V52のrepMapが衝突。V114で使うV52.repMapを完全修飾。",
+    "wdep": "KUOSとKuuの名前に限定した静的走査を廃し、formal以下の全ローカルモジュールをファイルで解決。"
+  }
+}
