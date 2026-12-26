@@ -1,0 +1,921 @@
+{
+  "schema": "R85CQ R2",
+  "root": "f6e25426d4378b331b36c937923464047a8c1138",
+  "prereg": "62bec661b9179b903a83d21c47090df8b3a0d54c",
+  "target": "d06d46f1c0fbaae380ab0808ddb209419357e91e",
+  "run_id": 51946658242,
+  "jobs": [
+    {
+      "id": 160609052121,
+      "name": "independent",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 51946658242,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run set -euo pipefail",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": 160609052321,
+      "name": "sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 51946658242,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run set -euo pipefail",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "r85cq-r2-independent",
+      "id": 17911526699,
+      "size_in_bytes": 24799,
+      "digest": "sha256:f1534361dd97fa46f929b383a4316221b20b5ec690aabb1b5c4a17c96778a0c0",
+      "workflow_run": {
+        "id": 51946658242,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_sha": "d06d46f1c0fbaae380ab0808ddb209419357e91e"
+      },
+      "files": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+        "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+        "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+        "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+        "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+        "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+        "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+        "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+        "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+        "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+        "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+        "R85CC.log": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+        "R85CD.log": "83b6898d68bf44b422868c758a1a8aa66ffff99bf030dfc8f6ddb93ccb613a4b",
+        "R85CE.log": "8fcff742006fdef411c7d07bedda5d4358e52ba1e4976b25f866beb8f49857d5",
+        "R85CF.log": "1c734e3b38fcd7c32144cbbd1a4c62ee91619bd829605e4f150ee539ddbd4a63",
+        "R85CFSite.log": "0655196e861769310adab6981acae9fbf1476450c7b70ddc17f559f84e760577",
+        "R85CG.log": "0d97eac55acc1c6452c6a0f12d82ff5978264b9fb51e42d57d52c77403b17e1f",
+        "R85CGSite.log": "7c55ce992cc77733642da81e51a3f9bd83ae7a7247bbc8446e5668ad039c1737",
+        "R85CH.log": "1a11955c838e12875b8b59c78dbecf445c54c2be340135a7a2518794aa3f17c6",
+        "R85CHSite.log": "da1b0471396121f129a03dde0d7d72f3df70bca4d1bda07733b1920a618333d4",
+        "R85CI.log": "11780278e3e550e413af54fe9b87efee1e94e9841028208c9c02c9c719837b46",
+        "R85CISite.log": "57d52a5a4c3117837e750c14ef051f9cc0449be657128ca4d2c62c438b7a77e0",
+        "R85CJ.log": "e8105b3e8a99d36f15b4fe13aae638d7515219ff26f4f106c697605ff7686f8f",
+        "R85CJSite.log": "5fae525117eb2c7f20b10f0825e89ff22e3aabc3213fa1007375b5425e70e266",
+        "R85CK.log": "27af0831220aa323a04aec566e3421edd9b932b3d0f08b6da0b5dbef91cb48a4",
+        "R85CKSite.log": "a71e949a8f48772a540e218acf6829d2a5db74ea57e29a36a9c708103080c953",
+        "R85CL.log": "4d1f9900387cfe6ba7e1fa0213be86d6a5e4cbc15b3388b3baf1979698c7da81",
+        "R85CLSite.log": "b68d015fda9f4a43ef13d8a660a3b8e5711fada9d2c0e56563b15c998bd535f1",
+        "R85CMSite.log": "aa476c5c81a6fd5109b8b4e1d61ce409eb1513ef0e06104ad212138568776798",
+        "R85CM.log": "81bc5329ce7532c456d52c6f53e04407eaffbaafe935d0147361128c7e9475f8",
+        "R85CN.log": "028da8ffd747b18cc3855f65ae4e2699b8a754dabca7dc270112bf4e485035a2",
+        "R85CNSite.log": "4d9b4fb2f27c4ca06a3b5e5ae54e6554387d0444eac8b29c083bf99519bdb260",
+        "R85CO.log": "081e4e1caf79405fdfdd73f00b79e172d25b189bb78e85135beb6ea35066cff0",
+        "R85COSite.log": "3d8ba2d8680f395e7e847ca00fd7c1df454dd4ebe5e1d19799b68c1985633202",
+        "R85CP.log": "37f1b40a5b482f8c4b9a4ef430bc118b95a17fb95956f1367699173e6cf22923",
+        "R85CPSite.log": "29e4d724d3e496eb5a45de7a1e6234a7eaa1dd3a6f6fe13cd283ad955977a1fd",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "61e0543551e0f55b3ae520200dda875c00d693ae5d092f6149a3c81a2a50c1c5",
+        "boot": "dfa0838425588d6b06c368d68d82d77a4cf2ac9968ed3fdbd66a477765d6b2a8",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "cbeba9d7ac0f8e77777ea16cd2309f5fd98808fee08b451f19c4be3f44e56275",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "17e1db6d9b950611f231a0bb4cfd7eb1290f85a4228b8723711afdd951390b88",
+        "mathlib": "8a904ce79a38e6ba393b5922e328732eef5443f8149829f7e5077754ca0d3d89",
+        "normal.cost": "f50e5c23cfcf7f3948e8f0000fd39f2ab804b1e4310b3fadccb7bcbbc76e2e3b",
+        "normal.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+        "normal.phases": "38cdb86ce87285052dd2580d839d3a1950330500fa8289598e99fc951e86a4c4",
+        "optimized.cost": "2e84ab9d52cfe270c569c6f31b7c5340914b5976c7331a80616bbcfa34fad337",
+        "optimized.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+        "optimized.phases": "36d1734274ec24c59af1787ab20dd11fae382fe6cb99ebcd57e343934c956ad7",
+        "previous.lean": "31d403655666d8d410f60f0340719ede0c09eef050d65eece06b1fa114c4c444",
+        "site.axioms": "55f7b3889315e85444d346f1b5e732c85d7ab4a7cae9bd8da0db8f6e560e321b",
+        "site.cost": "7617c2e6e14490022ae973317dc0ca92abb4a2e5fef44a62bedee7d8ead68bc9",
+        "site.lean": "12019cc108922871685aa92d5b75220c68e3665d66af1841f6dcb9256a2fe95d",
+        "source.lean": "2f87e97d640da9a14a6970118916b04a55f56eb496d21a1a0900234a0c5c5e3a",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "costs": {
+        "lean.cost": "0.20 0.09 0.26 485216\n",
+        "normal.cost": "12.90 0.03 12.94 36780\n",
+        "normal.phases": "{\"cpu_ns\": 12903197071}",
+        "optimized.cost": "12.90 0.01 12.91 37312\n",
+        "optimized.phases": "{\"cpu_ns\": 12815243171}",
+        "site.cost": "1.43 0.52 1.63 2139164\n"
+      },
+      "axioms": "'R85CQ.covered' depends on axioms: [propext]\n'R85CQ.delayed' depends on axioms: [propext]\n'R85CQ.delivered' depends on axioms: [propext]\n'R85CQ.separate' does not depend on any axioms\n'R85CQ.shutdown' does not depend on any axioms\n'R85CQ.drain' does not depend on any axioms\n",
+      "site.axioms": "'R85CQ.chainLaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.chainEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.modification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.envelope' depends on axioms: [propext, Quot.sound]\n'R85CQ.steady' depends on axioms: [propext, Quot.sound]\n'R85CQ.margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.splitChain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "r85cq-r2-sandbox",
+      "id": 17911397262,
+      "size_in_bytes": 24799,
+      "digest": "sha256:9d304bbb5c63a8d706da6c6444cd02a280f4111df26e460b660c5f02905c51f7",
+      "workflow_run": {
+        "id": 51946658242,
+        "repository_id": 1235298309,
+        "head_repository_id": 1235298309,
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_sha": "d06d46f1c0fbaae380ab0808ddb209419357e91e"
+      },
+      "files": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+        "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+        "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+        "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+        "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+        "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+        "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+        "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+        "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+        "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+        "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+        "R85CC.log": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+        "R85CD.log": "83b6898d68bf44b422868c758a1a8aa66ffff99bf030dfc8f6ddb93ccb613a4b",
+        "R85CE.log": "8fcff742006fdef411c7d07bedda5d4358e52ba1e4976b25f866beb8f49857d5",
+        "R85CF.log": "1c734e3b38fcd7c32144cbbd1a4c62ee91619bd829605e4f150ee539ddbd4a63",
+        "R85CFSite.log": "0655196e861769310adab6981acae9fbf1476450c7b70ddc17f559f84e760577",
+        "R85CG.log": "0d97eac55acc1c6452c6a0f12d82ff5978264b9fb51e42d57d52c77403b17e1f",
+        "R85CH.log": "1a11955c838e12875b8b59c78dbecf445c54c2be340135a7a2518794aa3f17c6",
+        "R85CGSite.log": "7c55ce992cc77733642da81e51a3f9bd83ae7a7247bbc8446e5668ad039c1737",
+        "R85CHSite.log": "da1b0471396121f129a03dde0d7d72f3df70bca4d1bda07733b1920a618333d4",
+        "R85CI.log": "11780278e3e550e413af54fe9b87efee1e94e9841028208c9c02c9c719837b46",
+        "R85CISite.log": "57d52a5a4c3117837e750c14ef051f9cc0449be657128ca4d2c62c438b7a77e0",
+        "R85CJ.log": "e8105b3e8a99d36f15b4fe13aae638d7515219ff26f4f106c697605ff7686f8f",
+        "R85CJSite.log": "5fae525117eb2c7f20b10f0825e89ff22e3aabc3213fa1007375b5425e70e266",
+        "R85CK.log": "27af0831220aa323a04aec566e3421edd9b932b3d0f08b6da0b5dbef91cb48a4",
+        "R85CKSite.log": "a71e949a8f48772a540e218acf6829d2a5db74ea57e29a36a9c708103080c953",
+        "R85CL.log": "4d1f9900387cfe6ba7e1fa0213be86d6a5e4cbc15b3388b3baf1979698c7da81",
+        "R85CLSite.log": "b68d015fda9f4a43ef13d8a660a3b8e5711fada9d2c0e56563b15c998bd535f1",
+        "R85CM.log": "81bc5329ce7532c456d52c6f53e04407eaffbaafe935d0147361128c7e9475f8",
+        "R85CMSite.log": "aa476c5c81a6fd5109b8b4e1d61ce409eb1513ef0e06104ad212138568776798",
+        "R85CN.log": "028da8ffd747b18cc3855f65ae4e2699b8a754dabca7dc270112bf4e485035a2",
+        "R85CNSite.log": "4d9b4fb2f27c4ca06a3b5e5ae54e6554387d0444eac8b29c083bf99519bdb260",
+        "R85CO.log": "081e4e1caf79405fdfdd73f00b79e172d25b189bb78e85135beb6ea35066cff0",
+        "R85COSite.log": "3d8ba2d8680f395e7e847ca00fd7c1df454dd4ebe5e1d19799b68c1985633202",
+        "R85CP.log": "37f1b40a5b482f8c4b9a4ef430bc118b95a17fb95956f1367699173e6cf22923",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "R85CPSite.log": "29e4d724d3e496eb5a45de7a1e6234a7eaa1dd3a6f6fe13cd283ad955977a1fd",
+        "axioms": "61e0543551e0f55b3ae520200dda875c00d693ae5d092f6149a3c81a2a50c1c5",
+        "boot": "6a237e9fd519e2db2a5cf37f8316d143b78715fce739dfae6e07c6b2f9e512f7",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "cbeba9d7ac0f8e77777ea16cd2309f5fd98808fee08b451f19c4be3f44e56275",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "a1720add766b068a14f60fd4b9fb35a8fee7b009624fe72c1e1f57d2f6edff77",
+        "mathlib": "8a904ce79a38e6ba393b5922e328732eef5443f8149829f7e5077754ca0d3d89",
+        "normal.cost": "42452828782e58c7dca873a9d9e0530f48dca8dfe1c51cab65dcba2739d7f413",
+        "normal.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+        "normal.phases": "d7433a0d70c7edd51154b17292d2e3395db6b0e6c181afe88686de72519c82f0",
+        "optimized.cost": "da9da48e03284edba689848ca2f8d7686ef49f0e55f8dbbf1c213a4bd67dd083",
+        "optimized.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+        "optimized.phases": "05d3620ac09c6b0e15da8d28b51c173a47d72bf04032625ce6849307f7e776dc",
+        "previous.lean": "31d403655666d8d410f60f0340719ede0c09eef050d65eece06b1fa114c4c444",
+        "site.axioms": "55f7b3889315e85444d346f1b5e732c85d7ab4a7cae9bd8da0db8f6e560e321b",
+        "site.cost": "32fd3017376f1727f4c1cc7da78c66571ddd62d300f39ea76855b76e65f89484",
+        "site.lean": "12019cc108922871685aa92d5b75220c68e3665d66af1841f6dcb9256a2fe95d",
+        "source.lean": "2f87e97d640da9a14a6970118916b04a55f56eb496d21a1a0900234a0c5c5e3a",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "costs": {
+        "lean.cost": "0.20 0.06 0.22 483380\n",
+        "normal.cost": "10.93 0.01 10.94 36988\n",
+        "normal.phases": "{\"cpu_ns\": 10913631150}",
+        "optimized.cost": "10.99 0.02 11.01 37272\n",
+        "optimized.phases": "{\"cpu_ns\": 10927226461}",
+        "site.cost": "1.33 0.31 1.32 2140124\n"
+      },
+      "axioms": "'R85CQ.covered' depends on axioms: [propext]\n'R85CQ.delayed' depends on axioms: [propext]\n'R85CQ.delivered' depends on axioms: [propext]\n'R85CQ.separate' does not depend on any axioms\n'R85CQ.shutdown' does not depend on any axioms\n'R85CQ.drain' does not depend on any axioms\n",
+      "site.axioms": "'R85CQ.chainLaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.chainEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.modification' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.envelope' depends on axioms: [propext, Quot.sound]\n'R85CQ.steady' depends on axioms: [propext, Quot.sound]\n'R85CQ.margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CQ.splitChain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "support": {
+    "R85AX": {
+      "blob": "fc5d20123e8cd9853a7fbbd04015f0a16b8ed97f",
+      "file": "R85AX_r2.lean",
+      "flag": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "R85BC": {
+      "blob": "3d418117968e7d06a6b58d56aa5cea1b8f2e8a35",
+      "file": "R85BC_r1.lean",
+      "flag": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "R85BD": {
+      "blob": "04428845422897e33d3090524318d32781b0ab51",
+      "file": "R85BD_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BC",
+        "WCore"
+      ]
+    },
+    "R85BE": {
+      "blob": "dac3c49ef9a2869ea270546fe31b14e969960665",
+      "file": "R85BE_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85AX",
+        "R85BD"
+      ]
+    },
+    "R85BF": {
+      "blob": "5bf2d48976edf41af9206ef5bfceac8afb0e958b",
+      "file": "R85BF_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BE"
+      ]
+    },
+    "R85BG": {
+      "blob": "4b844b02db2b76dc29ecf04af09af960059fd95a",
+      "file": "R85BG_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BF"
+      ]
+    },
+    "R85BH": {
+      "blob": "dd757251243097b9cbaed2041c5d8c00e3fa5b4e",
+      "file": "R85BH_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BG"
+      ]
+    },
+    "R85BI": {
+      "blob": "ff4cd7bdeb800f66719764864a3dba637408f28a",
+      "file": "R85BI_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BH"
+      ]
+    },
+    "R85BJ": {
+      "blob": "37ec3829641aefc9485454dd461c33b329833e68",
+      "file": "R85BJ_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BI"
+      ]
+    },
+    "R85BK": {
+      "blob": "5bc2a1da2bffdb11f75f33395543e7a87ef54abf",
+      "file": "R85BK_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BJ"
+      ]
+    },
+    "R85BL": {
+      "blob": "cd91c448327e801d177ed7ff50e326b576bc9594",
+      "file": "R85BL_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BK"
+      ]
+    },
+    "R85BM": {
+      "blob": "fa79e486607b9ddae4979b932043b72b6ad70c20",
+      "file": "R85BM_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BL"
+      ]
+    },
+    "R85BN": {
+      "blob": "1a59b6ec756b305a0d22c88bbaf97a58fdf53daf",
+      "file": "R85BN_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BM"
+      ]
+    },
+    "R85BO": {
+      "blob": "2f83a4ea0dca1e7f5bf27ef9ddcca920a48925d0",
+      "file": "R85BO_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BN"
+      ]
+    },
+    "R85BP": {
+      "blob": "afea901b90071a8b53ee78c9dad4cc9833792230",
+      "file": "R85BP_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BO"
+      ]
+    },
+    "R85BQ": {
+      "blob": "3feb6556c3ccbd201738635977d3f01e730f2721",
+      "file": "R85BQ_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BP"
+      ]
+    },
+    "R85BR": {
+      "blob": "35083d29212794b1617af174925912533077c3fd",
+      "file": "R85BR_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BQ"
+      ]
+    },
+    "R85BS": {
+      "blob": "0b4721172bcae084126c8344d604883266855fef",
+      "file": "R85BS_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BR"
+      ]
+    },
+    "R85BT": {
+      "blob": "2d038b917a0c03a453077f00034be63b099a18b6",
+      "file": "R85BT_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BS"
+      ]
+    },
+    "R85BU": {
+      "blob": "3b0501d46070e77a1a2248288e2bc7ef83cfe144",
+      "file": "R85BU_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BT"
+      ]
+    },
+    "R85BV": {
+      "blob": "b59139cbc4b1896313ccd559c06a4bcc87d420d1",
+      "file": "R85BV_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BU"
+      ]
+    },
+    "R85BW": {
+      "blob": "3e6ddfe4c9da64fa01426d91ffa3025d4beb1745",
+      "file": "R85BW_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BV"
+      ]
+    },
+    "R85BX": {
+      "blob": "cb6889357d593561a87913e6b4b583f6156512ed",
+      "file": "R85BX_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BW"
+      ]
+    },
+    "R85BY": {
+      "blob": "ac496e0f0b95118256f99c3c7282f0d8ebbc72e9",
+      "file": "R85BY_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BX"
+      ]
+    },
+    "R85BZ": {
+      "blob": "19812fd5b7060e5175634eb1c4e1a24211703e4f",
+      "file": "R85BZ_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BY"
+      ]
+    },
+    "R85CA": {
+      "blob": "b55eb67645e8501a971f60b7b3eac7858cd34eca",
+      "file": "R85CA_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BZ"
+      ]
+    },
+    "R85CB": {
+      "blob": "4663e12d944c886be07bf3c78735ca4685da3e61",
+      "file": "R85CB_r1.lean",
+      "imports": [
+        "R85CA"
+      ]
+    },
+    "R85CC": {
+      "blob": "fc04ff93a7d9e0669a9d5618129e44860275596d",
+      "file": "R85CC_r1.lean",
+      "imports": [
+        "R85CB"
+      ]
+    },
+    "R85CD": {
+      "blob": "9e2b91abe636f75c7eab8eaf6e6a810577b7c94c",
+      "file": "R85CD_r1.lean",
+      "imports": [
+        "R85CC"
+      ]
+    },
+    "R85CE": {
+      "blob": "fae47c4c0b6b996eda55fde67a206736ea3903c5",
+      "file": "R85CE_r2.lean",
+      "imports": [
+        "R85CD"
+      ]
+    },
+    "R85CF": {
+      "blob": "b79258f6b129d5fb612b591b56074814ed311d9d",
+      "file": "R85CF_r2.lean",
+      "imports": [
+        "R85CE"
+      ]
+    },
+    "R85CFSite": {
+      "blob": "d2dee6206dc575801756177c17a1e977ac7dbd4a",
+      "file": "R85CF_site_r1.lean",
+      "imports": [
+        "R85CF",
+        "Mathlib.CategoryTheory.Sites.Grothendieck"
+      ]
+    },
+    "R85CG": {
+      "blob": "a4bf79d8749da66847e398d97b232c034da86999",
+      "file": "R85CG_r1.lean",
+      "imports": [
+        "R85CF"
+      ]
+    },
+    "R85CGSite": {
+      "blob": "22a086cc25c97b5b1936ad57b40612ce68b6df72",
+      "file": "R85CG_site_r1.lean",
+      "imports": [
+        "R85CG",
+        "R85CFSite"
+      ]
+    },
+    "R85CH": {
+      "blob": "850b67b16b79647513181750cbdd8aabc1aef520",
+      "file": "R85CH_r1.lean",
+      "imports": [
+        "R85CG"
+      ]
+    },
+    "R85CHSite": {
+      "blob": "7ae7354ad50a693d5c4b829ac4afeba94cdd8249",
+      "file": "R85CH_site_r3.lean",
+      "imports": [
+        "R85CH",
+        "R85CGSite",
+        "Mathlib.CategoryTheory.Types.Basic"
+      ]
+    },
+    "R85CI": {
+      "file": "R85CI_r1.lean",
+      "blob": "145e847a689a0f3be2169bc7bb88d7790e4ddbc2",
+      "imports": [
+        "R85CH"
+      ]
+    },
+    "R85CISite": {
+      "file": "R85CI_site_r1.lean",
+      "blob": "b44bfa9ed7290b398085a84c8365e699905f9d83",
+      "imports": [
+        "R85CI",
+        "R85CHSite"
+      ]
+    },
+    "R85CJ": {
+      "file": "R85CJ_r1.lean",
+      "blob": "e68d9c30d08017d3c5c874077f41e4ea06e28768",
+      "imports": [
+        "R85CI"
+      ]
+    },
+    "R85CJSite": {
+      "file": "R85CJ_site_r1.lean",
+      "blob": "0bbb955927ee62bdfc51a3a5e8e539fafb551c4d",
+      "imports": [
+        "R85CJ",
+        "R85CISite"
+      ]
+    },
+    "R85CK": {
+      "file": "R85CK_r3.lean",
+      "blob": "ae83946ccf9832571ab81127219818212f6779b8",
+      "imports": [
+        "R85CJ"
+      ]
+    },
+    "R85CKSite": {
+      "file": "R85CK_site_r3.lean",
+      "blob": "12f63331190bd69104f6545382c5326ec3789326",
+      "imports": [
+        "R85CK",
+        "R85CJSite"
+      ]
+    },
+    "R85CL": {
+      "file": "R85CL_r1.lean",
+      "blob": "d89f1d6ca5d9b4b45a12422007ae003055c82f33",
+      "imports": [
+        "R85CK"
+      ]
+    },
+    "R85CLSite": {
+      "file": "R85CL_site_r1.lean",
+      "blob": "6b46e4992e190dec96c0374d4be73609b7174830",
+      "imports": [
+        "R85CL",
+        "R85CKSite"
+      ]
+    },
+    "R85CM": {
+      "file": "R85CM_r2.lean",
+      "blob": "64b50a5b33a7eee3e15d9a395dc340b4e5d54b52",
+      "imports": [
+        "R85CL"
+      ]
+    },
+    "R85CMSite": {
+      "file": "R85CM_site_r2.lean",
+      "blob": "278e9c22037814f32f7ae25970cb0a31de2e2140",
+      "imports": [
+        "R85CM",
+        "R85CLSite"
+      ]
+    },
+    "R85CN": {
+      "file": "R85CN_r2.lean",
+      "blob": "7a62e623517a3a542fb1d7f7acefc4fe0e0b8622",
+      "imports": [
+        "R85CM"
+      ]
+    },
+    "R85CNSite": {
+      "file": "R85CN_site_r2.lean",
+      "blob": "cf12ecbcbd639fb8ec0dd1976807c10acaf66b5b",
+      "imports": [
+        "R85CMSite",
+        "R85CN",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.EquivFin"
+      ]
+    },
+    "R85CO": {
+      "file": "R85CO_r2.lean",
+      "blob": "c164f33f86ab44c4072fccae92bae38270180ed7",
+      "imports": [
+        "R85CN"
+      ]
+    },
+    "R85COSite": {
+      "file": "R85CO_site_r2.lean",
+      "blob": "801e6c506ab3f86d0200811a9aa6ed8a61ef4d0c",
+      "imports": [
+        "R85CO",
+        "R85CNSite"
+      ]
+    },
+    "R85CP": {
+      "file": "R85CP_r1.lean",
+      "blob": "f4d18d6870af709d56c739b7e49d753cc3f4523a",
+      "imports": [
+        "R85CO"
+      ]
+    },
+    "R85CPSite": {
+      "file": "R85CP_site_r1.lean",
+      "blob": "006ca6568349b572ad6e797cb0eb53f1713ac6e5",
+      "imports": [
+        "R85CP",
+        "R85COSite"
+      ]
+    }
+  },
+  "prior_receipt": "R85CP_RECEIPT_20261226.json",
+  "support_review": "50 inherited blob and import comparisons at R1 plus R85CP and R85CPSite. Append-only descendants. WCore fragment and previous.lean hashes matched prior artifacts. Retained mathlib Fintype Pi, Prod, EquivFin.",
+  "DO150": {
+    "blob": "09d42eedd094d146cfc5c1aac8b6e5ae2197443f",
+    "main": "b7417a6bcf6b8178b9dee081a641d35365f14491",
+    "section": "7cf2b4b9339dff295d81c53940d5bc109542b68c32480688d604c01eb9ae070b"
+  },
+  "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+  "local_sha256": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+  "other_runs": [
+    {
+      "id": 51946656290,
+      "name": ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 374,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/51946656290/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/51946656290/logs",
+      "workflow_id": 453462235
+    }
+  ],
+  "failures": [
+    {
+      "sha": "45e77990c8387aa4e13b3eed43f7ddeff2f67217",
+      "run": 51946448385,
+      "artifacts": [
+        {
+          "name": "r85cq-r1-sandbox",
+          "id": 17911721732,
+          "size_in_bytes": 17869,
+          "digest": "sha256:8b05b46d1066128f10d5cd27a45e457fbc4b94c43bcee5fe0b3b7c718e38a875",
+          "workflow_run": {
+            "id": 51946448385,
+            "repository_id": 1235298309,
+            "head_repository_id": 1235298309,
+            "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+            "head_sha": "45e77990c8387aa4e13b3eed43f7ddeff2f67217"
+          },
+          "files": {
+            "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+            "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+            "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+            "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+            "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+            "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+            "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+            "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+            "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+            "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+            "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+            "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+            "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+            "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+            "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+            "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+            "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+            "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+            "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+            "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+            "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+            "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+            "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+            "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+            "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+            "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+            "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+            "R85CC.log": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+            "R85CD.log": "83b6898d68bf44b422868c758a1a8aa66ffff99bf030dfc8f6ddb93ccb613a4b",
+            "R85CE.log": "8fcff742006fdef411c7d07bedda5d4358e52ba1e4976b25f866beb8f49857d5",
+            "R85CF.log": "1c734e3b38fcd7c32144cbbd1a4c62ee91619bd829605e4f150ee539ddbd4a63",
+            "R85CG.log": "0d97eac55acc1c6452c6a0f12d82ff5978264b9fb51e42d57d52c77403b17e1f",
+            "R85CH.log": "1a11955c838e12875b8b59c78dbecf445c54c2be340135a7a2518794aa3f17c6",
+            "R85CI.log": "11780278e3e550e413af54fe9b87efee1e94e9841028208c9c02c9c719837b46",
+            "R85CJ.log": "e8105b3e8a99d36f15b4fe13aae638d7515219ff26f4f106c697605ff7686f8f",
+            "R85CK.log": "27af0831220aa323a04aec566e3421edd9b932b3d0f08b6da0b5dbef91cb48a4",
+            "R85CL.log": "4d1f9900387cfe6ba7e1fa0213be86d6a5e4cbc15b3388b3baf1979698c7da81",
+            "R85CM.log": "81bc5329ce7532c456d52c6f53e04407eaffbaafe935d0147361128c7e9475f8",
+            "R85CN.log": "028da8ffd747b18cc3855f65ae4e2699b8a754dabca7dc270112bf4e485035a2",
+            "R85CO.log": "081e4e1caf79405fdfdd73f00b79e172d25b189bb78e85135beb6ea35066cff0",
+            "R85CP.log": "37f1b40a5b482f8c4b9a4ef430bc118b95a17fb95956f1367699173e6cf22923",
+            "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "axioms": "a7e1ad1cf3bb8ad1a15f64fd611c4dc86078324a7f91f8fd3118cd9180eb4caf",
+            "boot": "dc28bfd0cc962a9582f4e4c4c0eee4a4c1f46b95e01755983adf35c4ad3a1b26",
+            "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+            "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+            "head": "a51618b70c573bba1b335bbe87f99dab8e6ad5db1af601b42849da397008c829",
+            "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+            "lean.cost": "829723875befab90ded1eb185e3578ebb7c296620f017f116596c47c0abfde64",
+            "normal.cost": "1b8d7c20cc339d5656a3c0ad4186a4b04431ae5edf769d0f5269cb016bf93109",
+            "normal.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+            "normal.phases": "755767b26f260ad2ddc0150b3278c846e6131b34e61bba344f42442eb2312b0c",
+            "optimized.cost": "ca0f5deeb78004ca8e03f55b75fc5d2563344c88e50c970ea46bd0e97a51ef07",
+            "optimized.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+            "optimized.phases": "619f2587d674715975045e2dcd6609ba36252ce3481baf4c7fb9926fdf9f6c15",
+            "source.lean": "0267fed70e38925ceca2221b7da32b523850d2e30cb6a31f0139014f1e01ac45",
+            "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+          },
+          "costs": {
+            "lean.cost": "Command exited with non-zero status 1\n0.20 0.05 0.22 474872\n",
+            "normal.cost": "10.99 0.02 11.02 37004\n",
+            "normal.phases": "{\"cpu_ns\": 10982067593}",
+            "optimized.cost": "10.98 0.03 11.01 37276\n",
+            "optimized.phases": "{\"cpu_ns\": 10926351323}"
+          },
+          "axioms": "research/minimal_core/integration/R85CQ_r1.lean:42:48: error: unexpected token 'seal'; expected '_' or identifier\nresearch/minimal_core/integration/R85CQ_r1.lean:42:52: error: unexpected token ':'; expected identifier\nresearch/minimal_core/integration/R85CQ_r1.lean:44:30: error(lean.unknownIdentifier): Unknown constant `i`\nresearch/minimal_core/integration/R85CQ_r1.lean:44:31: error: unexpected token ')'; expected command\nresearch/minimal_core/integration/R85CQ_r1.lean:45:24: error(lean.unknownIdentifier): Unknown constant `i`\nresearch/minimal_core/integration/R85CQ_r1.lean:45:26: error: unexpected token '→'; expected command\nresearch/minimal_core/integration/R85CQ_r1.lean:46:39: error(lean.unknownIdentifier): Unknown constant `i`\nresearch/minimal_core/integration/R85CQ_r1.lean:46:41: error: unexpected token '→'; expected command\n'R85CQ.covered' depends on axioms: [propext]\n'R85CQ.delayed' depends on axioms: [propext]\n'R85CQ.delivered' depends on axioms: [propext]\nresearch/minimal_core/integration/R85CQ_r1.lean:77:14: error(lean.unknownIdentifier): Unknown constant `separate`\n'R85CQ.shutdown' does not depend on any axioms\n'R85CQ.drain' does not depend on any axioms\n"
+        },
+        {
+          "name": "r85cq-r1-independent",
+          "id": 17911412306,
+          "size_in_bytes": 17866,
+          "digest": "sha256:2372b07274d42ea5c9e53c5fcab85b357e7d65a522884e437fd9a03e20ccb830",
+          "workflow_run": {
+            "id": 51946448385,
+            "repository_id": 1235298309,
+            "head_repository_id": 1235298309,
+            "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+            "head_sha": "45e77990c8387aa4e13b3eed43f7ddeff2f67217"
+          },
+          "files": {
+            "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+            "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+            "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+            "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+            "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+            "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+            "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+            "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+            "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+            "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+            "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+            "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+            "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+            "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+            "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+            "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+            "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+            "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+            "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+            "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+            "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+            "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+            "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+            "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+            "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+            "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+            "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+            "R85CC.log": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+            "R85CD.log": "83b6898d68bf44b422868c758a1a8aa66ffff99bf030dfc8f6ddb93ccb613a4b",
+            "R85CE.log": "8fcff742006fdef411c7d07bedda5d4358e52ba1e4976b25f866beb8f49857d5",
+            "R85CF.log": "1c734e3b38fcd7c32144cbbd1a4c62ee91619bd829605e4f150ee539ddbd4a63",
+            "R85CG.log": "0d97eac55acc1c6452c6a0f12d82ff5978264b9fb51e42d57d52c77403b17e1f",
+            "R85CH.log": "1a11955c838e12875b8b59c78dbecf445c54c2be340135a7a2518794aa3f17c6",
+            "R85CI.log": "11780278e3e550e413af54fe9b87efee1e94e9841028208c9c02c9c719837b46",
+            "R85CJ.log": "e8105b3e8a99d36f15b4fe13aae638d7515219ff26f4f106c697605ff7686f8f",
+            "R85CK.log": "27af0831220aa323a04aec566e3421edd9b932b3d0f08b6da0b5dbef91cb48a4",
+            "R85CL.log": "4d1f9900387cfe6ba7e1fa0213be86d6a5e4cbc15b3388b3baf1979698c7da81",
+            "R85CM.log": "81bc5329ce7532c456d52c6f53e04407eaffbaafe935d0147361128c7e9475f8",
+            "R85CN.log": "028da8ffd747b18cc3855f65ae4e2699b8a754dabca7dc270112bf4e485035a2",
+            "R85CO.log": "081e4e1caf79405fdfdd73f00b79e172d25b189bb78e85135beb6ea35066cff0",
+            "R85CP.log": "37f1b40a5b482f8c4b9a4ef430bc118b95a17fb95956f1367699173e6cf22923",
+            "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "axioms": "a7e1ad1cf3bb8ad1a15f64fd611c4dc86078324a7f91f8fd3118cd9180eb4caf",
+            "boot": "f30f01c44f92ae7d7702e97d9519e5967e2e07863c7aa67686850b1c47ccbeba",
+            "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+            "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+            "head": "a51618b70c573bba1b335bbe87f99dab8e6ad5db1af601b42849da397008c829",
+            "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+            "lean.cost": "0e7dc7fa89fcc5a9bfc30e2533aabab980c692e66dc49f7d713fdb99ec429421",
+            "normal.cost": "c1632bcf98e8867c8725db0f6bbd85ffbdf1be3930c1e21cf17abe3a5fb2402b",
+            "normal.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+            "normal.phases": "cc72362647603cb915ddf288681feb3f95989b377bf16c43b7eb7cc1a55fc6c1",
+            "optimized.json": "ad04bd1afbaf5b7ae8569ac98996701a830bf94e6450fca7e963b5867d7b3c64",
+            "optimized.cost": "5bec12a52544699dd7daed8502fb521ee2ea119601a67f554615a333b7a4113b",
+            "optimized.phases": "e6b38873a45f3f512d80eb3a59f8bfdae78b91a396d4fac3ddaa5e4173d0b3e0",
+            "source.lean": "0267fed70e38925ceca2221b7da32b523850d2e30cb6a31f0139014f1e01ac45",
+            "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+          },
+          "costs": {
+            "lean.cost": "Command exited with non-zero status 1\n0.13 0.07 0.18 475296\n",
+            "normal.cost": "7.75 0.01 7.77 37004\n",
+            "normal.phases": "{\"cpu_ns\": 7740506988}",
+            "optimized.cost": "7.81 0.02 7.84 37388\n",
+            "optimized.phases": "{\"cpu_ns\": 7773225142}"
+          },
+          "axioms": "research/minimal_core/integration/R85CQ_r1.lean:42:48: error: unexpected token 'seal'; expected '_' or identifier\nresearch/minimal_core/integration/R85CQ_r1.lean:42:52: error: unexpected token ':'; expected identifier\nresearch/minimal_core/integration/R85CQ_r1.lean:44:30: error(lean.unknownIdentifier): Unknown constant `i`\nresearch/minimal_core/integration/R85CQ_r1.lean:44:31: error: unexpected token ')'; expected command\nresearch/minimal_core/integration/R85CQ_r1.lean:45:24: error(lean.unknownIdentifier): Unknown constant `i`\nresearch/minimal_core/integration/R85CQ_r1.lean:45:26: error: unexpected token '→'; expected command\nresearch/minimal_core/integration/R85CQ_r1.lean:46:39: error(lean.unknownIdentifier): Unknown constant `i`\nresearch/minimal_core/integration/R85CQ_r1.lean:46:41: error: unexpected token '→'; expected command\n'R85CQ.covered' depends on axioms: [propext]\n'R85CQ.delayed' depends on axioms: [propext]\n'R85CQ.delivered' depends on axioms: [propext]\nresearch/minimal_core/integration/R85CQ_r1.lean:77:14: error(lean.unknownIdentifier): Unknown constant `separate`\n'R85CQ.shutdown' does not depend on any axioms\n'R85CQ.drain' does not depend on any axioms\n"
+        }
+      ]
+    }
+  ]
+}
