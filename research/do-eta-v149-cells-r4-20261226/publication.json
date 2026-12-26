@@ -1,0 +1,299 @@
+{
+  "pr": 4131,
+  "module": "formal/KUOS/Architecture/DependentOriginationEtaV149Cells.lean",
+  "formal_head": "6b576ef030709de257353786161e5718fa2a0b7f",
+  "merged": "505eb8c079c2f355603cbdcab6d8a4d0bbc4586e",
+  "validation_run": 51906286952,
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 29,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Link": [],
+      "afterStrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "beforeStrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changePost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "changePre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstCounitLink": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "firstUnitLink": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixed": [],
+      "fromFields": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "keep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "linkChain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "linkPair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "linkPost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "linkPre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postPair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "postTwice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prePair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preTwice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizeLink": [],
+      "sameStrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondCounitLink": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "secondUnitLink": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "squareCast": [],
+      "squareHEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "squareLink": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transFields": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unshift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "001e47d850dee09282548ce07f2d18635369aa0a",
+    "candidate_blob": "67aaf97708f16f619bf5a9cf89013e14868edf84",
+    "candidate_head": "2862fc56c5860e786b020ecd56a502fc5841a654",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "9e0126650b6f6c4f232c6dbcf3f01584a362aabcf0c8f66dffc5f73692a64585",
+      "candidate-blob.txt": "1a87bf856ab33c81701b9e3bc571f6b10e473dc767b0f8a4bbd2c38db7b2831a",
+      "candidate.lean": "4a7516132978cb4e3c284882d7b58ed805fe3767b12ce4b19287ee1dffaae514",
+      "closure.txt": "5fd7fccd395dfa4b58c85c682ca45088cb0230e44e40b1cc3fb64a472ad97c34",
+      "direct-axioms.json": "99c716fe9e1591dd0d038e53381016daf22a4997b8be1ac185b424cb8a4cd996",
+      "direct-receipt.json": "b6f68695e285b37e8cd2552e1932da4052704e445bcc29f94cf19951f2efc530",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "39bcb6e6ea8c2b50999c5cf60123ccf42d4b88030a8694c8e0c6d4a2bd2e2cae",
+      "parents.json": "2ecdb9903f5b2ae56e3668580c4773a09e062f88a9651bc9d31528162e667a27",
+      "proposal.txt": "c4869d755dc78d7b37637fe52d4d585975e781863b062b21fbc6b455098cbbe5"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000465453,
+    "mcp_axioms": {
+      "squareCast": [],
+      "squareHEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transFields": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "e78d94945cf083a5f1f06fbfc9a722b3171ca3d216c51182d4ad1d8799dae49c",
+    "sandbox_runner": 1000465451,
+    "sandbox_zip_sha256": "0238dd1506a0749541eba2989b82342339614e36446e13fb991b56445c775c44",
+    "source_sha256": "4a7516132978cb4e3c284882d7b58ed805fe3767b12ce4b19287ee1dffaae514",
+    "status": "DO_ETA_V149Cells_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "moveHom",
+      "comparisonSquare",
+      "precomposeEquivalence",
+      "preLeg",
+      "postLeg"
+    ],
+    "closure": 1940,
+    "lake": "ae0508aee76004660b0d81613dfe0a011bcc724f4b28efd1c6e3cc3c8ff589b5",
+    "direct": "5fd2164a9b467fb2d4e7b6b7796b3cb32e1a225aa7c8b3909102e7c0e71e66e9",
+    "parent_olean": "9c0a33bcee76e8d181cd4a40880fb9941838f62a7bf81a2a4f0d632df120f127"
+  },
+  "governance_run": 51907325454,
+  "governance_jobs": [
+    {
+      "id": 160484339223,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160484550137,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160484550180,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160484550265,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160486488709,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51908034060,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 51908034041,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "failure"
+    },
+    {
+      "id": 51908034013,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 51908034105,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 51908034040,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "cancelled"
+    }
+  ],
+  "supersession": {
+    "head": "abf1853ef8c4718387d5e0ead49b794d5b748f19",
+    "reason": "Main changed during catalog generation. The next merge adds only QiC60KanV7_131.lean. Four original checks were cancelled. These later results belong to the successor.",
+    "checks": [
+      {
+        "id": 51908048629,
+        "name": "CodeAI repository-wide prior-proof library index v0.3",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51908048734,
+        "name": "KuuOS Lean Formal Validation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 51908048677,
+        "name": "Sharded Full Governance Audit v0.2",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51908048628,
+        "name": "KuuOS Runtime Full Check",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 51908048691,
+        "name": "KuuOS canonical certified Lean project cache v1",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "repairs": [
+    {
+      "run": 51904698565,
+      "reason": "StrongTrans elimination, associativity of mapped squares and declaration order."
+    },
+    {
+      "run": 51905143734,
+      "reason": "Restricted branch substitution to keep Lean version check exact."
+    },
+    {
+      "run": 51905652470,
+      "reason": "Qualified native v25 factors."
+    }
+  ]
+}
