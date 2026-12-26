@@ -1,0 +1,83 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:30b35d6164f70ca2aafa32ceb8058efc38c11fe1ffc4a737f97f994bcccbe64e",
+      "files": {
+        "boot": "d70127c1b854dca204d7212dc301af15964bc7de72184bd8db596180f8cfce46",
+        "code.py": "44c4004485af563c44e402d56ad3dbb0e2968a38a39ea8e6fe421c125b8075e2",
+        "head": "597015a9442edb0e3fa157151f50a4ff58a41cccc02657493e48b72273499f12",
+        "normal.cost": "90ad0d45545732c2baf166da71ad0cd67112b62142e75df855e62818b11ff1d5",
+        "normal.json": "dc8cb8f78d26cde7eff9da7f96b55bf474793a55a87680c3e8211e16a0cc4264",
+        "normal.phases": "8a0e8d78439d7ee700378e079af52b9d0f2291189d635911f11308b9f9ba0fae",
+        "optimized.cost": "8806adce00c94ef727b34d2648dce87759289dac5fb3f4e6254810774f640566",
+        "optimized.json": "dc8cb8f78d26cde7eff9da7f96b55bf474793a55a87680c3e8211e16a0cc4264",
+        "optimized.phases": "16bf367297e66b31b526887680c0c3e3c35c7cb6874c9fa313ce9a060a924bbb",
+        "source.lean": "40cd9ad051f55799c177a067771cc48d7b7b4cd67f756fa6aa2daab124e83c15",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "id": 17899305370,
+      "name": "r85cc-s1-independent",
+      "size_in_bytes": 10729,
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "39de4e30d8b310595b2af386658909fd91f04323",
+        "id": 51914517731,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:4c846e0629d57ded84cb5037351d6c3790a3d3492b7754bd61a3de2dc7cd3a66",
+      "files": {
+        "boot": "dd161bbbf66c6a4f20c4c50497845f3167dc8ce336c005dc15ed285778c6b3fd",
+        "code.py": "1a547d1052239773209229730122a92b8b7ec909bdb19d79158824088f626491",
+        "head": "597015a9442edb0e3fa157151f50a4ff58a41cccc02657493e48b72273499f12",
+        "normal.cost": "7bc02145b61060cef6fbbc21426b4668996f704f35d3e70ab25631d5861bc3fa",
+        "normal.json": "dc8cb8f78d26cde7eff9da7f96b55bf474793a55a87680c3e8211e16a0cc4264",
+        "normal.phases": "c295fb047937cc0760236ae752091c99b8e39b9eb8a01255b287bcf9a998f5bc",
+        "optimized.cost": "f472a69064e79a886ef54ee6e82a2f57cdc13d7c49c12655b2ef25edbf3cd21c",
+        "optimized.json": "dc8cb8f78d26cde7eff9da7f96b55bf474793a55a87680c3e8211e16a0cc4264",
+        "optimized.phases": "88354ea76671cb3c6cbb68685225712a9bdba181617b5092d99f2845fec3c90d",
+        "source.lean": "40cd9ad051f55799c177a067771cc48d7b7b4cd67f756fa6aa2daab124e83c15",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "id": 17898921859,
+      "name": "r85cc-s1-sandbox",
+      "size_in_bytes": 10711,
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "39de4e30d8b310595b2af386658909fd91f04323",
+        "id": 51914517731,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "boots": [
+    "11ed8639-aeba-431e-9a20-1847fa792446",
+    "d45caa45-67e8-4b16-b4e9-656f1f44cd5b"
+  ],
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 160507184140,
+      "name": "independent"
+    },
+    {
+      "conclusion": "success",
+      "id": 160507184382,
+      "name": "sandbox"
+    }
+  ],
+  "main_reference": "abf1853ef8c4718387d5e0ead49b794d5b748f19",
+  "outputs": {
+    "R85CC_S1_COSTS_20261226.json": "dda5651a20be7143031f8913b21d3f42a005b76af43d40b477ef1f99e5d5cd03",
+    "R85CC_S1_RESULTS_20261226.json": "0953f57f915f20d3283d6295b509a4a2c1f5b2cfedfea72cfa16361f2ad249ec"
+  },
+  "prereg": "a7b8e816fba93e2560d25b801408ef418bda6622",
+  "prior_lean_receipt": "d2ad06683e3987bc73dc36722f78b819663f52828c38012017236702a6927a48",
+  "root": "0d1f852ec10ec0af48e16c95ccf1d3ba7f5ed672",
+  "run_id": 51914517731,
+  "schema": "R85CC-S1",
+  "target": "39de4e30d8b310595b2af386658909fd91f04323"
+}
