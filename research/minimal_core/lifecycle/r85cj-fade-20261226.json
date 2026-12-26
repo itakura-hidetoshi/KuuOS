@@ -1,0 +1,11 @@
+{
+  "stage": "R85CJ R1",
+  "durable_vote": "KEEP",
+  "spent_record": "KEEP",
+  "local_augmentation": "LIMITED_SERIAL",
+  "restore": "REQUIRE_W_REFLECTION",
+  "joint_sleep": "LIMITED",
+  "production": "NO_CHANGE",
+  "GRAVE": "HOLD",
+  "reward": "PAUSED"
+}
