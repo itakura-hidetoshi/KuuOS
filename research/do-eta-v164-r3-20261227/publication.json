@@ -1,0 +1,370 @@
+{
+  "stage": "do-eta-v164-r3-20261227",
+  "parallel": {
+    "current": "6b8d29ad115a40b6fedef77cd506b8c03bd5960f",
+    "changes": [
+      [
+        "formal/KUOS/Architecture/QiC60ConcordanceV7_145.lean",
+        "added"
+      ],
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_141.lean",
+        "added"
+      ]
+    ]
+  },
+  "base": "d7fefa2c44d5ee6ce67176e705c27ed6e69508f3",
+  "validation": "0e8796dc97cf4bc8d8539fb68e29869f8aba2ea9",
+  "formal": "39b126d8f305e53e23399360ab6a0b2556852f47",
+  "pr": 4167,
+  "merge": "3e7369690ec20d79365c5dc86279865fab72d6fa",
+  "lean": "formal/KUOS/Architecture/DependentOriginationEtaV164.lean",
+  "blob": "36fe1d40257754d2c6459c60738feff5da31bb76",
+  "run": 52020111588,
+  "jobs": [
+    160842251987,
+    160844067958
+  ],
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 31,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "arrow164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "async164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "atGenerator164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "based164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bounded164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cofinal164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compactStage164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "counter164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "down164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "downEdge164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extend164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteStage164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forget164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "localFinite164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oneRoot164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimize164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "plan164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "plans164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prefixes164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "price164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protected164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "put164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rank164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recover164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "represent164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stop164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tail164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "testShift164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "d7fefa2c44d5ee6ce67176e705c27ed6e69508f3",
+    "candidate_blob": "36fe1d40257754d2c6459c60738feff5da31bb76",
+    "candidate_head": "0e8796dc97cf4bc8d8539fb68e29869f8aba2ea9",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "6fa8ceae956196b0290f210889177d4e63741c09b038941786765ec07a6297fb",
+      "candidate-blob.txt": "2142436c88c93bedc79696651b8f5b5b102ff7d88ba6f009685fd816e7728bc2",
+      "candidate.lean": "0585deedbe3916c56d0cab9b0e1e4a09d62b5b78b7b9caccd43991e7236b12f7",
+      "closure.txt": "3ecfebb784a05810643626f317cbf6b86bbeb2702f80443dd603a46c1be19704",
+      "direct-axioms.json": "e5ea69657ba6560bf5062dc2e716d130e3773824ee743d35b206785aa33a5262",
+      "direct-receipt.json": "0b5162e5f29d45a028a09106bb4d5f381d68ab9ea73ebdcf90611b066ee0fad7",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "67bc9151b242f2712d3a6b1b047f624da2f775849b3907732bc74b85d1265fab",
+      "parents.json": "cbd4f7baac75ecd4179bd3675354593f1b02b95e99f63adc30c98c33757e1b8d",
+      "proposal.txt": "6f2f17df3357a2207efe8a7d4dce0ca91e96337a31d5947d8853eeae295a98ca"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000467228,
+    "mcp_axioms": {
+      "async164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "bounded164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compactStage164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "counter164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteStage164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localFinite164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oneRoot164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "optimize164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "plan164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prefixes164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "protected164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "recover164": [
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stop164": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "0ea6e17eb0b4bcb986282e9622f7203c61c6631167eeb6e917b01335d360b3ae",
+    "sandbox_runner": 1000467222,
+    "sandbox_zip_sha256": "4608aec58539d0c5f6d5d6de668a48e41a9755495090bd4074e33b693c434e4c",
+    "source_sha256": "0585deedbe3916c56d0cab9b0e1e4a09d62b5b78b7b9caccd43991e7236b12f7",
+    "status": "DO_ETA_V164_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "universal163",
+      "exactTest163",
+      "detect163",
+      "reach161",
+      "limit163",
+      "compact162",
+      "compact163",
+      "genuineJoint",
+      "windowCriterion",
+      "integrity161"
+    ],
+    "closure": 15864,
+    "lake": "ff822fe504b94a21b632ad1210a2072bcbeb670e4d36d66d94903dbdeaa45214",
+    "direct": "8c6774917eb8377aedf80b99e515a57ec5ebd86fee14c387f7d7a3765fb74498",
+    "parent_olean": "4761c16fd510673fe6c0259838a9998bbc4f46cfc741e3fc9853d81933f278c6"
+  },
+  "governance": {
+    "id": 52021263868,
+    "jobs": [
+      [
+        160845941895,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160846130199,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160846130249,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160846130292,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160848503419,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "prior": [
+    {
+      "run": 52019401830,
+      "sha": "5f7f13916ece3f73da56c882f101d0c64511ed20",
+      "job": 160839985539,
+      "step": [
+        "Bind exact candidate, catalog source scope and certified parent"
+      ],
+      "diagnostics": [],
+      "repair": "R1 used an outdated parent tree c90afdd2 and failed exact source binding before Lean. R2 uses verified d7fefa2c tree e4e8cf3c90efeff4d2a1395401f2668a66cbc68a, retaining v163 and Qi v7.140."
+    },
+    {
+      "run": 52019479805,
+      "sha": "8356d3c41ada07bfaa8f38f146f02eec72f52bc4",
+      "job": 160840242287,
+      "step": [
+        "Verify the reflection and universal comparison in Lean"
+      ],
+      "diagnostics": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV164.lean:355:0: error: Missing name after `end`: Expected the current scope name `Tail`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV164.lean:355:4: error: unexpected token 'Tail'; expected command",
+        "formal/KUOS/Architecture/DependentOriginationEtaV164.lean:500:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV164.plan164`:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV164.lean:625:0: error: Missing name after `end`: Expected the current scope name `Tail`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV164.lean:626:0: error: Invalid name after `end`: Expected `Tail`, but found `KUOS.Architecture.DependentOriginationEtaV164`"
+      ],
+      "repair": "Renamed the section to TowerTail to separate its name from the local notation Tail. Scoped DecidableEq only to pricing and optimization."
+    }
+  ],
+  "scope": "Reduce actual comparison independence to one rooted generator automorphism test, exhibit the exact obstruction and prove sufficiency of rigidity at the root. Full tricategorical coherence remains open.\n\nDelete arbitrary first transitions via tail equivalence, represent eventually equivalent Hom towers and compare test-category precomposition. Pull back local fillers to obtain compatible finite prefixes and detect obstruction at a finite stage for compact closed-graph towers and finite observations of genuine Five. Optimize bounded one-step retention, deletion and reacquisition. Prove conditional fault-credit drain bounds and stable delivery in the asynchronous immutable payload model.\n\nSingle additive Lean module. [Sandbox and independent certification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52020111588). Validation base d7fefa2c44d5ee6ce67176e705c27ed6e69508f3 formal base 6b8d29ad115a40b6fedef77cd506b8c03bd5960f validation 0e8796dc97cf4bc8d8539fb68e29869f8aba2ea9 blob 36fe1d40257754d2c6459c60738feff5da31bb76 receipt 0ea6e17eb0b4bcb986282e9622f7203c61c6631167eeb6e917b01335d360b3ae.",
+  "open": [
+    "actual generator holonomy in general targets",
+    "full tricategorical coherence",
+    "pseudonaturality for varying Hom tests and general representability",
+    "streaming arbitrary witnesses",
+    "derive progress and quiescence from physical network assumptions"
+  ]
+}
