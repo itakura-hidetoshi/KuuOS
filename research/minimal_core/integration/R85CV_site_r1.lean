@@ -1,0 +1,109 @@
+import R85CV
+import R85CUSite
+open CategoryTheory R85CU R85CM R85CN R85CO R85CI R85CL
+namespace R85CV
+structure Level where
+  n : Nat
+
+instance : Category.{0} Level where
+  Hom x y := PLift (x.n ≤ y.n)
+  id _ := ⟨Nat.le_refl _⟩
+  comp f g := ⟨Nat.le_trans f.down g.down⟩
+  id_comp := by intros; rfl
+  comp_id := by intros; rfl
+  assoc := by intros; rfl
+
+def close : Level ⥤ Level where
+  obj x := ⟨max x.n 1⟩
+  map f := ⟨max_le_max f.down le_rfl⟩
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+def W {x y : Level} (_ : x ⟶ y) := max x.n 1 = max y.n 1
+
+theorem inverts : Inverts (@W) close := by
+  intro x y f h
+  exact ⟨⟨⟨Nat.le_of_eq (Eq.symm h)⟩,rfl,rfl⟩⟩
+
+def unitMap (x : Level) : x ⟶ close.obj x := ⟨le_max_left _ _⟩
+
+theorem factors : Factors close (@W) := by
+  intro F h
+  refine ⟨F,⟨NatIso.ofComponents (fun x => ?_) ?_⟩⟩
+  · have a : W (unitMap x) := by change max x.n 1 = max (max x.n 1) 1; omega
+    letI := h (unitMap x) a
+    exact asIso (F.map (unitMap x))
+  · intro x y f
+    change F.map f ≫ F.map (unitMap y) = F.map (unitMap x) ≫ F.map (close.map f)
+    rw [← F.map_comp, ← F.map_comp]
+    rfl
+
+def advance : (⟨0⟩ : Level) ⟶ (⟨2⟩ : Level) := ⟨by decide⟩
+
+theorem irreversible : ¬ IsIso (close.map advance) := by
+  apply (protectedIff close (@W) inverts factors advance).mpr
+  refine ⟨close,inverts,?_⟩
+  intro h
+  letI := h
+  have e : 2 ≤ (1 : Nat) := (inv (close.map advance)).down
+  exact (by decide : ¬ (2 : Nat) ≤ 1) e
+
+theorem lost : IsIso (close.map (unitMap ⟨0⟩)) ∧ ¬ IsIso (unitMap ⟨0⟩) := by
+  refine ⟨inverts _ rfl,?_⟩
+  intro h
+  letI := h
+  exact Nat.not_succ_le_zero 0 (inv (unitMap ⟨0⟩)).down
+
+variable {X A Y I : Type}
+theorem minimum [DecidableEq A] (f : X → Y) (a : X → A) (z : A)
+    (cost : (A → Prop) → Nat) :
+    ∃ B : A → Prop, (∀ i, B i → alert f a i) ∧
+      (∃ d : Y × (Subtype B → Bool) → A, ∀ x, d (f x,R85CU.extra (sensor a) B x) = a x) ∧
+      ∀ C : A → Prop, (∀ i, C i → alert f a i) →
+        (∀ x y, f x = f y → a x ≠ a y → ∃ i, C i ∧ sensor a i x ≠ sensor a i y) →
+        cost B ≤ cost C := by
+  let valid := fun B : A → Prop => (∀ i, B i → alert f a i) ∧
+    (∀ x y, f x = f y → a x ≠ a y → ∃ i, B i ∧ sensor a i x ≠ sensor a i y)
+  obtain ⟨B,v,m⟩ := R85CU.leastCost valid cost
+    ⟨alert f a,⟨fun _ e => e,(R85CU.hitIff f a (sensor a) _ z).mp (generate f a z)⟩⟩
+  exact ⟨B,v.1,(R85CU.hitIff f a (sensor a) B z).mpr v.2,fun C r s => m C ⟨r,s⟩⟩
+
+theorem cycle {G : Type} [AddGroup G] (w : List G) :
+    (∃ x : G, x + w.sum = x) ↔ w.sum = 0 := by
+  constructor
+  · rintro ⟨x,h⟩
+    exact add_left_cancel (h.trans (add_zero x).symm)
+  · exact fun h => ⟨0,by rw [h,add_zero]⟩
+
+theorem extendHistory {G : Type} [AddGroup G] (a b : List G)
+    (eq : a.sum = b.sum) (ne : a ≠ b) (k : G → Y) :
+    ¬ ∃ d : Y → List G, ∀ w, d (k w.sum) = w :=
+  R85CT.noGo List.sum id a b eq ne k
+
+def Split (step : X → A → X) (out : X → Bool) (n : Nat) (x y : X) :=
+  Agree step out n x y ∧ ¬ Agree step out (n+1) x y
+
+theorem iterateSibling (step : X → A → X) (out : X → Bool)
+    (P : Nat → X → X → Prop)
+    (liftP : ∀ n x y, P n x y → Split step out n x y →
+      ∃ u v b, P (n+1) u v ∧ step u b = x ∧ step v b = y ∧ out u = out v ∧
+        ∀ a, Agree step out n (step u a) (step v a))
+    (d : Nat) (seed : ∃ x y, P d x y ∧ Split step out d x y) (k : Nat) :
+    ∃ x y, P (d+k) x y ∧ Split step out (d+k) x y := by
+  induction k with
+  | zero => exact seed
+  | succ k ih =>
+    obtain ⟨x,y,p,s⟩ := ih
+    obtain ⟨u,v,b,q,e,f,h,g⟩ := liftP _ x y p s
+    refine ⟨u,v,q,(R85CU.siblingIff step out u v (d+k)).mpr ⟨h,g,b,?_⟩⟩
+    rw [e,f]
+    exact s.2
+#print axioms inverts
+#print axioms factors
+#print axioms irreversible
+#print axioms lost
+#print axioms minimum
+#print axioms cycle
+#print axioms extendHistory
+#print axioms iterateSibling
+end R85CV
