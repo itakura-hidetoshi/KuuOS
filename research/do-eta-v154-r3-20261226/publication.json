@@ -1,0 +1,332 @@
+{
+  "pr": 4140,
+  "main": "4db78f0d2344971933c44fac22678e3dcb8062a6",
+  "base": "f73a1158fa7249cf9196bf9e84d151d0bd5c3852",
+  "formal_parent": "f73a1158fa7249cf9196bf9e84d151d0bd5c3852",
+  "premerge": "c52b8e35c35f1647255396be3a2954fb43948d95",
+  "formal": "0bffddf07e9a9a49d95b178f5d3463bbb6b02ebe",
+  "candidate": "87462f9820b14d3f36c0f0532bbbd7d6990c4e6e",
+  "blob": "a5e6863bfd6915c2545673de7e949328ae845bc8",
+  "validation_run": 51936360131,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 23,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "afterIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "apartIff": [],
+      "crossOfEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "crosses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "doIncidence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extensionIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forkEvidence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forkTransport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "genuineDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "higherSiteCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalPentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidenceAllShapes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidenceFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidencePreserves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftAssoc": [
+        "Quot.sound",
+        "propext"
+      ],
+      "localOfEquivalence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedAssoc": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pullAssociativity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retainsFork": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separateWords": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verticalAssociativity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "f73a1158fa7249cf9196bf9e84d151d0bd5c3852",
+    "candidate_blob": "a5e6863bfd6915c2545673de7e949328ae845bc8",
+    "candidate_head": "87462f9820b14d3f36c0f0532bbbd7d6990c4e6e",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "8786ec8858ccb6c4b7e48868f8bdbf8fbe894ef4463c116fed0e6f95cfd08014",
+      "candidate-blob.txt": "9ac27ba7fa78a9da7c4c6644898671404ee6b1298b9730c07a4e981469d2ccfd",
+      "candidate.lean": "bd6d3f70fb4d0a16f5c76ebf4ac964ac118a6a635212d01c6d866ef36457d514",
+      "closure.txt": "133467d9be5cce99a509e74f999104e26f1ea2a89eb985f7d62eb37dd755f473",
+      "direct-axioms.json": "d60cb3f5b537cfa157b9071d3e82c01b5e2f106189a102180fe300ef7255c122",
+      "direct-receipt.json": "951b863fb94322bb9d44bff69ba4cea6e652c042d138ba8bcb7dc4c2a9034b3f",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "bc9687db09c351b8729d75524ee21d94975c7b458015861065f8e5a078f45503",
+      "parents.json": "6ff679f53ac65a43da38dbbd2b5b7a6211f083c214007908371dc59908694435",
+      "proposal.txt": "92e7f86b511579fc4c5db12b0f4f9e7ac8bd133cd836df6b2a05a7bbee3007d4"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000465887,
+    "mcp_axioms": {
+      "apartIff": [],
+      "crossOfEq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "doIncidence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forkEvidence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forkTransport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "genuineDescent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "higherSiteCoherence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalPentagon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "horizontalTriangle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidenceAllShapes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidenceFailure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidencePreserves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftAssoc": [
+        "Quot.sound",
+        "propext"
+      ],
+      "localOfEquivalence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mappedAssoc": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pullAssociativity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "separateWords": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "verticalAssociativity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "65b550da59d9abc8e49fed1a6ab72c0bd3546bf61839f73fe69408030a1d0b8a",
+    "sandbox_runner": 1000465864,
+    "sandbox_zip_sha256": "8422e9653b9780330ae5e023a067d0e46348b8e9c5d3e934621d2ecf4997e410",
+    "source_sha256": "bd6d3f70fb4d0a16f5c76ebf4ac964ac118a6a635212d01c6d866ef36457d514",
+    "status": "DO_ETA_V154_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "pullCompIso",
+      "extensionCompIso",
+      "nativeHorizontal",
+      "actualTriangle",
+      "actualPentagon",
+      "allTestsIff",
+      "reflectFill",
+      "selectedV7135Retract",
+      "selectedV7134Split",
+      "selectedV7133Native",
+      "selectedV7135Incidence",
+      "selectedV7135History"
+    ],
+    "closure": 14314,
+    "lake": "3e29a54ab370896ce992ac6c039e5869bb8826d89d29566c9c5c789dc6253eb8",
+    "direct": "7fdca2ae5fb2493232b74a8edf393cbef5449cabf8cc053e2148a380295292b9",
+    "parent_olean": "f88e0fd39e84eb56678bcb475cbe9173c97fa7ee0610e9b84aae418fca35ba65"
+  },
+  "governance_run": 51937317109,
+  "governance_jobs": [
+    {
+      "id": 160579723267,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160579913692,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160579913693,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160579913709,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160581559478,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51937949035,
+      "name": "KuuOS Runtime Full Check",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 51937948986,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 51937949055,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 51937949080,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 51937948977,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "repairs": [
+    {
+      "run": 51935975703,
+      "artifact": 17906354486,
+      "digest": "7716d35ca4a46b98f834e13f96938e89b6c242034db70e6e8abcc2ab99888af3",
+      "repair": "Include the parallel Qi v7.135 module in the parent tree binding. Lean candidate unchanged for R2."
+    },
+    {
+      "run": 51936034363,
+      "artifact": 17907362018,
+      "digest": "d01fccb2f5cf3a9c53ef945cdf9e0244800a5b7cf2d1056ba30c69cda0f42f0d",
+      "repair": "Use an explicit postLeg type for the postcomposed isomorphism and apply universalLoss in its forward direction."
+    }
+  ]
+}
