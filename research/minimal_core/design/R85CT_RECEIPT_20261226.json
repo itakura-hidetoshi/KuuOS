@@ -1,0 +1,429 @@
+{
+  "root": "f086405da54f7b6f740543bb401adc8f7696cc3d",
+  "prereg": "06a22b562bf1b17e966f6e687c3be8b533904ab1",
+  "prior": "R85CS_RECEIPT_20261226.json",
+  "runs": [
+    {
+      "sha": "0660aeb53b6af7c1cce6ef1bc6da4abcee7530da",
+      "run": 51951494313,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160624180930,
+          "conclusion": "success",
+          "worker": "08f41ada-f302-4172-b00f-8a2b96af6686"
+        },
+        {
+          "name": "independent",
+          "id": 160624181164,
+          "conclusion": "success",
+          "worker": "74163c8a-665a-4483-86d9-828eb4d8d967"
+        }
+      ],
+      "axioms": [
+        "'R85CT.noGo' does not depend on any axioms",
+        "'R85CT.noInverse' does not depend on any axioms",
+        "'R85CT.descends' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.sideInfo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.authority' does not depend on any axioms",
+        "'R85CT.activeRule' depends on axioms: [propext]",
+        "'R85CT.noPayback' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.stressBound' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.stuck' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.progress' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.noGoDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.noGoRoute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.evidenceLoss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.predecessor' does not depend on any axioms",
+        "'R85CT.spread' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.binaryError' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.shockEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85ct-r2-independent",
+          "id": 17913885264,
+          "digest": "sha256:0e488dd332a28b88bd00987ce2b0e89b89cfb9e19fab12059be255f41f779809"
+        },
+        {
+          "name": "r85ct-r2-sandbox",
+          "id": 17913641152,
+          "digest": "sha256:fbfaf4442770570b86f23b64e61cbda8783cacf59cf7f0a86ce1bfbc5ffdea32"
+        }
+      ]
+    },
+    {
+      "sha": "02b3a9f40a5fe9431d0825d9585b4374ed7681e2",
+      "run": 51951568450,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160624415909,
+          "conclusion": "success",
+          "worker": "fcdb20ac-3fc7-4d20-81bb-478739fbba63"
+        },
+        {
+          "name": "sandbox",
+          "id": 160624416234,
+          "conclusion": "success",
+          "worker": "af511cc3-96c1-4c61-9d7b-c7363a3040d6"
+        }
+      ],
+      "axioms": [
+        "'R85CT.Cover.count' does not depend on any axioms",
+        "'R85CT.Cover.start' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.Cover.certificate' does not depend on any axioms",
+        "'R85CT.Cover.closed' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.Cover.invariant' depends on axioms: [propext, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85ct-c2-independent",
+          "id": 17913640928,
+          "digest": "sha256:e262d5cf8ee62609dd5b7e8dc556bc62da9e2e495110b5f2362b38759546b17d"
+        },
+        {
+          "name": "r85ct-c2-sandbox",
+          "id": 17913282546,
+          "digest": "sha256:1a4164dbc50c73ea1cf29984e2514664aa89d5ec3c585b473320ab2e7ba48fef"
+        }
+      ]
+    },
+    {
+      "sha": "1f2cabb711184019aa04dbaeb41c145afcf23218",
+      "run": 51951920752,
+      "jobs": [
+        {
+          "name": "verify (candidate)",
+          "id": 160625512314,
+          "conclusion": "success",
+          "worker": "5f875110-7c43-47d4-b23e-a55dd6c0e4ba",
+          "hash": true,
+          "metrics": {
+            "measurements": [
+              {
+                "states": 1024,
+                "width": 30,
+                "payload": 3840,
+                "shared": 300,
+                "cpu_ns": 3306815,
+                "rssBefore": 21659648,
+                "rssAfter": 21659648,
+                "digest": "b8b7fc9793a11a1f066af04e6adf752c17ceb3b0e86bfd92e12cfac721361a11"
+              },
+              {
+                "states": 1024,
+                "width": 31,
+                "payload": 3968,
+                "shared": 0,
+                "cpu_ns": 1451299,
+                "rssBefore": 21659648,
+                "rssAfter": 21659648,
+                "digest": "b2b771f641a11210b58320a381656275fbdf724f9ddd5a31cbd8bb3aa7e23352"
+              },
+              {
+                "states": 16384,
+                "width": 30,
+                "payload": 61440,
+                "shared": 300,
+                "cpu_ns": 53471259,
+                "rssBefore": 21659648,
+                "rssAfter": 21659648,
+                "digest": "f84e9db2c865e882e3115b89d3dbf7e6462fc7a8a5a4d4fff89c53c3b79a3568"
+              },
+              {
+                "states": 16384,
+                "width": 31,
+                "payload": 63488,
+                "shared": 0,
+                "cpu_ns": 23722421,
+                "rssBefore": 21659648,
+                "rssAfter": 21659648,
+                "digest": "a2a4bfb0b7d1f1a2f1a9705f6e95c9311668f813087794d5dcee5556f8844f6f"
+              },
+              {
+                "states": 262144,
+                "width": 30,
+                "payload": 983040,
+                "shared": 300,
+                "cpu_ns": 850787602,
+                "rssBefore": 21659648,
+                "rssAfter": 22646784,
+                "digest": "f30e8c24a3b34f0b9832b7e990eacd7b4d6a90b67a438f0dda3560c5bfb2881e"
+              },
+              {
+                "states": 262144,
+                "width": 31,
+                "payload": 1015808,
+                "shared": 0,
+                "cpu_ns": 370453951,
+                "rssBefore": 21659648,
+                "rssAfter": 22679552,
+                "digest": "6e725d9e8c6618dc1681d006cc07f2af2586d9d65bd73c92df70888018e31cd9"
+              }
+            ],
+            "energyMicroJ": "NO_DATA",
+            "tableDigest": "9c30a5af99e3102b0face0e5efb3446d667256a7dce80d23192cc9aaecef293a"
+          }
+        },
+        {
+          "name": "verify (reference)",
+          "id": 160625512712,
+          "conclusion": "success",
+          "worker": "016602d5-90f1-4d17-b155-d938f381c6e0",
+          "hash": true,
+          "metrics": {
+            "measurements": [
+              {
+                "states": 1024,
+                "width": 31,
+                "payload": 3968,
+                "shared": 0,
+                "cpu_ns": 3308241,
+                "rssBefore": 21737472,
+                "rssAfter": 21737472,
+                "digest": "b2b771f641a11210b58320a381656275fbdf724f9ddd5a31cbd8bb3aa7e23352"
+              },
+              {
+                "states": 1024,
+                "width": 30,
+                "payload": 3840,
+                "shared": 300,
+                "cpu_ns": 3807990,
+                "rssBefore": 21737472,
+                "rssAfter": 21737472,
+                "digest": "b8b7fc9793a11a1f066af04e6adf752c17ceb3b0e86bfd92e12cfac721361a11"
+              },
+              {
+                "states": 16384,
+                "width": 31,
+                "payload": 63488,
+                "shared": 0,
+                "cpu_ns": 52909979,
+                "rssBefore": 21737472,
+                "rssAfter": 21737472,
+                "digest": "a2a4bfb0b7d1f1a2f1a9705f6e95c9311668f813087794d5dcee5556f8844f6f"
+              },
+              {
+                "states": 16384,
+                "width": 30,
+                "payload": 61440,
+                "shared": 300,
+                "cpu_ns": 62478425,
+                "rssBefore": 21737472,
+                "rssAfter": 21737472,
+                "digest": "f84e9db2c865e882e3115b89d3dbf7e6462fc7a8a5a4d4fff89c53c3b79a3568"
+              },
+              {
+                "states": 262144,
+                "width": 31,
+                "payload": 1015808,
+                "shared": 0,
+                "cpu_ns": 846066497,
+                "rssBefore": 21737472,
+                "rssAfter": 22757376,
+                "digest": "6e725d9e8c6618dc1681d006cc07f2af2586d9d65bd73c92df70888018e31cd9"
+              },
+              {
+                "states": 262144,
+                "width": 30,
+                "payload": 983040,
+                "shared": 300,
+                "cpu_ns": 1051572528,
+                "rssBefore": 21737472,
+                "rssAfter": 22577152,
+                "digest": "f30e8c24a3b34f0b9832b7e990eacd7b4d6a90b67a438f0dda3560c5bfb2881e"
+              }
+            ],
+            "energyMicroJ": "NO_DATA",
+            "tableDigest": "9c30a5af99e3102b0face0e5efb3446d667256a7dce80d23192cc9aaecef293a"
+          }
+        }
+      ],
+      "axioms": [],
+      "artifacts": []
+    },
+    {
+      "sha": "0547b198523bc62a506b8ffd6a1f003533f1adab",
+      "run": 51952640396,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160627743455,
+          "conclusion": "success",
+          "worker": "f1fb4399-7cfb-4b84-b2b1-de43aaaedd45"
+        },
+        {
+          "name": "sandbox",
+          "id": 160627743763,
+          "conclusion": "success",
+          "worker": "79c774ff-7f9f-4282-948e-9fe452a8a1f2"
+        }
+      ],
+      "axioms": [
+        "'R85CT.noGo' does not depend on any axioms",
+        "'R85CT.noInverse' does not depend on any axioms",
+        "'R85CT.descends' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.sideInfo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.authority' does not depend on any axioms",
+        "'R85CT.activeRule' depends on axioms: [propext]",
+        "'R85CT.noPayback' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.stressBound' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.stuck' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.progress' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.noGoDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.noGoRoute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.evidenceLoss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.predecessor' does not depend on any axioms",
+        "'R85CT.spread' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.binaryError' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.shockEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.cancelBack' depends on axioms: [Quot.sound]",
+        "'R85CT.Extension.cancelLeft' depends on axioms: [Quot.sound]",
+        "'R85CT.Extension.cancelIso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.back' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.reflectLeft' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.noGlobalReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.noLeftReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.noFaithfulReplay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.oneSided' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.Extension.queueReplay' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.Extension.rowSavings' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.valueBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Extension.scoreGuard' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85ct-x3-independent",
+          "id": 17914260784,
+          "digest": "sha256:ce8e4c94183ef3998bf8a1a0e6e1313b8625514e602e57c04f82b113b897f513"
+        },
+        {
+          "name": "r85ct-x3-sandbox",
+          "id": 17914186687,
+          "digest": "sha256:91257495da3992bd56eefc496963e0d2a1c24159dce374e32a95663fb6427fd7"
+        }
+      ]
+    },
+    {
+      "sha": "90119c93a7b85a420a6e59754f0a61fa21274f8a",
+      "run": 51952425203,
+      "jobs": [
+        {
+          "name": "sandbox",
+          "id": 160627071033,
+          "conclusion": "success",
+          "worker": "ba7bac30-9471-4679-ab14-d0d19ff7bf20"
+        },
+        {
+          "name": "independent",
+          "id": 160627071343,
+          "conclusion": "success",
+          "worker": "c20f169a-ca7d-4c0e-a800-f1d05f53f066"
+        }
+      ],
+      "axioms": [
+        "'R85CT.Actions.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'R85CT.Actions.irreversible' does not depend on any axioms",
+        "'R85CT.Actions.mustHold' does not depend on any axioms",
+        "'R85CT.Actions.sideChannel' does not depend on any axioms",
+        "'R85CT.Actions.pairs' depends on axioms: [propext, Quot.sound]",
+        "'R85CT.Actions.triple' does not depend on any axioms",
+        "'R85CT.Actions.repaired' depends on axioms: [propext]"
+      ],
+      "artifacts": [
+        {
+          "name": "r85ct-a1-independent",
+          "id": 17913653052,
+          "digest": "sha256:a70eec5c4c71caf9e9aee89eb25e7ebd5c99cca5bcde5a5d57c006c2a5818c75"
+        },
+        {
+          "name": "r85ct-a1-sandbox",
+          "id": 17912514982,
+          "digest": "sha256:3ec82475265085a25f14cd8f45298da93e53451aac3e810212368ab6d10e460e"
+        }
+      ]
+    }
+  ],
+  "uniqueAxioms": [
+    "'R85CT.noGo' does not depend on any axioms",
+    "'R85CT.noInverse' does not depend on any axioms",
+    "'R85CT.descends' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.sideInfo' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.authority' does not depend on any axioms",
+    "'R85CT.activeRule' depends on axioms: [propext]",
+    "'R85CT.noPayback' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.stressBound' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.stuck' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.progress' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.noGoDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.noGoRoute' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.evidenceLoss' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.predecessor' does not depend on any axioms",
+    "'R85CT.spread' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.binaryError' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.shockEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Cover.count' does not depend on any axioms",
+    "'R85CT.Cover.start' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.Cover.certificate' does not depend on any axioms",
+    "'R85CT.Cover.closed' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.Cover.invariant' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.Extension.cancelBack' depends on axioms: [Quot.sound]",
+    "'R85CT.Extension.cancelLeft' depends on axioms: [Quot.sound]",
+    "'R85CT.Extension.cancelIso' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.back' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.reflectLeft' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.noGlobalReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.noLeftReturn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.noFaithfulReplay' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.oneSided' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.Extension.queueReplay' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.Extension.rowSavings' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.valueBound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Extension.scoreGuard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Actions.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CT.Actions.irreversible' does not depend on any axioms",
+    "'R85CT.Actions.mustHold' does not depend on any axioms",
+    "'R85CT.Actions.sideChannel' does not depend on any axioms",
+    "'R85CT.Actions.pairs' depends on axioms: [propext, Quot.sound]",
+    "'R85CT.Actions.triple' does not depend on any axioms",
+    "'R85CT.Actions.repaired' depends on axioms: [propext]"
+  ],
+  "resultDigest": "f147a7d1844dde9f711e3be6235eca5569f21e86972e0217be2d45d3d2483830",
+  "failures": [
+    {
+      "sha": "63f2bde99414a2673ce7be08eac98e94fee0f432",
+      "run": 51951329160,
+      "repair": "R2 beta-reduce the dependent fallback before applying dif_pos"
+    },
+    {
+      "sha": "6e5cf7f069f5ae5d8f9a3045df95dd84d56fb100",
+      "run": 51951448251,
+      "repair": "C2 simplify Boolean conjunction before extracting the universal rule"
+    },
+    {
+      "sha": "6ea5dcf305a6c7f334d60a24cc6d1506205085d0",
+      "run": 51952039559,
+      "repair": "X2 cancel on explicit objects before specializing the natural isomorphism"
+    },
+    {
+      "sha": "5caa4c4b3306250c1d370ba20ad9a6226913e7db",
+      "run": 51952336714,
+      "repair": "X3 instantiate R.mapIso with explicit source and target for cancelIso"
+    }
+  ],
+  "otherRuns": [
+    51951326206,
+    51951446328,
+    51951492334,
+    51951566398,
+    51951918303,
+    51952036570,
+    51952334779,
+    51952422761,
+    51952638351
+  ]
+}
