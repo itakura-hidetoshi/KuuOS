@@ -1,0 +1,58 @@
+name: Kansho K5 Five r1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k5-five-r1.yml]
+permissions:
+  contents: read
+jobs:
+  five:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 63d9e5468a47a4a7adae38b7e150d48734eff302
+          p=${{ matrix.lane }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH"
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
+          python -I -B "$d/r85cv_build_f3.py" | tee "$p/imports"
+          git -C .lake/packages/mathlib rev-parse HEAD > "$p/mathlib"
+          test "$(cat "$p/mathlib")" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          export LEAN_PATH="$PWD/support:$(lake env printenv LEAN_PATH)"
+          lean -o support/CVFive.olean "$d/R85CV_five_f3.lean"
+          lean -o support/K4Five.olean "$d/KanshoK4Five_r1.lean"
+          lean "$d/KanshoK5Five_r1.lean" | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 6
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: k5-five-r1-${{ matrix.lane }}
+          path: ${{ matrix.lane }}
+          if-no-files-found: error
