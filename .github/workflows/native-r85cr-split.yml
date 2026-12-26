@@ -1,0 +1,23 @@
+name: R85CR first split at 31
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85cr-split.yml]
+permissions:
+  contents: read
+jobs:
+  interval:
+    strategy:
+      matrix:
+        resolution: [16384, 65536]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python3 -I -B r85cr_split.py 8 0000000110110101110111011101100 ${{ matrix.resolution }} | tee split.json
+          echo "66c722826d624d915871b380e720e904dc599f7d90d2df96c69431cc6a881761  split.json" | sha256sum -c -
