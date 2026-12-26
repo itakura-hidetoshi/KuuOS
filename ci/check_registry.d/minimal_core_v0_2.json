@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.2",
+  "checks": {
+    "minimal-core-native-handoff-v02": {
+      "name": "Minimal Core eight-store and typed handoff v0.2",
+      "runner": "python",
+      "command": "python3 -m unittest -v tests.test_kuuos_minimal_core_v0_2 tests.test_kuuos_minimal_core_v0_1 tests.lean_python_extensions.test_mediator_transition_v0_12 tests.test_kuuos_lean_python_decision_plan_handoff_v0_3",
+      "group": "runtime",
+      "tier": "integration",
+      "paths": [
+        "runtime/kuuos_minimal_core_v0_2.py",
+        "tests/test_kuuos_minimal_core_v0_2.py",
+        "docs/KUUOS_MINIMAL_CORE_v0_2.md",
+        "ci/check_registry.d/minimal_core_v0_2.json",
+        ".github/workflows/kuuos-minimal-core-v0-2-validation.yml",
+        "runtime/kuuos_minimal_core_v0_1.py",
+        "runtime/kuuos_lean_python_checked_transition_v0_10.py",
+        "runtime/kuuos_lean_python_mediator_transition_v0_12.py",
+        "runtime/kuuos_lean_python_decision_plan_handoff_v0_3.py",
+        "runtime/kuuos_lean_python_os_path_composition_v0_6.py",
+        "runtime/kuuos_decision_os_plural_kernel_v0_2.py",
+        "runtime/kuuos_decision_os_plural_store_v0_2.py",
+        "runtime/kuuos_decision_os_plural_types_v0_2.py",
+        "runtime/kuuos_decision_os_wa_state_v0_3.py",
+        "runtime/kuuos_decision_os_wa_store_v0_3.py",
+        "runtime/kuuos_decision_os_wa_types_v0_3.py",
+        "runtime/kuuos_decision_os_wa_kernel_v0_3.py",
+        "runtime/kuuos_plan_os_state_v0_1.py",
+        "runtime/kuuos_plan_os_store_v0_1.py",
+        "runtime/kuuos_qi_world_native_full_cycle_v1_3.py",
+        "tests/test_kuuos_minimal_core_v0_1.py",
+        "tests/lean_python_extensions/test_mediator_transition_v0_12.py",
+        "tests/test_kuuos_lean_python_decision_plan_handoff_v0_3.py",
+        "runtime/kuuos_*_os_store_v0_1.py",
+        "runtime/kuuos_*_os_kernel_v0_1.py"
+      ],
+      "depends_on": [
+        "minimal-core-native-store-v01"
+      ],
+      "timeout_minutes": 15,
+      "pr_required": true,
+      "full_audit_member": true
+    }
+  }
+}
