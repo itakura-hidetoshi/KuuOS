@@ -1,0 +1,355 @@
+{
+  "base": "7e66cc4924b4e65aa52f1927a9e75bcd1bd3628a",
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "scope": "research only",
+  "verified": [
+    {
+      "run_id": 52012952130,
+      "sha": "816aa6c1524770c3fa4c7b2d56d3651fc3627269",
+      "jobs": [
+        {
+          "id": 160819350422,
+          "name": "binding (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "6a044657-5ef7-4779-bb2f-aa2d2dbf6aaf",
+          "ax": [
+            "'R85CX.variableComparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.variableDescent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1236 HITS 0",
+            "4cdff7541d819592b00bad8ff4b8e287df0ec4a5e4d4573cb5746409805e5d84  -"
+          ],
+          "artifact": "17937686705",
+          "digest": "0be8ba05699adc1383a16ee05e686f7567ceeb63320114625f4065cf4c671c9c"
+        },
+        {
+          "id": 160819350733,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "5a949b4f-7e12-49c7-808a-90ccaae3ba20",
+          "ax": [
+            "'R85CX.variableComparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CX.variableDescent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1236 HITS 0",
+            "4cdff7541d819592b00bad8ff4b8e287df0ec4a5e4d4573cb5746409805e5d84  -"
+          ],
+          "artifact": "17937960391",
+          "digest": "8adf91569d1e230cf4813c62c391397464a65e39a4de3dff210f329acee9f82f"
+        }
+      ]
+    },
+    {
+      "run_id": 52013332725,
+      "sha": "5d5ac5aabfbfdd7d0b005e9b2006718be7e2fbfe",
+      "jobs": [
+        {
+          "id": 160820562434,
+          "name": "check (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "93722f7d-6426-4733-af01-990409dabc58",
+          "ax": [
+            "'R85CY.fresh' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.guarded' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.oneProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CY.reflectInverse' does not depend on any axioms",
+            "'R85CY.commonReport' depends on axioms: [propext]",
+            "'R85CY.doubleReturn' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1622 HITS 0",
+            "551988ec5ec2c9f9b2f3e975715c3ec8870ed5f71c65dc7968b84fec50ff03bf  -"
+          ],
+          "artifact": "17938015124",
+          "digest": "3f9ec86bc0595b059f9c47c6dcf55f002628f9e80a03b19d1a673847b6b65f6a"
+        },
+        {
+          "id": 160820562723,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "1a7fdbaf-6b28-4971-8ea1-38775a339e41",
+          "ax": [
+            "'R85CY.fresh' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.guarded' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.oneProbe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CY.reflectInverse' does not depend on any axioms",
+            "'R85CY.commonReport' depends on axioms: [propext]",
+            "'R85CY.doubleReturn' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1622 HITS 0",
+            "551988ec5ec2c9f9b2f3e975715c3ec8870ed5f71c65dc7968b84fec50ff03bf  -"
+          ],
+          "artifact": "17936808072",
+          "digest": "1ce1bc73c23d04183bd1992b6c1ebb4390af6234e0a56162a69da47a380bc76c"
+        }
+      ]
+    },
+    {
+      "run_id": 52013921978,
+      "sha": "6363080957011a21c5b2c1b2c7819717d612669e",
+      "jobs": [
+        {
+          "id": 160822447897,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "3bbec1e8-12fd-4d3f-820e-7ec473d2c4d3",
+          "ax": [
+            "'R85CY.taggedIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.uniqueOrigin' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.originBudget' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1560 HITS 0",
+            "4c069dc3dd61d2fc634febf13ffd4264eebefa4ee805610ed578e732b18c8732  -"
+          ],
+          "artifact": "17936914656",
+          "digest": "e423b9615099bbaa7462a4399002336027b86bd790a4dbbabf30d66fcf219ddb"
+        },
+        {
+          "id": 160822448210,
+          "name": "check (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "8edd2f9e-70c6-4990-9a0e-5411a6e2d5a6",
+          "ax": [
+            "'R85CY.taggedIff' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.uniqueOrigin' depends on axioms: [propext, Quot.sound]",
+            "'R85CY.originBudget' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1560 HITS 0",
+            "4c069dc3dd61d2fc634febf13ffd4264eebefa4ee805610ed578e732b18c8732  -"
+          ],
+          "artifact": "17938275538",
+          "digest": "bd1ab8702c00c725dd363a2817d753f93abfa42c24238cfe8ded108e4486ac48"
+        }
+      ]
+    },
+    {
+      "run_id": 52014029835,
+      "sha": "734e570e2157c8d5c300c546c5e7bd3dfa29fea6",
+      "jobs": [
+        {
+          "id": 160822788235,
+          "name": "check (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "bd8c22bf-62c3-42b0-9644-7cdc76fa9cf2",
+          "ax": [
+            "'R85CY.legal' depends on axioms: [propext]",
+            "'R85CY.bitRead' depends on axioms: [propext]",
+            "'R85CY.shape' depends on axioms: [propext]",
+            "'R85CY.small' depends on axioms: [propext]",
+            "'R85CY.cancellation' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 565 HITS 0",
+            "db50d26833d98618f496882daf45b75e04e93ed999eea92ad69ba91b2f9fa15e  -"
+          ],
+          "artifact": "17938245313",
+          "digest": "b8f0a5005ce511e9770972a8a6fd3f55ed05aad268dd188706f426771eaffa42"
+        },
+        {
+          "id": 160822788679,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "9ffb14db-19ba-462f-a3c9-b2275a0b7573",
+          "ax": [
+            "'R85CY.legal' depends on axioms: [propext]",
+            "'R85CY.bitRead' depends on axioms: [propext]",
+            "'R85CY.shape' depends on axioms: [propext]",
+            "'R85CY.small' depends on axioms: [propext]",
+            "'R85CY.cancellation' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 565 HITS 0",
+            "db50d26833d98618f496882daf45b75e04e93ed999eea92ad69ba91b2f9fa15e  -"
+          ],
+          "artifact": "17937112839",
+          "digest": "ee96cc7407a78bcd4e67faaba1847483bb8670cf5f38ebf111c317e10d802684"
+        }
+      ]
+    },
+    {
+      "run_id": 52013630649,
+      "sha": "6229269815ec4efe67f1d7d72c871376b313a0bf",
+      "jobs": [
+        {
+          "id": 160821524761,
+          "name": "replay (reference)",
+          "status": "success",
+          "checkout": true,
+          "worker": "601fcbce-9b0a-4b3b-81a0-b41ce0bceb08",
+          "ax": [],
+          "details": [],
+          "artifact": "17938050522",
+          "digest": "a31bfbf393952c742dc50e42aa479eb78629e00de61e38ec654c78b0e69430a6"
+        },
+        {
+          "id": 160821525086,
+          "name": "replay (candidate)",
+          "status": "success",
+          "checkout": true,
+          "worker": "1ab54372-93f9-4bcb-bb2e-5bd6388071b3",
+          "ax": [],
+          "details": [],
+          "artifact": "17936959516",
+          "digest": "530f7c870006e57a86f24513a15ab07d6d7121b9bf6525c31a13628a24431611"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "sha": "0b276f186b689548b7e8e7ffa1ce9dd62b3b506e",
+      "run_id": 52013156817,
+      "reason": "rewrite under lambda"
+    },
+    {
+      "sha": "fe25fd48cc444beae5f550268c4ec1a5ab632608",
+      "run_id": 52013750317,
+      "reason": "exists unique notation unavailable"
+    },
+    {
+      "sha": "8088b0e2dfc696e708b3db0d0e88ac6c5f276956",
+      "run_id": 52013880044,
+      "reason": "false output labels"
+    },
+    {
+      "sha": "cbd81c29071085ab343097c42db5c9f2e5739ed9",
+      "run_id": 52013198977,
+      "reason": "4537 <= 16384, both replays failed target"
+    }
+  ],
+  "wire": {
+    "probes": [
+      0,
+      0,
+      12
+    ],
+    "clean": 40,
+    "lost": 240,
+    "repaired": 240
+  },
+  "measurements": [
+    {
+      "job": 160821524761,
+      "data": {
+        "cases": 6372,
+        "ct": {
+          "joules": null,
+          "medians": [
+            [
+              896,
+              7968829,
+              2275714510
+            ],
+            [
+              897,
+              7983651.5,
+              2320896273.5
+            ]
+          ],
+          "monitor": {
+            "invalidate": 24,
+            "learn": 32,
+            "reuse": 40
+          },
+          "rss": 41764
+        },
+        "cu": {
+          "joules": null,
+          "medians": [
+            [
+              1356,
+              8309726.5,
+              2332634391
+            ],
+            [
+              1356,
+              8297076.5,
+              2390469131.5
+            ]
+          ],
+          "monitor": {
+            "invalidate": 24,
+            "learn": 32,
+            "reuse": 40
+          },
+          "rss": 41376
+        },
+        "locked": {
+          "997": 1,
+          "1024": 2147483648,
+          "4096": 2147483648,
+          "65535": 0,
+          "1000000": 2147483648
+        }
+      }
+    },
+    {
+      "job": 160821525086,
+      "data": {
+        "cases": 6372,
+        "ct": {
+          "joules": null,
+          "medians": [
+            [
+              896,
+              4135141.5,
+              1314545036
+            ],
+            [
+              897,
+              4129833,
+              1344284466
+            ]
+          ],
+          "monitor": {
+            "invalidate": 24,
+            "learn": 32,
+            "reuse": 40
+          },
+          "rss": 41616
+        },
+        "cu": {
+          "joules": null,
+          "medians": [
+            [
+              1356,
+              4357643.5,
+              1313720187
+            ],
+            [
+              1356,
+              4360482.5,
+              1345018382.5
+            ]
+          ],
+          "monitor": {
+            "invalidate": 24,
+            "learn": 29,
+            "reuse": 43
+          },
+          "rss": 41344
+        },
+        "locked": {
+          "997": 1,
+          "1024": 2147483648,
+          "4096": 2147483648,
+          "65535": 0,
+          "1000000": 2147483648
+        }
+      }
+    }
+  ]
+}
