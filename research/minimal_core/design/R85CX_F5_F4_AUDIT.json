@@ -1,0 +1,89 @@
+{
+  "f4": {
+    "run_id": 52007373529,
+    "sha": "c909e5a07db19e5984234cbb2e74a697b480ef7d",
+    "jobs": [
+      {
+        "id": 160801388300,
+        "name": "five (sandbox)",
+        "status": "failure",
+        "checkout": true,
+        "worker": "53b10223-4da4-49f0-a080-33b18e57dc99",
+        "ax": [],
+        "details": [
+          "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+          "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+        ],
+        "artifact": "17937524856",
+        "digest": "cd727a6748e7e1d6c7d486c4b5b699218dd3da60e94e71b960dc11bb2afaec34"
+      },
+      {
+        "id": 160801388667,
+        "name": "five (independent)",
+        "status": "failure",
+        "checkout": true,
+        "worker": "143a2dfc-12c8-4c98-8d1b-4d5342603a69",
+        "ax": [],
+        "details": [
+          "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+          "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+        ],
+        "artifact": "17937782635",
+        "digest": "331250ecca93683859bf26e6cb0046ca3e146b971366f44c74c9d2d915d274f3"
+      }
+    ]
+  },
+  "f5": {
+    "run_id": 52007441165,
+    "sha": "ab71d5c76792e159900acd1c0eb6067f0d93c6b9",
+    "jobs": [
+      {
+        "id": 160801611143,
+        "name": "five (independent)",
+        "status": "success",
+        "checkout": true,
+        "worker": "5a4380e4-8cca-4cc8-b770-e6193a601264",
+        "ax": [
+          "'Kuu.F112.Physical.cxJoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.cxKeep' does not depend on any axioms",
+          "'Kuu.F112.Physical.cxFiveJoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.cxFiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "details": [
+          "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+          "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+        ],
+        "artifact": "17937159882",
+        "digest": "e5f1b01946bc98c79fd0666a6eea811eb69404d3a7c2e70a1178599d83d5bd73"
+      },
+      {
+        "id": 160801611592,
+        "name": "five (sandbox)",
+        "status": "success",
+        "checkout": true,
+        "worker": "b5f88665-07f2-4ad7-a3dc-e722671cb570",
+        "ax": [
+          "'Kuu.F112.Physical.cxJoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.cxKeep' does not depend on any axioms",
+          "'Kuu.F112.Physical.cxFiveJoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.cxFiveAfter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "details": [
+          "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+          "CX14 197 10ea16814139c934d4bf729c1417e4d8fdab2923a0e1b15ca55f4e45e93f7cb7"
+        ],
+        "artifact": "17936634595",
+        "digest": "68cfbeee70c4535c2463f3ed6dd92b73a68bca13d3ea3a87d8c94691c2cbb2a7"
+      }
+    ]
+  },
+  "f4_error": "both jobs stopped before Lean target: missing R85CV_five_f4.lean",
+  "repair": {
+    "run": 52014714370,
+    "sha": "9733f3ef160f61d0f7b93b9b10d757af81bc6d51",
+    "change": "R85CV_five_f3.lean + preflight; unchanged R85CX_five_f4.lean",
+    "status_at_submission": "in_progress"
+  },
+  "f5_new": "cxJoint; cxKeep, cxFiveAfter already in F2; cxFiveJoint is a definition",
+  "checks": "F5 separate workers, four identical axiom lines per job; F112 192 and CX14 197 source closures exactly equal to F2. Individual runs only. No shared namespace concatenation."
+}
