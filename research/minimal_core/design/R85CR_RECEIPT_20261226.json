@@ -1,0 +1,133 @@
+{
+  "root": "7c38ee5488953bd03c82b9cb8f272c5ccfe15b8a",
+  "plan": "2541ab92df4f9436cb50ae1801ea2366558ebda2",
+  "prior_receipt": "research/minimal_core/design/R85CQ_RECEIPT_20261226.json",
+  "runs": {
+    "r3": {
+      "sha": "a86b2cca0d14d7ff93f6f977556f9267a60271c4",
+      "run": 51948732295,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160615561682,
+          "conclusion": "success",
+          "worker": "a324fe07-2a12-4c9c-a0af-57b559ceb96e"
+        },
+        {
+          "name": "sandbox",
+          "id": 160615562001,
+          "conclusion": "success",
+          "worker": "1d9657a5-7a0d-4cd7-8c07-342b71485352"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17912756701,
+          "name": "r85cr-r3-independent",
+          "digest": "sha256:bae50294045803aab4bc3fb64f3653b13a8e05f22b1e94496584e03b19a34afe"
+        },
+        {
+          "id": 17911974912,
+          "name": "r85cr-r3-sandbox",
+          "digest": "sha256:41aa75405a2b72d5f24472a5b1d053552d43e8ebcba65a4d4eadb9caf2721a2c"
+        }
+      ]
+    },
+    "p1": {
+      "sha": "94d129297ded1e90189c96712ec99ce533d684ba",
+      "run": 51948852234,
+      "jobs": [
+        {
+          "name": "independent",
+          "id": 160615946251,
+          "conclusion": "success",
+          "worker": "95196df4-73c8-4150-bb31-65385771cca2"
+        },
+        {
+          "name": "sandbox",
+          "id": 160615946469,
+          "conclusion": "success",
+          "worker": "138b3edf-19af-417d-98ff-d6ee5c2bc780"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17912711197,
+          "name": "r85cr-p1-independent",
+          "digest": "sha256:8e8c0110a3cd5e04b39e2990bac1b4c72734c434a05707b227d8bebf9f8f7f49"
+        },
+        {
+          "id": 17911983348,
+          "name": "r85cr-p1-sandbox",
+          "digest": "sha256:b15c0ca63440777ff2c32422580efb1c47fa82836866b37771718b579149bd10"
+        }
+      ]
+    },
+    "split": {
+      "sha": "f7006fe0262fa856c83f035c32b7334f31c693e6",
+      "run": 51948682335,
+      "jobs": [
+        {
+          "name": "interval (65536)",
+          "id": 160615402589,
+          "conclusion": "success",
+          "worker": "ab666a5a-aff5-4f04-98ad-74b05c85cea9"
+        },
+        {
+          "name": "interval (16384)",
+          "id": 160615402839,
+          "conclusion": "success",
+          "worker": "42a7ef12-84bb-4fb6-9bd3-be995b814f40"
+        }
+      ]
+    }
+  },
+  "failures": {
+    "r1": [
+      "b067ad24f59b76d4954478675d9a193bf1a87503",
+      51948171874,
+      "restore: split conjunction before omega"
+    ],
+    "r2": [
+      "e7831a1f77eea31688ec12379c1acdbc61396eb1",
+      51948383270,
+      "minimumBits: supply composed function. entropyTerm: distribute both products"
+    ]
+  },
+  "separate_R58_failures": [
+    51948730393,
+    51948850164,
+    51948680633
+  ],
+  "results_sha256": "a26466d791f6d439219be41eea30a56a441c447029601b369fd212dee5c583df",
+  "split_sha256": "66c722826d624d915871b380e720e904dc599f7d90d2df96c69431cc6a881761",
+  "axioms": [
+    "'R85CR.restore' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.age' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.stale' depends on axioms: [propext]",
+    "'R85CR.bindTarget' does not depend on any axioms",
+    "'R85CR.localDrain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.composeSquare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.tickets' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.nextRow' depends on axioms: [propext, Quot.sound]",
+    "'R85CR.monoRow' depends on axioms: [propext]",
+    "'R85CR.findRow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.gridBij' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.minimumBits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.fits' depends on axioms: [propext]",
+    "'R85CR.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.logRatio' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.entropyTerm' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.ticketKey' depends on axioms: [propext, Quot.sound]",
+    "'R85CR.retryShock' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'R85CR.Local.decrease' depends on axioms: [propext, Quot.sound]",
+    "'R85CR.Local.rangeFuel' depends on axioms: [propext, Quot.sound]",
+    "'R85CR.Local.perKey' depends on axioms: [propext, Quot.sound]",
+    "'R85CR.Local.allKeys' depends on axioms: [propext, Quot.sound]",
+    "'R85CR.Local.complete' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
