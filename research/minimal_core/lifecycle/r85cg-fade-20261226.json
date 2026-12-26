@@ -1,0 +1,8 @@
+{
+  "stage":"R85CG",
+  "fixed_pair_mailbox":{"decision":"HOLD","reason":"Partition may duplicate primaries. Keep CF as reference."},
+  "one_sided_shortcuts":{"decision":"REJECT","evidence":"R85CG_LOCAL_MISMATCH_20261226.json"},
+  "mutual_shortcuts":{"decision":"LIMITED","tx_intact":1016560,"ring_tx_intact":385968},
+  "conditional_standby":{"decision":"LIMITED","extra_grants":94748,"ordered_pair_losses_prevented":94748},
+  "GRAVE":"HOLD","SUPERSEDE":"HOLD","production":"NO_CHANGE","reward":"PAUSED"
+}

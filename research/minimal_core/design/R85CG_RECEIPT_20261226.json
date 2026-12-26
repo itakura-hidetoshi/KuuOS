@@ -1,0 +1,430 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:a184778a88603778c2fe7f0c1d7ab69f1371e0c17925c4fc3aca9e199c283cb7",
+      "files": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+        "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+        "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+        "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+        "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+        "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+        "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+        "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+        "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+        "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+        "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+        "R85CC.log": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+        "R85CD.log": "83b6898d68bf44b422868c758a1a8aa66ffff99bf030dfc8f6ddb93ccb613a4b",
+        "R85CE.log": "8fcff742006fdef411c7d07bedda5d4358e52ba1e4976b25f866beb8f49857d5",
+        "R85CF.log": "1c734e3b38fcd7c32144cbbd1a4c62ee91619bd829605e4f150ee539ddbd4a63",
+        "R85CFSite.log": "0655196e861769310adab6981acae9fbf1476450c7b70ddc17f559f84e760577",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "0d97eac55acc1c6452c6a0f12d82ff5978264b9fb51e42d57d52c77403b17e1f",
+        "boot": "dc26200e80d2e18b254ebb5a72f837f21dbd2832ee614c58ae2f1b2758ad4d0d",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "1ab25352b077811410021df227c89d2a6231f6ed95dc5f29f86a58995781d5b4",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "52e423c16bda6d88012c7138bbebeb230d1f11fdf8dc1178c5453ceb8dfe9d25",
+        "mathlib": "8a904ce79a38e6ba393b5922e328732eef5443f8149829f7e5077754ca0d3d89",
+        "normal.cost": "40514a19febd863b0a5a960a493d5ed41eb3784e5de4804b331ed447b2f609bf",
+        "normal.json": "0644b9e71b9b575be92886e08cd9f6c02016e8043e3f9d527e36997806e40e9d",
+        "normal.phases": "03db93248fb13c98b4ebf4470bb69667a4ae5f8c838dd3d9f8b085fdbd81b98f",
+        "optimized.cost": "7708b39dc7935eea65a7f26f9892a3d3ad0c15c6bf3d13c9318c38c2d96011e9",
+        "optimized.json": "0644b9e71b9b575be92886e08cd9f6c02016e8043e3f9d527e36997806e40e9d",
+        "optimized.phases": "f141637efbf40b90a58daff6a279f13d3de0566cc21ce37249b9c350ef9cd316",
+        "site.axioms": "7c55ce992cc77733642da81e51a3f9bd83ae7a7247bbc8446e5668ad039c1737",
+        "site.cost": "dd9bcaf98754199f637188e6cb8882188649a9b5d910a445c7c8f56dc6bc1991",
+        "site.lean": "c93e4c2910482235ea2cf1d2226dd6b32b1f1515c28286243e332ab94112ddca",
+        "source.lean": "e03a4e9e4bc21e03f8e48ab71655cd9d650c412380c82551d6e9b696ea603de7",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "id": 17901490772,
+      "name": "r85cg-r1-independent",
+      "size_in_bytes": 15466,
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "3c7d734dae3494e6c68b39812c2830742dfd51c1",
+        "id": 51919852115,
+        "repository_id": 1235298309
+      }
+    },
+    {
+      "digest": "sha256:019ae6c3460b410e86e6624720d3f11658cd7b77bef47e74bc9da2f62ee42555",
+      "files": {
+        "R85AX.log": "91e66fab52cca83715fb5b947fd45f6576dd25e65bdfad96355607eff80d7935",
+        "R85BC.log": "fcc974d334dc4e014cbeec9347a1cfa0456d2e2ed0240fce85a432a1b308f29b",
+        "R85BD.log": "09e6acf1367bd782f9c58555bcbbf31ab61bcbe885ecf62870cf709e765cece9",
+        "R85BE.log": "b1448c7a26fc7c8ff0a93f865dac335faea7965bdb89edb1e27f8c648132a458",
+        "R85BF.log": "9c97cf911208071274938aa5fef525b1f87acd6465f8350f30e1e65eb887a5a5",
+        "R85BG.log": "cdecff00c6b32d5aa5171a1834ddc22a0c5d361990e8571e25454a0f92b27690",
+        "R85BH.log": "13400b1791b58f110a1a763ec9970f939dca42f105ca4061978b76467d032e1e",
+        "R85BI.log": "c77c65219495de3db67766ba006edbd33f966e9a84746fafdd7b120115e1806a",
+        "R85BJ.log": "cdf326143c182106653ea479a433e8e1c0b138e42f5b6545bff77e5928012abf",
+        "R85BK.log": "d7dfab18c0953739c571cfeb633e9ae99bcbdc19d0febf2300cdbe932697283a",
+        "R85BL.log": "25496143637faeee94c748f0476d79d620853f2bc102f79e5305711b72583d7b",
+        "R85BM.log": "c00d222f41e2fe62fcd1532f9e8f744483daeddeb048fa0b51bfd37ed84da460",
+        "R85BN.log": "14442b83df434e543d5401e7ff9b7f83ba10ed879bb482677047269e6059ac29",
+        "R85BO.log": "f5bd7ab97a9eeaf613064e5edff3509997c6fac5316ace2b62a55f283037f7d4",
+        "R85BP.log": "2cd19a6d6b59b31f0b2233f20ec4945dcc773aa4c1c57b342cfe1c33cc6add7b",
+        "R85BQ.log": "6921f70f665143b594864f2e91e99ae6b9b5c8cce05a362515683557946ac2fa",
+        "R85BR.log": "8ddb6f35f3e38b74583a184e660c52c57fc0e3944ec97c99a0118c43c2ab5409",
+        "R85BS.log": "1de2b33f1a5f5adcb17821230da48f657ce809ae718bc949644c2c17f7ac779a",
+        "R85BT.log": "ae541f2552f39a07ac9334173a3c666c65b0d1552aaa34eb79a8bc71a3777b72",
+        "R85BU.log": "d8ed89a666717fd9ead276640ab7bbd9583ce3d34086065358ed31af59228972",
+        "R85BV.log": "4d576678e8c15a744e4a9513dec8555e919a32e344bf70129e89f075ddcf8e67",
+        "R85BW.log": "f2cbc9823fe4079720ebf3c775cb8ed673df21d323825b2e1da2b703c0a3ba6e",
+        "R85BX.log": "2460523fb138af13aa33953bb89b9496ee1694e5a4edd51f2aeb72d2ac7628c3",
+        "R85BY.log": "304f1d6971b5b1b379d2542819e79b8f3521d93e87ad6604fff00abcd2518def",
+        "R85BZ.log": "56093fb1b2ab37bb0556f1afd9eff56f89ed951c56d8139d9d91d4f2846ceeb4",
+        "R85CA.log": "cb391631d557fdf249b6138bba001e521a99cfc55af5a4fff131840c648ce6ac",
+        "R85CB.log": "556296e49a202950134d99d6abbd04f5fec1c0933ac4e3e75584da6479d25224",
+        "R85CC.log": "59262f5ec39804d60ba6846407498b6ac40b533fe86627e07f07a107368cabe3",
+        "R85CD.log": "83b6898d68bf44b422868c758a1a8aa66ffff99bf030dfc8f6ddb93ccb613a4b",
+        "R85CE.log": "8fcff742006fdef411c7d07bedda5d4358e52ba1e4976b25f866beb8f49857d5",
+        "R85CF.log": "1c734e3b38fcd7c32144cbbd1a4c62ee91619bd829605e4f150ee539ddbd4a63",
+        "R85CFSite.log": "0655196e861769310adab6981acae9fbf1476450c7b70ddc17f559f84e760577",
+        "WCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "axioms": "0d97eac55acc1c6452c6a0f12d82ff5978264b9fb51e42d57d52c77403b17e1f",
+        "boot": "504da8def8e46933963cc214416243820e02aa5afd97e5bf654b69eb58ed8da1",
+        "dist": "c425f4a9fc3f3ffae17288d940beb693f3dfb28a0e0172a3d5f3a777513c1102",
+        "fragment.lean": "d00cd87126d5e9752ee44a8b18f0570bbc432e326a61f2b2f14699db5ecc4831",
+        "head": "1ab25352b077811410021df227c89d2a6231f6ed95dc5f29f86a58995781d5b4",
+        "lean-version": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "lean.cost": "49f3d368543dba90b9ba685f9184ce905e1b530f13d96a90ebc6445a9d058a35",
+        "mathlib": "8a904ce79a38e6ba393b5922e328732eef5443f8149829f7e5077754ca0d3d89",
+        "normal.cost": "7081c92e06d577e9953e47db40cdad35836d2f07979b8134887c05715f27a5c2",
+        "normal.json": "0644b9e71b9b575be92886e08cd9f6c02016e8043e3f9d527e36997806e40e9d",
+        "normal.phases": "9a6d8ff67ddbd2d7e31d1464e08d64258dc8403728cd6f3b022d522768e3fc47",
+        "optimized.cost": "2692bfdfb60d6af6bd27546fd9ace786a8f5d67fde83a6c6f9baf3b40b4e15f8",
+        "optimized.json": "0644b9e71b9b575be92886e08cd9f6c02016e8043e3f9d527e36997806e40e9d",
+        "optimized.phases": "54a80f64e3fe810fee622c607897364abe178b275b3786b117f9acc6d8b6831c",
+        "site.axioms": "7c55ce992cc77733642da81e51a3f9bd83ae7a7247bbc8446e5668ad039c1737",
+        "site.cost": "9d70e4b38cda3fb7fc06f8ed74f277c6fb0a7771bba7c81d96a003365f3517b0",
+        "site.lean": "c93e4c2910482235ea2cf1d2226dd6b32b1f1515c28286243e332ab94112ddca",
+        "source.lean": "e03a4e9e4bc21e03f8e48ab71655cd9d650c412380c82551d6e9b696ea603de7",
+        "version": "9dcfe8b0cd3c0e7dc319ce79c66bba0bef6c1928973103b72d03f57bf32bb412"
+      },
+      "id": 17900699867,
+      "name": "r85cg-r1-sandbox",
+      "size_in_bytes": 15457,
+      "workflow_run": {
+        "head_branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+        "head_repository_id": 1235298309,
+        "head_sha": "3c7d734dae3494e6c68b39812c2830742dfd51c1",
+        "id": 51919852115,
+        "repository_id": 1235298309
+      }
+    }
+  ],
+  "axioms": "'R85CG.provenance' does not depend on any axioms\n'R85CG.discovery' does not depend on any axioms\n'R85CG.chain' does not depend on any axioms\n'R85CG.shortcuts' does not depend on any axioms\n'R85CG.partition' does not depend on any axioms\n'R85CG.visibleDouble' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CG.visibleSite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CG.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R85CG.localDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "boots": [
+    "4f753ca0-566b-41af-af6d-684580c7f3bf",
+    "92d77c7d-4be0-4862-a788-c0272f1e91c8"
+  ],
+  "failure_records": {},
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 160524290286,
+      "name": "sandbox"
+    },
+    {
+      "conclusion": "success",
+      "id": 160524290550,
+      "name": "independent"
+    }
+  ],
+  "local_draft_mismatch": "20f61be2a83b3d45c90ac8989a6f2aab6f84265c994f206ab289607b486cd763",
+  "main_reference": "344669ae3dc2dc3d14a267e7e033a54bd712e039",
+  "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+  "outputs": {
+    "R85CG_COSTS_20261226.json": "1943c4bf99eeb519dd7fcae7c2de86a1277c177ed67263d689d1ff6cb661198f",
+    "R85CG_RESULTS_20261226.json": "d9bfd570712b17e8e326b8498862a7b12dff32964243593fb57437926308aea8"
+  },
+  "prereg": "61f65993c5a9fa48fa2ee1f1468dea886f93d194",
+  "presentation_blob": "452b8485f401478bc11c642f463786efa3c1fc5e",
+  "prior_receipt": "49a35409846ef79f8cabbd2cf7be5cbfb896f94bee9621dfa66b1102bcec14c1",
+  "root": "a0c3e2af89eb54436873101c79cafdcf0491c2e6",
+  "run_id": 51919852115,
+  "scan": {
+    "blob": "141d3549a3b736747bf064a7cfe87eefcaf47a4f",
+    "section": "70c1843fa50f2d99b8098912d361f2b1a7f7d9a62fc6ccbf907c1689ed366583"
+  },
+  "schema": "R85CG-r1",
+  "support": {
+    "R85AX": {
+      "blob": "fc5d20123e8cd9853a7fbbd04015f0a16b8ed97f",
+      "file": "R85AX_r2.lean",
+      "flag": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "R85BC": {
+      "blob": "3d418117968e7d06a6b58d56aa5cea1b8f2e8a35",
+      "file": "R85BC_r1.lean",
+      "flag": false,
+      "imports": [
+        "Init"
+      ]
+    },
+    "R85BD": {
+      "blob": "04428845422897e33d3090524318d32781b0ab51",
+      "file": "R85BD_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BC",
+        "WCore"
+      ]
+    },
+    "R85BE": {
+      "blob": "dac3c49ef9a2869ea270546fe31b14e969960665",
+      "file": "R85BE_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85AX",
+        "R85BD"
+      ]
+    },
+    "R85BF": {
+      "blob": "5bf2d48976edf41af9206ef5bfceac8afb0e958b",
+      "file": "R85BF_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BE"
+      ]
+    },
+    "R85BG": {
+      "blob": "4b844b02db2b76dc29ecf04af09af960059fd95a",
+      "file": "R85BG_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BF"
+      ]
+    },
+    "R85BH": {
+      "blob": "dd757251243097b9cbaed2041c5d8c00e3fa5b4e",
+      "file": "R85BH_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BG"
+      ]
+    },
+    "R85BI": {
+      "blob": "ff4cd7bdeb800f66719764864a3dba637408f28a",
+      "file": "R85BI_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BH"
+      ]
+    },
+    "R85BJ": {
+      "blob": "37ec3829641aefc9485454dd461c33b329833e68",
+      "file": "R85BJ_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BI"
+      ]
+    },
+    "R85BK": {
+      "blob": "5bc2a1da2bffdb11f75f33395543e7a87ef54abf",
+      "file": "R85BK_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BJ"
+      ]
+    },
+    "R85BL": {
+      "blob": "cd91c448327e801d177ed7ff50e326b576bc9594",
+      "file": "R85BL_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BK"
+      ]
+    },
+    "R85BM": {
+      "blob": "fa79e486607b9ddae4979b932043b72b6ad70c20",
+      "file": "R85BM_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BL"
+      ]
+    },
+    "R85BN": {
+      "blob": "1a59b6ec756b305a0d22c88bbaf97a58fdf53daf",
+      "file": "R85BN_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BM"
+      ]
+    },
+    "R85BO": {
+      "blob": "2f83a4ea0dca1e7f5bf27ef9ddcca920a48925d0",
+      "file": "R85BO_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BN"
+      ]
+    },
+    "R85BP": {
+      "blob": "afea901b90071a8b53ee78c9dad4cc9833792230",
+      "file": "R85BP_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BO"
+      ]
+    },
+    "R85BQ": {
+      "blob": "3feb6556c3ccbd201738635977d3f01e730f2721",
+      "file": "R85BQ_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BP"
+      ]
+    },
+    "R85BR": {
+      "blob": "35083d29212794b1617af174925912533077c3fd",
+      "file": "R85BR_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BQ"
+      ]
+    },
+    "R85BS": {
+      "blob": "0b4721172bcae084126c8344d604883266855fef",
+      "file": "R85BS_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BR"
+      ]
+    },
+    "R85BT": {
+      "blob": "2d038b917a0c03a453077f00034be63b099a18b6",
+      "file": "R85BT_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BS"
+      ]
+    },
+    "R85BU": {
+      "blob": "3b0501d46070e77a1a2248288e2bc7ef83cfe144",
+      "file": "R85BU_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BT"
+      ]
+    },
+    "R85BV": {
+      "blob": "b59139cbc4b1896313ccd559c06a4bcc87d420d1",
+      "file": "R85BV_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BU"
+      ]
+    },
+    "R85BW": {
+      "blob": "3e6ddfe4c9da64fa01426d91ffa3025d4beb1745",
+      "file": "R85BW_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BV"
+      ]
+    },
+    "R85BX": {
+      "blob": "cb6889357d593561a87913e6b4b583f6156512ed",
+      "file": "R85BX_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BW"
+      ]
+    },
+    "R85BY": {
+      "blob": "ac496e0f0b95118256f99c3c7282f0d8ebbc72e9",
+      "file": "R85BY_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BX"
+      ]
+    },
+    "R85BZ": {
+      "blob": "19812fd5b7060e5175634eb1c4e1a24211703e4f",
+      "file": "R85BZ_r2.lean",
+      "flag": false,
+      "imports": [
+        "R85BY"
+      ]
+    },
+    "R85CA": {
+      "blob": "b55eb67645e8501a971f60b7b3eac7858cd34eca",
+      "file": "R85CA_r1.lean",
+      "flag": false,
+      "imports": [
+        "R85BZ"
+      ]
+    },
+    "R85CB": {
+      "blob": "4663e12d944c886be07bf3c78735ca4685da3e61",
+      "file": "R85CB_r1.lean",
+      "imports": [
+        "R85CA"
+      ]
+    },
+    "R85CC": {
+      "blob": "fc04ff93a7d9e0669a9d5618129e44860275596d",
+      "file": "R85CC_r1.lean",
+      "imports": [
+        "R85CB"
+      ]
+    },
+    "R85CD": {
+      "blob": "9e2b91abe636f75c7eab8eaf6e6a810577b7c94c",
+      "file": "R85CD_r1.lean",
+      "imports": [
+        "R85CC"
+      ]
+    },
+    "R85CE": {
+      "blob": "fae47c4c0b6b996eda55fde67a206736ea3903c5",
+      "file": "R85CE_r2.lean",
+      "imports": [
+        "R85CD"
+      ]
+    },
+    "R85CF": {
+      "blob": "b79258f6b129d5fb612b591b56074814ed311d9d",
+      "file": "R85CF_r2.lean",
+      "imports": [
+        "R85CE"
+      ]
+    },
+    "R85CFSite": {
+      "blob": "d2dee6206dc575801756177c17a1e977ac7dbd4a",
+      "file": "R85CF_site_r1.lean",
+      "imports": [
+        "R85CF",
+        "Mathlib.CategoryTheory.Sites.Grothendieck"
+      ]
+    }
+  },
+  "support_review": "GitHub pinned tree: 30 CF support blobs and imports verified at 3c7d734dae3494e6c68b39812c2830742dfd51c1, append-only descendants. WCore compared separately.",
+  "target": "3c7d734dae3494e6c68b39812c2830742dfd51c1"
+}
