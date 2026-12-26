@@ -1,0 +1,427 @@
+{
+  "pr": 4149,
+  "main": "6d6d51721a2538f20355edbb08b5c79be0fb3a4d",
+  "premerge": "db60f3a7aef514b411867f61d326b5cf0772caab",
+  "base": "a56226881ef2d46347747f6a19283d314cf5d866",
+  "formal_parent": "a56226881ef2d46347747f6a19283d314cf5d866",
+  "formal": "135f7cb62a55be85d127b7c37f670f1d28e5eb23",
+  "candidate": "90bde37bdbae19e57aa6b071dfa2fea016326056",
+  "blob": "2cfa168faab79f756bcb2bdfea86b7da8018ce66",
+  "validation_run": 51954441587,
+  "validation_receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 31,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Diagram157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Family157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "affordable157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atom157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "best157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "budgetRestore157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choose157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edge157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "empty157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifthEdge157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "frames157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "handover157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joinIso157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leftLiftIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "package157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagon157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "product157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverOld157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeatedFive157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rightLiftIso": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "routeEdge157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "select157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selected157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleton157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "splice157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stable157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stream157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trajectory157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triangle157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "a56226881ef2d46347747f6a19283d314cf5d866",
+    "candidate_blob": "2cfa168faab79f756bcb2bdfea86b7da8018ce66",
+    "candidate_head": "90bde37bdbae19e57aa6b071dfa2fea016326056",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "e43fa492598c5a239e306eccfaa074c7731fb2bdec5ea08a37212c5c74adf5ad",
+      "candidate-blob.txt": "ac88292ec3a2555c4ec2cb180a3fea4b1dc62f76ee0473ecd9768cc443c0a415",
+      "candidate.lean": "875e42cef66e8d047ff2c059f12b284ef769b5ede6fd0a2a4a32e00520e82144",
+      "closure.txt": "51a2b9b94128d299b2fddf88927db1067685d22ece15f47b935f85a4c2e68341",
+      "direct-axioms.json": "cb6871ee42795e051067180ebac3978cd7e28b0b74a2e2a3daa2490b2fdbacd4",
+      "direct-receipt.json": "f88eaba7bee1a4cabd2c4e7fd6e01a092a81da624e51b0e2867800625edf9886",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "915e96791bc4a3d55522aae2daa4c52e1133f037c862f0b2e8ddc6298c5a7606",
+      "parents.json": "4902f5a693d2166aa813b17e14c544676190033edf7b23cb0c86e38c88694709",
+      "proposal.txt": "c351724c9b210c80cf7087d3c2ef644c59f8011dde011d67285dc8fac120daa3"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000466299,
+    "mcp_axioms": {
+      "budgetRestore157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choose157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edge157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifthEdge157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "handover157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recoverOld157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeatedFive157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "routeEdge157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "selected157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stable157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stream157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trajectory157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal157": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "ee3bd281aa3018d50a2160ba25bb91e348e46648ba389d56016671fd586e12a0",
+    "sandbox_runner": 1000466295,
+    "sandbox_zip_sha256": "71944bdacae9dfa4b230dbb1b78ab52b104aca992141e42a0ed9accaad4ca581",
+    "source_sha256": "875e42cef66e8d047ff2c059f12b284ef769b5ede6fd0a2a4a32e00520e82144",
+    "status": "DO_ETA_V157_R6_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "frameEquiv",
+      "actualPentagon",
+      "contract",
+      "framedUnique",
+      "uniqueObserved",
+      "localRestore",
+      "newDescent",
+      "genuineJoint",
+      "selectedV7138Loss",
+      "selectedV7139Functor"
+    ],
+    "closure": 15163,
+    "lake": "003ddbaf66890fb248b5356a833a4fe79ca46df80355a8c496c5bf6e0c5a380a",
+    "direct": "6fd2e9b0a6b6fe5f08d33553c8609885d2d1fd1dffbb9328d229749027c15294",
+    "parent_olean": "d288c0ff9bcbd7aac82e1e539a16205e2156a14b8fe4acaf8899706b3286e296"
+  },
+  "scope": "Compose finite diagrams by pre- and postcomposition and recover canonical frames for their generated comparisons. Includes the triangle and pentagon blocks. Unrestricted tricategorical universality and overlapping rotations across arbitrary blocks remain open. Select minimum-cost affordable minimum covers with bounded history recovery and eventual stability under fixed inputs. Prove preservation at every finite epoch with recovery, and construct a comparison to any earlier observation using Qi v7.139 under its coding and realization conditions.",
+  "governance_run": 51955656337,
+  "governance_jobs": [
+    {
+      "id": 160637289497,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160637504866,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160637504902,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160637504914,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160639691439,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51956495783,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51956495740,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51956495821,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51956495799,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    },
+    {
+      "id": 51956495743,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "cancelled"
+    }
+  ],
+  "subsequent_main": {
+    "sha": "d5f3247db033bf91ea99921e5fd6f8dbb1d97234",
+    "same_lean_blob": "2cfa168faab79f756bcb2bdfea86b7da8018ce66",
+    "added": [
+      "formal/KUOS/Architecture/QiC60OrientationV7_141.lean"
+    ],
+    "checks": [
+      {
+        "id": 51957164200,
+        "name": "CodeAI repository-wide prior-proof library index v0.3",
+        "conclusion": "success"
+      },
+      {
+        "id": 51957164183,
+        "name": "KuuOS canonical certified Lean project cache v1",
+        "conclusion": "success"
+      },
+      {
+        "id": 51957164163,
+        "name": "Sharded Full Governance Audit v0.2",
+        "conclusion": "success"
+      },
+      {
+        "id": 51957164194,
+        "name": "KuuOS Runtime Full Check",
+        "conclusion": "success"
+      },
+      {
+        "id": 51957164215,
+        "name": "KuuOS Lean Formal Validation",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "repairs": [
+    {
+      "run": 51947837601,
+      "candidate": "85a7b17f2c4d7b8db2f4acf5f8fc9d5a871487e6",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is ef1b44a7f42aa6c5dc380b0bd7fc3f416b2713d52b12deaf32807971b7e0f1aa",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51947837601/artifacts/17912138763"
+      ],
+      "fix": "Direct check timed out. Repackage the dependent paths and update the MCP probe."
+    },
+    {
+      "run": 51949920172,
+      "candidate": "2c47d8ca4f9498f21fd4a432867b6ebae9fc3544",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 72ea163a7449a3afa6f2ce99e4d4f2104bd718f78086de17eaae4fd3812ce9c0",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51949920172/artifacts/17913092384"
+      ],
+      "fix": "Direct check timed out. Specify endpoints and emit per-declaration axiom checks."
+    },
+    {
+      "run": 51951174455,
+      "candidate": "a9fa0c676032ad8dded1c7bc5acbf4dc07059c82",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is a6dffc74c2b7ed7b2e910dcaa4811c761479bb4e5371e5f09dc0b69007d76f49",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51951174455/artifacts/17913118024"
+      ],
+      "fix": "Timeout after atom157. Extract generic horizontal composition of isomorphisms."
+    },
+    {
+      "run": 51952227768,
+      "candidate": "32b731479011353bbf41a574f83b83b9c3621c82",
+      "evidence": [
+        "SHA256 digest of uploaded artifact is 74d509d2fdc39f9809523d08b1ccaa35eb376eb638fc083073d058574a334dc2",
+        "Artifact download URL: https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51952227768/artifacts/17914365397"
+      ],
+      "fix": "Timeout at specialization. Move the product to arbitrary pseudofunctors and specialize only its result."
+    }
+  ],
+  "intermediate": {
+    "run": 51953089266,
+    "candidate": "29845d5c200aeea65d4e4c5888eba71f32782bbc",
+    "receipt": "636b45e8d1e6df20f7d8ed07a91e8ca24d16e0ccc9ac7d537b815475a0af32ae",
+    "note": "R5 passed before adding recovery from the concurrently integrated Qi v7.139 and rebasing onto #4146."
+  },
+  "limitations": [
+    "Comparison normal forms for recursively spliced diagrams do not cover all overlapping rotations or arbitrary modifications.",
+    "The plan requires an affordable minimum-cardinality cover. The transition bound assumes the union fits. The eventual policy is fixed, with classical selection when the current choice is not optimal.",
+    "Dynamic recovery assumes coverage across time, faithful codes, realization and local identity, composition and comparison laws. Preservation is at each finite time and does not assert a limit category."
+  ]
+}
