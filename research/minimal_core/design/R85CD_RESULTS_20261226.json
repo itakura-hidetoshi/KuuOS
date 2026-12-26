@@ -1,0 +1,445 @@
+{
+  "13": {
+    "conflictsRejected": 16,
+    "digest": "86d440e015760ebe3249f716ae65ffacb0d448a93b9cfd5cd23d73bc2726568f",
+    "examples": {
+      "deep": [
+        [
+          1,
+          1
+        ],
+        2,
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          3,
+          8,
+          12
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "point": [
+        [
+          0,
+          0
+        ],
+        1,
+        [
+          1,
+          2,
+          3,
+          4,
+          8,
+          12
+        ]
+      ],
+      "short": [
+        [
+          1,
+          1
+        ],
+        2,
+        [
+          2,
+          3,
+          8,
+          12
+        ]
+      ],
+      "stale": [
+        [
+          0,
+          0
+        ],
+        0,
+        [
+          [
+            [],
+            2
+          ]
+        ]
+      ],
+      "worse": null
+    },
+    "information": {
+      "10/3": 3,
+      "10/4": 28,
+      "10/5": 10,
+      "10/6": 42,
+      "10/7": 7,
+      "16/10": 90,
+      "16/4": 24,
+      "16/6": 54,
+      "16/7": 28,
+      "16/8": 24,
+      "16/9": 36,
+      "2/1": 22,
+      "3/1": 10,
+      "3/2": 20,
+      "4/1": 6,
+      "4/2": 24,
+      "4/3": 18,
+      "5/1": 1,
+      "5/2": 22,
+      "5/3": 33,
+      "5/4": 4,
+      "6/1": 8,
+      "6/2": 8,
+      "6/3": 36,
+      "6/4": 16,
+      "6/5": 40,
+      "7/1": 4,
+      "7/3": 3,
+      "7/4": 4,
+      "7/6": 24,
+      "8/2": 2,
+      "8/3": 6,
+      "8/5": 10,
+      "8/6": 6,
+      "9/3": 9,
+      "9/6": 18
+    },
+    "stats": {
+      "awake": {
+        "cacheEntries": 104770,
+        "deferred": 207,
+        "depth0": 256,
+        "depth1": 144,
+        "depth2": 241,
+        "depth3": 59,
+        "duplicates": 2420,
+        "hold3": 45,
+        "probes": 700,
+        "proposals": 3327,
+        "redundant": 0,
+        "scans": 5736,
+        "tested": 138586,
+        "trials": 256,
+        "unsafeSilence": 0
+      },
+      "one": {
+        "after": 700,
+        "before": 700,
+        "better": 0,
+        "cacheEntries": 104770,
+        "deferred": 207,
+        "depth0": 256,
+        "depth1": 144,
+        "depth2": 241,
+        "depth3": 59,
+        "duplicates": 2420,
+        "hold3": 45,
+        "probes": 700,
+        "proposals": 3327,
+        "redundant": 0,
+        "scans": 4863,
+        "skip": 873,
+        "tested": 100421,
+        "trials": 256,
+        "unchanged": 700,
+        "unsafeSilence": 0,
+        "worse": 0
+      },
+      "point": {
+        "cacheEntries": 76443,
+        "deferred": 147,
+        "depth0": 256,
+        "depth1": 126,
+        "depth2": 89,
+        "depth3": 42,
+        "duplicates": 904,
+        "hold": 239,
+        "hold3": 170,
+        "probes": 513,
+        "proposals": 1564,
+        "redundant": 0,
+        "scans": 2588,
+        "skip": 488,
+        "tested": 35055,
+        "trials": 256,
+        "unsafeSilence": 170
+      },
+      "short": {
+        "cacheEntries": 34032,
+        "deferred": 154,
+        "depth0": 256,
+        "depth1": 148,
+        "depth2": 254,
+        "duplicates": 2341,
+        "hold": 218,
+        "hold3": 64,
+        "probes": 658,
+        "proposals": 3153,
+        "redundant": 0,
+        "scans": 4689,
+        "skip": 795,
+        "tested": 35676,
+        "trials": 256,
+        "unsafeSilence": 50
+      },
+      "two": {
+        "cacheEntries": 102849,
+        "deferred": 56,
+        "depth0": 256,
+        "depth1": 156,
+        "depth2": 272,
+        "depth3": 60,
+        "duplicates": 2294,
+        "hold3": 7,
+        "probes": 744,
+        "proposals": 3094,
+        "redundant": 43,
+        "scans": 4630,
+        "skip": 722,
+        "tested": 96707,
+        "trials": 256,
+        "unsafeSilence": 0
+      },
+      "wake": {
+        "cacheEntries": 95281,
+        "deferred": 73,
+        "depth0": 9,
+        "depth1": 46,
+        "depth2": 159,
+        "depth3": 42,
+        "duplicates": 567,
+        "hold3": 0,
+        "probes": 256,
+        "proposals": 896,
+        "redundant": 0,
+        "scans": 2432,
+        "skip": 640,
+        "staleFalse": 256,
+        "tested": 89043,
+        "trials": 256,
+        "unsafeSilence": 0
+      }
+    }
+  },
+  "9": {
+    "conflictsRejected": 16,
+    "digest": "49f97f0232a4f5fc440fc61184b97c370e685003663936d22f2e165982fac61b",
+    "examples": {
+      "deep": [
+        [
+          0,
+          1
+        ],
+        0,
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          8,
+          12
+        ],
+        [
+          0
+        ]
+      ],
+      "point": [
+        [
+          0,
+          0
+        ],
+        1,
+        [
+          1,
+          2,
+          3,
+          4,
+          8,
+          12
+        ]
+      ],
+      "short": [
+        [
+          0,
+          1
+        ],
+        0,
+        [
+          0,
+          4,
+          8,
+          12
+        ]
+      ],
+      "stale": [
+        [
+          0,
+          0
+        ],
+        0,
+        [
+          [
+            [],
+            2
+          ]
+        ]
+      ],
+      "worse": null
+    },
+    "information": {
+      "10/4": 32,
+      "10/5": 10,
+      "10/6": 48,
+      "16/10": 90,
+      "16/4": 16,
+      "16/5": 5,
+      "16/6": 66,
+      "16/7": 35,
+      "16/8": 8,
+      "16/9": 36,
+      "2/1": 22,
+      "3/1": 9,
+      "3/2": 18,
+      "4/1": 11,
+      "4/2": 36,
+      "4/3": 33,
+      "5/1": 1,
+      "5/2": 20,
+      "5/3": 30,
+      "5/4": 4,
+      "6/1": 8,
+      "6/2": 18,
+      "6/3": 6,
+      "6/4": 36,
+      "6/5": 40,
+      "7/1": 3,
+      "7/3": 6,
+      "7/4": 8,
+      "7/6": 18,
+      "8/4": 8,
+      "9/3": 6,
+      "9/6": 12
+    },
+    "stats": {
+      "awake": {
+        "cacheEntries": 102467,
+        "deferred": 125,
+        "depth0": 256,
+        "depth1": 218,
+        "depth2": 135,
+        "depth3": 90,
+        "duplicates": 2473,
+        "hold3": 36,
+        "probes": 699,
+        "proposals": 3297,
+        "redundant": 0,
+        "scans": 5730,
+        "tested": 141028,
+        "trials": 256,
+        "unsafeSilence": 0
+      },
+      "one": {
+        "after": 699,
+        "before": 699,
+        "better": 0,
+        "cacheEntries": 102467,
+        "deferred": 125,
+        "depth0": 256,
+        "depth1": 218,
+        "depth2": 135,
+        "depth3": 90,
+        "duplicates": 2473,
+        "hold3": 36,
+        "probes": 699,
+        "proposals": 3297,
+        "redundant": 0,
+        "scans": 4833,
+        "skip": 897,
+        "tested": 101503,
+        "trials": 256,
+        "unchanged": 699,
+        "unsafeSilence": 0,
+        "worse": 0
+      },
+      "point": {
+        "cacheEntries": 69053,
+        "deferred": 94,
+        "depth0": 256,
+        "depth1": 197,
+        "depth2": 36,
+        "depth3": 16,
+        "duplicates": 937,
+        "hold": 241,
+        "hold3": 171,
+        "probes": 505,
+        "proposals": 1536,
+        "redundant": 0,
+        "scans": 2560,
+        "skip": 484,
+        "tested": 31410,
+        "trials": 256,
+        "unsafeSilence": 171
+      },
+      "short": {
+        "cacheEntries": 31608,
+        "deferred": 57,
+        "depth0": 256,
+        "depth1": 234,
+        "depth2": 141,
+        "duplicates": 2374,
+        "hold": 221,
+        "hold3": 88,
+        "probes": 631,
+        "proposals": 3062,
+        "redundant": 0,
+        "scans": 4598,
+        "skip": 724,
+        "tested": 33025,
+        "trials": 256,
+        "unsafeSilence": 71
+      },
+      "two": {
+        "cacheEntries": 101990,
+        "deferred": 28,
+        "depth0": 256,
+        "depth1": 244,
+        "depth2": 145,
+        "depth3": 98,
+        "duplicates": 2410,
+        "hold3": 17,
+        "probes": 743,
+        "proposals": 3181,
+        "redundant": 44,
+        "scans": 4717,
+        "skip": 761,
+        "tested": 99171,
+        "trials": 256,
+        "unsafeSilence": 0
+      },
+      "wake": {
+        "cacheEntries": 94592,
+        "deferred": 43,
+        "depth0": 18,
+        "depth1": 70,
+        "depth2": 107,
+        "depth3": 61,
+        "duplicates": 594,
+        "hold3": 0,
+        "probes": 256,
+        "proposals": 893,
+        "redundant": 0,
+        "scans": 2429,
+        "skip": 643,
+        "staleFalse": 256,
+        "tested": 89778,
+        "trials": 256,
+        "unsafeSilence": 0
+      }
+    }
+  }
+}
