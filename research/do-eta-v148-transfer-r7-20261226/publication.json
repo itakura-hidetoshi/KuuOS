@@ -1,0 +1,297 @@
+{
+  "pr": 4127,
+  "scope": "Endpoint transport for unit and compositor. No direct HEq or full coherence claim.",
+  "module": "formal/KUOS/Architecture/DependentOriginationEtaV148Transfer.lean",
+  "formal_head": "06c739ae261266b9bf58cf55e791a9f1cc5a4b35",
+  "merged": "001e47d850dee09282548ce07f2d18635369aa0a",
+  "validation_run": 51899915090,
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 25,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "castSource": [],
+      "castTarget": [],
+      "compComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compRoundTrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compareAcross": [],
+      "moveBack": [],
+      "moveCell": [],
+      "moveCompose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveFaithful": [],
+      "moveHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveId": [],
+      "moveInv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "movePair": [],
+      "movePath": [],
+      "movePost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "movePre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveSwap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rawComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sourceComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportTest": [],
+      "unitComparison": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitRoundTrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "837fbd6c810157ff1a384e25bdd25356682f30a7",
+    "candidate_blob": "0ccca86401f67417ff8dcdd0ed807e2f96888522",
+    "candidate_head": "7a5a4ad6465b6766c6e76969e826db0e60b59b4c",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "994d0d9aa9fd6a2a024b263ded8069a40f0f8b199ddc898493242aaeabd9dc30",
+      "candidate-blob.txt": "1fb0370c613bea14c025e57907d7bae44ad077196541d36ab2977f38eccb720f",
+      "candidate.lean": "39bcb6e6ea8c2b50999c5cf60123ccf42d4b88030a8694c8e0c6d4a2bd2e2cae",
+      "closure.txt": "590cd49376a1ab66e7c2c000492abf6f1a6521bcc9cce20bb072bd1b56da2026",
+      "direct-axioms.json": "48a80015c06cd927f8b071f33c6804c2fb456f74ab8befc80d4e93051357a7f8",
+      "direct-receipt.json": "308c67c059afd4e1a8c0f89d0bebc613ea6474e180f6c9a52303593ab7151abe",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "4f1714df064d2ccb62e713784c6c3710ce478f81e68de9914e3a0c9981c57eb5",
+      "parents.json": "b1532b1d0d6262e135df40cfe281112375620dd67a10488f9924d5e5e99d86ed",
+      "proposal.txt": "564456d8073aeec791b1dbba261424a14aeefe38064041e06b434536017ba4a7"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000465354,
+    "mcp_axioms": {
+      "castSource": [],
+      "castTarget": [],
+      "compRoundTrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveBack": [],
+      "moveCompose": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveFaithful": [],
+      "moveHom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveId": [],
+      "moveInv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "moveInverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "movePair": [],
+      "movePost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "movePre": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sourceComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetComp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "targetUnit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transportTest": [],
+      "unitRoundTrip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "32dbc6c341b142e8325dfda1181bf2fc315c3fead193b8d62597615f16aa8bd8",
+    "sandbox_runner": 1000465334,
+    "sandbox_zip_sha256": "ff5fded427e6eb13ed8fad48fb5461f02c56c49dab2fcb19988628df672a95f3",
+    "source_sha256": "39bcb6e6ea8c2b50999c5cf60123ccf42d4b88030a8694c8e0c6d4a2bd2e2cae",
+    "status": "DO_ETA_V148_R7_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "swapCell",
+      "postEquiv",
+      "baseSquare",
+      "transferComp",
+      "transferUnit",
+      "pullComp",
+      "pullId",
+      "unitEquivalence"
+    ],
+    "closure": 11237,
+    "lake": "9c0a33bcee76e8d181cd4a40880fb9941838f62a7bf81a2a4f0d632df120f127",
+    "direct": "ceb8edfc28ad3f964b21e8318441cad922f434aae9d0d4e74e5503b076b755d1",
+    "parent_olean": "f90787fbbffa6eca7fd676533634f199b1a67836fc1bd1da6ab2c12b6ed3b8c7"
+  },
+  "governance_run": 51900903391,
+  "governance_jobs": [
+    {
+      "id": 160463889542,
+      "name": "Select impacted audit checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 160464087545,
+      "name": "Strict Lean formal validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 160464087550,
+      "name": "Workflow consolidation integrity",
+      "conclusion": "success"
+    },
+    {
+      "id": 160464087576,
+      "name": "Independent Kuu core and retained public proof API",
+      "conclusion": "success"
+    },
+    {
+      "id": 160466067154,
+      "name": "Governance gate and audit summary",
+      "conclusion": "success"
+    }
+  ],
+  "main_checks": [
+    {
+      "id": 51901651563,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "conclusion": "success"
+    },
+    {
+      "id": 51901651619,
+      "name": "Sharded Full Governance Audit v0.2",
+      "conclusion": "success"
+    },
+    {
+      "id": 51901651569,
+      "name": "KuuOS Runtime Full Check",
+      "conclusion": "success"
+    },
+    {
+      "id": 51901651562,
+      "name": "KuuOS Lean Formal Validation",
+      "conclusion": "success"
+    },
+    {
+      "id": 51901651582,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "conclusion": "success"
+    }
+  ],
+  "attempts": [
+    {
+      "run": 51894843803,
+      "sha": "519e573a05f896e6e19809f5d255ba29623f66e6",
+      "note": "Simplification did not expose casts. Timed out."
+    },
+    {
+      "run": 51896195936,
+      "sha": "72895401250494bab9ef05c1e20e02e5506d07e2",
+      "note": "Unclosed HEq reflexivity. Runner shutdown."
+    },
+    {
+      "run": 51897325590,
+      "sha": "ee4d942f4c5e47055ceaae66684c81e2f66f8d06",
+      "note": "Direct Lean timeout."
+    },
+    {
+      "run": 51898512982,
+      "sha": "361de465d1b74cf865d8dde61b33065cefd0bedf",
+      "note": "Kernel timeout at unitTransport and compTransport."
+    },
+    {
+      "run": 51899208909,
+      "sha": "98438316e6660c926bacc67d664d8a8ff3fbaaf3",
+      "note": "Definitional reduction exceeded heartbeat budget."
+    },
+    {
+      "run": 51899902745,
+      "sha": "a5f63e21bbfbd91441b255e3b11da9730a0f29bc",
+      "note": "Declaration audit failed. Missing moveSwap axiom print."
+    },
+    {
+      "run": 51899915090,
+      "sha": "7a5a4ad6465b6766c6e76969e826db0e60b59b4c",
+      "note": "Audited explicit moveSwap. Isolated transport from the open identification problem."
+    }
+  ]
+}
