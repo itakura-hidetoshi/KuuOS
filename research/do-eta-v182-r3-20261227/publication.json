@@ -1,0 +1,313 @@
+{
+  "tag": "do-eta-v182-r3-20261227",
+  "pr": 4211,
+  "formal_base": "c1596b3a6be200ae6f0fb4f1555d5c2258dd26a6",
+  "formal_head": "3075d15a8be51f88f83a6e3a7a1588d8e3abd060",
+  "merge": "9a14825b03c5e1f541ea19f2fb41be0f374005ac",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV182.lean",
+  "blob": "e369f41b11eefa89bf0949697a97c04b3268410c",
+  "main_observed": "9a14825b03c5e1f541ea19f2fb41be0f374005ac",
+  "canonical_publication": true,
+  "scope": "Jointly separating cells test actual rotations on Yoneda values. An epic cell out of a centrally rigid endomorphism suffices for the split probe. Balance is equivalent to agreement of the two routes on the residual core. Commutativity alone is insufficient. Unconditional tricategorical universality remains open.\n\nFor varying towers, full faithful transitions with sections give restoration and lifting. Representable equivalences give a bilimit at stage zero for this tower shape.\nHistory-indexed countable Five menus, a countable expected loss formula and a finite sum of independently initialized revelation rounds are separate results. Coupled optimal control remains open.\nLocal positive net resources determine service ticks. Recurring stable windows with sufficient funded ticks give recurrent recovery under the stated delay and loss hypotheses.",
+  "validation": {
+    "run": 52115671327,
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 21,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "block182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "budget182": [],
+        "cells182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "clock182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "coreRoutes182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "detect182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "funded182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "history182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "lifts182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "limit182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mean182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "read182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "readIff182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restore182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rotation182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rounds182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "separates182": [],
+        "split182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tests182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "c1596b3a6be200ae6f0fb4f1555d5c2258dd26a6",
+      "candidate_blob": "e369f41b11eefa89bf0949697a97c04b3268410c",
+      "candidate_head": "5028a0d26b68d925c357ae7e1fc0e77b898437ac",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "35003eeeea931b8e9822769f1c34f299c63ee2124ae493878b70f81db1908b02",
+        "candidate-blob.txt": "32176414b0bbe84ce9bbbb5f42cb70b99f9b628a842c8f13a268fe663a834e5c",
+        "candidate.lean": "ceb454f6085eeebd027b9973cb899e0d07440a01c94406071c03d4a1daef985f",
+        "closure.txt": "c49b3a3fc7bbe2d301367965441024df62b6e41f126365d987949201bec5a972",
+        "direct-axioms.json": "bc41a940b8a20bf883fe42ea1ec0340954ce02a20131290f5fa3c340c732b3b9",
+        "direct-receipt.json": "df69f57ac95e0f244f02d3365df82cc26ddefcefc9ac2441b7deacbdeb5830b7",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "a48464ccfb861d5e1b6dce47fbc8df64f8a8b35560e983cb0b721f9c3e22ae1c",
+        "parents.json": "92463a7fcaa5cd597b39f024269572187c5ce80547189f80b5b0fce58301dd45",
+        "proposal.txt": "067a6cae66221ec75c6ddf86dab5fe2310b6a4726ae7026e19a57927dc994997"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000471860,
+      "mcp_axioms": {
+        "block182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cells182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "clock182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "coreRoutes182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "detect182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "history182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "lifts182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "limit182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mean182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "readIff182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rotation182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rounds182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "split182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal182": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "a6d93fd7a335053066d8465841450c01266987494672287d49a768bdf21618a6",
+      "sandbox_runner": 1000471833,
+      "sandbox_zip_sha256": "bfebda8622c9ef7a7f396321d6f5aeea97a710ca4187a95cf035a8257745390c",
+      "source_sha256": "ceb454f6085eeebd027b9973cb899e0d07440a01c94406071c03d4a1daef985f",
+      "status": "DO_ETA_V182_R3_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "center181",
+        "witness181",
+        "individual181",
+        "balanced181",
+        "coreTest177",
+        "recover181",
+        "apex181",
+        "history180",
+        "reveal181",
+        "restart181"
+      ],
+      "closure": 21067,
+      "lake": "b457b1a6e06ca9a63889d8373b85c9292669e5dccea10097ed9cf735fc5dafa4",
+      "direct": "1e1d22ad18c89930b957f79621da70da697c26d866759fed894df1a8afd44969",
+      "parent_olean": "044bc7ef3fc10d95150d7d23d315e6bbca22aa736ed1673e0624fe4301e99707"
+    }
+  },
+  "governance": {
+    "run": 52117318588,
+    "jobs": [
+      {
+        "id": 161153843133,
+        "name": "Select impacted audit checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 161154034266,
+        "name": "Workflow consolidation integrity",
+        "conclusion": "success"
+      },
+      {
+        "id": 161154034277,
+        "name": "Strict Lean formal validation",
+        "conclusion": "success"
+      },
+      {
+        "id": 161154034379,
+        "name": "Independent Kuu core and retained public proof API",
+        "conclusion": "success"
+      },
+      {
+        "id": 161156034109,
+        "name": "Governance gate and audit summary",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "post_merge": [
+    {
+      "id": 52118085637,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52118085648,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52118085625,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52118085592,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52118085706,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "prior_revisions": [
+    {
+      "head": "6761d79b12f96aeab18efe088fbc764dc53ca5aa",
+      "run": 52114929668,
+      "reason": "Stale base tree pin. Recomputed from main with unchanged parent."
+    },
+    {
+      "head": "9e0039bd44b04610c9d7a8add0cbbd1cae6a6833",
+      "run": 52115011977,
+      "reason": "Lean diagnostics on functor bijection, countable sum, simplification and modular arithmetic. Repaired in R3."
+    }
+  ]
+}
