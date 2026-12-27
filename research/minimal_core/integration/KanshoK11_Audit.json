@@ -1,0 +1,373 @@
+{
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "base": "be52316676c15c363007725111c3f36c44630c23",
+  "observed_main": "57138a46eafa8dfdc8cfec6160cdadcfcff06145",
+  "accepted_runs": [
+    {
+      "title": "K11 main r3",
+      "sha": "d38536eb689daeeaccc27ce027d60408dca85535",
+      "r": 52040634866,
+      "n": 20,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160908279847,
+          "name": "check (independent)",
+          "walk": "K5CLOSURE roots=20 declarations=3966 modules=150 project=251 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11.emergent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.observer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.settled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.localRetire' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.reopenAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.eventualSync' depends on axioms: [propext, Quot.sound]",
+            "'K11.growing' depends on axioms: [propext, Quot.sound]",
+            "'K11.noForecast' depends on axioms: [propext, Quot.sound]",
+            "'K11.noFiniteUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.upperCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.lowerCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.minimum' depends on axioms: [propext, Quot.sound]",
+            "'K11.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.reviewBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.bornIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.secondOrder' does not depend on any axioms",
+            "'K11.nextObserver' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.boundedMistakes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": [
+            "5ff7725ac3f27e6f3d5acc04c82dd3172a6d564da13405865dbb63e5ef8c45d5  independent/inputs",
+            "40fedcd98cc608935fe441f188cf970cad7eb2216256723a184d8947a70bdd17  independent/audit"
+          ]
+        },
+        {
+          "id": 160908280140,
+          "name": "check (sandbox)",
+          "walk": "K5CLOSURE roots=20 declarations=3966 modules=150 project=251 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11.emergent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.observer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.settled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.localRetire' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.reopenAt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.eventualSync' depends on axioms: [propext, Quot.sound]",
+            "'K11.growing' depends on axioms: [propext, Quot.sound]",
+            "'K11.noForecast' depends on axioms: [propext, Quot.sound]",
+            "'K11.noFiniteUniversal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.upperCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.lowerCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.minimum' depends on axioms: [propext, Quot.sound]",
+            "'K11.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.reviewBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.bornIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.secondOrder' does not depend on any axioms",
+            "'K11.nextObserver' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11.boundedMistakes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": [
+            "5ff7725ac3f27e6f3d5acc04c82dd3172a6d564da13405865dbb63e5ef8c45d5  sandbox/inputs",
+            "40fedcd98cc608935fe441f188cf970cad7eb2216256723a184d8947a70bdd17  sandbox/audit"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "K11 graph models",
+      "sha": "3a4a730b6eae476f29f274a7bcf4db74dae3cb8c",
+      "r": 52040170355,
+      "n": 0,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160906794870,
+          "name": "trial (candidate)",
+          "declarations": [],
+          "digests": [
+            "16028e03096564ea0f26f8007ba0c061be687b5759d81c202978ee5b49bfe127  candidate/result.json"
+          ]
+        },
+        {
+          "id": 160906795282,
+          "name": "trial (reference)",
+          "declarations": [],
+          "digests": [
+            "16028e03096564ea0f26f8007ba0c061be687b5759d81c202978ee5b49bfe127  reference/result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "K11 learning",
+      "sha": "8ff94ceaa160a75a4f656bbf20b5dede5ca86f03",
+      "r": 52039887254,
+      "n": 0,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160905899399,
+          "name": "trial (reference)",
+          "declarations": [],
+          "digests": [
+            "7b496afe768c25fccc5162f82cbd94d0a07b72371a68cb002208f452f6dcf72e  reference/result.json"
+          ]
+        },
+        {
+          "id": 160905899681,
+          "name": "trial (candidate)",
+          "declarations": [],
+          "digests": [
+            "7b496afe768c25fccc5162f82cbd94d0a07b72371a68cb002208f452f6dcf72e  candidate/result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "K11 site s3",
+      "sha": "fa5737145a4a600adb3624e3c458d6efee03549b",
+      "r": 52040702669,
+      "n": 7,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160908497078,
+          "name": "binding (independent)",
+          "walk": "K5CLOSURE roots=7 declarations=10849 modules=405 project=730 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11Site.glueIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.detectCover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.typedDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.concreteStack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.concreteBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.observedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.retain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": []
+        },
+        {
+          "id": 160908497408,
+          "name": "binding (sandbox)",
+          "walk": "K5CLOSURE roots=7 declarations=10849 modules=405 project=730 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11Site.glueIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.detectCover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.typedDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.concreteStack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.concreteBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.observedIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Site.retain' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": []
+        }
+      ]
+    },
+    {
+      "title": "K11 joint j3",
+      "sha": "6fd7066a5f8b67ebd8beb759dfd63bc54debbd97",
+      "r": 52044335617,
+      "n": 6,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160920260078,
+          "name": "binding (independent)",
+          "walk": "K5CLOSURE roots=6 declarations=11664 modules=472 project=1503 watched=0 GrayGrade=0",
+          "declarations": [
+            "'Kuu.F112.Physical.k11JointCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Read' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Distinct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11FiberDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Observed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Glue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": []
+        },
+        {
+          "id": 160920260396,
+          "name": "binding (sandbox)",
+          "walk": "K5CLOSURE roots=6 declarations=11664 modules=472 project=1503 watched=0 GrayGrade=0",
+          "declarations": [
+            "'Kuu.F112.Physical.k11JointCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Read' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Distinct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11FiberDescent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Observed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k11Glue' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": []
+        }
+      ]
+    },
+    {
+      "title": "K11 new graphs",
+      "sha": "718e9296c6a5ddea5a56c8ed83aaf860b45da45e",
+      "r": 52040998858,
+      "n": 0,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160909443759,
+          "name": "trial (reference)",
+          "declarations": [],
+          "digests": [
+            "58db2d9eff1a60cb8575742e7929a9d57a3b97caf35755290ec448210bae0d2e  reference/result.json"
+          ]
+        },
+        {
+          "id": 160909444127,
+          "name": "trial (candidate)",
+          "declarations": [],
+          "digests": [
+            "58db2d9eff1a60cb8575742e7929a9d57a3b97caf35755290ec448210bae0d2e  candidate/result.json"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "K11 reobservation g1",
+      "sha": "3b102f820a5995064bd541b674baf7163e11f1c9",
+      "r": 52041198739,
+      "n": 8,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160910092104,
+          "name": "check (sandbox)",
+          "walk": "K5CLOSURE roots=8 declarations=3824 modules=143 project=251 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11Replay.eligibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Replay.obstructed' depends on axioms: [propext]",
+            "'K11Replay.once' depends on axioms: [propext]",
+            "'K11Replay.inducedStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Replay.safeIff' depends on axioms: [propext]",
+            "'K11Replay.delayedBlock' depends on axioms: [propext, Quot.sound]",
+            "'K11Replay.countBound' depends on axioms: [propext, Quot.sound]",
+            "'K11Replay.directionBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": [
+            "04efdf7bd95e5d7a854325373e45bfcbdaf1b25cbcee5fb4e90127c8665cd080  sandbox/inputs",
+            "679b99f82ab5e9bcc183c3a5767d4a064c9f0bacaf4be35750667b7e02973499  sandbox/audit",
+            "0892522494a4f906a23055dfdfe729cccc850e23ad96f9ad4e2e3eec108829ab  sandbox/lean-table",
+            "0892522494a4f906a23055dfdfe729cccc850e23ad96f9ad4e2e3eec108829ab  sandbox/py-table"
+          ]
+        },
+        {
+          "id": 160910092332,
+          "name": "check (independent)",
+          "walk": "K5CLOSURE roots=8 declarations=3824 modules=143 project=251 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11Replay.eligibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Replay.obstructed' depends on axioms: [propext]",
+            "'K11Replay.once' depends on axioms: [propext]",
+            "'K11Replay.inducedStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Replay.safeIff' depends on axioms: [propext]",
+            "'K11Replay.delayedBlock' depends on axioms: [propext, Quot.sound]",
+            "'K11Replay.countBound' depends on axioms: [propext, Quot.sound]",
+            "'K11Replay.directionBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": [
+            "04efdf7bd95e5d7a854325373e45bfcbdaf1b25cbcee5fb4e90127c8665cd080  independent/inputs",
+            "679b99f82ab5e9bcc183c3a5767d4a064c9f0bacaf4be35750667b7e02973499  independent/audit",
+            "0892522494a4f906a23055dfdfe729cccc850e23ad96f9ad4e2e3eec108829ab  independent/lean-table",
+            "0892522494a4f906a23055dfdfe729cccc850e23ad96f9ad4e2e3eec108829ab  independent/py-table"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "K11 reachability b1",
+      "sha": "c6da13ab41b9e4a86f285561fb2f58b0302bcd70",
+      "r": 52041343659,
+      "n": 8,
+      "distinct_workers": true,
+      "jobs": [
+        {
+          "id": 160910560877,
+          "name": "check (independent)",
+          "walk": "K5CLOSURE roots=8 declarations=3730 modules=141 project=251 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11Frontier.sourceIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Frontier.safeStop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Frontier.unused' does not depend on any axioms",
+            "'K11Frontier.discriminate' does not depend on any axioms",
+            "'K11Frontier.produce' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Frontier.nonrepeating' does not depend on any axioms",
+            "'K11Frontier.silenceFixed' depends on axioms: [propext, Quot.sound]",
+            "'K11Frontier.c60Direction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": [
+            "9bbc8435d58ceae3ef327b5c8c1fc638db56c50d4292b6c20127efbc12e8f634  independent/inputs",
+            "5e8b8a33286d966f2e656b8ae3cbba770af3f061f78f9fbdb49ff4acd787b569  independent/audit"
+          ]
+        },
+        {
+          "id": 160910561250,
+          "name": "check (sandbox)",
+          "walk": "K5CLOSURE roots=8 declarations=3730 modules=141 project=251 watched=0 GrayGrade=0",
+          "declarations": [
+            "'K11Frontier.sourceIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Frontier.safeStop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Frontier.unused' does not depend on any axioms",
+            "'K11Frontier.discriminate' does not depend on any axioms",
+            "'K11Frontier.produce' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K11Frontier.nonrepeating' does not depend on any axioms",
+            "'K11Frontier.silenceFixed' depends on axioms: [propext, Quot.sound]",
+            "'K11Frontier.c60Direction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "digests": [
+            "9bbc8435d58ceae3ef327b5c8c1fc638db56c50d4292b6c20127efbc12e8f634  sandbox/inputs",
+            "5e8b8a33286d966f2e656b8ae3cbba770af3f061f78f9fbdb49ff4acd787b569  sandbox/audit"
+          ]
+        }
+      ]
+    }
+  ],
+  "unique_theorems": 49,
+  "successful_jobs": 16,
+  "models": {
+    "certificates": {
+      "certificates": 1024,
+      "horizons": 65536
+    },
+    "codec": {
+      "alphabet": 10,
+      "bits": 13,
+      "dictionary_count": 1023,
+      "joint": 5120,
+      "separate": 14
+    },
+    "delays": {
+      "adversarial_alias": 16384,
+      "growing_false": 7824,
+      "known_false": 0,
+      "onebit_false": 253952,
+      "tests": 532480
+    },
+    "graph_test": {
+      "blocked": 1858,
+      "certain": 10228,
+      "closed": 715,
+      "false_absence_if_silent": 29340,
+      "glued": 2048,
+      "holes": 1858,
+      "impossible": 3842,
+      "needed": 51466,
+      "remaining": 15355,
+      "requests": 16553
+    }
+  },
+  "governance": "not requested",
+  "production": "unchanged",
+  "excluded": [
+    "r1",
+    "r2",
+    "s1",
+    "s2",
+    "f1",
+    "j1",
+    "j2",
+    "unrelated R58"
+  ]
+}
