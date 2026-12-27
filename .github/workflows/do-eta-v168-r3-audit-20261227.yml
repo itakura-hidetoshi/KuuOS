@@ -1,0 +1,65 @@
+name: KuuOS DO eta v168 independent evidence audit
+run-name: DO eta v168 R3 verified evidence replay
+on:
+  push:
+    branches:
+      - validation/do-eta-v168-r3-audit-20261227
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check frozen runner evidence and v168 proof dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52038973123/attempts/1/jobs" > jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17947716431" > 0.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17947716431/zip" > 0.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17946993843" > 1.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17946993843/zip" > 1.zip
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          from pathlib import Path
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          head="01a4faff3dca5580613c700e1ff92a5323ec3132"
+          jobs={j["name"]:j for j in json.loads(Path("jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==head
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          assert [s["name"] for s in b["steps"] if s["conclusion"]=="failure"]==["Bind distinct runner and compare independent records"]
+          assert any(s["name"].startswith("Verify 17 actual") and s["conclusion"]=="success" for s in b["steps"])
+          digests=["sha256:833d64a51b568e6b02d6a675ce7594b9c85ced515a36ce09616dfe0f48f60459","sha256:30035e46c74a42c3d1211b65df2ec363fd4f83e7596ba59e3aa373aa4c95bc7b"]
+          for k in range(2):
+              data=Path(str(k)+".zip").read_bytes()
+              meta=json.loads(Path(str(k)+".json").read_bytes())
+              assert meta["workflow_run"]["id"]==52038973123 and meta["workflow_run"]["head_sha"]==head
+              assert meta["digest"]==digests[k]=="sha256:"+sha(data)
+              assert meta["size_in_bytes"]==len(data)
+          z,w=zipfile.ZipFile("0.zip"),zipfile.ZipFile("1.zip")
+          for f in [z,w]:
+              assert f.testzip() is None and len(f.namelist())==len(set(f.namelist()))
+          assert sha(w.read("sandbox.zip"))==digests[0].split(":")[1]
+          same={}
+          for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean parents.json locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+              assert z.read(n)==w.read(n),n
+              same[n]=sha(z.read(n))
+          rec=json.loads(w.read("direct-receipt.json"))
+          assert rec["candidate_head"]==head and rec["base"]=="57138a46eafa8dfdc8cfec6160cdadcfcff06145" and rec["candidate_blob"]=="c416307c882c008a5f792d422fb7b0204c7409a3"
+          assert sha(w.read("candidate.lean"))==rec["source_sha256"]
+          m=json.loads(w.read("mcp-axioms.json"))
+          assert len(m)==17 and all(rec["axioms"][n]==v for n,v in m.items())
+          lines=w.read("closure.txt").decode().splitlines()
+          reuse="site164 composition165 criterion167 spinLink161 represent167 selectedV7131Detect decode167 localFinite164 finiteStage164 balance165 regret166 mobile166 integrity161".split()
+          for n in reuse:
+              assert any(line.endswith("."+n) for line in lines),n
+          rec.update(status="DO_ETA_V168_R3_INDEPENDENT_REPLAY_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=digests[0][7:],independent_zip_sha256=digests[1][7:],sandbox_runner=a["runner_id"],independent_runner=b["runner_id"],original_run=52038973123,original_failure="stale v166 proof dependency list")
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          print("DO168_RECEIPT",json.dumps(rec,sort_keys=True,separators=(",",":")))
+          print("DO168_METRICS",json.dumps(dict(reuse=reuse,closure=len(lines),lake=sha(w.read("lake.olean")),direct=sha(w.read("candidate.olean")),parent_olean=w.read("parent-olean.sha256").decode().split()[0]),separators=(",",":")))
+          PY
