@@ -1,0 +1,57 @@
+name: R85DD tree V1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85dd-v1.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          cat r85dc_t1.xz.?? | xz -dc > tree.txt
+          echo 'ab59bec9233b46551ba13a0b512a009800e17533d624561e0cd9259a18467e18  tree.txt' | sha256sum -c -
+          sha256sum tree.txt
+          cp tree.txt db5.txt
+          g++ -O3 -std=c++17 r85dc_t1.cpp -o expand
+          ./expand 16777216 2
+          sha256sum dc?.txt
+          echo '2172898e5c0d6daa492bb2658b564a508cd9298dcdc3a6380338e9b695770fef  dc2.txt' | sha256sum -c -
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dd-tree
+          path: research/minimal_core/integration/dc2.txt
+          retention-days: 3
+  validate:
+    needs: replay
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+        part: [0,1,2,3]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          name: dd-tree
+      - run: |
+          set -euo pipefail
+          echo '2172898e5c0d6daa492bb2658b564a508cd9298dcdc3a6380338e9b695770fef  dc2.txt' | sha256sum -c -
+          d=research/minimal_core/integration
+          g++ -O3 -std=c++17 -ftrapv "$d/r85dd_verify.cpp" -o verify
+          if [ "${{ matrix.role }}" = sandbox ]; then arg=candidate; else arg=reference; fi
+          python3 -I -B "$d/r85dd_verify.py" "$arg" ${{ matrix.part }}
