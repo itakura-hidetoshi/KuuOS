@@ -1,0 +1,38 @@
+name: R85DE budget K1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85de-k1.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          p=${{ matrix.role }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          python -I -B "$d/r85de_equal.py" "$p" | tee "$p/meter.json"
+          cat "$p/boot"
+          python -I -B "$d/r85de_meter.py" "$p" | tee "$p/paired.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: de-k1-${{ matrix.role }}
+          path: ${{ matrix.role }}
