@@ -99,10 +99,13 @@ def run(mode):
         # Freeze local spending on reaching patience. A separate, bounded
         # observation phase requires successor requalification before dispatch.
         dormant=misses>=bound
+        changed=False
         if mode=="prior":
             desired,choice,card,w=base,0,0,()
         else:
-            desired,us,choice,card,w=select(live,base,probe,misses,mode,c.REF)
+            options={name:select(live,base,probe,misses,name,c.REF) for name in ("equal","generated")}
+            changed=options["equal"][:2]!=options["generated"][:2]
+            desired,us,choice,card,w=options[mode]
         demand=min(desired,512-i%512)
         blocked=initial_fault or (deadline is not None and time.monotonic_ns()<deadline)
         limits=[0 if blocked else 64,64 if mem+guard<cap else 0,energy]
@@ -124,7 +127,7 @@ def run(mode):
             limits[1]=64 if int((c.GROUP/"memory.current").read_text())+guard<cap else 0
             n=scoped(gen,gen,propose(not Path("revoked").exists(),alarm,True,demand,room,unit,margin),limits)
         rec=dict(i=i,n=n,us=us,blocked=blocked,dormant=dormant,gen=gen,card=card,
-                 choice=choice,weights=w,probe=probe,active=[a[0] for a in live])
+                 choice=choice,changed=changed,weights=w,probe=probe,active=[a[0] for a in live])
         rows.append(rec)
         if not n:
             misses+=1
@@ -174,7 +177,8 @@ def run(mode):
     out=dict(mode=mode,boot=c.BOOT,scope=c.SCOPE,hits=hits,tip=s["tip"],cycles=s["index"],
              cpu=time.process_time_ns()-start[1],wall=time.monotonic_ns()-start[0],
              rows=rows,history=history,recoveries=recoveries,authority=False,production=False,
-             axes=[True,True,hits>0,s["index"]==c.N,len(recoveries)==7,None,False])
+             axes=[None,any(r["card"]>1 for r in rows),None,
+                   s["index"]==c.N,len(recoveries)==7,None,False])
     Path("trial.json").write_text(json.dumps(out,sort_keys=True))
     assert s["index"]==c.N and [r[0] for r in recoveries]==list(faults)
     assert not scoped(gen,gen,1,[int(x is True) for x in out["axes"]])
