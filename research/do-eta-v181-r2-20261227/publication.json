@@ -1,0 +1,626 @@
+{
+  "tag": "do-eta-v181-r2-20261227",
+  "merge_formal_job": {
+    "id": 161137782077,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v6",
+        "success"
+      ],
+      [
+        "Check build entrypoint syntax",
+        "success"
+      ],
+      [
+        "Test verified main restore routing",
+        "success"
+      ],
+      [
+        "Check independent extension and unchanged public roots",
+        "success"
+      ],
+      [
+        "Confirm verified public root reuse",
+        "skipped"
+      ],
+      [
+        "Set up pinned Lean and Lake",
+        "success"
+      ],
+      [
+        "Restore Lake workspace cache",
+        "success"
+      ],
+      [
+        "Restore prior verified F112 parent project build",
+        "skipped"
+      ],
+      [
+        "Restore certified project for main or rebuild without project cache",
+        "success"
+      ],
+      [
+        "Resolve pinned Lake dependencies only when missing",
+        "success"
+      ],
+      [
+        "Compile pinned Lean 4 target without rewriting dependencies",
+        "success"
+      ],
+      [
+        "Warm current dependent-origination theorem spine for PR caches",
+        "success"
+      ],
+      [
+        "Verify complete public root outputs and record frontier duration",
+        "success"
+      ],
+      [
+        "Warm latest F112 historical bridge for child PRs",
+        "skipped"
+      ],
+      [
+        "Save verified main Lake workspace cache",
+        "cancelled"
+      ],
+      [
+        "Save verified F112 parent project build cache",
+        "skipped"
+      ],
+      [
+        "Upload main verification measurements",
+        "success"
+      ],
+      [
+        "Upload formal validation log",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v6",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  "successor": {
+    "head": "c1596b3a6be200ae6f0fb4f1555d5c2258dd26a6",
+    "blob": "dd15ce845a858cd310402269f27fb5cdfc6ee4a2",
+    "changes": [
+      "formal/KUOS/Architecture/QiC60KanV7_152.lean"
+    ],
+    "runs": [
+      [
+        52112732840,
+        "CodeAI repository-wide prior-proof library index v0.3",
+        "success"
+      ],
+      [
+        52112732895,
+        "Sharded Full Governance Audit v0.2",
+        "success"
+      ],
+      [
+        52112732905,
+        "KuuOS Runtime Full Check",
+        "success"
+      ],
+      [
+        52112732818,
+        "KuuOS canonical certified Lean project cache v1",
+        "success"
+      ],
+      [
+        52112732852,
+        "KuuOS Lean Formal Validation",
+        "success"
+      ]
+    ]
+  },
+  "canonical_publication": true,
+  "main_observed": "c1596b3a6be200ae6f0fb4f1555d5c2258dd26a6",
+  "merge": "597b7d44ba0e6fe7c1e440155c689ebc1886acb2",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV181.lean",
+  "blob": "dd15ce845a858cd310402269f27fb5cdfc6ee4a2",
+  "parallel_additions": [
+    "README.md",
+    "ROADMAP.md"
+  ],
+  "pr": 4209,
+  "pre_merge_main": "e4ab803adc93a749550dd88cbefed9161c3104a9",
+  "formal_head": "7239337c299c9e5a3df8ecd8464a98d97cfe668c",
+  "formal_base": "c085440078a7cdad0d87000b69fd67fe565db51a",
+  "governance": {
+    "run": 52111679249,
+    "jobs": [
+      [
+        161135914886,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161136096051,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161136096059,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161136096077,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161137504855,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52112257805,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52112257757,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52112257833,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52112257816,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "cancelled"
+    ],
+    [
+      52112257732,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "Classify automorphisms of the identity via natural incoming actions compatible with precomposition. Prove multiplicativity and faithfulness on a split incoming arrow.",
+    "Identify path automorphisms multiplicatively with identity automorphisms and test a loop at Yoneda generator values.",
+    "Equate individual rotation vanishing with square and pentagon product balance. Recover the universal package conditionally. No unconditional global tricategory claim.",
+    "Construct tower extensions from sections, prove live hom lifting from compatible retractions and represent cones under live lifting.",
+    "Characterize finite menus of history-preserving nearest Five repairs. Optimize a single revision after delayed cost revelation with unit switching cost and compute the uniform expected loss.",
+    "Use positive-capacity ticks with at most one grant, per-recipient time-varying delay, unconditional barrier safety and recurrent recovery given stable service windows."
+  ],
+  "validation": {
+    "run": 52110353254,
+    "jobs": [
+      [
+        161131677654,
+        "sandbox",
+        "success"
+      ],
+      [
+        161133161482,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 43,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "act181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actId181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actMul181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actNatural181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actPre181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "allocate181": [
+          "propext"
+        ],
+        "apex181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "arrival181": [],
+        "balance181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "balanced181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "block181": [],
+        "causal181": [
+          "Quot.sound",
+          "propext"
+        ],
+        "center181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cone181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cost181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "families181": [
+          "propext"
+        ],
+        "grant181": [],
+        "individual181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ladder181": [],
+        "local181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "loops181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mean181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "menu181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "probe181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reach181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recover181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reflect181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retract181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reveal181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rigid181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rooted181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safety181": [
+          "Quot.sound",
+          "propext"
+        ],
+        "scalarEquiv181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scalarOnto181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "telescope181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ticks181": [],
+        "uniform181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "value181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "window181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "witness181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "c085440078a7cdad0d87000b69fd67fe565db51a",
+      "candidate_blob": "dd15ce845a858cd310402269f27fb5cdfc6ee4a2",
+      "candidate_head": "30c61a32087118bbb0f5f4ab9de300bbe23d521a",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "c2154bed043a7ed10b93b856188a02a172d36c2a7deb94cfb77d600207f3db86",
+        "candidate-blob.txt": "5f55cd4b6334abd26925a1b24f22ea265facfd429b768d39fa805eead7f83974",
+        "candidate.lean": "a48464ccfb861d5e1b6dce47fbc8df64f8a8b35560e983cb0b721f9c3e22ae1c",
+        "closure.txt": "3c409cc4613b34588a12fc449f11753126d7e13dc22cae45c78eeaa39ab2790b",
+        "direct-axioms.json": "109a15113cbd870265c931eab4ce1c0aed5c29e13c4a360394b9435c0b7b0a19",
+        "direct-receipt.json": "2c27831e3a9d1ebf02ee4415a85e5b62322b89ddfc2cec65cbb2a7bbcf07c4c0",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "f436695c8fd2695a155afdf0311c273d37b1d43b5e5c8560c738d1ce4777b51f",
+        "parents.json": "3e2dcc9af09be7a7592ebb82142e58192d9a576d0391915c51efb01c6cd73e00",
+        "proposal.txt": "c6d7d9e2529552388daf337319d43a03d72c1298af37ae12705e91d3376c18d7"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000471689,
+      "mcp_axioms": {
+        "actId181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actMul181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actNatural181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "actPre181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "allocate181": [
+          "propext"
+        ],
+        "apex181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "balanced181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "causal181": [
+          "Quot.sound",
+          "propext"
+        ],
+        "individual181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "loops181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mean181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "menu181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reach181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recover181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reflect181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retract181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reveal181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rigid181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safety181": [
+          "Quot.sound",
+          "propext"
+        ],
+        "scalarOnto181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "telescope181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "uniform181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "window181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "witness181": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "d95aa9e6fccf153ca31cacf1878713b901cb49df2307fd560666c4d8ca09561a",
+      "sandbox_runner": 1000471687,
+      "sandbox_zip_sha256": "30641f149bbbaa1c4f03175c7487064dbccca95c925c306f66c9a3ce8f34ff38",
+      "source_sha256": "a48464ccfb861d5e1b6dce47fbc8df64f8a8b35560e983cb0b721f9c3e22ae1c",
+      "status": "DO_ETA_V181_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "densityPost",
+        "scalarTest180",
+        "multiply180",
+        "path180",
+        "exact166",
+        "universal180",
+        "limit180",
+        "history180",
+        "safeEpoch175",
+        "stable180"
+      ],
+      "closure": 21379,
+      "lake": "044bc7ef3fc10d95150d7d23d315e6bbca22aa736ed1673e0624fe4301e99707",
+      "direct": "95dc636d7f197e11acf62a224b62d6f5a2601c480ab080f3af70093172209970",
+      "parent_olean": "10c3df23cb0cbe7b72e0ffa7dd54dcf13e0bca5968ea0cba038889ea293ac4eb"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "adf11f439a76118332efbda1270d82abf6cd6454",
+      "run": 52109723961,
+      "jobs": [
+        [
+          161129658077,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161131423068,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:d2361bbea8f1b68a3e671f7bfde441cc727f96dae8033d7a2e5d752acf366559"
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV181.lean:239:51: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV181.lean:243:28: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV181.lean:564:16: error: linarith failed to find a contradiction",
+        "formal/KUOS/Architecture/DependentOriginationEtaV181.lean:564:16: error: linarith failed to find a contradiction",
+        "formal/KUOS/Architecture/DependentOriginationEtaV181.lean:563:25: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV181.lean:625:20: error: omega could not prove the goal:"
+      ],
+      "revision": "Move unitor naturality after exchange, reduce reflexive test, use explicit successor bound."
+    }
+  ]
+}
