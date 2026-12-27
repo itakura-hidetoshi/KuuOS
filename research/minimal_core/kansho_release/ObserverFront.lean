@@ -16,7 +16,7 @@ def keep (xs : List Cost) :=
 
 theorem exactFront (xs : List Cost) (b : Cost) :
     b ∈ keep xs ↔ b ∈ xs ∧ ∀ a ∈ xs, wins a b = false := by
-  simp [keep,List.any_eq_true]
+  simp [keep]
 
 theorem transitive (a b c : Cost) (ab : wins a b = true) (bc : wins b c = true) :
     wins a c = true := by
@@ -59,7 +59,9 @@ theorem generatedOptimal (xs : List Cost) (m o t : Nat) (b : Cost) (hb : b ∈ x
 
 theorem merge (xs ys : List Cost) (b : Cost) (hb : b ∈ xs) :
     b ∈ keep (xs ++ ys) ↔ b ∈ keep xs ∧ ∀ a ∈ ys, wins a b = false := by
-  simp [exactFront,hb,List.forall_mem_append]
+  simp [exactFront,hb]
+  exact ⟨fun f => ⟨fun a ha => f a (.inl ha), fun a ha => f a (.inr ha)⟩,
+    fun h a ha => ha.elim (h.1 a) (h.2 a)⟩
 
 def delay (probe k : Nat) := min 8000 (max 250 (probe * (k+1)))
 
@@ -68,9 +70,11 @@ theorem waitBounds (p k : Nat) : 250 ≤ delay p k ∧ delay p k ≤ 8000 := by
   omega
 
 theorem backoff (p k : Nat) : delay p k ≤ delay p (k+1) := by
-  have h := Nat.mul_le_mul_left p (Nat.le_succ (k+1))
-  unfold delay
-  omega
+  have mono : ∀ a b : Nat, a ≤ b →
+      min 8000 (max 250 a) ≤ min 8000 (max 250 b) := by
+    intro a b h
+    omega
+  exact mono _ _ (Nat.mul_le_mul_left p (Nat.le_succ (k+1)))
 
 theorem finiteFuel (fuel cost k : Nat) (p : 0 < cost) (h : (k+1)*cost ≤ fuel) :
     k < fuel / cost := by
