@@ -1,0 +1,311 @@
+{
+  "tag": "do-eta-v178-r2-20261227",
+  "canonical_publication": true,
+  "main_observed": "dc25a17049fd0efb35827ca6ecbf8d3d314541af",
+  "merge": "dc25a17049fd0efb35827ca6ecbf8d3d314541af",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV178.lean",
+  "blob": "30cd8e03b467503e9010dffbaf528073f3c26b0a",
+  "parallel_additions": [
+    ".github/workflows/kansho-derived-policy.yml",
+    "formal/KUOS/Architecture/QiC60KanV7_149.lean",
+    "research/minimal_core/kansho_release/DerivedPolicy.lean",
+    "research/minimal_core/kansho_release/derived_policy.py"
+  ],
+  "pr": 4200,
+  "pre_merge_main": "a3431b6b6658f6d323fe4d3eaad12de9d7498922",
+  "formal_head": "990901b818f158b7ac145aaa7c7fcb11ac0ae949",
+  "formal_base": "6323deff7e56e0305b9788dcb50d66d211efa53d",
+  "governance": {
+    "run": 52094581084,
+    "jobs": [
+      [
+        161081039063,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161081270223,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161081270305,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161081270394,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161083627132,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52095458013,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52095457945,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52095457930,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52095457946,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ],
+    [
+      52095457980,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "yoneda178 characterizes a split leg by essential surjectivity of precomposition on representables. generate178 uses a local thinness and coverage hypothesis. obstruction178 rules out anchoring components moved by an automorphism.",
+    "doubleCore178 restricts actual defect checks to pairs of an extension in the outer core and an index in its inner core. universal178 derives the v177 conclusion if the pair locus is empty. General tricategorical universality and vanishing on a nonempty pair locus remain open.",
+    "localTower178 represents stationary idempotent towers by a left whiskered hom-category equalizer. No arbitrary bicategorical bilimit is claimed.",
+    "nearest178 minimizes PiNat distance on genuine fork coordinates for a closed nonempty target. optimal178 and compose178 give irreversibility off target and nested retraction laws.",
+    "fixed178 and price178 attain (3+B)/2 for finite mixtures with positive mass, N>0, history of offers only, free comparator initial state, an unbounded offer universe and fixed hidden costs. One sequence works for all supported seeds. The uniform upper bound is meanUpper177. No bound for arbitrary feedback models is claimed.",
+    "slot178 generates at most one grant per tick. restart178 derives repeated recovery from recurrent stable blocks, epoch freshness, invalidation and losses. Physical availability and dynamic capacity are not derived."
+  ],
+  "validation": {
+    "run": 52093366731,
+    "jobs": [
+      [
+        161077133521,
+        "sandbox",
+        "success"
+      ],
+      [
+        161079024214,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 16,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "capacity178": [
+          "propext"
+        ],
+        "compose178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "doubleCore178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generate178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "localTower178": [],
+        "nearest178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "optimal178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "play178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "price178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart178": [
+          "Quot.sound",
+          "propext"
+        ],
+        "schedule178": [
+          "Quot.sound",
+          "propext"
+        ],
+        "slot178": [],
+        "universal178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "yoneda178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "6323deff7e56e0305b9788dcb50d66d211efa53d",
+      "candidate_blob": "30cd8e03b467503e9010dffbaf528073f3c26b0a",
+      "candidate_head": "1a9878cbb0cacc6045c74b546d90a0a1af9045ae",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "a44ce08216594137edf18f3e8542f5e60b439b3d1184dbf7020a1257fe2dc1a9",
+        "candidate-blob.txt": "7273c945935b1d6ab231da51c9b2adf40660348e441f06a946fb55505645e300",
+        "candidate.lean": "71783f38f88cb0b5798fc93d70d88f59dc6f7ec8b72cdee5be9252949958b580",
+        "closure.txt": "f63ceee0c6633b2a25eaaf39c3b6beb64fcec25b205a7acb03a6c5409735cd55",
+        "direct-axioms.json": "f1313aff8cd25c52632295a7d02773657c4a156cf777cd81bc8105fc7ea6231b",
+        "direct-receipt.json": "0628d2a955165f293ee3d28277dac2e4bcdf3daab8fd4c43ac793f368ae03516",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "36d5d6f852bd8a0d33ef3a831f3e28ca29896bf2a39758832476d059de6fb5d3",
+        "parents.json": "41751f5af358ae9aff5bd89b5931f71a6bd8a6b49a3830fe9782dea28c8d44ed",
+        "proposal.txt": "1c795606829db99b7dd7f1f90b5f97254846596620e0aa1ea109f13d8ca58294"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000470752,
+      "mcp_axioms": {
+        "capacity178": [
+          "propext"
+        ],
+        "compose178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "doubleCore178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generate178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "localTower178": [],
+        "nearest178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "optimal178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "price178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart178": [
+          "Quot.sound",
+          "propext"
+        ],
+        "schedule178": [
+          "Quot.sound",
+          "propext"
+        ],
+        "universal178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "yoneda178": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "e79fc95135f3a28190435309d460d85706b435592c0de99f09871b33a5d54133",
+      "sandbox_runner": 1000470746,
+      "sandbox_zip_sha256": "00cc7731d4e9835bfd93dbbcbc4fd9f335ab9aaa58ea47b3e58dee23852205c2",
+      "source_sha256": "71783f38f88cb0b5798fc93d70d88f59dc6f7ec8b72cdee5be9252949958b580",
+      "status": "DO_ETA_V178_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "support177",
+        "outside177",
+        "coreTest177",
+        "universal177",
+        "split177",
+        "repair177",
+        "meanUpper177",
+        "rates176",
+        "restart177"
+      ],
+      "closure": 19114,
+      "lake": "764642f0005bb7992155895e9d5d85a66a00bc7acab664261c95655fc8776512",
+      "direct": "3067dbce71c5e88383088ce2021d750e97478908d65d615ea4050037856cb39b",
+      "parent_olean": "0369c0d2c132a3a67c39fbc13434ed8c0868af29a1e4c2f40099ad3a6dd20b3a"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "ef25900c56a317e64991c6258bafc7e0310a9d27",
+      "run": 52092715316,
+      "jobs": [
+        [
+          161075036103,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161076926526,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:a2831af676e3577ec7a335b9adaedc1a5125e88105771670428fac74d6a9506c"
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV178.lean:390:2: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV178.lean:407:10: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV178.lean:446:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV178.schedule178`:"
+      ],
+      "revision": "Evaluate the constant sum before ring normalization. Omit unused DecidableEq in schedule178. Add nearest178 for the PiNat metric."
+    }
+  ]
+}
