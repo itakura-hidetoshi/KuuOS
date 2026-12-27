@@ -1,0 +1,35 @@
+name: Kansho K10 delayed receiver replay
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k10-delay-test1.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        lane: [simulation, counting]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - working-directory: research/minimal_core/integration
+        run: |
+          set -euo pipefail
+          python3 -I -B kansho_delay.py kansho_k10_trial3_replay.json | tee replay.json
+          echo 'fe40e866ba4d73d4f895d71a6229f3195ff3584217c8df7a8bb6d0a731a50461  replay.json' | sha256sum -c -
+          if test "${{ matrix.lane }}" = counting; then
+            python3 -I - <<'PY'
+          import json,math
+          r=json.load(open('replay.json'))
+          assert r['prefix']==[sum(f(k,n) for n in range(1,7) for k in range(1,7)) for f in (pow,math.perm)]
+          good=sum(512-a for k in range(1,66) for a in range(k))
+          total=sum(512-a for k in range(1,66) for a in range(2*k+1))
+          aliases=sum(1024-3*k for k in range(1,66))
+          assert r['delivery']==[good,total-good,aliases]
+          print('independent counting OK')
+          PY
+          fi
