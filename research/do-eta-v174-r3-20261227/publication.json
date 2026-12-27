@@ -1,0 +1,404 @@
+{
+  "tag": "do-eta-v174-r3-20261227",
+  "canonical_publication": true,
+  "main_observed": "6567ac5b97332298a14059c451958a3c7cb92254",
+  "merge": "6567ac5b97332298a14059c451958a3c7cb92254",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV174.lean",
+  "blob": "9e1b093f5d58bbe97a491f402fe34d82efc4edc1",
+  "pr": 4188,
+  "parallel_pr": 4186,
+  "tree_excluding_research_and_github": "ece995c7e15fa6c877babcd90e67b8ade682c5d5",
+  "formal_head": "25d629795ebe1e281fcc2c31afcfe9fc3f7648ca",
+  "formal_base": "643dd8882210be4630984fb78371ece9b7337b2b",
+  "governance": {
+    "run": 52076675521,
+    "jobs": [
+      [
+        161023571540,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161023734261,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161023734290,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161023734304,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161025366519,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52077290240,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52077290267,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52077290285,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52077290225,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52077290249,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- rankReach174 derives finite reachability from a supplied component rank and witnesses of failed endomorphism naturality or detection by lower components. generate174 gives a separate one-anchor criterion using faithful whiskering. resolved174, pentagon174 and universal174 apply the rank certificate to the actual observed root. No generic existence of that certificate or unconditional tricategorical universality is claimed.",
+    "- obstruct174 preserves both an unreachable component at every finite depth and the nontrivial defect invisible to invariant probes if independence fails. hidden174 excludes any visibly moved component from all finite stages.",
+    "- image174 and finite174 construct a singleton compact test family from lifts out of stage zero. apex174 uses the unitors to split identity and invokes project171 under full and faithful transitions.",
+    "- Two independent genuine fork streams and their coordinatewise XOR give compact, non-enumerable joint parameters and reversible bit transport. This does not supply a chart onto every Raw171.",
+    "- adaptive174 feeds a policy the previous observed costs with prior fallback. sharp174 gives the 3/2 lower bound for the equal-cardinality one-step potential inequality only.",
+    "- sound174 and live174 distinguish safety under persistence from liveness under eventual fresh reports. reset174 invalidates an old epoch. partition174 and refault174 give impossibility results for constant local views and permanent readiness under recurrent losses."
+  ],
+  "validation": {
+    "run": 52075453035,
+    "jobs": [
+      [
+        161019682253,
+        "sandbox",
+        "success"
+      ],
+      [
+        161021168932,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 26,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "adaptive174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "anchor174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "apex174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "barrier174": [],
+        "compact174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "diagonal174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finite174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generate174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hidden174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "image174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joint174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "live174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruct174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "partition174": [],
+        "pentagon174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rankReach174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rankTest174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ranked174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "refault174": [
+          "propext"
+        ],
+        "reset174": [
+          "propext"
+        ],
+        "resolved174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scan174": [
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sound174": [
+          "propext"
+        ],
+        "transport174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "5ff0fc29e4a6a17ad2a56695a5aca3dc63175ec1",
+      "candidate_blob": "9e1b093f5d58bbe97a491f402fe34d82efc4edc1",
+      "candidate_head": "f8b5542f6bb119e0b8c0eeb9619915b6f01cc232",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "169ca5b883b380e155154fa8550529f21e6b154f7e5e6ecfbe9d6db013d4365f",
+        "candidate-blob.txt": "c8aac449c49832afc0da135e3ecd87f7098eebee6a6f4efa6c7234ca99f6421c",
+        "candidate.lean": "5a048769386c31f9466d159fac48260f3f8c1a17367cd516ffd48d7b5a0d99f8",
+        "closure.txt": "e981e6d1d472bd14569a9b58ebbc5febe94baa83b6fa28ad7317b03eacd5f504",
+        "direct-axioms.json": "772777a5e3a72cce07caeece08cc3a379fae478a21153cfecc9ec86ea54841dd",
+        "direct-receipt.json": "61bdf511f4bf3d0f703cbc422d28268d88e495bd9fb65b80d2bc0a92262afe18",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "e208f37c260c1afe0ca4b6cbe55eb4c7494336b4c75aea3c690a85e0e3a851bc",
+        "parents.json": "761a67259232e92619fbcda1cdced816d9228f19b769bd017a32ae244d5c9997",
+        "proposal.txt": "ecb3285666b19d0e09b704bccb7660e0dd14484435c340a75de24b244d802183"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000469410,
+      "mcp_axioms": {
+        "adaptive174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "anchor174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "apex174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compact174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "diagonal174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finite174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generate174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hidden174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "image174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "live174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruct174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "partition174": [],
+        "pentagon174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rankReach174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "refault174": [
+          "propext"
+        ],
+        "reset174": [
+          "propext"
+        ],
+        "resolved174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sound174": [
+          "propext"
+        ],
+        "transport174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal174": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "5349e763418ab04e2cf0c85c16f8e0df610d95c157233028d79fa6a1ed0bc34d",
+      "sandbox_runner": 1000469408,
+      "sandbox_zip_sha256": "b456062e721c81186a3ad05d171f11b44a9702af6a117209d7d4f5b5dfc7c495",
+      "source_sha256": "5a048769386c31f9466d159fac48260f3f8c1a17367cd516ffd48d7b5a0d99f8",
+      "status": "DO_ETA_V174_R3_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "propagate173",
+        "pentagon173",
+        "universal173",
+        "distinguish173",
+        "project171",
+        "faithful166",
+        "continuous166",
+        "partial172",
+        "balance165",
+        "restart173"
+      ],
+      "closure": 14933,
+      "lake": "cd894bc530949fab25e34593ea3a89a8dceb61608e076726ba8c02e3491a6be0",
+      "direct": "e000db0eebcc7d0e1b9f21f20b8e1e70f8f2025968a7083eadd611aae0230380",
+      "parent_olean": "6c3127b13b9528ac5f1fc54c935dda58b60e46c1bbd81708e5affa419560f1a2"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "654eeb9ae33f03c0df238bf4be51b919088390e2",
+      "run": 52074414938,
+      "jobs": [
+        [
+          161016361041,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161018168113,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": "sha256:e0708d1a3483216279714b3d996b77975f9dc8399ba774ca96221e4215ff400c",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV174.lean:383:4: error: Application type mismatch: The argument"
+      ],
+      "revision": "Pin both evaluation maps and the discrete Boolean transport domain. Add one-anchor propagation."
+    },
+    {
+      "head": "75608beb2fb62cfe00613490ecdfc314ee357cd6",
+      "run": 52075029407,
+      "jobs": [
+        [
+          161018340391,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161019567578,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": "sha256:386659b081016a6cc39922ba475f43137eff5610d426780560b4b3c9bef21cf6",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV174.lean:256:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "revision": "Expose whiskering in the injection goal before rewriting the identity."
+    }
+  ]
+}
