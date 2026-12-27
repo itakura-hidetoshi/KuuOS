@@ -1,0 +1,27 @@
+name: K14 budget source recall
+on:
+  push:
+    branches: [formal/kansho-budget-20261227]
+    paths: [.github/workflows/kansho-budget-recall.yml]
+permissions:
+  contents: read
+jobs:
+  recall:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          git ls-files -s formal lean | grep '\.lean$' > "$RUNNER_TEMP/catalog"
+          wc -l "$RUNNER_TEMP/catalog"
+          git grep -inE '(theorem|lemma|def) .*([Bb]udget|[Hh]eadroom|[Rr]esource|[Rr]eserve|[Aa]dmission)' -- 'formal/*.lean' 'lean/*.lean' > "$RUNNER_TEMP/matches"
+          wc -l "$RUNNER_TEMP/matches"
+          cut -c1-200 "$RUNNER_TEMP/matches" | tail -80
+          grep -iE 'cpu|headroom|reserveFloor|slack|limit.*cost|cost.*limit' "$RUNNER_TEMP/matches" | cut -c1-200 | head -40 || true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: source-recall
+          path: |
+            ${{ runner.temp }}/catalog
+            ${{ runner.temp }}/matches
