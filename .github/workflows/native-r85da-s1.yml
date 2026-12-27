@@ -1,0 +1,53 @@
+name: R85DA sensor s1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85da-s1.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          p=${{ matrix.role }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          sha256sum lean.tar.zst > "$p/dist"
+          grep -q '^5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86 ' "$p/dist"
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" --version | tee "$p/lean-version"
+          grep -F '4.30.0-rc2' "$p/lean-version"
+          mkdir support
+          export LEAN_PATH="$PWD/support"
+          "$name/bin/lean" -o support/CYSensor.olean "$d/R85CY_s2.lean"
+          "$name/bin/lean" -o support/CZSensor.olean "$d/R85CZ_s1.lean"
+          python -I -B "$d/r85da_s1.py" "$p" | tee "$p/read.json"
+          "$name/bin/lean" "$d/R85DA_s1.lean" | tee "$p/new"
+          test "$(grep -c 'axioms' "$p/new")" = 5
+          if grep -E 'sorry|error:|warning:' "$p/new"; then exit 1; fi
+          LC_ALL=C sort da-names.txt | sha256sum
+          cp da-names.txt "$p/"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: da-s1-${{ matrix.role }}
+          path: ${{ matrix.role }}
