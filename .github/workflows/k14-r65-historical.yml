@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.12.10'
+          python-version: '3.14.3'
       - name: Bind exact merged canonical source and historical verification inputs
         shell: bash
         env:
@@ -122,6 +122,7 @@ jobs:
           python3 - <<'PY'
           import json,os,pathlib,sys
           print("INTERPRETER",sys.version)
+          print("CPU_MODEL",next((l for l in pathlib.Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")), "NO_DATA"))
           for p in sorted((pathlib.Path(os.environ["RUNNER_TEMP"])/"r64-evidence").glob("r65-cycle-*.json")):
               rec=json.loads(p.read_bytes())
               print("METER",p.name,{k:v for k,v in rec.items() if type(v) in (int,str) and ("cpu" in k or "elapsed" in k or "reason" in k)})
