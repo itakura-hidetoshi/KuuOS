@@ -1,0 +1,716 @@
+{
+  "source": "2c690a915c6101b70c60095ed16f8ca806fa98db",
+  "base": "f6edc4da6da028464199c8111829561b380eb351",
+  "blobs": {
+    "KanshoDelay_d2.lean": "9b07a109bd79a2ad9fd71d94267b9d519a0c4ca4",
+    "KanshoK10Audit_s2.lean": "d4fcd335558225ba423b489bf7c59e2ee57bc24b",
+    "KanshoK10FiveAudit_r1.lean": "5eadd1eb48817c8d6a26b5de2b8a50c71b35b836",
+    "KanshoK10Five_r1.lean": "435609a142d6d80f089b6f09f7fd812f9b63df0d",
+    "KanshoK10Site_s2.lean": "afdc93d215adbbd3363085358313986f447bfc0d",
+    "KanshoK10Walk_r2.lean": "9f0dd5744156b38e7bc24c81dfadb6b82aef1bc3",
+    "KanshoK10_Delay_Pressure.md": "188376223cf4742bd65c7bb7be76d04440e7d5d7",
+    "KanshoK10_Final_Audit.md": "f97f774da4301eca8f6e5257b809ed9b3d4dc506",
+    "KanshoK10_r2.lean": "539da4ffb2caae3677853c99f4afc5f2a9f2237b",
+    "KanshoK11Audit_s3.lean": "078054c590cb2473357d7bc1766fa0b5745ba34e",
+    "KanshoK11Frontier_b1.lean": "983c4f07a94d8a4314149e8f743a23531f16c0b3",
+    "KanshoK11JointAudit_j3.lean": "1de0f9618eab29184fd68278f892d3bc4ed32815",
+    "KanshoK11Joint_j3.lean": "5666ed8943fa058b9eaa8d4b23835f7f8d4a4ad4",
+    "KanshoK11Replay_g1.lean": "2c0d6860dd26b4f84b44ad87fd61367884ec182d",
+    "KanshoK11Site_s3.lean": "a5888fb4312a6ad0f3054157e75bfafeb0440235",
+    "KanshoK11Walk_b1.lean": "8f434fc0898a2e8d150f23c2cc7e7cd3e1b40f22",
+    "KanshoK11Walk_g1.lean": "7712f2533f7bdfae02a91b32414cd96b86301df8",
+    "KanshoK11Walk_r3.lean": "3952e21b9f9dc8df470c322f59906ec490111ca3",
+    "KanshoK11_Audit.json": "874edc252b5a7a6a5efb9771845e7d04ad2e176c",
+    "KanshoK11_Results.md": "4fb574a1f8265afb2f81fa3dd483efaeda79b834",
+    "KanshoK11_r3.lean": "910575cdaff66c3de2cfaae8865825b3857bc3af",
+    "KanshoK12Audit_f1.lean": "36454fec0b089a27459bfd2d4f2eeaf79b19d146",
+    "KanshoK12Audit_j1.lean": "cbe24da216debde3330fd0c2bf4b86c319e0c385",
+    "KanshoK12Audit_r2.lean": "f26e6f0083cd8ccd6959767cad4824a8f97f9a46",
+    "KanshoK12Audit_s2.lean": "6845d157083af8ede286bbcc4013c2ae9843cf23",
+    "KanshoK12Audit_v2.lean": "6e4c865bee0dce7f271b17a8293bb3f13209e8d5",
+    "KanshoK12_Audit.json": "9c85c65f546ca6ac93e7e236bd07ec8e08313469",
+    "KanshoK12_Results.md": "2f6d553b84d001079c8cd7062e49225468c27d00",
+    "KanshoK12_f1.lean": "cc84562b566a674f32c86a5feb321ee5ee04f651",
+    "KanshoK12_j1.lean": "65026850e49e8409073e0e9532b535de24926231",
+    "KanshoK12_r2.lean": "f9b919b77d0149e571e77a1578a636d136340f0c",
+    "KanshoK12_s2.lean": "1934256be647e4a61445a0d35313ffed5f37592d",
+    "KanshoK12_v2.lean": "95baf2ee98d444a4781a1c288fa545a1b010070c",
+    "KanshoK13Audit_a1.lean": "2c7e8b021f69713e35cb76b13df273ff2a08488a",
+    "KanshoK13Audit_b2.lean": "0f590febc6bc8139ebe595bbacb4fc6a34b2ba9c",
+    "KanshoK13Audit_c1.lean": "82e1080a5aa6ea0a9728eb5f8df9ee7e05762430",
+    "KanshoK13Audit_d1.lean": "ee8de9acdf132deecdb4463b37b9558c9826309f",
+    "KanshoK13Audit_g2.lean": "52b466d6b570faeb9290b64c6f50aed1badc6ecb",
+    "KanshoK13Audit_q1.lean": "87a7bce3981e5fc32722a58f868720fe4b6dbb98",
+    "KanshoK13_Audit.json": "564ee2ff48bd405097d6b40bbc4acd24268f47c9",
+    "KanshoK13_Results.md": "72731568f513e1e47cddd2289111f49bb7bd7b73",
+    "KanshoK13_a1.lean": "a67fda1e069808eaca01cf3cdf85cffeb761f606",
+    "KanshoK13_b2.lean": "eb72ef9d34c994a8e44ba21ded087c3724349b70",
+    "KanshoK13_c1.lean": "0452e4653b3883502e813fd092634038ba77bf14",
+    "KanshoK13_d1.lean": "153df6bae419d2a48ee7efcf8cbcefb32016d0ed",
+    "KanshoK13_g2.lean": "f0140921b6835c4d3ed5b9c7b72e8cfe18f592bc",
+    "KanshoK13_q1.lean": "fc25aa7485e0d57e34c1ed3541cb2df7d943b910",
+    "KanshoK14Audit_h1.lean": "8b8d37846c052b75626154ff82adcd3c833b00d1",
+    "KanshoK14Audit_l2.lean": "c9c18249c4bda94796bc4e0c0132505227958741",
+    "KanshoK14Audit_o2.lean": "1596a974e047720692768082feef6e75dbddb7e1",
+    "KanshoK14Audit_u2.lean": "de63bcbd13b52310035d684e599e21c9478504ef",
+    "KanshoK14_Audit.json": "4f345736816e5c7c9f2ba76a6a64e08bdc313ecf",
+    "KanshoK14_Results.md": "b1e5ee596bd299ce45671f12d8c9e885a6acee23",
+    "KanshoK14_h1.lean": "8f85fa0d8f621be67e96abcad94e92fee5c73c65",
+    "KanshoK14_l2.lean": "f23c490070123b17821de1150edbd40ff4c76cc3",
+    "KanshoK14_o2.lean": "bfab3cf2a42e2bfb7f3345a5bec0b8221bd78770",
+    "KanshoK14_u2.lean": "20f6fefd93b3f212e75700d51a8b127e2bffe638",
+    "KanshoK2_evidence.md": "6635769bb9d51a5307c8e3e9cca4ef1ea59ffbff",
+    "KanshoK2_observer_results.json": "052a235cc40c7f9a964d4825e42adae6554f37cc",
+    "KanshoK2_origin_results.json": "a374c91e2ac474c92304c05bcd330288139b59d3",
+    "KanshoK2_paired_results.json": "f473dfe9db4116e18651629ec4f7d7ed4d689d75",
+    "KanshoK2_plan.md": "2842dd349ecbbc5e5e3b9682b57a196771eacc1b",
+    "KanshoK2_r4.lean": "3c4cbd963a6cb1c284b1e4b844ac5f752b30b5c3",
+    "KanshoK2_receipt.json": "9f5f9472be00895c96161807441725760aa3578e",
+    "KanshoK3Replay_r3.lean": "77ad68a4c0afa26503cdb7d4a3ab6f3aeb81f33b",
+    "KanshoK3_evidence.md": "d16528b2250d2ac4658ae52dfdf1d85a86317023",
+    "KanshoK3_plan.md": "5a67b087b1f5ec823e1f4627c84003058808691e",
+    "KanshoK3_r3.lean": "80c5b761098a4d788488fed70055cbeef6a95afc",
+    "KanshoK3_receipt.json": "063e55179ea4d95887329d5e47c5fd24a6deb68c",
+    "KanshoK4Five_r1.lean": "5ab2454e694d8bbf1ff6ba0351b2332f0e648b42",
+    "KanshoK4Replay_r7.lean": "3ceef24ee98bbaaffb6f8b699f2b9de74d18cc40",
+    "KanshoK4_endpoints.json": "8b367da39c6a95a874371acdf2181c39b90c27c4",
+    "KanshoK4_evidence.md": "7d18c61784a8c4704ceababdb1771d416ca98cb0",
+    "KanshoK4_plan.md": "6841f711476b533270ba7803417cada2c0ce78b9",
+    "KanshoK4_r7.lean": "3b6570f7456a186adb725c57199ee0e0dfe2d097",
+    "KanshoK4_receipt.json": "bfdbbd743b19ba0f69786a31f0a8e80a38349f32",
+    "KanshoK4_trials.json": "2f7c7dbf6d184a0b2d5892c9f26bcc3a707b18e0",
+    "KanshoK5Audit_a2.lean": "30c42bcd3c10f195a8a6cf0bd7cac141f22f7e7f",
+    "KanshoK5Binding_b2.lean": "b3bfc503fb3de5ab807c60e5525c7503620522ae",
+    "KanshoK5Five_r1.lean": "600be72c2db8bcabb698fa4615fc1e98724e483c",
+    "KanshoK5Five_r2.lean": "1af468a9ee9a3dbe87dc1a267b9496cdeec2432d",
+    "KanshoK5Replay_e2.lean": "5366eb0ddb0fb4934a08add54cf1d9d12472aefb",
+    "KanshoK5Stack_d1.lean": "e8095f1a3402aede30040d0d5f1590b68bcbe780",
+    "KanshoK5_costs.json": "3503d468eb390a97636c5f3a188bedb993bafbbc",
+    "KanshoK5_crossover.json": "9285f92e66df5c951544a42b05e1f122a2ae5284",
+    "KanshoK5_evidence.md": "2bbeac6eeea92d9ebdd5b072f539b1d791a189f4",
+    "KanshoK5_r5.lean": "de27397758562fbfb96a3d31a5c4cf799ca56fb9",
+    "KanshoK5_receipt.json": "214bd9f19ad823b5cc9c19f25c987fc3bfa03c3e",
+    "KanshoK5_trials.json": "ba9b5c5db4793e899a3e0c63978946018b78d6a4",
+    "KanshoK6Audit_s3.lean": "aa68202c3bcd778b6e42877582e057f7c7f4a29b",
+    "KanshoK6FiveAudit_r3.lean": "1788ce3cb6c556c66b21aa98989e154fc5357a5d",
+    "KanshoK6Five_r3.lean": "e04a9afb3e3a5595966fe391aced569258127c09",
+    "KanshoK6Replay_e1.lean": "3a6fa32faa87eb353b57fcc947418cd72c10d376",
+    "KanshoK6Site_s3.lean": "0aa10d1fc2ff15958f8ce08c66619135b6cdd9e2",
+    "KanshoK6Walk_r6.lean": "98e63d01ec1cc1c281db25d5c3ec68dd1dd25d9f",
+    "KanshoK6_evidence.md": "812cb264d4f5d685f7e7007c8d0dabf1b434a7a1",
+    "KanshoK6_feedback.json": "473600213770e106b218900be376de453bc6d1e7",
+    "KanshoK6_matched.json": "f3a07b04a966bfd16962af27ea3e036d69d43531",
+    "KanshoK6_memory.json": "b52a68f0b5cea72aca35dece05e9dd63a761da51",
+    "KanshoK6_positions.json": "3b4a1857a6891baf44ca9f881f8c593d31b9130f",
+    "KanshoK6_r6.lean": "425e0946bed942e95c1eb7aacce752ab9fbc317f",
+    "KanshoK6_receipt.json": "78bc57cd13d765c22d0803ddf4910946df4465f0",
+    "KanshoK6_repair.json": "7098a37a037f77ed94797c462790bbb4948abed1",
+    "KanshoK6_trials.json": "5e327efeba33049a8e8dc6eda5eaaa0172652f84",
+    "KanshoK7Audit_s2.lean": "53e5773b7868122dca27914de7a3ec1068dc51bc",
+    "KanshoK7FiveAudit_r1.lean": "01fd359eb886df1b93bd8a48c459cebe44afe166",
+    "KanshoK7Five_r1.lean": "5a1c5ee873dd9b8567032dc4e7e2721343c6d9f3",
+    "KanshoK7Replay_e1.lean": "cfccfd8f062b49c411a1f895a008fa8f30a20bbc",
+    "KanshoK7Site_s2.lean": "91534596d26623d0f6f16021ffde8852b1683e42",
+    "KanshoK7Walk_r5.lean": "76b846ecaa4445e180bc02770f14bf94fa2dd684",
+    "KanshoK7_evidence.md": "dc3dcc8cb1faa324a54cb0f8f05c74a615140987",
+    "KanshoK7_r5.lean": "e8d2d8cfc48d60d981e48f7f42195a8b06f20eae",
+    "KanshoK7_receipt.json": "346108ba6637a13140d7184f39c70e1bab9ec616",
+    "KanshoK7_trial1.json": "310ba090c015d81fce2bd4e37bfcd96f2c56359e",
+    "KanshoK7_trial2.json": "4eff2fa31527916ab3f0d431cd78e4b1638c0612",
+    "KanshoK7_trial3.json": "58c21f2ee33f3d73849f07721305bdf5ced6fdb0",
+    "KanshoK7_trial4.json": "0fb5c906cbe0731f04c7b9944f9af5c259f4cb8d",
+    "KanshoK7_trial5.json": "98dde4a548db135aab521958537595b943be5f09",
+    "KanshoK7_trial6.json": "049b3019a2c7211f4868205164693b381ab60de7",
+    "KanshoK7_trial7.json": "836324f3586fc88ede31f79869bf50cd2e3a4d48",
+    "KanshoK8Audit_s3.lean": "0b71f82b8844bdfd7cc796b79ccb00b0656093df",
+    "KanshoK8FiveAudit_r1.lean": "94acce32225f07dbde3d4efaf7579538632e46f3",
+    "KanshoK8Five_r1.lean": "edb710da85eb1f41cf34a6c541fa6a2afc5dca85",
+    "KanshoK8Replay_e1.lean": "a91e447db581b4463becb31116b8abdb4da78900",
+    "KanshoK8Site_s3.lean": "787cb0474cda6f6df39e0be8fbd2fe7d83273309",
+    "KanshoK8Walk_r7.lean": "0832af4e24395a788d4cf6eee91b6db9827ae717",
+    "KanshoK8_evidence.md": "1c81cff04f4377a6dc84ec9d2f125fe2e49075f3",
+    "KanshoK8_r7.lean": "b7d3bdd3142ca8f6991e443a733023bdb88ffe50",
+    "KanshoK8_receipt.json": "19458e266854b5010a0490a50c6e25b3182d3855",
+    "KanshoK8_trial1.json": "03adfc0484e3450bcec5bb85eef718a563b2d5cd",
+    "KanshoK8_trial2.json": "c7662746cdf04f448ec7aaccd0c8046a1e8164c2",
+    "KanshoK8_trial3.json": "fa487d3ac3d634cec663a01b83dd705974dbd0e6",
+    "KanshoK8_trial4.json": "ac0c6da50bc78b730677f0467570a4ed769148d9",
+    "KanshoK8_trial5.json": "bada346ca120a146007e087dfa566d4cda6f19fa",
+    "KanshoK8_trial6.json": "bb37f3b880f554767dd006f2e761979e9d4d477d",
+    "KanshoK8_trial7.json": "8c1ed1ba6a9efd0b1750d5a027b8854dd4b93390",
+    "KanshoK9Audit_s2.lean": "e8aa76705f18d78b03ce74abde5a331c43454308",
+    "KanshoK9FiveAudit_r1.lean": "7d9c2f08eff7cbccbe6f0e68ee425392e74e889f",
+    "KanshoK9Five_r1.lean": "8be2026e9989eed509bf74b901784b0e0ac63744",
+    "KanshoK9Replay_e1.lean": "0e50ecaf545e51c1ab1f3130ee1cdf6a265f0b51",
+    "KanshoK9Site_s2.lean": "3a48cd8cc7830c29a12cc429b16be64e5334b96c",
+    "KanshoK9Walk_r4.lean": "80754cdfa080d5f0bd440120721c0e75d89d3a7f",
+    "KanshoK9_evidence.md": "d5b6e4183dcb28110401a6ea29384911229e84b2",
+    "KanshoK9_models.json": "095945a7cc4fad26153b35ef07b465a3d36bba53",
+    "KanshoK9_r4.lean": "abdf2a4ec4aeb267a42a855e5da5f7a4431b32ca",
+    "KanshoK9_receipt.json": "72b56d4298de0150f2be303bb5c2a6d55ea4c399",
+    "KanshoK9_transfer.json": "0d08dfd04550f80a14e361f45ad353e942686db2",
+    "KanshoPressure_p2.lean": "c200d73e9f208fb703a458fb3d586b22d6b64679",
+    "Kansho_plan.md": "8eba52b9b4a824604933d6f5dbdae7c7335c2fb5",
+    "Kansho_r3.lean": "4dcc29b73ffa856d4b6e487cad075b4d7d1567c2",
+    "Kansho_r3_evidence.md": "3397140424a43f69e79656b0d514dc1449a5dfcb",
+    "R85AX_r2.lean": "fc5d20123e8cd9853a7fbbd04015f0a16b8ed97f",
+    "R85BC_r1.lean": "3d418117968e7d06a6b58d56aa5cea1b8f2e8a35",
+    "R85BD_r1.lean": "04428845422897e33d3090524318d32781b0ab51",
+    "R85BE_r1.lean": "dac3c49ef9a2869ea270546fe31b14e969960665",
+    "R85BF_r2.lean": "5bf2d48976edf41af9206ef5bfceac8afb0e958b",
+    "R85BG_r1.lean": "4b844b02db2b76dc29ecf04af09af960059fd95a",
+    "R85BH_r2.lean": "dd757251243097b9cbaed2041c5d8c00e3fa5b4e",
+    "R85BI_r1.lean": "ff4cd7bdeb800f66719764864a3dba637408f28a",
+    "R85BJ_r1.lean": "37ec3829641aefc9485454dd461c33b329833e68",
+    "R85BK_r1.lean": "5bc2a1da2bffdb11f75f33395543e7a87ef54abf",
+    "R85BL_r2.lean": "cd91c448327e801d177ed7ff50e326b576bc9594",
+    "R85BM_r1.lean": "fa79e486607b9ddae4979b932043b72b6ad70c20",
+    "R85BN_r1.lean": "1a59b6ec756b305a0d22c88bbaf97a58fdf53daf",
+    "R85BO_r1.lean": "2f83a4ea0dca1e7f5bf27ef9ddcca920a48925d0",
+    "R85BP_r1.lean": "afea901b90071a8b53ee78c9dad4cc9833792230",
+    "R85BQ_r2.lean": "3feb6556c3ccbd201738635977d3f01e730f2721",
+    "R85BR_r1.lean": "35083d29212794b1617af174925912533077c3fd",
+    "R85BS_r1.lean": "0b4721172bcae084126c8344d604883266855fef",
+    "R85BT_r1.lean": "2d038b917a0c03a453077f00034be63b099a18b6",
+    "R85BU_r1.lean": "3b0501d46070e77a1a2248288e2bc7ef83cfe144",
+    "R85BV_r2.lean": "b59139cbc4b1896313ccd559c06a4bcc87d420d1",
+    "R85BW_r1.lean": "3e6ddfe4c9da64fa01426d91ffa3025d4beb1745",
+    "R85BX_r1.lean": "cb6889357d593561a87913e6b4b583f6156512ed",
+    "R85BY_r2.lean": "ac496e0f0b95118256f99c3c7282f0d8ebbc72e9",
+    "R85BZ_r2.lean": "19812fd5b7060e5175634eb1c4e1a24211703e4f",
+    "R85CA_r1.lean": "b55eb67645e8501a971f60b7b3eac7858cd34eca",
+    "R85CB_r1.lean": "4663e12d944c886be07bf3c78735ca4685da3e61",
+    "R85CC_r1.lean": "fc04ff93a7d9e0669a9d5618129e44860275596d",
+    "R85CD_r1.lean": "9e2b91abe636f75c7eab8eaf6e6a810577b7c94c",
+    "R85CE_r2.lean": "fae47c4c0b6b996eda55fde67a206736ea3903c5",
+    "R85CF_r2.lean": "b79258f6b129d5fb612b591b56074814ed311d9d",
+    "R85CF_site_r1.lean": "d2dee6206dc575801756177c17a1e977ac7dbd4a",
+    "R85CG_r1.lean": "a4bf79d8749da66847e398d97b232c034da86999",
+    "R85CG_site_r1.lean": "22a086cc25c97b5b1936ad57b40612ce68b6df72",
+    "R85CH_r1.lean": "850b67b16b79647513181750cbdd8aabc1aef520",
+    "R85CH_site_r3.lean": "7ae7354ad50a693d5c4b829ac4afeba94cdd8249",
+    "R85CI_r1.lean": "145e847a689a0f3be2169bc7bb88d7790e4ddbc2",
+    "R85CI_site_r1.lean": "b44bfa9ed7290b398085a84c8365e699905f9d83",
+    "R85CJ_r1.lean": "e68d9c30d08017d3c5c874077f41e4ea06e28768",
+    "R85CJ_site_r1.lean": "0bbb955927ee62bdfc51a3a5e8e539fafb551c4d",
+    "R85CK_r3.lean": "ae83946ccf9832571ab81127219818212f6779b8",
+    "R85CK_site_r3.lean": "12f63331190bd69104f6545382c5326ec3789326",
+    "R85CL_r1.lean": "d89f1d6ca5d9b4b45a12422007ae003055c82f33",
+    "R85CL_site_r1.lean": "6b46e4992e190dec96c0374d4be73609b7174830",
+    "R85CM_r2.lean": "64b50a5b33a7eee3e15d9a395dc340b4e5d54b52",
+    "R85CM_site_r2.lean": "278e9c22037814f32f7ae25970cb0a31de2e2140",
+    "R85CN_r2.lean": "7a62e623517a3a542fb1d7f7acefc4fe0e0b8622",
+    "R85CN_site_r2.lean": "cf12ecbcbd639fb8ec0dd1976807c10acaf66b5b",
+    "R85CO_r2.lean": "c164f33f86ab44c4072fccae92bae38270180ed7",
+    "R85CO_site_r2.lean": "801e6c506ab3f86d0200811a9aa6ed8a61ef4d0c",
+    "R85CP_r1.lean": "f4d18d6870af709d56c739b7e49d753cc3f4523a",
+    "R85CP_site_r1.lean": "006ca6568349b572ad6e797cb0eb53f1713ac6e5",
+    "R85CQ_r2.lean": "67d0af15ff9c73c6315ebad1f7687fa9e556e649",
+    "R85CR_phase_p1.lean": "a93976ced8a4d8c49b8be2f6c0a581f62d51cae8",
+    "R85CR_r3.lean": "af78da921beb3d771336204e5701c7d02c6d96e7",
+    "R85CR_site_r3.lean": "8ae10701076230e5548aff52cbd305b35c88e72c",
+    "R85CS_r3.lean": "956903731472e0ee0fd34f13115fa3db090d51ff",
+    "R85CS_site_r3.lean": "06a2f365cadef53110a6721ae6d1ee34cc9793a6",
+    "R85CT_a1.lean": "c03e47c320cbfbfb84e1580b7e0eb21a13afc326",
+    "R85CT_r2.lean": "787bcc64e3c12c64ae4ea17969dfbb24ba2883c5",
+    "R85CT_site_r2.lean": "fb277fc680088b43b3b55a66272737c498c76c7f",
+    "R85CT_x3.lean": "0adca136db8f18265330ff9875b2624ee6d7ec7e",
+    "R85CU_g1.lean": "8bbe77420538bfe339a34b19df567c8f6f59a0b5",
+    "R85CU_r4.lean": "ec610f9534bf09d88c5eae79d747d03335533dfe",
+    "R85CU_site_r4.lean": "d2ce6de82750d0e7e4cba3effe968b013fb5d3c2",
+    "R85CV_five_f3.lean": "2077403817368ab159f27dd3bef5049c79520b91",
+    "R85CV_r6.lean": "9c4d6e30dc60b08e73bf1b7fd0af35fee65a8fab",
+    "R85CV_site_r6.lean": "501de53d5fd2c370acc63800e981755ac9da4803",
+    "kansho_delay.py": "2559742c19986707ceb783dfa6168eaefc4b585e",
+    "kansho_holdout.py": "8ab1f869bbd80ea39cf5561df4783e8c45b29b0f",
+    "kansho_k10_cert_r2.py": "5f81d460d93e1dfac6eb5a0c768dc914b1ea3659",
+    "kansho_k10_counterfactual.py": "02be1cf2dce0aa0386ae6922d55cfc8a977eb714",
+    "kansho_k10_factorial_results.json": "1cadef9683ed16fecee3ccc76900621825ef6c19",
+    "kansho_k10_models.py": "59b282a7489333f9fee5784647ceb477b5173379",
+    "kansho_k10_pressure_results.json": "44f21a52f00989614983cf7725ede186cda592da",
+    "kansho_k10_transfer.py": "01bb1ba62afe7825bee1fbcdab66293c88855f49",
+    "kansho_k10_trial3_replay.json": "1859b324d2e1ba7dc0465969c1cac9f79b5d4ce7",
+    "kansho_k11_learn.py": "f69c169a4d250b380a2b5a3b09896ff1ee6c14b3",
+    "kansho_k11_learn_results.json": "96fc54674032daf8e217c70f554cfb06640a84c0",
+    "kansho_k11_models.py": "2d01d5c346a050f04073792165d53cc08fb50f12",
+    "kansho_k11_unknown.py": "9e42d960932cab9a943b8beb249407be9e3b9b83",
+    "kansho_k11_unknown_results.json": "eaada697c82a73106673209d6b934cb7477c095f",
+    "kansho_k12_exchange.json": "43841d6c35b8710af1c7a173fcf192203747a716",
+    "kansho_k12_exchange.py": "bbed92ff7262523007578015ff9554d2361fa416",
+    "kansho_k12_guard.json": "a3d9bb2ddc6948259ae01ee1475d6baeb935033e",
+    "kansho_k12_guard.py": "972f7bf4f58ed737dd5ad0333e08b04f9217f6a3",
+    "kansho_k12_models.json": "bc0aba4571fc2c6036ec58686691838fea60e506",
+    "kansho_k12_models.py": "c577dbd68e852028605684261b96b3f7ec1b4a8c",
+    "kansho_k13_memory.json": "2b95189359a5c88b5ac493da2ed437ad2883a52a",
+    "kansho_k13_memory.py": "a69d29694620573064023f6fe0492b98a1de7e06",
+    "kansho_k13_models.json": "043387872f2ad8ef2618eb508d38af13b1d796ca",
+    "kansho_k13_models.py": "bad3a149118571adddbd1dca15209c67dc59a6bf",
+    "kansho_k13_stress.json": "62a090d45ae0d8ab83c5253e7a60886739109987",
+    "kansho_k13_stress.py": "0d47d6260cab12aaa78583992043fd5d55c6f91b",
+    "kansho_k14_memory.json": "8e0d371eb89f05ef1925bc0e28a43482a1b4206a",
+    "kansho_k14_memory.py": "2ec6e36f7abd1f82dc6e9cc7c052f4bcf16d04da",
+    "kansho_k14_modal.json": "1f357e8390332dcb31c63408e7b3056e488a5fc7",
+    "kansho_k14_modal.py": "669ed6994ff29cd527aa5366cdd4139c931d13a7",
+    "kansho_k14_models.json": "e9b4603d0e7bb1723d5aba89693eddca2fd9eb92",
+    "kansho_k14_models.py": "70805b7cc906842bd6919316a8539e038acc2092",
+    "kansho_k14_recall.json": "7c303d716bb3ec789e2df0a4724616ebb38e2a38",
+    "kansho_k14_recall.py": "5ec1320c8b6deacfaebcf5bca24ed3e47613bf07",
+    "kansho_k2.py": "3adffca3a9964a1601b4c8cff78b60eaf201679b",
+    "kansho_k2_observer.py": "b4c7ccf8350fffb5513175e9d4e77fbdb2a84ae7",
+    "kansho_k2_origin.py": "6fb74ffe2eecd6119f10a2a98aeb698a08f11fb5",
+    "kansho_k3_oracle_r3.py": "ea1c4ab7c23c31214dcdee9420fd7edfa19a4976",
+    "kansho_k4.py": "7f4841a4a7b12488a7d241ebdd87e19e2d4e2e1a",
+    "kansho_k4_endpoint.py": "2a96331ebe49b7904386f5b342a23587d6159585",
+    "kansho_k4_replay_r7.py": "2ad04f6352a799991b82bd413f59ae288dcda54a",
+    "kansho_k5_replay_e2.py": "d360a6819eb85545a407e54abaa73769caa000a1",
+    "kansho_k5_scope_s2.py": "c35267202e53f163a31e119e71dedc6746b4482c",
+    "kansho_k5_trial1.py": "c719976acd7a44870d0c43b8ab66bd5352c4985b",
+    "kansho_k5_trial2.py": "c8d3ec9c97c9f525a526a758d05eb32a63893292",
+    "kansho_k5_trial3.py": "960dc44db1e5159179712efffeb46c80dd98571c",
+    "kansho_k6_replay_e1.py": "5f070b1ae88db4a6141315e127ef8953e0ebb489",
+    "kansho_k6_trial1.py": "a38c698421c27a2ca6cf176a2ce18bf19098e012",
+    "kansho_k6_trial2.py": "50c41b816162d136a10635ede588699101300876",
+    "kansho_k6_trial3.py": "9d9d759212007235dc49fcae19902874bc5d7c20",
+    "kansho_k6_trial4.py": "54a4bf748a8ad0ed4f915f4fbe18624ed786bfaf",
+    "kansho_k6_trial5.py": "141eb9087456fbd109d54664106d135d35de882a",
+    "kansho_k6_trial6.py": "6978f0743902d30f8a006f2ccbe26cc859024157",
+    "kansho_k7_replay_e1.py": "d6e31b7c03b3adf4499b499e1afec61d6ba6499e",
+    "kansho_k7_trial1.py": "a83e5fb4fcb2a03768bb6b35fb7f05452eefab63",
+    "kansho_k7_trial2.py": "0f0dbe62d2e005be6e697a9862d66cc06b567d1d",
+    "kansho_k7_trial3.py": "596550108fcd939c7cae0c0d112d130f871c1ee6",
+    "kansho_k7_trial4.py": "4f3eaa930ccafb91136a07241246fe413a71cfcf",
+    "kansho_k7_trial5.py": "c25239c39a1cca322d6a7466b794f85e620eaabf",
+    "kansho_k7_trial6.py": "9a269f7b9ecf7cf45323f11b763ef31cbff3f015",
+    "kansho_k7_trial7.py": "212dcadde52ab82460acda0959c48149a6893b3b",
+    "kansho_k8_replay_e1.py": "e1b834a2c652606254d9f9f4bf67a03f1016c7e8",
+    "kansho_k8_trial1.py": "9a67777fb6ebe98a3882245789895ca261abb50c",
+    "kansho_k8_trial2.py": "cf2ffdaf3043f327a2f0701b856a1f9be904ea39",
+    "kansho_k8_trial3.py": "970ca4831c2e6814b25e010132b7519cd79303eb",
+    "kansho_k8_trial4.py": "fb131d58a4d6287b861cceeb6eed97f5318c28c6",
+    "kansho_k8_trial5.py": "9835a44ef5374427f9f20e7fa66e7551692ee43c",
+    "kansho_k8_trial6.py": "baa0bb83aa908fb37f3b2c826a6777f5168dde0c",
+    "kansho_k8_trial7.py": "20e757eb86dc91340b1facfb62e81c07266f7ec1",
+    "kansho_k9_models.py": "78bbc7ae250adbde17ca90827bee798064ddc3d3",
+    "kansho_k9_replay_e1.py": "91147664d5ac36474c62dd9669ee1ec434a70546",
+    "kansho_k9_transfer.py": "3ee18f1ea72d3eb2347b649369034a776997da6e",
+    "kansho_pressure.py": "7c51ce33ecb6ca5ee726525f1c924aa5ebb67db8",
+    "r85cv_build_f3.py": "7512e15bfc20d127602934e0bf601e77f4f27d86",
+    "kansho_k10_cert_r1.py": "5f81d460d93e1dfac6eb5a0c768dc914b1ea3659"
+  },
+  "modules": [
+    [
+      "Kansho_r3.lean",
+      [
+        "Kansho"
+      ],
+      21
+    ],
+    [
+      "KanshoK2_r4.lean",
+      [
+        "KanshoK2"
+      ],
+      36
+    ],
+    [
+      "KanshoK3_r3.lean",
+      [
+        "KanshoK3"
+      ],
+      18
+    ],
+    [
+      "KanshoK3Replay_r3.lean",
+      [
+        "Replay"
+      ],
+      6
+    ],
+    [
+      "KanshoK4_r7.lean",
+      [
+        "KanshoK4"
+      ],
+      40
+    ],
+    [
+      "KanshoK4Replay_r7.lean",
+      [
+        "Replay4"
+      ],
+      4
+    ],
+    [
+      "KanshoK5_r5.lean",
+      [
+        "KanshoK5"
+      ],
+      23
+    ],
+    [
+      "KanshoK4Five_r1.lean",
+      [
+        "K4Five"
+      ],
+      2
+    ],
+    [
+      "KanshoK5Replay_e2.lean",
+      [
+        "K5Replay"
+      ],
+      5
+    ],
+    [
+      "KanshoK5Stack_d1.lean",
+      [
+        "StackD1"
+      ],
+      6
+    ],
+    [
+      "KanshoK5Binding_b2.lean",
+      [
+        "Binding"
+      ],
+      3
+    ],
+    [
+      "KanshoK6_r6.lean",
+      [
+        "KanshoK6"
+      ],
+      34
+    ],
+    [
+      "KanshoK5Five_r1.lean",
+      [
+        "FiveOriginal"
+      ],
+      6
+    ],
+    [
+      "KanshoK5Five_r2.lean",
+      [
+        "K5Five"
+      ],
+      6
+    ],
+    [
+      "KanshoK6Five_r3.lean",
+      [
+        "K6Window"
+      ],
+      10
+    ],
+    [
+      "KanshoK6Site_s3.lean",
+      [
+        "K6Site"
+      ],
+      12
+    ],
+    [
+      "KanshoK7_r5.lean",
+      [
+        "KanshoK7"
+      ],
+      29
+    ],
+    [
+      "KanshoK7Five_r1.lean",
+      [
+        "K7Routes"
+      ],
+      9
+    ],
+    [
+      "KanshoK7Site_s2.lean",
+      [
+        "K7Site"
+      ],
+      12
+    ],
+    [
+      "KanshoK8_r7.lean",
+      [
+        "KanshoK8"
+      ],
+      45
+    ],
+    [
+      "KanshoK8Five_r1.lean",
+      [
+        "K8Routes"
+      ],
+      13
+    ],
+    [
+      "KanshoK8Site_s3.lean",
+      [
+        "K8Site"
+      ],
+      13
+    ],
+    [
+      "KanshoK9_r4.lean",
+      [
+        "KanshoK9"
+      ],
+      23
+    ],
+    [
+      "KanshoK9Five_r1.lean",
+      [
+        "K9Routes"
+      ],
+      6
+    ],
+    [
+      "KanshoK9Site_s2.lean",
+      [
+        "K9Site"
+      ],
+      7
+    ],
+    [
+      "KanshoK10_r2.lean",
+      [
+        "KanshoK10"
+      ],
+      26
+    ],
+    [
+      "KanshoK10Five_r1.lean",
+      [
+        "K10Routes"
+      ],
+      7
+    ],
+    [
+      "KanshoK10Site_s2.lean",
+      [
+        "K10Site"
+      ],
+      6
+    ],
+    [
+      "KanshoDelay_d2.lean",
+      [
+        "K10Delay"
+      ],
+      9
+    ],
+    [
+      "KanshoPressure_p2.lean",
+      [
+        "K10Pressure"
+      ],
+      8
+    ],
+    [
+      "KanshoK11_r3.lean",
+      [
+        "K11"
+      ],
+      20
+    ],
+    [
+      "KanshoK11Frontier_b1.lean",
+      [
+        "K11Frontier"
+      ],
+      8
+    ],
+    [
+      "KanshoK11Replay_g1.lean",
+      [
+        "K11Replay"
+      ],
+      8
+    ],
+    [
+      "KanshoK11Site_s3.lean",
+      [
+        "K11Site"
+      ],
+      7
+    ],
+    [
+      "KanshoK11Joint_j3.lean",
+      [
+        "K11Joint"
+      ],
+      6
+    ],
+    [
+      "KanshoK12_r2.lean",
+      [
+        "K12"
+      ],
+      23
+    ],
+    [
+      "KanshoK12_s2.lean",
+      [
+        "K12Site"
+      ],
+      8
+    ],
+    [
+      "KanshoK12_f1.lean",
+      [
+        "K12Joint"
+      ],
+      3
+    ],
+    [
+      "KanshoK12_j1.lean",
+      [
+        "K12Joint"
+      ],
+      4
+    ],
+    [
+      "KanshoK12_v2.lean",
+      [
+        "K12Trace"
+      ],
+      7
+    ],
+    [
+      "KanshoK13_a1.lean",
+      [
+        "K12Joint",
+        "K13Five"
+      ],
+      7
+    ],
+    [
+      "KanshoK13_d1.lean",
+      [
+        "K13"
+      ],
+      6
+    ],
+    [
+      "KanshoK13_g2.lean",
+      [
+        "K13",
+        "K13Game"
+      ],
+      8
+    ],
+    [
+      "KanshoK13_b2.lean",
+      [
+        "K13"
+      ],
+      15
+    ],
+    [
+      "KanshoK13_c1.lean",
+      [
+        "K12Joint",
+        "K13Image"
+      ],
+      6
+    ],
+    [
+      "KanshoK13_q1.lean",
+      [
+        "K13Service"
+      ],
+      4
+    ],
+    [
+      "KanshoK14_u2.lean",
+      [
+        "K14Five"
+      ],
+      8
+    ],
+    [
+      "KanshoK14_h1.lean",
+      [
+        "K14"
+      ],
+      8
+    ],
+    [
+      "KanshoK14_l2.lean",
+      [
+        "K14"
+      ],
+      15
+    ],
+    [
+      "KanshoK14_o2.lean",
+      [
+        "K14"
+      ],
+      12
+    ]
+  ],
+  "workflow_views": [
+    "KanshoK3_evidence.md",
+    "KanshoK5_receipt.json",
+    "KanshoK6_receipt.json",
+    "KanshoK7_receipt.json",
+    "KanshoK8_receipt.json",
+    "KanshoK9_receipt.json"
+  ],
+  "historical_workflows": {
+    "native-kansho-k3-r3.yml": "f5cb276784357171370d627b9cdf2735eeb9be2b",
+    "native-kansho-k5-a2.yml": "6af9e9e745a5d1ad299fe08fc7ed7b07e5720b46",
+    "native-kansho-k5-bind-b2.yml": "42394ffa3ace349322e5e34e07689487b9352bbf",
+    "native-kansho-k5-do-d1.yml": "c4b9a87b242551aeced23d94b5d5d4f9ee22d2a1",
+    "native-kansho-k5-e2.yml": "d13ec32f297e75b2241f1919923e75fcd97e6fcc",
+    "native-kansho-k5-five-r1.yml": "a3b1a33414f097d2c116b68b547c805eb8e43f76",
+    "native-kansho-k5-five-r2.yml": "359b7851d07a7ffe07f43b1853500b215112179b",
+    "native-kansho-k5-r5.yml": "114c3d3a2c201ce7d38691e485b37c2e227a9717",
+    "native-kansho-k5-scope-s2.yml": "1daa773cf16007b68936d15a417db1c2d237f1c6",
+    "native-kansho-k5-trial1.yml": "c23b5a7b7c20ee0691b405899a679a97ac17d6f5",
+    "native-kansho-k5-trial2.yml": "4f8e4002b9ade96c71b0889d47cc489fc210823d",
+    "native-kansho-k5-trial3.yml": "7ad5690ad0d761993bc1c53a62ea1043f872d985",
+    "central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml": "405f6700d5bdfe23bab80fa55fcbe83481f723bc",
+    "native-kansho-k6-e1.yml": "52afa455bdbd2b2a8486ab2fa0b8cfe2e583d5f7",
+    "native-kansho-k6-five-r3.yml": "1f1505656a0abe54b089d865a16fadc6abb1ab37",
+    "native-kansho-k6-r6.yml": "203daf51d38d523c99135724c4367d22503c7294",
+    "native-kansho-k6-site-s3.yml": "40f7205a4820fb2f46d29ca83b87ab504684651f",
+    "native-kansho-k6-trial1.yml": "f59afa855a0ec602e2ca551cf742e6b44fee4857",
+    "native-kansho-k6-trial2.yml": "81cab2ad72386c10d7dd266db48caa8846d89b0d",
+    "native-kansho-k6-trial3.yml": "69b765dc9ccf3a528337db6b91b0b7f04134c1c7",
+    "native-kansho-k6-trial4.yml": "badb5b1c10f5a13b967c55353c7c39e5a212afaa",
+    "native-kansho-k6-trial5.yml": "a8a91a974d70fc1c0967273723b9edc2312a6fdf",
+    "native-kansho-k6-trial6.yml": "7ea9c1202e8ca9fe133b967406f6688af35ece32",
+    "native-kansho-k7-e1.yml": "0ae1892656e936773189399f97e698a1c0bc8ffb",
+    "native-kansho-k7-five-r1.yml": "43f637a37c1abacbe2f3d0921e04fb7594afc06b",
+    "native-kansho-k7-r5.yml": "403e1c07fa70a228e90d4271ec82c098eb4b6866",
+    "native-kansho-k7-site-s2.yml": "061116e20201cb337cf4425cfcc92a7a14147d04",
+    "native-kansho-k7-trial1.yml": "e030f287d198aa9c8742c856b0dc518274fe465d",
+    "native-kansho-k7-trial2.yml": "d19d475c5bd5671a3aeed6af6debd20b3e0a9a81",
+    "native-kansho-k7-trial3.yml": "617e2cb1fcd4fda769f6fcb291975732638679d9",
+    "native-kansho-k7-trial4.yml": "d4192885ed3cf9d7a6aa46476f5ac6875d2036b1",
+    "native-kansho-k7-trial5.yml": "1adabf53ac70b3d6279b3b0b699067681daf34ca",
+    "native-kansho-k7-trial6.yml": "96944b2735ffa8a3593fde0cdbbad8b7c4187297",
+    "native-kansho-k7-trial7.yml": "954e50f031a6572d5f53d73b353a34ad9ff6af1d",
+    "native-kansho-k8-e1.yml": "ae51f92d882a0144ddf67471fbc71403957b582a",
+    "native-kansho-k8-five-r1.yml": "0dfefef91282d8d34ac274e1591b3880adba4f18",
+    "native-kansho-k8-r7.yml": "81885b8185298815b7027a23eecfd87d8f157e76",
+    "native-kansho-k8-site-s3.yml": "b5fe693202273e3d958b17f85d0b54fa4785ffd8",
+    "native-kansho-k8-trial1.yml": "cbd3af59f2e5388516f64268a4d46643033b1c51",
+    "native-kansho-k8-trial2.yml": "2901d5bbf6dbf96b7f13fb8869c1dc24d82444de",
+    "native-kansho-k8-trial3.yml": "0dd9da492c0c396babedce9d55e08df977a4a0a9",
+    "native-kansho-k8-trial4.yml": "e311aec662bca891d13aef7045b41808424ec04f",
+    "native-kansho-k8-trial5.yml": "54396f95c4dc12b2fa3e788aa06593cdca3c2a05",
+    "native-kansho-k8-trial6.yml": "1712ec55f9e00391bb785695c13fc4e732964c50",
+    "native-kansho-k8-trial7.yml": "c7ba4f0efe99e629b129731fe795c51b5e9340c2",
+    "native-kansho-k9-e1.yml": "0b2e8664f28b77b6f6c27c4693df12e57383af31",
+    "native-kansho-k9-five-r1.yml": "340d530733e517255bd0a98aee907b3a85c58408",
+    "native-kansho-k9-r4.yml": "abfdf7f99d7b4d5317b6208662194226a2e3ce33",
+    "native-kansho-k9-site-s2.yml": "f5ce5d7d7f0388ecadd82f8246b5af3780ccedf3",
+    "native-kansho-k9-trial1.yml": "75e1b04eab66d765f39af89177678f96fd861a6a",
+    "native-kansho-k9-trial2.yml": "c46654f070abf62e1903b1ffdd164940b4b09c37"
+  }
+}

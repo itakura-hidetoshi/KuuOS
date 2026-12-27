@@ -1,0 +1,810 @@
+{
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "observedMain": "d8c5771ed1586e118fbd1969eceacaf04edd00e1",
+  "verifiedAt": "f332aa714a81046bf6e233e5ea0333bc45322900",
+  "start": "7c2ef859d700fd930ba9efad46372f88dc453d77",
+  "V126": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+  "replay": {
+    "empty": 32,
+    "paths": 13482,
+    "rows": 13994,
+    "sha256": "9b211d26ab358d0a70c5f2236996591418b6939017eeb467d3559e846bdea116"
+  },
+  "sha256": {
+    "research/minimal_core/integration/KanshoK7_trial1.json": "16d4c4fd7727c4b1474d372a95e88fc24fd9d6de83124b33b165725ba5db6fbb",
+    "research/minimal_core/integration/KanshoK7_trial2.json": "a7062521c6ce41818f6d570a7a0c2c76d22722ae9dc377b62c6f37302efdbe70",
+    "research/minimal_core/integration/KanshoK7_trial3.json": "4700dab3eb34519f73a883307eceef30c56007df87b6db781eadb5f7c8481bb6",
+    "research/minimal_core/integration/KanshoK7_trial4.json": "86dbad35b50610b6cdf2a9e30d9ae50517fac1770286b9641631f1046455a473",
+    "research/minimal_core/integration/KanshoK7_trial5.json": "99090995562ab3c914fbdf5f75b9698cc823a1be8cd24c98e70d7134f271820c",
+    "research/minimal_core/integration/KanshoK7_trial6.json": "36f8426b399389743f38951f5840d3988982ecf508f8529572e2a265eebf3d6a",
+    "research/minimal_core/integration/KanshoK7_trial7.json": "9f8b75f3a84cd8a352059a7e6be1eb1bdca0b47c07e52806923e6ab4f7c65ff5"
+  },
+  "blobSHA": {
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/0ae1892656e936773189399f97e698a1c0bc8ffb#native-kansho-k7-e1.yml": "0ae1892656e936773189399f97e698a1c0bc8ffb",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/43f637a37c1abacbe2f3d0921e04fb7594afc06b#native-kansho-k7-five-r1.yml": "43f637a37c1abacbe2f3d0921e04fb7594afc06b",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/403e1c07fa70a228e90d4271ec82c098eb4b6866#native-kansho-k7-r5.yml": "403e1c07fa70a228e90d4271ec82c098eb4b6866",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/061116e20201cb337cf4425cfcc92a7a14147d04#native-kansho-k7-site-s2.yml": "061116e20201cb337cf4425cfcc92a7a14147d04",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/e030f287d198aa9c8742c856b0dc518274fe465d#native-kansho-k7-trial1.yml": "e030f287d198aa9c8742c856b0dc518274fe465d",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d19d475c5bd5671a3aeed6af6debd20b3e0a9a81#native-kansho-k7-trial2.yml": "d19d475c5bd5671a3aeed6af6debd20b3e0a9a81",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/617e2cb1fcd4fda769f6fcb291975732638679d9#native-kansho-k7-trial3.yml": "617e2cb1fcd4fda769f6fcb291975732638679d9",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/d4192885ed3cf9d7a6aa46476f5ac6875d2036b1#native-kansho-k7-trial4.yml": "d4192885ed3cf9d7a6aa46476f5ac6875d2036b1",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/1adabf53ac70b3d6279b3b0b699067681daf34ca#native-kansho-k7-trial5.yml": "1adabf53ac70b3d6279b3b0b699067681daf34ca",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/96944b2735ffa8a3593fde0cdbbad8b7c4187297#native-kansho-k7-trial6.yml": "96944b2735ffa8a3593fde0cdbbad8b7c4187297",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/954e50f031a6572d5f53d73b353a34ad9ff6af1d#native-kansho-k7-trial7.yml": "954e50f031a6572d5f53d73b353a34ad9ff6af1d",
+    "research/minimal_core/integration/KanshoK7Audit_s2.lean": "53e5773b7868122dca27914de7a3ec1068dc51bc",
+    "research/minimal_core/integration/KanshoK7FiveAudit_r1.lean": "01fd359eb886df1b93bd8a48c459cebe44afe166",
+    "research/minimal_core/integration/KanshoK7Five_r1.lean": "5a1c5ee873dd9b8567032dc4e7e2721343c6d9f3",
+    "research/minimal_core/integration/KanshoK7Replay_e1.lean": "cfccfd8f062b49c411a1f895a008fa8f30a20bbc",
+    "research/minimal_core/integration/KanshoK7Site_s2.lean": "91534596d26623d0f6f16021ffde8852b1683e42",
+    "research/minimal_core/integration/KanshoK7Walk_r5.lean": "76b846ecaa4445e180bc02770f14bf94fa2dd684",
+    "research/minimal_core/integration/KanshoK7_r5.lean": "e8d2d8cfc48d60d981e48f7f42195a8b06f20eae",
+    "research/minimal_core/integration/kansho_k7_replay_e1.py": "d6e31b7c03b3adf4499b499e1afec61d6ba6499e",
+    "research/minimal_core/integration/kansho_k7_trial1.py": "a83e5fb4fcb2a03768bb6b35fb7f05452eefab63",
+    "research/minimal_core/integration/kansho_k7_trial2.py": "0f0dbe62d2e005be6e697a9862d66cc06b567d1d",
+    "research/minimal_core/integration/kansho_k7_trial3.py": "596550108fcd939c7cae0c0d112d130f871c1ee6",
+    "research/minimal_core/integration/kansho_k7_trial4.py": "4f3eaa930ccafb91136a07241246fe413a71cfcf",
+    "research/minimal_core/integration/kansho_k7_trial5.py": "c25239c39a1cca322d6a7466b794f85e620eaabf",
+    "research/minimal_core/integration/kansho_k7_trial6.py": "9a269f7b9ecf7cf45323f11b763ef31cbff3f015",
+    "research/minimal_core/integration/kansho_k7_trial7.py": "212dcadde52ab82460acda0959c48149a6893b3b"
+  },
+  "verification": [
+    {
+      "key": "f1",
+      "sha": "217a24d2c6ffae9b08d5a55259e2b56759805424",
+      "id": 52011949773,
+      "jobs": [
+        {
+          "job": 160816153459,
+          "name": "five (independent)",
+          "status": "success",
+          "audit": [
+            "'Kuu.F112.Physical.k7Repeat' does not depend on any axioms",
+            "'Kuu.F112.Physical.k7Size' depends on axioms: [propext]",
+            "'Kuu.F112.Physical.k7Loop' depends on axioms: [propext, Quot.sound]",
+            "'Kuu.F112.Physical.k7Routes' depends on axioms: [propext, Quot.sound]",
+            "'Kuu.F112.Physical.k7Valid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Gauge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Exchange' depends on axioms: [propext, Quot.sound]"
+          ],
+          "checks": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []",
+            "K5CLOSURE roots=9 declarations=4507 modules=215 project=957 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=9 declarations=4507 modules=215 project=957 watched=0 GrayGrade=0"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160816153760,
+          "name": "five (sandbox)",
+          "status": "success",
+          "audit": [
+            "'Kuu.F112.Physical.k7Repeat' does not depend on any axioms",
+            "'Kuu.F112.Physical.k7Size' depends on axioms: [propext]",
+            "'Kuu.F112.Physical.k7Loop' depends on axioms: [propext, Quot.sound]",
+            "'Kuu.F112.Physical.k7Routes' depends on axioms: [propext, Quot.sound]",
+            "'Kuu.F112.Physical.k7Valid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Gauge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'Kuu.F112.Physical.k7Exchange' depends on axioms: [propext, Quot.sound]"
+          ],
+          "checks": [
+            "F112 192 2315862 b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3 []",
+            "GrayGrade source matches []",
+            "K5CLOSURE roots=9 declarations=4507 modules=215 project=957 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=9 declarations=4507 modules=215 project=957 watched=0 GrayGrade=0"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "m5",
+      "sha": "53a2bd1624d85854659f21b873acb3f5eecb9a05",
+      "id": 52013640890,
+      "jobs": [
+        {
+          "job": 160821557516,
+          "name": "check (sandbox)",
+          "status": "success",
+          "audit": [
+            "'KanshoK7.origin' does not depend on any axioms",
+            "'KanshoK7.splitRule' depends on axioms: [propext]",
+            "'KanshoK7.withdrawn' does not depend on any axioms",
+            "'KanshoK7.rotate' depends on axioms: [propext]",
+            "'KanshoK7.replacement' does not depend on any axioms",
+            "'KanshoK7.generate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.visible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.noRest' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.causal' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.competitive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.combined' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.incompatible' does not depend on any axioms",
+            "'KanshoK7.inHindsight' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.sharp' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.worst' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.noPurchase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.epochs' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.completeOnSupport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.cannotPostprocess' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.noGhost' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.forgetSafe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.shiftRun' does not depend on any axioms",
+            "'KanshoK7.rankIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.beneficial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.byGroup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.guardStep' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.lossBound' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.initialBarrier' depends on axioms: [propext, Quot.sound]"
+          ],
+          "checks": [
+            "784190e16ae896abf03156955d643caaf41ffd91108a25d658baaf34d1c8acb0  sandbox/inputs",
+            "18cd29faa9c53121b6642ffaea2200d49311e5e3cbbb9444e2fb1639c3c865d2  sandbox/audit",
+            "K5CLOSURE roots=29 declarations=2641 modules=86 project=53 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=29 declarations=2641 modules=86 project=53 watched=0 GrayGrade=0"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160821557893,
+          "name": "check (independent)",
+          "status": "success",
+          "audit": [
+            "'KanshoK7.origin' does not depend on any axioms",
+            "'KanshoK7.splitRule' depends on axioms: [propext]",
+            "'KanshoK7.withdrawn' does not depend on any axioms",
+            "'KanshoK7.rotate' depends on axioms: [propext]",
+            "'KanshoK7.replacement' does not depend on any axioms",
+            "'KanshoK7.generate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.visible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.noRest' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.causal' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.competitive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.combined' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.incompatible' does not depend on any axioms",
+            "'KanshoK7.inHindsight' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.sharp' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.worst' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.noPurchase' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.epochs' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.completeOnSupport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.cannotPostprocess' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.noGhost' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.forgetSafe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.shiftRun' does not depend on any axioms",
+            "'KanshoK7.rankIff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.beneficial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.byGroup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'KanshoK7.guardStep' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.lossBound' depends on axioms: [propext, Quot.sound]",
+            "'KanshoK7.initialBarrier' depends on axioms: [propext, Quot.sound]"
+          ],
+          "checks": [
+            "784190e16ae896abf03156955d643caaf41ffd91108a25d658baaf34d1c8acb0  independent/inputs",
+            "18cd29faa9c53121b6642ffaea2200d49311e5e3cbbb9444e2fb1639c3c865d2  independent/audit",
+            "K5CLOSURE roots=29 declarations=2641 modules=86 project=53 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=29 declarations=2641 modules=86 project=53 watched=0 GrayGrade=0"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "s2",
+      "sha": "9aecd7d29448d2e45cc5066a08c04f2c791b6c56",
+      "id": 52012575966,
+      "jobs": [
+        {
+          "job": 160818170242,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "audit": [
+            "'K7Site.limitSite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.missing' does not depend on any axioms",
+            "'K7Site.patch' does not depend on any axioms",
+            "'K7Site.byDepth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.atlasFromReview' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.stack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.oneObserver' depends on axioms: [propext, Quot.sound]",
+            "'K7Site.exactRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.stricter' depends on axioms: [propext, Quot.sound]",
+            "'K7Site.recheckLocal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -",
+            "a5973351c87ad5924b8c4ac5462a72e53d267275ef4bd9087cf56314dde9efd4  -",
+            "K5CLOSURE roots=12 declarations=10913 modules=417 project=733 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=12 declarations=10913 modules=417 project=733 watched=0 GrayGrade=0"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160818170567,
+          "name": "binding (independent)",
+          "status": "success",
+          "audit": [
+            "'K7Site.limitSite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.missing' does not depend on any axioms",
+            "'K7Site.patch' does not depend on any axioms",
+            "'K7Site.byDepth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.atlasFromReview' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.stack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.oneObserver' depends on axioms: [propext, Quot.sound]",
+            "'K7Site.exactRoster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'K7Site.stricter' depends on axioms: [propext, Quot.sound]",
+            "'K7Site.recheckLocal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "checks": [
+            "8b1f3976db3f7f52f0e8d9dbd4f8b14e037e6cf8ec6639c4e2a47f1da37ff876",
+            "f851cc7811bdea6e17a2356e855c84ee75d93d5b5103e2d1621f16bec39ffc44  -",
+            "a5973351c87ad5924b8c4ac5462a72e53d267275ef4bd9087cf56314dde9efd4  -",
+            "K5CLOSURE roots=12 declarations=10913 modules=417 project=733 watched=0 GrayGrade=0",
+            "K5CLOSURE roots=12 declarations=10913 modules=417 project=733 watched=0 GrayGrade=0"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "e1",
+      "sha": "c792c7e2345064e9c0e7045a81104372bb5a6181",
+      "id": 52012729159,
+      "jobs": [
+        {
+          "job": 160818643728,
+          "name": "check (sandbox)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "b09568ebc2b62f5fbb05b8e944ef63e7cfd50116108f8ca0660cbaae8ae50641  sandbox/rows",
+            "723ad834d3d326b2270f16850769b3ff8ae4242f7ac45e3bfc27a7f4d1c8c08e  sandbox/comparison.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160818644254,
+          "name": "check (independent)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "b09568ebc2b62f5fbb05b8e944ef63e7cfd50116108f8ca0660cbaae8ae50641  independent/rows",
+            "723ad834d3d326b2270f16850769b3ff8ae4242f7ac45e3bfc27a7f4d1c8c08e  independent/comparison.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t1",
+      "sha": "9fd674b957da36b42e4b01f9f9ca3b3b3345a8e6",
+      "id": 52012379954,
+      "jobs": [
+        {
+          "job": 160817534380,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "c8d60394fec4455937ae50d5e894800083a728c9785be88e44353013e1ffc5ca  research/minimal_core/integration/kansho_k7_trial1.py",
+            "16d4c4fd7727c4b1474d372a95e88fc24fd9d6de83124b33b165725ba5db6fbb  reference/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160817534710,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "c8d60394fec4455937ae50d5e894800083a728c9785be88e44353013e1ffc5ca  research/minimal_core/integration/kansho_k7_trial1.py",
+            "16d4c4fd7727c4b1474d372a95e88fc24fd9d6de83124b33b165725ba5db6fbb  candidate/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t2",
+      "sha": "1f37edcbfddb654b26b8d78ed9b9035f28127607",
+      "id": 52012409063,
+      "jobs": [
+        {
+          "job": 160817632139,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "c619eca30852863b65dbe632178e6a30101609cb018414669929c2d1b32b1c75  research/minimal_core/integration/kansho_k7_trial2.py",
+            "a7062521c6ce41818f6d570a7a0c2c76d22722ae9dc377b62c6f37302efdbe70  candidate/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160817632344,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "c619eca30852863b65dbe632178e6a30101609cb018414669929c2d1b32b1c75  research/minimal_core/integration/kansho_k7_trial2.py",
+            "a7062521c6ce41818f6d570a7a0c2c76d22722ae9dc377b62c6f37302efdbe70  reference/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t3",
+      "sha": "a65e204b87e2a277eafb8f06aff354dd9343dd57",
+      "id": 52012510249,
+      "jobs": [
+        {
+          "job": 160817961887,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "43eacb9a0fe3d02dd9fceab48cbf902f2dcc516bdf35fa9c614e1ba446367690  research/minimal_core/integration/kansho_k7_trial3.py",
+            "4700dab3eb34519f73a883307eceef30c56007df87b6db781eadb5f7c8481bb6  reference/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160817962244,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "43eacb9a0fe3d02dd9fceab48cbf902f2dcc516bdf35fa9c614e1ba446367690  research/minimal_core/integration/kansho_k7_trial3.py",
+            "4700dab3eb34519f73a883307eceef30c56007df87b6db781eadb5f7c8481bb6  candidate/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t4",
+      "sha": "7e66cc4924b4e65aa52f1927a9e75bcd1bd3628a",
+      "id": 52012736215,
+      "jobs": [
+        {
+          "job": 160818666059,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "f085d3b88f3c82dec249268003fa652e907c076f336fa3e5c89178389dadb0f9  research/minimal_core/integration/kansho_k7_trial4.py",
+            "86dbad35b50610b6cdf2a9e30d9ae50517fac1770286b9641631f1046455a473  candidate/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160818666363,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "f085d3b88f3c82dec249268003fa652e907c076f336fa3e5c89178389dadb0f9  research/minimal_core/integration/kansho_k7_trial4.py",
+            "86dbad35b50610b6cdf2a9e30d9ae50517fac1770286b9641631f1046455a473  reference/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t5",
+      "sha": "bc3411d0d20b6c47b9c3188925d3bf2a2bb24352",
+      "id": 52012940551,
+      "jobs": [
+        {
+          "job": 160819313881,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "966300e0dc39d374748e05ba310316fd65f81d33396c2ff316809fd6dbf4f36b  research/minimal_core/integration/kansho_k7_trial5.py",
+            "99090995562ab3c914fbdf5f75b9698cc823a1be8cd24c98e70d7134f271820c  candidate/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160819314388,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "966300e0dc39d374748e05ba310316fd65f81d33396c2ff316809fd6dbf4f36b  research/minimal_core/integration/kansho_k7_trial5.py",
+            "99090995562ab3c914fbdf5f75b9698cc823a1be8cd24c98e70d7134f271820c  reference/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t6",
+      "sha": "39ed1eab658342d7bf93620c7f75ca4950012cc7",
+      "id": 52013436926,
+      "jobs": [
+        {
+          "job": 160820899032,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "bb54f0a4f478d18d02b12886a4a28c5d64b2477c224613500e9958d53f12c85f  research/minimal_core/integration/kansho_k7_trial6.py",
+            "36f8426b399389743f38951f5840d3988982ecf508f8529572e2a265eebf3d6a  candidate/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160820899313,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "bb54f0a4f478d18d02b12886a4a28c5d64b2477c224613500e9958d53f12c85f  research/minimal_core/integration/kansho_k7_trial6.py",
+            "36f8426b399389743f38951f5840d3988982ecf508f8529572e2a265eebf3d6a  reference/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "t7",
+      "sha": "8101b69a0e23173f47ed636464f6db246a12a22a",
+      "id": 52013551571,
+      "jobs": [
+        {
+          "job": 160821266639,
+          "name": "trial (candidate)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "c80b5e732815a9d732115fcb5ca6e07785495c0046eae7bc1e695225152701a3  research/minimal_core/integration/kansho_k7_trial7.py",
+            "9f8b75f3a84cd8a352059a7e6be1eb1bdca0b47c07e52806923e6ab4f7c65ff5  candidate/result.json"
+          ],
+          "errors": []
+        },
+        {
+          "job": 160821267001,
+          "name": "trial (reference)",
+          "status": "success",
+          "audit": [],
+          "checks": [
+            "3e27f02e2dab14729464c80ae23ff06c139714cecbd9bfbe1bba572d229d310f  research/minimal_core/integration/kansho_k2.py",
+            "575ff9e56dc7c5ef36797233d708c53e7d1b1dd7146ae78143debde57ee22651  research/minimal_core/integration/kansho_k4.py",
+            "d6852bef0047f6dc7eee1c83cc0a34066893c5184a68f5ea19006a1e2eb4083d  research/minimal_core/integration/kansho_k5_trial1.py",
+            "f50bb6d1e7bdb964311fc73e2d9108cd1e64851d69db414277c9e2e2cbebcee6  research/minimal_core/integration/kansho_k6_trial1.py",
+            "c80b5e732815a9d732115fcb5ca6e07785495c0046eae7bc1e695225152701a3  research/minimal_core/integration/kansho_k7_trial7.py",
+            "9f8b75f3a84cd8a352059a7e6be1eb1bdca0b47c07e52806923e6ab4f7c65ff5  reference/result.json"
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "previous": [
+    {
+      "key": "m1",
+      "sha": "edababc86f5d5659cda40ae02610eb6adab82814",
+      "id": 52012208357,
+      "jobs": [
+        {
+          "job": 160816972791,
+          "status": "success",
+          "errors": []
+        },
+        {
+          "job": 160816973085,
+          "status": "success",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "m2",
+      "sha": "96d8744067b4e8a2b011c6f6b7aab828081eeb6c",
+      "id": 52012558203,
+      "jobs": [
+        {
+          "job": 160818112902,
+          "status": "failure",
+          "errors": [
+            "support/KanshoK7.lean:169:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "job": 160818113279,
+          "status": "failure",
+          "errors": [
+            "support/KanshoK7.lean:169:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "##[error]Process completed with exit code 1."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "m3",
+      "sha": "beb61e66f1b26acb7e5fec86fea12d28bb2f9767",
+      "id": 52012862800,
+      "jobs": [
+        {
+          "job": 160819064941,
+          "status": "failure",
+          "errors": [
+            "support/KanshoK7.lean:169:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "##[error]Process completed with exit code 1."
+          ]
+        },
+        {
+          "job": 160819065297,
+          "status": "failure",
+          "errors": [
+            "support/KanshoK7.lean:169:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+            "##[error]Process completed with exit code 1."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "m4",
+      "sha": "eb5b3ca9c228b7dd37efd15f52773cd36cae3bff",
+      "id": 52013286161,
+      "jobs": [
+        {
+          "job": 160820409779,
+          "status": "success",
+          "errors": []
+        },
+        {
+          "job": 160820410057,
+          "status": "success",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "key": "s1",
+      "sha": "b94ba9052b8fd99560a3dca74f3151e40c9893ad",
+      "id": 52012065813,
+      "jobs": [
+        {
+          "job": 160816517248,
+          "status": "success",
+          "errors": []
+        },
+        {
+          "job": 160816517629,
+          "status": "success",
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "otherWorkflow": [
+    [
+      "m1",
+      [
+        [
+          52012206348,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "m2",
+      [
+        [
+          52012556089,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "m3",
+      [
+        [
+          52012860091,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "m4",
+      [
+        [
+          52013284104,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "s1",
+      [
+        [
+          52012063743,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "f1",
+      [
+        [
+          52011947558,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "m5",
+      [
+        [
+          52013638026,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "s2",
+      [
+        [
+          52012573425,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "e1",
+      [
+        [
+          52012726864,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t1",
+      [
+        [
+          52012377704,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t2",
+      [
+        [
+          52012407209,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t3",
+      [
+        [
+          52012508118,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t4",
+      [
+        [
+          52012733529,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t5",
+      [
+        [
+          52012938589,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t6",
+      [
+        [
+          52013434890,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ],
+    [
+      "t7",
+      [
+        [
+          52013549571,
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "failure"
+        ]
+      ]
+    ]
+  ]
+}
