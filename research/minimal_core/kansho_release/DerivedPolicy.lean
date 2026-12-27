@@ -84,7 +84,7 @@ theorem availableIff (i g d : Nat → Nat) (ls : Nat → List Nat) :
     (∀ n, ∃ t, n ≤ doneBy (fun s => batch (i s) (g s) (d s) (ls s)) t) ↔
     ∀ t, ∃ s, t ≤ s ∧ i s = g s ∧ 1 ≤ d s ∧ ∀ a ∈ ls s, 1 ≤ a := by
   rw [unboundedIff]
-  simp only [Nat.lt_iff_add_one_le, eligible]
+  simp only [Nat.lt_iff_add_one_le, Nat.zero_add, eligible]
 
 #print axioms covers
 #print axioms boundedWait
