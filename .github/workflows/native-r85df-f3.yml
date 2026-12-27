@@ -1,0 +1,84 @@
+name: R85DF F3
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85df-f3.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  binding:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/checkout@v6
+        with:
+          ref: 8619787f25cc0b83b4b19483877c4aad0c1cf67c
+          path: certified
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Verify certified dependency scope
+        working-directory: certified
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 8619787f25cc0b83b4b19483877c4aad0c1cf67c
+          python - <<'PY'
+          import scripts.ci_verified_lean_project_cache_v1 as c
+          sha='8619787f25cc0b83b4b19483877c4aad0c1cf67c'
+          s=c.local_scope(c.ROOT,sha)
+          e=c.find_artifact(c.api,s,sha)
+          print(c.digest(s))
+          c.restore(c.ROOT,s,e)
+          PY
+      - name: Verify variable descent
+        working-directory: certified
+        run: |
+          set -euo pipefail
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          echo '5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH" MATHLIB_NO_CACHE_ON_UPDATE=1
+          test -f .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV117.olean
+          lake exe cache get >cache.log 2>&1 || { tail -c 1500 cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+          cp ../research/minimal_core/integration/R85CY_DO_d1.lean CYDescent.lean
+          lake env lean -o CYDescent.olean CYDescent.lean
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          cp ../research/minimal_core/integration/R85CZ_DO_d1.lean CZDescent.lean
+          lean -o CZDescent.olean CZDescent.lean
+          d=../research/minimal_core/integration
+          cp "$d/R85DA_DO_d1.lean" DADescent.lean
+          cp "$d/R85DA_five_f1.lean" DAHistory.lean
+          lean -o DADescent.olean DADescent.lean
+          lean -o DAHistory.olean DAHistory.lean
+          cp "$d/R85DB_f1.lean" DBJoint.lean
+          lean -o DBJoint.olean DBJoint.lean
+          cp "$d/R85DC_f2.lean" DCMotion.lean
+          lean -o DCMotion.olean DCMotion.lean
+          cp "$d/R85DD_f2.lean" DDFive.lean
+          lean -o DDFive.olean DDFive.lean
+          cp "$d/R85DE_f2.lean" DEPhysical.lean
+          lean -o DEPhysical.olean DEPhysical.lean
+          lean "$d/R85DF_f3.lean" 2>&1 | tee ../binding.log
+          test "$(grep -c 'axioms' ../binding.log)" = 9
+          if grep -E 'sorry|warning:|error:' ../binding.log; then exit 1; fi
+          LC_ALL=C sort ../da-names.txt | sha256sum
+      - uses: actions/upload-artifact@v4
+        with:
+          name: df-f3-${{ matrix.role }}
+          path: |
+            binding.log
+            da-names.txt
