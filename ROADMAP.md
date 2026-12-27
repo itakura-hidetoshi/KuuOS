@@ -1,28 +1,24 @@
 # KuuOS / 空OS research roadmap
 
-[25 December 2026 (JST) · reviewed main `c1771770b8`](https://github.com/itakura-hidetoshi/KuuOS/commit/c1771770b88179f09bc9c416fb62d6860d4d407d) · [Overview](README.md) · [Research rules](AGENTS.md)
+[Reviewed main `c085440078` · 27 December 2026 JST](https://github.com/itakura-hidetoshi/KuuOS/commit/c085440078a7cdad0d87000b69fd67fe565db51a) · [Overview](README.md) · [Research rules](AGENTS.md) · [Evidence and build](#7-integration-and-reproducibility)
 
-**空・縁起・二諦・中道を、認識と行為の研究にどう結びつけるか。**
+**自分の観測方法を見直すとき、何を残し、どの判断を更新するか。**
 
-自分の世界像を固定せず、判断を支える条件を辿り、異なる観測をどこまで統合できるかを確かめる。空OSの研究は、この問いを自分自身の判断や学習にも向けます。記憶、再観測、修復は、その過程で必要になる機能の例です。
+空OSでは、観測の出所、局所的な判断の整合性、行為の権限を別々に記録します。今回の実験では、評価軸を一つ加えたときに新しく識別できる事例数が、軸を選ぶ手がかりになりました。規則を自動生成すること自体の利点は、まだ確認できていません。
 
-The [fourfold core](docs/KUOS_FOURFOLD_CORE_v0_1.md) guides three research questions. The linked theorems address specific parts of each. The proposed tests below describe what remains to be demonstrated.
+This roadmap distinguishes mathematical results, measurements and proposed tests. A proof applies under its hypotheses. A measurement belongs to the recorded workload. The proposed tests below are research priorities, with no implied release date or deployment grant.
 
-1. **Representation.** When do different accounts of the world support the same judgment? Preserve the original account, the comparison and any evidence that the comparison fails.
-2. **Dependence.** Which conditions make a local judgment valid across contexts? Determine what changes when an observation or action alters those conditions.
-3. **Action and reflection.** Can a system identify which of its own decisions need revision, seek new evidence and act within its authority while other questions remain open?
-
-| Track | What to read first | Next question |
+| Track | Result to build on | Next question |
 | --- | --- | --- |
-| [Strict Kuu](#1-strict-kuu-and-the-living-engi-cycle) | Source versus observer agreement | Which differences must survive a change of context? |
-| [DO η](#2-dependent-origination) | Two-stage stackification and restriction | Which target bicategories admit the required lifts and weights? |
-| [Qi and C60](#3-qi-and-c60) | Directed witnesses and component recovery | What survives simultaneous completion across directions? |
-| [Central Core Native](#4-central-core-native-and-world) | Observation, decision and authorized action | Can the system revise affected decisions while preserving unaffected ones? |
-| [CodeAI](#5-codeai) and [VerifyOS](#6-verifyos) | Reuse, provenance and claim checks | Can independent trials expose false acceptance? |
+| [Strict Kuu](#1-strict-kuu-and-the-living-engi-cycle) | Source-aware agreement | Which evidence must survive revision? |
+| [DO η](#2-dependent-origination) | Generator detection and commuting rotation defects | Can a single defect survive every available test? |
+| [Qi and C60](#3-qi-and-c60) | Finite meshes, directed witnesses and six-line transport | Which local choices extend across overlaps? |
+| [K14 and WORLD](#4-central-core-native-and-world) | Marginal coverage and local recovery | Does a new rule repay its cost on an unfamiliar stream? |
+| [CodeAI](#5-codeai) and [VerifyOS](#6-verifyos) | Reuse and claim-bound checks | Which failures would lead to false acceptance? |
 
 ## 1. Strict Kuu and the Living Engi Cycle
 
-We study explicit structures associated with emptiness, dependent origination, two truths and the middle way, without claiming a proof of philosophical doctrine.
+**観測が一致しても、出所が一致するとは限りません。** Keep source records and the maps that produced observations. When the maps erase information, identify precisely which conclusions still follow. The [fourfold core](docs/KUOS_FOURFOLD_CORE_v0_1.md) guides the interpretation.
 
 | Source | Established mathematical scope | Research direction |
 | --- | --- | --- |
@@ -37,57 +33,50 @@ We study explicit structures associated with emptiness, dependent origination, t
 
 Strict Kuu uses declared replacement independently of Gray evaluation, phase and charge. Check transitive dependencies when extending it. Earlier KUOS results retain their original hypotheses. The [public aggregate](formal/KuuOSFormal.lean) is canonical. [KuuOSStrict](formal/KuuOSStrict.lean) is an internal import aggregate. Public-root inclusion, source existence and dedicated module certification are distinct.
 
-Tests must preserve exact original types, source values, support and transformation history. Record local compatibility, descent conditions and any obstruction. Do not equate a representation with its receiver or infer general formal or empirical dynamics from a finite example.
+**Next test.** Compare two reports copied from a single source, two independent reports and two reports with missing provenance. Ask the same question in each case. Change one source and track which judgments require revision. Preserve the old evidence, any failed comparison and the reason for re-observation.
 
 ## 2. Dependent origination
 
-**What must be supplied to extend a contextual system?** Let $L=C[W^{-1}]$ and let $J$ be a Grothendieck topology on $L$. The directed construction allows arrows of $L$ to remain noninvertible. In the project shorthand $DO(C,W,J,H)$, $H$ refers to the relevant higher comparison data. Check the declarations for the actual inputs of each theorem.
+**生成子で比較を識別できることと、すべての比較経路が一致することは別の命題です。** In the notation $\eta:C\to DO(C,W,J,H)$, $W$ specifies which arrows to invert, $J$ specifies covers on $C[W^{-1}]$, and $H$ stands for higher comparison data. The declarations give the precise data for each construction. Arrows outside the chosen localization may remain directed.
 
 ### From the groupoid case to arbitrary small sites
 
-| Milestone | Result and boundary |
+| Source | What it supplies |
 | --- | --- |
-| [v4](formal/KUOS/Architecture/DependentOriginationEtaV4.lean) · [v64](formal/KUOS/Architecture/DependentOriginationEtaV64.lean) | `twoPointObstruction` rules out keeping the old representable assignment with the same variance on a one-way example. The groupoid case gives the coherent restriction comparison across compatible atlases. |
-| [v83](formal/KUOS/Architecture/DependentOriginationEtaV83.lean) · [v84](formal/KUOS/Architecture/DependentOriginationEtaV84.lean) · [v88](formal/KUOS/Architecture/DependentOriginationEtaV88.lean) | With markings fixed, the extension image determines the site in the groupoid model. All factoring systems detect the saturation of $W$. Distinct presentations can give the same admissible systems. Preserve the original marking. |
-| [v94](formal/KUOS/Architecture/DependentOriginationEtaV94.lean) · [v100](formal/KUOS/Architecture/DependentOriginationEtaV100.lean) | Visible central symmetries control independence of comparison choices. Repair composition raises a separate question of path dependence. |
-| [v113](formal/KUOS/Architecture/DependentOriginationEtaV113.lean) · [v114](formal/KUOS/Architecture/DependentOriginationEtaV114.lean) | Directed localization separates the arrows to invert from the action words to protect. `etaOrder` detects order under explicit visibility, marking and site hypotheses. |
-| [v117](formal/KUOS/Architecture/DependentOriginationEtaV117.lean) · [v118](formal/KUOS/Architecture/DependentOriginationEtaV118.lean) | Overlap and triple compatibility feed the nerve comparison. The generator and raw restriction theorems take universal arrows as input. |
-| [v119](formal/KUOS/Architecture/DependentOriginationEtaV119.lean) → [v124](formal/KUOS/Architecture/DependentOriginationEtaV124.lean) | The construction proceeds through slice Hom sheafification, changes of base, chart descent, composite covers and identity legs. |
-| [v125 R8](formal/KUOS/Architecture/DependentOriginationEtaV125.lean) · [#4068](https://github.com/itakura-hidetoshi/KuuOS/pull/4068) | `units` supplies the global prestack, both pseudonatural units and the two universal extension steps. `constructed` supplies the arrows required by v118. `universalHom` combines the Hom comparisons. |
-| [v126 R4](formal/KUOS/Architecture/DependentOriginationEtaV126.lean) · [#4071](https://github.com/itakura-hidetoshi/KuuOS/pull/4071) | Stackification now has unit, counit and triangle comparisons. `historyKernel` tests equality of mapped modifications by local agreement. `allWeightsIff` concerns a fixed diagram. |
+| [v4](formal/KUOS/Architecture/DependentOriginationEtaV4.lean) and [v64](formal/KUOS/Architecture/DependentOriginationEtaV64.lean) | A one-way example exposes a variance obstruction. The groupoid construction supports comparison across compatible atlases. |
+| [v118](formal/KUOS/Architecture/DependentOriginationEtaV118.lean), [v122](formal/KUOS/Architecture/DependentOriginationEtaV122.lean), [v125](formal/KUOS/Architecture/DependentOriginationEtaV125.lean) and [v126](formal/KUOS/Architecture/DependentOriginationEtaV126.lean) | The arbitrary-site construction proceeds through local Hom data and two extension steps. In v122, `glueParts` assembles compatible local arrows and `readGlobal` recovers their restrictions. |
+| [v178](formal/KUOS/Architecture/DependentOriginationEtaV178.lean) and [v179](formal/KUOS/Architecture/DependentOriginationEtaV179.lean) | The tower and detection arguments leading to v180. Check the assumptions on transitions and the observation family before reusing the conclusions. |
+| [v180 R3](formal/KUOS/Architecture/DependentOriginationEtaV180.lean) · [#4206](https://github.com/itakura-hidetoshi/KuuOS/pull/4206) · [verification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52104230567) | `evaluation180` uses Yoneda evaluation at the identity. `faithful180` detects equality of parallel modifications of the specified cocontinuous extensions on generator components. |
 
 ### What the universality statements quantify over
 
-- **Generators.** `arbitrarySite` gives local equivalence and essential surjectivity in both directions for the specified generator comparison with a general target bicategory $E$. See `stackDUniversal` in v118 for the coherence data.
-- **Original contexts.** `arbitraryRaw` gives the criterion for `stackToRaw`, which specializes the target to **Cat**. The predicate `rawDirected` asks for a higher localization factorization with an admissible lift and the required weights. Constructing the site reflection discharges a different obligation.
-- **Policy evidence.** The directed six-cell `exchangeObstruction` in v125 rules out a particular reverse comparison. In v126, `sixIff` characterizes existence and `sevenOrder` shows that a directed comparison between distinct six-cell histories strictly decreases rank.
+**Rotation defects.** An elementary change of bracketing can leave a loop of comparisons. `path180` establishes equivalence for the specified paths. `rotations180` and `commutator180` give commutation and identity of the commutator. A commuting family can contain nonidentity elements. `detect180` and `universal180` still assume that the identity arrows on the relevant source generator values have subsingleton automorphism types. Unconditional tricategorical universality remains open.
+
+**Towers.** `limit180` restricts the required bijectivity of transition maps to pairs appearing on coherent cones. This gives a criterion for representation. General existence of bicategorical pseudolimits requires further work.
+
+**Local evaluation tables.** [AxisDescent](research/minimal_core/kansho_release/AxisDescent.lean) applies v122 to a family of axes. [GrammarDescent](research/minimal_core/kansho_release/GrammarDescent.lean) adds partial readings. Under coverage and agreement, `readings` recovers unique values. With a prestack, two covers and a supplied encoding, `liftReadings` characterizes when those values admit a unique family of global arrows. The executable finite tables still need a verified encoding into this categorical setting.
 
 ### Next tests
 
-1. Check both swallowtail coherence laws for the stackification biadjunction. Construct the induced idempotent pseudomonad and verify its pentagon.
-2. Construct weighted bicolimits for general diagrams in the stack bicategory. For a wider target $E$, supply the raw localization lift and show how the resulting restriction relates to $\eta$.
-3. Classify when an irreversible history becomes invertible under stackification without assuming a prestack input. Separate this from equality of two mapped modifications. Keep the v4 orientation obstruction as a regression case.
-4. Give a terminating, complete decision procedure for directed six-cell existence. Test local confluence of seven-cell reductions and exhibit eight-cell comparisons or an obstruction.
+1. At generator values with nontrivial identity automorphisms, either construct a surviving rotation defect or show that the particular construction forces it to vanish. Keep the commutator test as a separate assertion.
+2. Build a concrete encoding for observation keys, restrictions and rule clauses. Test it against agreement, missing coverage and conflicting readings. Identify which equality is needed after transport.
+3. For policy comparisons, vary access to past costs. The v180 bound $1+B(1-1/k)/2$ concerns a fixed indistinguishable class of $k$ candidates, a free initial draw, unit switching cost and no cost feedback. A feedback-driven observation policy has different information.
 
 ## 3. Qi and C60
 
-**Can the encoding recover the original comparison?** In this series Five denotes a specific family of higher witnesses. Existence, uniqueness and invertibility of a comparison are different questions. A successful encoding should also reflect a missing filling.
+**Kan系列と五行・周易系列は、それぞれ別の問題を扱っています。** A version on one line does not supersede results on the other. Five is the project’s family of higher witnesses. Keep endpoints, direction, noninvertibility and missing fillings visible under every change of representation.
 
-| Milestone | Result and boundary |
-| --- | --- |
-| [v7.30](formal/KUOS/Architecture/QiC60HorizontalReflectionV7_30.lean) · [v7.72](formal/KUOS/Architecture/QiC60NormalFormsV7_72.lean) | Face tests characterize invertibility after reflection. In the entrance model, normal forms classify connected components under the stated hypotheses. |
-| [v7.90](https://github.com/itakura-hidetoshi/KuuOS/pull/4031) · [v7.95](https://github.com/itakura-hidetoshi/KuuOS/pull/4042) | Coherent comparisons with global paths and the zero-obstruction sector lead to typed strings with strict interchange and directed obstructions. |
-| [v7.99](formal/KUOS/Architecture/QiC60BracketingRigidityV7_99.lean) · [v7.100](formal/KUOS/Architecture/QiC60HistoryDescentV7_100.lean) | For the specified evaluations of the same word, an internal comparison exists exactly when the bracketings agree. Adding an external comparison leaves that internal obstruction intact. |
-| [v7.103](formal/KUOS/Architecture/QiC60ManyOmegaV7_103.lean) · [v7.105](formal/KUOS/Architecture/QiC60InfiniteNerveV7_105.lean) | A many-object strict ω-category and compatible finite grids support Segal gluing and recover Five witnesses. Directed examples survive in every positive direction. |
-| [v7.107](formal/KUOS/Architecture/QiC60FramedExtensionV7_107.lean) · [v7.108](formal/KUOS/Architecture/QiC60DirectedTowerV7_108.lean) | Framed extensions track variable boundaries. An auxiliary tower separates the specified inductive and coinductive inverse tests. |
-| [v7.109 R5](formal/KUOS/Architecture/QiC60IntrinsicRecoveryV7_109.lean) · [#4069](https://github.com/itakura-hidetoshi/KuuOS/pull/4069) | `selectedV7109Coincide` proves agreement of those tests in the v7.103 model. `selectedV7109RezkFive` recovers Five morphisms from mapping components at every positive depth for suitable endpoints. `selectedV7109NoFill` exhibits a two-way obstruction. |
-| [v7.110 R4](formal/KUOS/Architecture/QiC60RootPullbackV7_110.lean) · [#4072](https://github.com/itakura-hidetoshi/KuuOS/pull/4072) | Synchronizing roots and endpoints gives a common cell type. The construction relates directional Rezk diagrams, recovers Five on fixed path slices and retains directed and unfillable examples. |
+### Directed witnesses and Kan comparison
 
-### Next tests
+- [Qi v7.103](formal/KUOS/Architecture/QiC60ManyOmegaV7_103.lean) and [v7.110](formal/KUOS/Architecture/QiC60RootPullbackV7_110.lean) connect higher diagrams to recovery of Five morphisms on fixed path slices. Recovery on components alone leaves higher mapping-space comparisons open.
+- [Kan v7.150 R4](formal/KUOS/Architecture/QiC60KanV7_150.lean) · [#4203](https://github.com/itakura-hidetoshi/KuuOS/pull/4203) · [verification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52097238230). Finite rectangular meshes divide into triangle pairs. With compatible coordinates and the required face data, approximation fixes all four sides. Where the common tetrahedra exist, a patch can pass from the minimum function to the product while retaining the boundary. The termination argument counts unprocessed patches.
+- **Next tests.** Derive compatible coordinates from arbitrary supports. Prove elimination of internal edges and vertices and classify terminal sphere words. Triviality of the winding kernel and the unconditional identification $\pi_2(X,o)\cong\mathbb Z$ remain open in this development. General Milnor comparison and complete Segal conditions also require separate proofs.
 
-1. Determine when local frame choices give equivalent comparisons in the synchronized model and when they descend. Keep the auxiliary tower distinct from the intrinsic example.
-2. Construct simultaneous Rezk completion compatible with globular boundaries. Upgrade the connected-component comparison to a comparison of derived mapping spaces. A bijection on $\pi_0$ alone cannot certify this step.
-3. For a proposed weak $(\infty,\infty)$-categorical target, give explicit transport and recovery maps. Test nonidentity, directionality and absence of fillings in both directions. State which hypotheses are needed for homotopy-coherent universality.
+### Six-line observations and symmetry
+
+[C60 v7.148 R6](formal/KUOS/Architecture/QiC60DihedralV7_148.lean) · [#4179](https://github.com/itakura-hidetoshi/KuuOS/pull/4179). The classification with order-20 symmetry gives 768 admissible parameter values and six attaining the sharp edge score of 40. These count parameters. Computing orbits requires an additional equivalence analysis. In the transport model with a symmetric graph reachable from the root, return around every loop characterizes the existence of compatible local frames.
+
+**Next tests.** Finish the independent 56-edge search proof, including coverage of all branches and the reverse inclusion for the proposed representatives. Compare recovery with two failed faces and keep distinct readings separate. The order-20 optimum cannot settle the unrestricted count.
 
 ### Local observables and decision dependencies
 
@@ -97,46 +86,69 @@ Tests must preserve exact original types, source values, support and transformat
 
 ## 4. Central Core Native and WORLD
 
-**Execution eligibility remains HOLD in the [R64–R65 manifest](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json).** The manifest sets authority, execution permission, production activation and certification of full live dependency closure to false. The recorded scope requires candidate re-execution before a new qualification decision.
+**本番実行資格はHOLDです。** [R64–R65](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json) records no execution permission or production activation. [R36](https://github.com/itakura-hidetoshi/KuuOS/pull/3742), [R37–R60](https://github.com/itakura-hidetoshi/KuuOS/pull/3753), [R61–R63](https://github.com/itakura-hidetoshi/KuuOS/pull/3755) and [R64–R65](https://github.com/itakura-hidetoshi/KuuOS/pull/3759) document the earlier bounded native work. The K14 observation studies below do not grant external action.
 
-| Integrated source | Evidence boundary |
-| --- | --- |
-| [R36](https://github.com/itakura-hidetoshi/KuuOS/pull/3742) | Native storage, recovery, observation and non-effect candidate cycles under the historical Minimal Core name. |
-| [R37–R60](docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json) · [#3753](https://github.com/itakura-hidetoshi/KuuOS/pull/3753) | Scoped research sources for resource accounting, reservations, recovery and qualification. |
-| [R61–R63](docs/KUUOS_CENTRAL_CORE_NATIVE_R61_R63_CANDIDATE.json) · [#3755](https://github.com/itakura-hidetoshi/KuuOS/pull/3755) | An additional independently evaluated source set with bounded execution evidence. |
-| [R64–R65](https://github.com/itakura-hidetoshi/KuuOS/pull/3759) | Nine source additions preserve 176 earlier source members. The R65 R1–R5 failures remain evidence. Historical fixtures are external inputs. |
+### The eight-word experiment
+
+同じ8語を保持しても、似た事例ばかりを識別する語を重ねると、見落とす事例が残ります。各語を選ぶたびに未識別の集合を更新し、次の語の利得を測り直します。
+
+**Question.** With space for eight tests, how much does each word add? Let $C(S)$ be the cases distinguished by at least one selected word in $S$. The added coverage of word $x$ is
+
+$$
+\Delta(x\mid S)=|C(\{x\})\setminus C(S)|.
+$$
+
+[MarginalGrammar](research/minimal_core/kansho_release/MarginalGrammar.lean) proves the increment formula, the split into new and redundant hits, the zero-gain criterion and diminishing returns. These hold for a fixed collection of cases. Forecasting a future window requires an experiment.
+
+[Implementation](research/minimal_core/kansho_release/marginal_grammar.py) · [#4205](https://github.com/itakura-hidetoshi/KuuOS/pull/4205) · [candidate and independent runs](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52102419388) · [recorded workflow](.github/workflows/kansho-marginal-grammar.yml)
+
+| Design choice | Shared input | Feedback |
+| --- | --- | --- |
+| Training observations | Every method sees the same 64 cases per window. | In each group of four, read one of the first two cases. A hit selects the first case in the next group, a miss the second. |
+| Evaluation | Test the previous window’s eight words on eligible cases. | Reserve the last two cases in each group for evaluation only. Each method acquires 4,096 training observations across the four runs. |
+| Baseline → greedy | 4,052 → 6,988 of 14,774, **+19.87 percentage points** | 1,768 → 2,948 of 7,412, **+15.92 percentage points** |
+| Generated tie-break | 6,986 hits, two fewer than greedy | 2,922 hits, 26 fewer than greedy |
+
+The benchmark uses seeds 3211 and 3212, learning intervals 1 and 16, and 4,096 cycles per combination. It excludes the first window from scoring and counts readable pairs with a nonempty difference. Some conditions reuse the same observations across learning intervals. The independent runner checks reproducibility and contributes no extra samples.
+
+**What changed.** The earlier [co-occurrence score](https://github.com/itakura-hidetoshi/KuuOS/pull/4202) rewarded words from rows with many differences and reached 2,793 hits on the shared input. Greedy selection reduced duplicate training hits from 14,558 to 4,092. In the generated grammar, a rule from one word to another requires both a shared witness and additional cases distinguished by the second word. Each window can create, revise or retire rules. The update algorithm remains fixed.
+
+**What did not improve.** The generated rules changed 438 of 4,096 feedback acquisition choices relative to greedy. On held-out cases the difference was +11 for seed 3211 and −24 for seed 3212 at each learning interval. Keep greedy as the comparison baseline. The extra rule machinery has yet to show a consistent advantage.
+
+### Local observers and joint choice
+
+[ObserverFront](research/minimal_core/kansho_release/ObserverFront.lean) proves that a positive weighted minimum is Pareto efficient among the candidates. [AxisRules](research/minimal_core/kansho_release/AxisRules.lean) exhibits an efficient point that no positive weighted sum selects. It also gives a coordinate-bound test that recovers such points.
+
+[GrammarDescent](research/minimal_core/kansho_release/GrammarDescent.lean) keeps each observer’s costs as separate coordinates. A jointly feasible candidate efficient for every observer is jointly efficient. The reverse proof uses a lifting condition on local improvements. In #4205, 61 candidate-window entries were jointly efficient outside the intersection of local fronts. Ties count separately. Discarding a candidate as soon as one observer rejects it can therefore lose a joint option.
+
+The experiment schedules a delayed delivery, duplicates, a conflict and a stale generation inside one process. Logical splits and joins are distinct from a distributed deployment. [DO η v180](formal/KUOS/Architecture/DependentOriginationEtaV180.lean) studies recovery in a different model with fixed delay and aligned stable blocks. Actual network availability remains an input.
 
 ### Live execution and recovery
 
-The [R51AE2 research record](https://github.com/itakura-hidetoshi/KuuOS/commit/90ff986b872b6dae720daf3b6ef8e1235560e110) retains budget failures and withdraws the R51AD cross-clock differences. A diagnostic audit can explain a failure while the live test still fails.
+| Record | Finding | Boundary |
+| --- | --- | --- |
+| [Continuity #4190](https://github.com/itakura-hidetoshi/KuuOS/pull/4190) and [R65 diagnostic](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52081377293) | Observation and planning resumed after injected crashes. The separate 300-second CPU diagnostic completed on both runners. | The original 180-second whole-service qualification remains unresolved. |
+| [#4192](https://github.com/itakura-hidetoshi/KuuOS/pull/4192), [#4194](https://github.com/itakura-hidetoshi/KuuOS/pull/4194), [#4196](https://github.com/itakura-hidetoshi/KuuOS/pull/4196) | A proposal can fit both CPU and wall estimates. A reserve survives a finite history of charges that fit the remaining allowance. Local probes can resume work after a hold. | Actual future costs can exceed forecasts. A proposal supplies no authority. |
+| [#4198](https://github.com/itakura-hidetoshi/KuuOS/pull/4198) | With matched denial counts, adaptive policies recorded zero forecast overruns but waited longer to propose again. | The experiment fixed the number of refusals. |
+| [#4201](https://github.com/itakura-hidetoshi/KuuOS/pull/4201) | With timed outages, the generated-weight arm averaged 2.768 ms from scheduled recovery to a new proposal, versus 3.248 ms for the prior arm. CPU totals were 61.392 s and 61.336 s respectively. | One seed, different timing design. Re-proposal and completion are distinct events. |
 
-- Bind the worker, supervisor, clock, resource policy and recovery inputs to the same candidate. Compare durations only on compatible clocks.
-- Run the complete workload on independent runners. Record whole-cycle CPU, service, supervisor and wall time separately. Report actual overruns without extrapolating a pass.
-- Test interrupted startup, cancellation, checkpoint custody and recovery. Replayed evidence must never count as a new effect. Keep deployment approval separate from technical qualification.
+A finite total charge allowance cannot support unbounded charged work. [`renewNecessary`](research/minimal_core/kansho_release/MarginalGrammar.lean) states a necessary cumulative replenishment condition. The eight-slot refill simulation supplies its own replenishment. Energy attributable to the workload remains **NO_DATA**.
 
 ### Active inference, self-organization and memory
 
-[R85BZ](https://github.com/itakura-hidetoshi/KuuOS/commit/03d4890f36d5bf9ba8e2271cec1b259cf87e8b57) records finite filter bounds, conditional retry and FADE decisions. Its production decision was `NO_CHANGE`, reward work was paused and GRAVE remained on hold. The [R85I-E3 preregistration](https://github.com/itakura-hidetoshi/KuuOS/commit/0e0ce6de622bfe1b93807addfbf593c8cd521388) fixes the observation policy to isolate inference under changes. A preregistration supplies the test design only.
+The [R85BZ research record](https://github.com/itakura-hidetoshi/KuuOS/commit/03d4890f36d5bf9ba8e2271cec1b259cf87e8b57) and [R85I-E3 preregistration](https://github.com/itakura-hidetoshi/KuuOS/commit/0e0ce6de622bfe1b93807addfbf593c8cd521388) document separate work on memory and inference. A proposed deletion needs a test in which the discarded evidence becomes relevant later. The [read-and-erase model](formal/KUOS/Architecture/DependentOriginationEtaV109.lean) supplies a small reference example.
 
-- Measure prediction, decision quality and resource use separately. Include transient reversals and persistent changes with matching early histories.
-- Compare reversible filtering with the exact baseline. Record false alarms, detection delay, recovery error, peak memory and computation under the same workload.
-- Test joint retirement and order dependence before retiring several records together. Keep evidence for FADE, supersession, reconstruction and any proposed GRAVE transition. Require a separate decision for irreversible disposal.
+### Next experiments
 
-### Proposed bridge from the fourfold core to a running system
+次の優先課題は、未知環境での再現性、規則を維持する費用、観察者を分けることで初めて得られる証拠の検証です。
 
-**Trace a decision through a change of context.** Give the system two matching reports. In one trial they share a source. In another they have independent sources. In a third the provenance is unavailable. Check whether the system distinguishes all three, revises only judgments that depend on that distinction, and requests a new observation when it would resolve the uncertainty.
+These are proposed tests. They do not change the production gate.
 
-**Separate judgment from permission.** Hold the evidence fixed and revoke the grant for one proposed action. Check that the action stops, unrelated authorized work can continue, and the record distinguishes the old decision from any later effect.
-
-**Test memory as one application.**
-
-Use a finite reference environment first. [v107](formal/KUOS/Architecture/DependentOriginationEtaV107.lean) gives an action-and-update criterion for compressed histories. [v108](formal/KUOS/Architecture/DependentOriginationEtaV108.lean) studies minimal observation depth and traps. [v109](formal/KUOS/Architecture/DependentOriginationEtaV109.lean) and [v110](formal/KUOS/Architecture/DependentOriginationEtaV110.lean) track loss under interventions. [v112](formal/KUOS/Architecture/DependentOriginationEtaV112.lean) relates safe actions to adaptive policies.
-
-1. Replay identical event sequences against full and compressed histories. Compare the current action and the next compressed state for every allowed input. Save a distinguishing pair on failure.
-2. Reverse the order of reading and erasing. Require recovery only for the specified target. Separate budget exhaustion, missing replies and a proved absence of any winning policy.
-3. Compare full history, difference memory and adaptive re-observation under equal budgets. Report wrong actions, abstentions, reads, latency and memory. Include a task where the discarded information becomes necessary later.
-
-A C60 world model, autonomous concept formation and improved AI performance remain experimental questions. Test each against a named baseline before attributing an effect to the formal construction.
+1. **Coverage.** Compare greedy with exact optima on small finite windows. State the cardinality and cost assumptions for any approximation bound. Separate within-window coverage from next-window generalization.
+2. **Grammar.** Compare fixed tie-breaking, generated rules and removal of low-use rules. Measure extra held-out hits, generation time and peak memory at the same retention budget.
+3. **Observers.** Replay the same partitions with and without a split. Measure unique evidence contributed, joint options lost and reconstruction after retirement. Include disconnection and out-of-order recovery.
+4. **Transfer.** Freeze the policies before introducing new seeds and unfamiliar worlds. Pair results by environment. Include failure cases and uncertainty across independent environments.
+5. **Resources and permission.** Measure processor time, elapsed time, memory, communication and attributable energy separately. Test revocation during recovery. Keep correctness, autonomy, effectiveness, continuity, recovery, efficiency and authority visible as separate assessments.
 
 ## 5. CodeAI
 
@@ -154,15 +166,14 @@ The [R117 R3 research record](https://github.com/itakura-hidetoshi/KuuOS/pull/36
 
 ## 7. Integration and reproducibility
 
-1. Fix the source revision, dependencies and hypotheses. Search the existing proofs and counterexamples before generating a candidate.
-2. For new proofs, check direct Lean, Lean MCP, declaration axioms and dependency scope. Preserve failed attempts. Require Sandbox and independent verification for the new scope.
-3. Match certified files to the PR, check the current test merge with applicable Governance, then verify the merged sources and any required publication. A dedicated module check and the public aggregate build cover different imports.
-4. For documentation alone, run applicable Governance. Retain the original SHA on historical results. See [GOVERNANCE](GOVERNANCE.md) and [build instructions](README.md#reproduce-the-public-build).
+- The [public build](README.md#reproduce-the-public-build) uses [KuuOSFormal](formal/KuuOSFormal.lean). Dedicated checks for files under `research/` have their own imports, data and workflows.
+- For #4205, compare [validation `b4f750d20e`](https://github.com/itakura-hidetoshi/KuuOS/commit/b4f750d20ef2ca439a719ef88cb8d405d1bb8eae), [Governance](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52102426820), [publication `a80de6da8d`](https://github.com/itakura-hidetoshi/KuuOS/commit/a80de6da8da94fdff52663cd59f35f9cd7c9cd46) and the [publication audit](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52104347884). The four descent and Pareto theorems have a recorded dependency closure of 2,373 declarations. That count applies to those roots.
+- For new work, retain the source revision, hypotheses, dependencies, counterexamples and failed attempts. Follow [AGENTS](AGENTS.md) and [GOVERNANCE](GOVERNANCE.md) for verification appropriate to the change. A documentation update has its own Governance record.
 
 ## 8. Cross-domain research
 
-The separate [4d-mass-gap theorem branch](https://github.com/itakura-hidetoshi/4d-mass-gap/tree/formal/real-hilbert-uniform-coercive-strong-limit) provides a test of long-range proof reuse. [BGX R3](https://github.com/itakura-hidetoshi/4d-mass-gap/pull/8372) studies pair blocks, Wilson pressure and local density costs. Keep heat-bath time distinct from Euclidean time. The continuum Yang–Mills mass gap remains open.
+The separate [4d-mass-gap theorem branch](https://github.com/itakura-hidetoshi/4d-mass-gap/tree/formal/real-hilbert-uniform-coercive-strong-limit) provides a case study in proof reuse. Keep heat-bath time distinct from Euclidean time and a fixed-lattice statement distinct from a continuum result. The continuum Yang–Mills mass gap remains open.
 
-[Previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/c1771770b88179f09bc9c416fb62d6860d4d407d/README.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/c1771770b88179f09bc9c416fb62d6860d4d407d/ROADMAP.md) · [Publication and attribution](README.md#publication-and-attribution)
+[Previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/c085440078a7cdad0d87000b69fd67fe565db51a/README.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/c085440078a7cdad0d87000b69fd67fe565db51a/ROADMAP.md) · [Publication and attribution](README.md#publication-and-attribution)
 
 **Research, authorship and design — Hidetoshi Itakura (板倉英俊).** See [LICENSE](LICENSE).
