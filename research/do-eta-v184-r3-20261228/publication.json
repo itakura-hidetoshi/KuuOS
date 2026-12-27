@@ -1,0 +1,444 @@
+{
+  "tag": "do-eta-v184-r3-20261228",
+  "pr": 4215,
+  "validation_base": "d3ab4d7f91de53d918d7512b21a39c372475d675",
+  "formal_base": "d3ab4d7f91de53d918d7512b21a39c372475d675",
+  "parallel_additions": [
+    "#4214 formal/KUOS/Architecture/QiC60KanV7_154.lean"
+  ],
+  "pre_merge_main": "f125a536467034bb12108ca688ff06a9eff3d707",
+  "formal_head": "114c162e45fd25cb810a0789c80e6383ba0d0250",
+  "merge": "c73537f0735b0c87f31a20b8956c52f2021e3ab9",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV184.lean",
+  "blob": "9e5445272c645aca8e0970f67d96257ddad60ee5",
+  "main_observed": "c73537f0735b0c87f31a20b8956c52f2021e3ab9",
+  "canonical_publication": true,
+  "scope": "Construct the nonempty orbit of observed actual comparisons. Its members are jointly epic and the whole set is transported by every spin. Expand the top spin into the four strips and interchange. A fixed root endomorphism extends uniquely to a stable family. Singleton residual orbits, or equivalently stable families monic at the root, yield the raw comparison criterion and the conditional universal package. The orbit need not have been proved singleton in general. No unconditional tricategory claim.\n\nProve component reconstruction, bijection on modifications and root representation for rooted diagrams under explicit compatibility. General bicategorical pseudolimits remain open.\nConstruct a finite-horizon Bellman value for menus covered by finitely many indices, history-dependent repairs, and a minimum among recursively summable countable mixtures with deterministic next observations. Rotated capacity-limited batches give repeated service exactly for recurring positive net income.",
+  "validation": {
+    "run": 52145426814,
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 38,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "attain184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "batch184": [
+          "Quot.sound",
+          "propext"
+        ],
+        "bellman184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dirac184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dry184": [
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluations184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fair184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "family184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finite184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "flat184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "free184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generate184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "glue184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joint184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "jointOrbit184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "morph184": [],
+        "optimal184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "orbit184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "outcomes184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "probes184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "realize184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reconnect184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recover184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restricted184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "returns184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rootLift184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rooted184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "service184": [
+          "Quot.sound",
+          "propext"
+        ],
+        "spread184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "spreadCone184": [],
+        "start184": [
+          "propext"
+        ],
+        "strips184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "top184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "transport184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "value184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "d3ab4d7f91de53d918d7512b21a39c372475d675",
+      "candidate_blob": "9e5445272c645aca8e0970f67d96257ddad60ee5",
+      "candidate_head": "4a573d9372ef8f31f601704e41c54a41c36125d9",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "fd2e580412663ba5c0a179e81be742d01f793a388b181931a2676defb66483fe",
+        "candidate-blob.txt": "b6506d90d01fe19427f254964e4160ef013598c68eaec11408ddbe61029e3708",
+        "candidate.lean": "834e5c4efc0f6c20666b1ece4f16efa5c1b45215ce78a08a6bc3d951f46b3c5a",
+        "closure.txt": "8650885c1978bc72cbc80a87c3af07abc590178099102d2769bc269bca60056a",
+        "direct-axioms.json": "b7ffc8592733aa32ebddd814315684e0922cde0b9ca8d93649de920aabbb34ba",
+        "direct-receipt.json": "50d64f8c36d0b9d2326fa8a04490bb9d69b37a633808692d3a11f26d61268753",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "0736baf92454a64c314d47e837b442a1da3482c04ba521b6e7283751e650edfb",
+        "parents.json": "46ee14a1d5a6d808345241382ba6bc2e8af214d87b4a2f494926dcc9397c0389",
+        "proposal.txt": "ebdad2010ed6821c57378b15547438a44309df74aadfbaed3e62410f50c792a0"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000472101,
+      "mcp_axioms": {
+        "attain184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bellman184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dirac184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dry184": [
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluations184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fair184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "family184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "flat184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "free184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generate184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joint184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "jointOrbit184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "optimal184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "realize184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reconnect184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recover184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restricted184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "returns184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rootLift184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "service184": [
+          "Quot.sound",
+          "propext"
+        ],
+        "top184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "transport184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal184": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "7b6859164549d211d081bacad908fc5d904dfd74f0c15f81e77603b229260f37",
+      "sandbox_runner": 1000472073,
+      "sandbox_zip_sha256": "6dbecced53686e582f9cdbdfc7a3bb8d8efc0994a9ebd2e620fef5b523a2c247",
+      "source_sha256": "834e5c4efc0f6c20666b1ece4f16efa5c1b45215ce78a08a6bc3d951f46b3c5a",
+      "status": "DO_ETA_V184_R3_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "probes183",
+        "cover183",
+        "universal183",
+        "spinLink161",
+        "turned159",
+        "rotate159",
+        "unfold183",
+        "transport183",
+        "intrinsic183",
+        "rawCriterion183",
+        "policy183",
+        "batch183",
+        "reach181"
+      ],
+      "closure": 21129,
+      "lake": "022979c0ac6f1cd780fdfb3c4a7e42ffa99f9cf27033ffd8e200cc1147eb20a8",
+      "direct": "4e4ff0868902092f6eb929246546e3fcca2bad651c3cda9a93c98a51abf93170",
+      "parent_olean": "2bb93ea8b2d9b37ce5cef8aac4f7646d1637253383fdce6b9f23c70eed349248"
+    }
+  },
+  "governance": {
+    "run": 52146915640,
+    "jobs": [
+      {
+        "id": 161248599927,
+        "name": "Select impacted audit checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 161248789942,
+        "name": "Strict Lean formal validation",
+        "conclusion": "success"
+      },
+      {
+        "id": 161248789993,
+        "name": "Workflow consolidation integrity",
+        "conclusion": "success"
+      },
+      {
+        "id": 161248790009,
+        "name": "Independent Kuu core and retained public proof API",
+        "conclusion": "success"
+      },
+      {
+        "id": 161250966753,
+        "name": "Governance gate and audit summary",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "post_merge": [
+    {
+      "id": 52148040064,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52148040125,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52148040138,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52148040156,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52148040162,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "prior_revisions": [
+    {
+      "head": "519a5569290edb91b2fb37ddeaee6390a5a4b5c0",
+      "run": 52144357752,
+      "reason": "Finite infimum argument and dependent Fin rewrite. Repaired with explicit function and positive capacity contradiction."
+    },
+    {
+      "head": "8b9b58a08b9148f3ed1982e000a383892eb57630",
+      "run": 52144811520,
+      "reason": "Dirac nonnegativity under lambda application. Explicit equality cases checked in R3."
+    }
+  ]
+}
