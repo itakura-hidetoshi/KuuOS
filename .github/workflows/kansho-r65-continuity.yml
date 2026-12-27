@@ -1,0 +1,52 @@
+name: K14 current core non-effect continuity
+on:
+  push:
+    branches: [formal/kansho-r65-continuity-20261227]
+permissions:
+  contents: read
+jobs:
+  cycle:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Verify K14 source binding and kernel regressions
+        run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          python -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+      - name: Run a non-privileged isolated observation service
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/measure"
+          sudo -n systemd-run --unit="k14-$GITHUB_RUN_ID-$GITHUB_JOB-${{ matrix.role }}" \
+            --uid="$(id -u)" --gid="$(id -g)" --wait --collect --pipe \
+            --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+            --property=MemoryAccounting=yes --property=CPUAccounting=yes \
+            --property=RuntimeMaxSec=240 --property=MemoryMax=1G \
+            --working-directory="$PWD" --setenv=K14_SCOPE="$GITHUB_SHA" \
+            --setenv=LD_LIBRARY_PATH="$LD_LIBRARY_PATH" \
+            "$(command -v python)" -B research/minimal_core/kansho_release/continuity.py "${{ matrix.role }}"
+          mv result.json metrics.json "$RUNNER_TEMP/measure/"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: run-${{ matrix.role }}
+          path: ${{ runner.temp }}/measure/
+  agreement:
+    needs: cycle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          cmp run-candidate/result.json run-reference/result.json
+          sha256sum run-*/result.json
+          python -c 'import json,glob; assert len({json.load(open(p))["boot"] for p in glob.glob("run-*/metrics.json")}) == 2'
