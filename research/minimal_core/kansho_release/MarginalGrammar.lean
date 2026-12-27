@@ -100,7 +100,6 @@ theorem renewNecessary (f refill : Nat → Nat) (initial : Nat)
 theorem observerLoss (g n : Nat) (xs : List Nat) (lost : 0 ∈ xs) :
     batch g g n xs = 0 := hold g n xs lost
 
-set_option pp.width 240
 #print axioms increase
 #print axioms decompose
 #print axioms redundant
