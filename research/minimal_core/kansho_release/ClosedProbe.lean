@@ -38,10 +38,10 @@ theorem missing (n : Nat) (limits : List Nat) (h : 0 ∈ limits) :
   Nat.eq_zero_of_le_zero (((allLimits n _ limits).mp (Nat.le_refl _)).2 0 h)
 
 -- A process cannot spend a stale generation's clearance.
-def scoped (issued current n : Nat) := if issued = current then n else 0
+def generationQuota (issued current n : Nat) := if issued = current then n else 0
 
 theorem stale (issued current n : Nat) (h : issued ≠ current) :
-    scoped issued current n = 0 := by simp [scoped,h]
+    generationQuota issued current n = 0 := by simp [generationQuota,h]
 
 -- Counts are actual completions. No assumptions about a uniform delay.
 def doneBy (f : Nat → Nat) : Nat → Nat
@@ -84,5 +84,5 @@ theorem exhausted (f : Nat → Nat) (h : ∀ t, f t = 0) (t : Nat) :
     for a in [0:9] do
       for b in [0:9] do
         for g in [0:2] do
-          IO.println s!"PROBE {n} {a} {b} {g} {scoped g 1 (quota n [a,b])}"
+          IO.println s!"PROBE {n} {a} {b} {g} {generationQuota g 1 (quota n [a,b])}"
 end K14Budget.Trace.Probe
