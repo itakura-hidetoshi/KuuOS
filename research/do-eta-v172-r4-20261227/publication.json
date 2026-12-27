@@ -1,0 +1,442 @@
+{
+  "tag": "do-eta-v172-r4-20261227",
+  "canonical_publication": true,
+  "main_observed": "b1d1cc7254cf0cf76c04f7752566b890d3c1d274",
+  "merge": "b1d1cc7254cf0cf76c04f7752566b890d3c1d274",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV172.lean",
+  "blob": "d37c0f0d5b7e8f96ed0aa0b12091ab8b10aace52",
+  "pr": 4184,
+  "formal_head": "b1b9c56e532310e8ff1d754fef6dd3e329f46deb",
+  "formal_base": "0e81d88bd88016748e14ae8427eb03f95e198bdd",
+  "governance": {
+    "run": 52068419352,
+    "jobs": [
+      [
+        160997350868,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160997552429,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160997552438,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160997552447,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160999009486,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52068977263,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52068977268,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52068977214,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52068977220,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ],
+    [
+      52068977262,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- Generate the unique four other legs of a five-edge boundary exactly for probes fixed by its residual loop. Compute this loop on the real spin161 pentagon. The identity probe is epic. Its invariance remains open.",
+    "- Extend any invariant root probe uniquely along all rotations. Independence is equivalent to joint separation by invariant probes. An invariant epi gives the site and route conclusions of coherent171. General unconditional tricategorical coherence is not claimed.",
+    "- Deduce idempotence up to isomorphism and produce a representing apex from a common-image endomorphism with a universal approximation map, fully faithful transitions and splitting of idempotents up to isomorphism. Existence of the approximation is still required.",
+    "- Build raw compactness and continuous tests from finitely many local witnesses and compact parameter spaces covering potentially uncountable transport isomorphisms. Require continuous attachments and separating readouts continuous on fibers.",
+    "- Use partial observations, last-seen costs and randomized tie breaking. Bound pathwise costs by 3/2 times comparator costs plus seed and cumulative observation-age radii on the two choices, under bounded initial error and drift. No unconditional sublinear regret or minimax claim.",
+    "- Schedule repeated all-pairs transmissions. With bounded lag and a surviving copy per round, each target receives again every round despite repeated failures. Fewer affected ticks than rounds guarantee a simultaneous recovery boundary. No permanent stability or distributed termination detection is assumed."
+  ],
+  "validation": {
+    "run": 52067357519,
+    "jobs": [
+      [
+        160993971278,
+        "sandbox",
+        "success"
+      ],
+      [
+        160995092672,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 28,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Fiber172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "apex172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "approximation172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "attach172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "classify172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "closed172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cover172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "estimate172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "extend172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fibers172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "five172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generated172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "invariant172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "invert172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "legs172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "memory172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "partial172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "patch172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "radius172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "recurrent172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "repeat172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residualLaw172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residue172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "separates172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "signal172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "stop172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tick172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "0e81d88bd88016748e14ae8427eb03f95e198bdd",
+      "candidate_blob": "d37c0f0d5b7e8f96ed0aa0b12091ab8b10aace52",
+      "candidate_head": "f9ff3547aac0bd75f6a73618d1f1dd3903043add",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "e75b6e1f12f168a5b48129ae8a63d18402e85c66c730b96c1820c5b1417e05ef",
+        "candidate-blob.txt": "41bc046a14e87f791344f7e38c2437c041a365e22f04490fe47565b16dfa206a",
+        "candidate.lean": "33d7ca1048e4840d82141cbff9b4b335e27d0e3c7c90b3e10afd2b41c8974f94",
+        "closure.txt": "cbff4d838f7c98ae8cbc2c9e3775b33cdd97afe4d36aaf3361e4c876d143429a",
+        "direct-axioms.json": "47b749aaa228c35b5b7a9d987857d009a53bbc331a76130f664080c861b0ad38",
+        "direct-receipt.json": "3eea11a378bf126b90087f51acfaeca8d23b9e0eb5b782f8c25c51095f0de70d",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "917aff53b9823d00f13ee5c30587648e3585b07daa049c7a90c500136da89e6a",
+        "parents.json": "34b1ad5239bd202c1436f6b922b71600f1532e9cd6a34d37aeea582bac741b77",
+        "proposal.txt": "8c11146f565bd3934cc7a83af900777c17f20baeb5cb22f9625f9e58f1d6758d"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000468792,
+      "mcp_axioms": {
+        "apex172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "classify172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "closed172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cover172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "estimate172": [
+          "Quot.sound",
+          "propext"
+        ],
+        "extend172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fibers172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "five172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generated172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "invert172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "partial172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "patch172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recurrent172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residualLaw172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "separates172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stop172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tick172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal172": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "e761e911306776b4766006db11fa142763d16e3123039bd9951e1662a0ffc29b",
+      "sandbox_runner": 1000468791,
+      "sandbox_zip_sha256": "ebbbb461296c82b952691756c113b8f6ca865b01c0684c5bb7a2e79567994b3e",
+      "source_sha256": "33d7ca1048e4840d82141cbff9b4b335e27d0e3c7c90b3e10afd2b41c8974f94",
+      "status": "DO_ETA_V172_R4_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "detect163",
+        "path171",
+        "actual165",
+        "elementary165",
+        "coherent171",
+        "assemble169",
+        "project171",
+        "decode171",
+        "balance165",
+        "hit171",
+        "persist171"
+      ],
+      "closure": 26979,
+      "lake": "a594620fb2a9fff5c7110881cb46df191983c1c9d2ef3a96deb7459783c1eceb",
+      "direct": "7a24fa930b8a97a70190ad4bfb20d13d985a8c4ced85c9c88d2f0fb06ae6432f",
+      "parent_olean": "9c3462c194809ea9ae2906d6943c40bf82f97c646f682847ed694552d2a102a8"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "c90f67a57a199a9463ce9d40d2395560c4968c6e",
+      "run": 52064918742,
+      "jobs": [
+        [
+          160986213807,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160990288142,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:216:26: error: Tactic `subst` failed: 'm' occurs at",
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:218:27: error: Tactic `subst` failed: 'm' occurs at",
+        "##[error]Process completed with exit code 124."
+      ],
+      "revision": "Reduce dependent tuple projections before substitution. Prove the boundary law abstractly before specializing to actual spins to avoid the R1 elaboration timeout."
+    },
+    {
+      "head": "c1b11cddf2ad6cb40186fe8575f68348439770d8",
+      "run": 52066286234,
+      "jobs": [
+        [
+          160990522105,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160992354606,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:223:16: error(lean.unknownIdentifier): Unknown identifier `e`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:231:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:438:45: error: Type mismatch",
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:477:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:478:2: error: No goals to be solved",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Rewrite by named projections instead of ambiguous substitution. Type the inverse composite and preimage explicitly. Use compact surjective parameter spaces and pass the constructed compactness instance directly."
+    },
+    {
+      "head": "1cb15f3f64b70a83982732ad71f1f2610226969c",
+      "run": 52066943015,
+      "jobs": [
+        [
+          160992642407,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160993803056,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV172.lean:491:10: error: typeclass instance problem is stuck",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Specify the parameter type and constant pair of readouts on each fiber for the image continuity proof."
+    }
+  ]
+}
