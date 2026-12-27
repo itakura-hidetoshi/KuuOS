@@ -1,0 +1,429 @@
+{
+  "tag": "do-eta-v168-r7-20261227",
+  "canonical_publication": true,
+  "main_observed": "ca5b2dc33787848711b7482a90e7c42ca6f3a27e",
+  "merge": "ca5b2dc33787848711b7482a90e7c42ca6f3a27e",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean",
+  "blob": "56334c531cf133a65c5a571072574b3c8d8d5796",
+  "pr": 4176,
+  "formal_head": "68058935a07532075268cc647bd8b88723fa77f0",
+  "formal_base": "d6d372537514d410e98ee899e61358a33f795d97",
+  "governance": {
+    "run": 52046200091,
+    "jobs": [
+      [
+        160926291765,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160926500299,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160926500305,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160926500323,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160928567618,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52046963335,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52046963407,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52046963388,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52046963486,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52046963356,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "Supplement to #4175, preserving the complete v168 source.",
+    "",
+    "- Detect the actual raw pentagon equality by restricted generator components. Prove the disjoint subtree square for the four explicit beside161 composites of arbitrary spins by whiskering exchange. The component equality of the pentagon, nested exchange and unconditional tricategorical universality remain open.",
+    "- Fully faithful Hom transitions suffice for stage-zero reconstruction of arrows and isomorphisms. Test a given cone at stage zero against extendable towers. This is a representability criterion, not unconditional existence.",
+    "- Countable discrete coding via Baire space reaches every compatible edge sequence iff filling is possible. A continuous binary decoder onto discrete stages requires finite reachable projections.",
+    "- A common input forces the 3/2 lower bound for every member of any fixed finite family of deterministic tapes. No uniform claim for unbounded random bits. Forecast wire error contributes at most five times accumulated uniform error to the doubled cost bound.",
+    "- Variable batches cover simultaneous faults at batch entry, with surviving source, fault-free local service slots within each batch and sufficient cumulative slack. Guarantees apply at batch boundaries."
+  ],
+  "validation": {
+    "run": 52045297579,
+    "jobs": [
+      [
+        160923348105,
+        "sandbox",
+        "success"
+      ],
+      [
+        160924482687,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 23,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "alphabetS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "backlogS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "besideExchangeS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bothKeepS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "branchS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "burstS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commonS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "countableS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "determinedS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "extendIsoS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finiteReachS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independentSquareS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "liftArrowS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagonS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postFixedS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postKeepS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "propagateS": [
+          "Classical.choice"
+        ],
+        "rightKeepS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "robustS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "serviceS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stageZeroS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "variableS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "zeroS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "d6d372537514d410e98ee899e61358a33f795d97",
+      "candidate_blob": "56334c531cf133a65c5a571072574b3c8d8d5796",
+      "candidate_head": "7697107286048b88e68393e53d74ded78b505db2",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "ea462d3d91d14a330aaab2171af6018758dfed6d79690fb93746dc74d5cb9acc",
+        "candidate-blob.txt": "86ecb28c22316a4bafae7f2de600bebe562cc0b4965085b1e4ab1db9ca47fa04",
+        "candidate.lean": "d08f68ca39b058c0495fd02e4fa3708ec329f578f6e0d3df27ced573731a81bc",
+        "closure.txt": "5aeb00d0aeb366ad5b5d4d690a9afd4efe00c091a24631457dee37bac1b0c98f",
+        "direct-axioms.json": "02f2496d34847a669d4a3fbbf39629a4a9fa061a415ef929a6b0b5632d68c4c3",
+        "direct-receipt.json": "4d3a178ce598a045f021a59131a7f172710c6499edd1202ac8858c856ee72348",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "fb37633f6ce79ac18c627759030d9592b6466d8afbf97cb3c8aeaab771ca7f7f",
+        "parents.json": "60b6b2f9b6c931e47ff1c5a92d6f42728a2eed18cb3a80d9af51165b067f2b3b",
+        "proposal.txt": "e90e1a336e4243d63f9b712c77d75a6f5f0ad104652e1179431a12864a138c7f"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000467718,
+      "mcp_axioms": {
+        "alphabetS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "besideExchangeS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bothKeepS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "branchS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "burstS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commonS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "countableS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "determinedS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finiteReachS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independentSquareS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagonS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postKeepS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rightKeepS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "robustS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "serviceS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stageZeroS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "variableS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "zeroS": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "122cbe4dbcf925600d5e355b1008813cf22d8a23e5a4c92fd38bffecbfa21dfe",
+      "sandbox_runner": 1000467716,
+      "sandbox_zip_sha256": "f4365bb2e94e5274e0ea71497d0ad1ca1e70d41e027d7beebddf6aa9d8d9e875",
+      "source_sha256": "d08f68ca39b058c0495fd02e4fa3708ec329f578f6e0d3df27ced573731a81bc",
+      "status": "DO_ETA_V168_R7_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "exchange168",
+        "bothKeepS",
+        "rawPentagon168",
+        "detect163",
+        "beside161",
+        "represent167",
+        "towerCriterion160",
+        "ratio168",
+        "mobile166",
+        "scheduled168",
+        "replay168"
+      ],
+      "closure": 20966,
+      "lake": "7426d5ec9d21cd0658ad9c209820fb318bc7c0d5e3cf1e89d88562c85a0e10a6",
+      "direct": "02205c9365ffb31a31fe0d7b1bffa95ffb11cfabb3a0c252c62471da0253bf41",
+      "parent_olean": "d8a53d806515f0b838f30a48ec0352ae54d178a260ad83bda57421d7d59c603d"
+    }
+  },
+  "repairs": [
+    {
+      "head": "42a410ce6dbacf16fdfcd397114b8490e5c96189",
+      "run": 52042370914,
+      "jobs": [
+        [
+          160913860365,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160917711007,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:202:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:203:2: error: failed to synthesize",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:267:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "##[error]Process completed with exit code 124."
+      ],
+      "repair": "Expose the category of pseudofunctor morphisms in the postcomposition identity, isolate both subtree reductions to avoid a large definitionally equal expression, and make whiskering explicit. First direct check timed out."
+    },
+    {
+      "head": "4b4cc1274a65920f778aa82261abb162342dd5c5",
+      "run": 52043639637,
+      "jobs": [
+        [
+          160917974938,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160921577533,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:202:82: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:203:2: error: failed to synthesize",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:267:21: error: overloaded, errors ",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:231:52: error: unsolved goals",
+        "##[error]Process completed with exit code 124."
+      ],
+      "repair": "Introduce postFixedS with bundled Hom target. State independent subtree exchange on the explicit four beside161 terms, avoiding timeout during reduction of spinLink recursors."
+    },
+    {
+      "head": "c01546cb2dc18b54ed1b27adb118af925929b9bc",
+      "run": 52044823310,
+      "jobs": [
+        [
+          160921813384,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160923228686,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:372:16: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:372:60: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:375:38: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:381:16: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:389:17: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:530:63: error: No goals to be solved",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168Supplement.lean:619:6: error: omega could not prove the goal:",
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Explicitly supply the dependent Hom family to the projection and lift. Remove a closed tactic goal. Normalize both sides of the forecast cost induction."
+    }
+  ]
+}
