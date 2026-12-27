@@ -1,0 +1,85 @@
+name: K14 current core non-effect continuity
+on:
+  push:
+    branches: [formal/kansho-r65-continuity-20261227]
+permissions:
+  contents: read
+jobs:
+  cycle:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Verify K14 source binding and kernel regressions
+        run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          python -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+      - name: Run a non-privileged isolated observation service
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          seen=set()
+          for name in ["KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36","KUUOS_CENTRAL_CORE_NATIVE_R37_R60","KUUOS_CENTRAL_CORE_NATIVE_R61_R63","KUUOS_CENTRAL_CORE_NATIVE_R64_R65"]:
+              manifest=json.loads(Path("docs/"+name+"_CANDIDATE.json").read_text())
+              for p,r in manifest["source_members"].items():
+                  assert subprocess.check_output(["git","hash-object",p],text=True).strip()==r["git_blob"]
+                  assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==r["sha256"]
+                  seen.add(p)
+          assert len(seen)==185
+          print("Native sources",len(seen))
+          PY
+          mkdir "$RUNNER_TEMP/measure"
+          for seed in 3211 3212 3213; do
+          for stride in 1 16; do
+          work=$(mktemp -d)
+          key="$seed-$stride"
+          sudo -n systemd-run --unit="k14-$key-$GITHUB_RUN_ID-$GITHUB_JOB-${{ matrix.role }}" \
+            --uid="$(id -u)" --gid="$(id -g)" --wait --collect --pipe \
+            --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+            --property=MemoryAccounting=yes --property=CPUAccounting=yes \
+            --property=RuntimeMaxSec=240 --property=MemoryMax=1G \
+            --setenv=K14_WORK="$work" --setenv=K14_SEED="$seed" --setenv=K14_STRIDE="$stride" \
+            --working-directory="$PWD" --setenv=K14_SCOPE="$GITHUB_SHA" \
+            --setenv=LD_LIBRARY_PATH="$LD_LIBRARY_PATH" \
+            "$(command -v python)" -B research/minimal_core/kansho_release/continuity.py "${{ matrix.role }}"
+          cp "$work/result.json" "$RUNNER_TEMP/measure/$key-result.json"
+          cp "$work/metrics.json" "$RUNNER_TEMP/measure/$key-metrics.json"
+          done
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: run-${{ matrix.role }}
+          path: ${{ runner.temp }}/measure/
+  agreement:
+    needs: cycle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          for seed in [3211,3212,3213]:
+              for stride in [1,16]:
+                  key=f"{seed}-{stride}"
+                  a,b=[Path("run-"+arm) for arm in ["candidate","reference"]]
+                  x,y=[(p/(key+"-result.json")).read_bytes() for p in [a,b]]
+                  assert x==y
+                  data=json.loads(x)
+                  assert data["seed"]==seed and data["stride"]==stride
+                  assert data["cycles"]==4096 and data["recoveries"]==[513,1536]
+                  assert len({json.loads((p/(key+"-metrics.json")).read_bytes())["boot"] for p in [a,b]})==2
+                  print(key,hashlib.sha256(x).hexdigest())
+          PY
