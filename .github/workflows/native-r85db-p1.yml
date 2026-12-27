@@ -1,0 +1,37 @@
+name: R85DB pullback p1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85db-p1.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          p=${{ matrix.role }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          if [ "$p" = sandbox ]; then arg=candidate; else arg=reference; fi
+          python -I -B "$d/r85db_p1.py" "$arg" | tee "$p/meter.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: db-p1-${{ matrix.role }}
+          path: ${{ matrix.role }}
