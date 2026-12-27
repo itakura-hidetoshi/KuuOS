@@ -1,0 +1,384 @@
+{
+  "tag": "do-eta-v170-r2-20261227",
+  "canonical_publication": true,
+  "main_observed": "f6edc4da6da028464199c8111829561b380eb351",
+  "merge": "f6edc4da6da028464199c8111829561b380eb351",
+  "parallel_main_before_merge": "207f1799e956a8234023b6802903ad51d17a75cc",
+  "parallel_files": [
+    "formal/KUOS/Architecture/QiC60DihedralV7_148.lean"
+  ],
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV170.lean",
+  "blob": "35a34accfee49f632df6517ecfb01d90a2979a6e",
+  "pr": 4180,
+  "formal_head": "ba0b4988988cda70a9721184a49e0b4e0a25de37",
+  "formal_base": "0d9d43563a13c0bb63cc8579ba40854766a24fa7",
+  "governance": {
+    "run": 52057333083,
+    "jobs": [
+      [
+        160962070813,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160962228557,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160962228598,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160962228610,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160963688709,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52057933985,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52057933970,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52057934045,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52057934017,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ],
+    [
+      52057934023,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- Use the transported v150 pentagon directly at restricted generators, without trivial automorphism groups. For spin161 identify the remaining square given a comparison functor and an initial isomorphism.",
+    "- Iterate modification interchange at arbitrary finite length. General nested rotation coherence and the full tricategorical universal property remain open.",
+    "- In a bicategory with fully faithful Hom transitions, construct the representing cone on X N from right sections up to isomorphism on the tail. No claim of universal existence without stabilization.",
+    "- Obtain a continuous decoder onto compatible genuine Five edge witnesses for compact metric edges with continuous endpoints in Hausdorff levels exactly when the fork obstruction vanishes. No discreteness or countability of edge spaces.",
+    "- Combine previous full costs with bounded tape perturbations. Prove a pathwise 3/2 guarantee plus initial potential, variation and jitter terms, and an obstruction for unrestricted hidden costs. No general minimax claim.",
+    "- Deduce deadline recovery from delayed dispatch, surviving source redundancy and service versus fault counts. Specialize to one slot per tick after warmup with a per-tick fault cap and total time budget. Dispatch assumes access to the post-crash target state."
+  ],
+  "validation": {
+    "run": 52056286565,
+    "jobs": [
+      [
+        160958756907,
+        "sandbox",
+        "success"
+      ],
+      [
+        160959946462,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 27,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Compatible170": [
+          "Quot.sound",
+          "propext"
+        ],
+        "actual170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "all170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "choose170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compact170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "deadline170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depth170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluate170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exposure170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "front170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generator170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hidden170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inhabited170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "learned170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "lift170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "nestedPath170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pickSource170": [],
+        "pickTarget170": [
+          "Quot.sound",
+          "propext"
+        ],
+        "pipeline170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "price170": [
+          "Quot.sound",
+          "propext"
+        ],
+        "rear170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residual170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "service170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "spinTest170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stable170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stableMap170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "0d9d43563a13c0bb63cc8579ba40854766a24fa7",
+      "candidate_blob": "35a34accfee49f632df6517ecfb01d90a2979a6e",
+      "candidate_head": "4b376e945956b6f91f9e12246dfefdf5f076e4d3",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "50d26840ea6baeaa4f5008ea85f2c28b3d49adf4ba4a327cf4c9df9f7cf046c5",
+        "candidate-blob.txt": "4fd4ed8a1a3cfae69c909208a6810cffec6df4d9fb7fbc5ac5519929b52503b5",
+        "candidate.lean": "18640d16b8c13ccbfcc10f9df0e034c4a8328f24f93f17d5e54ab1bbddd05621",
+        "closure.txt": "4ea91ae8552d9365d9607cbd9292aa9772c746b4adb54bc49fcb8eef25ddb1df",
+        "direct-axioms.json": "7d4d4fedc3053c73a48704f3e44b6221e6208e928961a0d831199f03e5be2cad",
+        "direct-receipt.json": "2dd726fb1b7f3d19c13846da5c2562e7cdb8d81f7a013956aaf7f0dfd8966618",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "989ef0a2987f8e34e94415fb1f89261ebdf3cd5cee231b3f34c9bf721e8cd564",
+        "parents.json": "f9f51f606efd52d612e45b7cac6b8af1a0526e519d637e8b6513435968a469a8",
+        "proposal.txt": "abd0661acf2bdc0fe8b6a496e16d8679047f1ad0a4a526525e65a4578c8bf616"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000467895,
+      "mcp_axioms": {
+        "actual170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "all170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compact170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "deadline170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depth170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluate170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generator170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hidden170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inhabited170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "learned170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "nestedPath170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pipeline170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residual170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "source170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "spinTest170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stable170": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "74807c2cef4c0f0594894d75863144648f492cd4448c5db8e0c97d1c4cb3ff29",
+      "sandbox_runner": 1000467890,
+      "sandbox_zip_sha256": "e86d13ff02426d79ec1e92919064149df9a3d5403afc7a5256cdcf74c2e0f6ba",
+      "source_sha256": "18640d16b8c13ccbfcc10f9df0e034c4a8328f24f93f17d5e54ab1bbddd05621",
+      "status": "DO_ETA_V170_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "actualPentagon",
+        "detect163",
+        "nested169",
+        "zeroS",
+        "assemble169",
+        "reflect169",
+        "represent167",
+        "towerCriterion160",
+        "faithful166",
+        "ratio168",
+        "balance165",
+        "count169",
+        "found168"
+      ],
+      "closure": 27028,
+      "lake": "6468b7f1c6820d6c54e70c107f9346097b27d6db9f93fec8bb91d10fa7804f2a",
+      "direct": "d8226c088d55e1943a449cb7508e4771e004ee28c8c34422461752aee765e490",
+      "parent_olean": "ab8371391da301d0d992de7333b47131630a4210d7d1cbc7f9a5d0e52424911c"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "a795f5e780a0a96c139ef9fa482fdfe988a39e75",
+      "run": 52055438579,
+      "jobs": [
+        [
+          160956055873,
+          "sandbox",
+          "failure"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV170.lean:237:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV170.lean:241:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV170.lean:666:12: error: typeclass instance problem is stuck",
+        "formal/KUOS/Architecture/DependentOriginationEtaV170.lean:667:4: error: No goals to be solved",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Normalize both sides by associativity in residual170 and discharge only the remaining if-condition in deadline170. Add pipeline170."
+    }
+  ]
+}
