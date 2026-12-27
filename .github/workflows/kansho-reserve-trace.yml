@@ -1,0 +1,140 @@
+name: K14 reserve trace validation
+on:
+  push:
+    branches: [formal/kansho-reserve-trace-20261227]
+permissions:
+  contents: read
+jobs:
+  cycle:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: mkdir "$RUNNER_TEMP/measure"
+      - name: Verify resource theorems and bounded integer cases
+        run: |
+          set -euo pipefail
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          echo '5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH" MATHLIB_NO_CACHE_ON_UPDATE=1
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          dir=research/minimal_core/kansho_release
+          lean -DwarningAsError=true -o "$dir/ResourceOffer.olean" "$dir/ResourceOffer.lean" > "$RUNNER_TEMP/out" || { head -60 "$RUNNER_TEMP/out"; exit 1; }
+          grep -v '^CASE ' "$RUNNER_TEMP/out"
+          grep '^CASE ' "$RUNNER_TEMP/out" > "$RUNNER_TEMP/measure/cases"
+          python - "$RUNNER_TEMP/out" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==8
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==12960
+          PY
+          python research/minimal_core/kansho_release/resource_offer.py check "$RUNNER_TEMP/measure/cases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true "$dir/ReserveTrace.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^TRACE ' "$RUNNER_TEMP/audit"
+          grep '^TRACE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/tracecases"
+          sed 's/^TRACE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==7
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==5832
+          PY
+          python "$dir/reserve_trace.py" check "$RUNNER_TEMP/measure/tracecases"
+      - name: Verify K14 source binding and kernel regressions
+        run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          python -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+      - name: Run a non-privileged isolated observation service
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          seen=set()
+          for name in ["KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36","KUUOS_CENTRAL_CORE_NATIVE_R37_R60","KUUOS_CENTRAL_CORE_NATIVE_R61_R63","KUUOS_CENTRAL_CORE_NATIVE_R64_R65"]:
+              manifest=json.loads(Path("docs/"+name+"_CANDIDATE.json").read_text())
+              for p,r in manifest["source_members"].items():
+                  assert subprocess.check_output(["git","hash-object",p],text=True).strip()==r["git_blob"]
+                  assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==r["sha256"]
+                  seen.add(p)
+          assert len(seen)==185
+          print("Native sources",len(seen))
+          PY
+          for seed in 3211 3212 3213; do
+          for stride in 1 16; do
+          work=$(mktemp -d)
+          key="$seed-$stride"
+          sudo -n systemd-run --unit="k14-$key-$GITHUB_RUN_ID-$GITHUB_JOB-${{ matrix.role }}" \
+            --uid="$(id -u)" --gid="$(id -g)" --wait --collect --pipe \
+            --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+            --property=MemoryAccounting=yes --property=CPUAccounting=yes \
+            --property=RuntimeMaxSec=240 --property=MemoryMax=1G \
+            --setenv=K14_WORK="$work" --setenv=K14_SEED="$seed" --setenv=K14_STRIDE="$stride" \
+            --working-directory="$PWD" --setenv=K14_SCOPE="$GITHUB_SHA" \
+            --setenv=LD_LIBRARY_PATH="$LD_LIBRARY_PATH" \
+            "$(command -v python)" -B research/minimal_core/kansho_release/continuity.py "${{ matrix.role }}"
+          K14_WORK="$work" K14_SEED="$seed" K14_STRIDE="$stride" K14_SCOPE="$GITHUB_SHA" python -B research/minimal_core/kansho_release/resource_offer.py "${{ matrix.role }}" "$work"
+          K14_WORK="$work" K14_SEED="$seed" K14_STRIDE="$stride" K14_SCOPE="$GITHUB_SHA" python -B research/minimal_core/kansho_release/reserve_trace.py "${{ matrix.role }}" "$work"
+          cp "$work/trace.json" "$RUNNER_TEMP/measure/$key-trace.json"
+          cp "$work/offers.json" "$RUNNER_TEMP/measure/$key-offers.json"
+          cp "$work/result.json" "$RUNNER_TEMP/measure/$key-result.json"
+          cp "$work/metrics.json" "$RUNNER_TEMP/measure/$key-metrics.json"
+          done
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: run-${{ matrix.role }}
+          path: ${{ runner.temp }}/measure/
+  agreement:
+    needs: cycle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          assert Path("run-candidate/cases").read_bytes()==Path("run-reference/cases").read_bytes()
+          assert Path("run-candidate/tracecases").read_bytes()==Path("run-reference/tracecases").read_bytes()
+          for seed in [3211,3212,3213]:
+              for stride in [1,16]:
+                  key=f"{seed}-{stride}"
+                  a,b=[Path("run-"+arm) for arm in ["candidate","reference"]]
+                  x,y=[(p/(key+"-result.json")).read_bytes() for p in [a,b]]
+                  assert x==y
+                  data=json.loads(x)
+                  assert data["seed"]==seed and data["stride"]==stride
+                  assert data["cycles"]==4096 and data["recoveries"]==[513,1536]
+                  assert len({json.loads((p/(key+"-metrics.json")).read_bytes())["boot"] for p in [a,b]})==2
+                  windows=[json.loads((p/(key+"-offers.json")).read_bytes())["windows"] for p in [a,b]]
+                  assert [r["demand"] for r in windows[0]]==[r["demand"] for r in windows[1]]
+                  print(key,hashlib.sha256(x).hexdigest())
+          for arm in ("candidate","reference"):
+              files=list(Path("run-"+arm).glob("*-trace.json"))
+              assert len(files)==6
+              data=[json.loads(p.read_text()) for p in files]
+              t=[r for z in data for r in z["trace"]]
+              w=[r for z in data for r in z["windows"]]
+              print("TOTAL",arm,len(t),sum(r["proposed"] for r in w),sum(r["count"] for r in t),sum(r["held"] for r in t),sum(z["pending"] for z in data))
+              for k,label in enumerate(("cpu","wall")):
+                  print(label,sum(r["over_"+label] for r in w),sum(r["over"][k] for r in t))
+          PY
