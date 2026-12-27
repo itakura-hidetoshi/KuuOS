@@ -1,0 +1,395 @@
+{
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "base": "2ac8c5dce728202175b2462b864b64aeb25a4b40",
+  "main_at_start": "0d9d43563a13c0bb63cc8579ba40854766a24fa7",
+  "certified_scope": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+  "lean": "v4.30.0-rc2",
+  "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+  "genuine_five": {
+    "modules": 192,
+    "source_map_sha256": "b9800b58046971e33b081c29b2ce4ec711df207825db85d0fcae51d622a856c3"
+  },
+  "accepted": [
+    {
+      "rev": "u2",
+      "sha": "4352c683dd79ac37cf35e1efb2b7dc07ec3f6966",
+      "run": 52058138370,
+      "jobs": [
+        [
+          160964642616,
+          "binding (sandbox)",
+          "success"
+        ],
+        [
+          160964642994,
+          "binding (independent)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "closure": "K5CLOSURE roots=8 declarations=11542 modules=472 project=1447 watched=0 GrayGrade=0",
+      "ax": {
+        "Kuu.F112.Physical.k14Distinct": [
+          "propext"
+        ],
+        "Kuu.F112.Physical.k14Map": [],
+        "Kuu.F112.Physical.k14Observed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Kuu.F112.Physical.k14Genuine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Kuu.F112.Physical.k14ScanExact": [
+          "propext"
+        ],
+        "Kuu.F112.Physical.k14External": [
+          "propext"
+        ],
+        "Kuu.F112.Physical.k14Decode": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Kuu.F112.Physical.k14Transport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "rev": "h1",
+      "sha": "dfefdcdf8e9cdd87595f6927b53b00e13248963c",
+      "run": 52058205748,
+      "jobs": [
+        [
+          160964856087,
+          "check (sandbox)",
+          "success"
+        ],
+        [
+          160964856326,
+          "check (independent)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "closure": "K5CLOSURE roots=8 declarations=3750 modules=146 project=251 watched=0 GrayGrade=0",
+      "ax": {
+        "K14.invariant": [],
+        "K14.orient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.collect": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.nextMatch": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.complete": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.characterization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.born": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.route": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "rev": "l2",
+      "sha": "50602a34e4c6eae0165251de5fd35baf9046011e",
+      "run": 52057888112,
+      "jobs": [
+        [
+          160963843167,
+          "check (sandbox)",
+          "success"
+        ],
+        [
+          160963843455,
+          "check (independent)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "closure": "K5CLOSURE roots=15 declarations=3989 modules=158 project=251 watched=0 GrayGrade=0",
+      "ax": {
+        "K14.source": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.generates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.noList": [],
+        "K14.unionExact": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.cover": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.distributed": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.replicaLoss": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.twoSurvivors": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.gate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.finite": [
+          "propext"
+        ],
+        "K14.position": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.deadline": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.timed": [
+          "propext"
+        ],
+        "K14.retryBound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.replayBarrier": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "rev": "o2",
+      "sha": "6f207c26cdedcc6ef5e48ffdf83a459748abdf02",
+      "run": 52058033133,
+      "jobs": [
+        [
+          160964311037,
+          "check (independent)",
+          "success"
+        ],
+        [
+          160964311187,
+          "check (sandbox)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "closure": "K5CLOSURE roots=12 declarations=4068 modules=156 project=251 watched=0 GrayGrade=0",
+      "ax": {
+        "K14.seven": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.ceiling": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.floor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.optimalOnline": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.localBest": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.within": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "K14.capacityBits": [],
+        "K14.bridge": [],
+        "K14.recallBits": [],
+        "K14.recall": [],
+        "K14.carry": [
+          "propext",
+          "Quot.sound"
+        ],
+        "K14.noDirection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "table": "1f74cf17f67f37ff3057d8c39d0b049e3aecf749fdab2968307d50235ba4e670"
+    },
+    {
+      "rev": "t14",
+      "sha": "db614e2b45214f4f7ae5530ef083680a239e0fe4",
+      "run": 52057812531,
+      "jobs": [
+        [
+          160963597722,
+          "trial (reference)",
+          "success"
+        ],
+        [
+          160963598088,
+          "trial (candidate)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "result_sha256": "589227536fcc413e38b4ea0087c6ba47f5cc7074294ad13749361d66ae95a543",
+      "ax": {}
+    },
+    {
+      "rev": "v14",
+      "sha": "a57805be02dcca06aab528969383fca80ea33984",
+      "run": 52058311752,
+      "jobs": [
+        [
+          160965201714,
+          "trial (candidate)",
+          "success"
+        ],
+        [
+          160965201970,
+          "trial (reference)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "result_sha256": "c5fa055bc88307508928d2c9721a41a104784b79ca51f8eea28c0391f6508878",
+      "ax": {}
+    },
+    {
+      "rev": "m14",
+      "sha": "b93b7ab5e1bf8a32f3d8c6893a4c03413239c0a0",
+      "run": 52057942472,
+      "jobs": [
+        [
+          160964023484,
+          "trial (candidate)",
+          "success"
+        ],
+        [
+          160964023764,
+          "trial (reference)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "result_sha256": "abd343cb8584fed9552c29fb93dfb0ddd956cf8226bf9f7e0adec37902347abc",
+      "ax": {}
+    },
+    {
+      "rev": "r14",
+      "sha": "aa8043c081c7b7e8a12207540e971e65cf5e2a98",
+      "run": 52058249564,
+      "jobs": [
+        [
+          160964997800,
+          "trial (candidate)",
+          "success"
+        ],
+        [
+          160964998067,
+          "trial (reference)",
+          "success"
+        ]
+      ],
+      "distinctWorkers": true,
+      "result_sha256": "b990c4b841f4db61bd2612c09275f7a2803be00ab25a3ab3ad96e770d22d0281",
+      "ax": {}
+    }
+  ],
+  "workers": 16,
+  "rejected": [
+    {
+      "rev": "l1",
+      "sha": "6c5463643ac73759e95962b2a833e074afdb9bc2",
+      "run": 52057545445
+    },
+    {
+      "rev": "o1",
+      "sha": "c80ec66c2ba0278f860f0a30ffd6c980558a5ecb",
+      "run": 52057701931
+    },
+    {
+      "rev": "u1",
+      "sha": "ce85a32badc3d0302e371985e5ab2577a676557b",
+      "run": 52057361153
+    }
+  ],
+  "tables": 290770,
+  "artifacts": [
+    {
+      "input": "kansho_k14_models.py",
+      "commit": "39e0e7e1b060289c65423843d44b3890412df899",
+      "output": "kansho_k14_models.json",
+      "archive": "597c5afa0b1fa4c4d6d736baa05104814c433ad7"
+    },
+    {
+      "input": "kansho_k14_modal.py",
+      "commit": "22d3d3f9c0ef428aa839f6126ba344f09e559c68",
+      "output": "kansho_k14_modal.json",
+      "archive": "b38faae4bbbb3a724e33e8a063b5e48d8b7e45e5"
+    },
+    {
+      "input": "kansho_k14_memory.py",
+      "commit": "44d1528dd37f3921e71f7bc3b99e385304b7bb93",
+      "output": "kansho_k14_memory.json",
+      "archive": "048e2d9ffdc641ab9c574892003c4ce71e127b88"
+    },
+    {
+      "input": "kansho_k14_recall.py",
+      "commit": "1b983733b732f53022f3d7e268594d43fefb0f77",
+      "output": "kansho_k14_recall.json",
+      "archive": "d2e8eab293d9ebb8a26ca24aeac4020dc8668e2c"
+    }
+  ],
+  "scope": "Research only. No integration or deployment.",
+  "theorems": 43
+}
