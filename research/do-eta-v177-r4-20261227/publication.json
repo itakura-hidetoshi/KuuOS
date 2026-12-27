@@ -1,0 +1,510 @@
+{
+  "tag": "do-eta-v177-r4-20261227",
+  "canonical_publication": true,
+  "main_observed": "6323deff7e56e0305b9788dcb50d66d211efa53d",
+  "merge": "6323deff7e56e0305b9788dcb50d66d211efa53d",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV177.lean",
+  "blob": "9864bcffe87922d883edf4dba17072675f2df922",
+  "parallel_additions": [
+    ".github/workflows/kansho-reserve-trace.yml",
+    "formal/KUOS/Architecture/QiC60KanV7_148.lean",
+    "research/minimal_core/kansho_release/ReserveTrace.lean",
+    "research/minimal_core/kansho_release/reserve_trace.py"
+  ],
+  "pr": 4197,
+  "pre_merge_main": "605d928f41468c9377352576f1689762cef6d80c",
+  "parallel_pr": 4196,
+  "formal_head": "3466d8c8d516bf49a7a5a56243ba4b3d77186fa6",
+  "formal_base": "e55cb7839434567fe8c4f31e800abe5c541c5b5a",
+  "governance": {
+    "run": 52090461031,
+    "jobs": [
+      [
+        161067793598,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161067985593,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161067985620,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161067985629,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161069893623,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52091188084,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52091188073,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52091188087,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52091188051,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52091188081,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- Split maps in the actual generator index yield injective whiskering through pseudofunctor coherence. site177 derives generatedSite176 and independence given retractions onto locally anchored generators. Their existence is not a general consequence asserted here.",
+    "- fullCore177 characterizes a full core by absence of anchors. support177 localizes every moved component of an automorphism in the core. coreTest177 reduces independence exactly to testing actual elementary defects there. universal177 still needs that test. Unconditional tricategorical universality is open.",
+    "- In an ordinary category, an idempotent splits through a given inclusion iff the inclusion equalizes it with identity universally. The splitting object is unique up to unique isomorphism over the original object. No general bicategorical splitting is claimed.",
+    "- Closed nonempty compatible parameter subsets are precisely continuous retracts of the joint genuine fork range. restored177 extends the edge decoder to every parameter while fixing the full raw triple on compatible inputs, given compact metric raw triples, separated continuous tests and a compatible edge.",
+    "- For singleton actions and bounded hidden charges, finite rational mixtures of legal history policies have sharp ratio (3+B)/2 against an adaptive pool and an adversary that sees the realized choice. Comparators are pathwise. This does not cover oblivious adversaries.",
+    "- A last-contact register reconnects at successful delivery. Cofinal healthy windows containing a successful contact for every replica imply repeated restarts under recurrent loss and invalidation. No bounded reconnection time or permanent-partition liveness is claimed."
+  ],
+  "validation": {
+    "run": 52089306103,
+    "jobs": [
+      [
+        161064053518,
+        "sandbox",
+        "success"
+      ],
+      [
+        161065694486,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 37,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Joint177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "action177": [],
+        "adversary177": [],
+        "cancel177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "causal177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "coreTest177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "equalizes177": [],
+        "fullCore177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generated177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "last177": [],
+        "meanSharp177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "meanUpper177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "natural177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "outside177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pack177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "packCont177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paid177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reconnect177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "repair177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "repairIff177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "report177": [],
+        "restart177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "restored177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retract177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retry177": [],
+        "round177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "site177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "split177": [],
+        "splitGenerators177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "support177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unique177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpack177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpackCont177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "upper177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "window177": []
+      },
+      "base": "b67f45153e89e45885f39a57be18b97a2c7ab8c9",
+      "candidate_blob": "9864bcffe87922d883edf4dba17072675f2df922",
+      "candidate_head": "19f95f607c416a8addf6da4d5d3d822779cbb8a4",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "cb77605daa1b32f2be4da0c39dbe64dcdcce8b1104d624d5f5a1fb226cafa619",
+        "candidate-blob.txt": "77c040403864727974efe9276c838b5bcaeaf21874d8944b8940a1ab3ed5bae9",
+        "candidate.lean": "36d5d6f852bd8a0d33ef3a831f3e28ca29896bf2a39758832476d059de6fb5d3",
+        "closure.txt": "2e602f61e977764b42b6796d545d6c7d09fc25af8218806a86f7ad93e3af9b60",
+        "direct-axioms.json": "f8b0af42c55944d452b45a0831fc35bd487b481a45196fb41a357489564b9d6d",
+        "direct-receipt.json": "3b920166e503e42c9b9bec913c0d72ff968ada16ac0fa1cafc8d28ae5eae9097",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "9972419eef0c30f1333f00566b11dd279034e36155ad0c698e39ca660e38c179",
+        "parents.json": "61c35a97e0e272d149e05bc2ecb05cad5a1f8ccf48463d91bd9c4f15d6bbfb23",
+        "proposal.txt": "56f67347664c7890685654c7be6c9e5a2a5aae86bcf8e82678bcc0257b9d35ef"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000470464,
+      "mcp_axioms": {
+        "cancel177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "causal177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "coreTest177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fullCore177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generated177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "meanSharp177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "meanUpper177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "natural177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "outside177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "packCont177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reconnect177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "repair177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "repairIff177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart177": [
+          "Quot.sound",
+          "propext"
+        ],
+        "restored177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retract177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retry177": [],
+        "round177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "site177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "split177": [],
+        "support177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unique177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unpackCont177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "upper177": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "49c5a101639864c124f9813eb22ae90fca4a6e06259ac6b04d3eb53a089a2afc",
+      "sandbox_runner": 1000470439,
+      "sandbox_zip_sha256": "eb0e53dd4ee72bdd84c49d001b8bb664c86684b8318e90bf0a937d9ca4196eed",
+      "source_sha256": "36d5d6f852bd8a0d33ef3a831f3e28ca29896bf2a39758832476d059de6fb5d3",
+      "status": "DO_ETA_V177_R4_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "site176",
+        "root175",
+        "elementary165",
+        "universal172",
+        "joint176",
+        "faithful166",
+        "rates176",
+        "avoid176",
+        "safeEpoch175",
+        "restart176",
+        "report176"
+      ],
+      "closure": 27387,
+      "lake": "0369c0d2c132a3a67c39fbc13434ed8c0868af29a1e4c2f40099ad3a6dd20b3a",
+      "direct": "d47848da97911a4552c1aa6ef5009ef201d3cb1142e6e9e085a0a668b677b928",
+      "parent_olean": "78cb06ab7af203337baee6a29ac3bf2354a5ff772f9d9c4172a7b7f110be1a42"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "f8db982f29f48e1823ffc1954df4c3b794af43a6",
+      "run": 52087665895,
+      "jobs": [
+        [
+          161058796471,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161059896531,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:65993968b2791e6b3b3e73f6fc620a1c5325dd8089481ba07b46fcfdcb9e5173"
+      ],
+      "failed_step": "Verify the reflection and universal comparison in Lean",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:404:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:606:4: error: omega could not prove the goal:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:610:2: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:612:25: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:681:14: error: omega could not prove the goal:",
+        "##[error]Process completed with exit code 1.",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:494:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:555:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+      ],
+      "revision": "Expose composition in the equalizer proof, normalize function applications before arithmetic, distribute the bounded cost product and retain the previous time inequality in the retry proof."
+    },
+    {
+      "head": "f211c2040a263b2a243d37db3c4208f8681c5266",
+      "run": 52088099373,
+      "jobs": [
+        [
+          161060190563,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161061799275,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:70e54256ff1182ce2d369165c43e84d8ba22ca0e3d94331e42fcda547f8954c8"
+      ],
+      "failed_step": "Verify the reflection and universal comparison in Lean",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:607:4: error: omega could not prove the goal:",
+        "##[error]Process completed with exit code 1.",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:494:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:555:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+      ],
+      "revision": "Use the actual pool erasure at every step to prove movement and apply rates176 directly instead of cancelling prefix sums in omega."
+    },
+    {
+      "head": "1a6b7b8bfba5ba8e78756ca7a98e328a29b34aeb",
+      "run": 52088708055,
+      "jobs": [
+        [
+          161062096783,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161063681610,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:be84ba050e6639e5d93a6a399ab83ebddf6a4271590dce1edab79d43047447cf"
+      ],
+      "failed_step": "Verify the reflection and universal comparison in Lean",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:494:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "formal/KUOS/Architecture/DependentOriginationEtaV177.lean:555:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Install the PiNat metric locally for Lipschitz continuity and the induced metric on compatible edges for composition."
+    }
+  ]
+}
