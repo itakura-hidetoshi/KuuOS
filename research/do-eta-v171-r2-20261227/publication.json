@@ -1,0 +1,423 @@
+{
+  "tag": "do-eta-v171-r2-20261227",
+  "canonical_publication": true,
+  "main_observed": "0e81d88bd88016748e14ae8427eb03f95e198bdd",
+  "merge": "ca582c7c26c2d74cdffaaf5f43676f1f05144402",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV171.lean",
+  "blob": "595b40836b1a4be760c42a95e90866d003a2bf92",
+  "pr": 4183,
+  "formal_head": "425cd4c3c487856286eee4e9cdb0fc17d97104c6",
+  "formal_base": "f6edc4da6da028464199c8111829561b380eb351",
+  "governance": {
+    "run": 52062268836,
+    "jobs": [
+      [
+        160977804140,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160977991967,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160977991983,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160977992034,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160979725138,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52062911011,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52062910981,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52062910968,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "cancelled"
+    ],
+    [
+      52062910946,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52062911194,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ]
+  ],
+  "cancelled_job": 160979877775,
+  "subsequent_validation": {
+    "main": "0e81d88bd88016748e14ae8427eb03f95e198bdd",
+    "blob": "595b40836b1a4be760c42a95e90866d003a2bf92",
+    "runs": [
+      [
+        52063268946,
+        "CodeAI repository-wide prior-proof library index v0.3",
+        "completed",
+        "success"
+      ],
+      [
+        52063268938,
+        "Sharded Full Governance Audit v0.2",
+        "completed",
+        "success"
+      ],
+      [
+        52063268920,
+        "KuuOS Runtime Full Check",
+        "completed",
+        "success"
+      ],
+      [
+        52063268902,
+        "KuuOS Lean Formal Validation",
+        "completed",
+        "success"
+      ],
+      [
+        52063268891,
+        "KuuOS canonical certified Lean project cache v1",
+        "completed",
+        "success"
+      ]
+    ],
+    "additions": [
+      "formal/KUOS/Architecture/QiC60KanV7_145.lean"
+    ]
+  },
+  "scope": [
+    "- Derive the spin161 pentagon on generators from an epi at the source and five commuting edge comparisons with a coherent model. Expand the nested exchange identity using paste169. Construction of the five comparisons for arbitrary changes remains open.",
+    "- Prove transport along arbitrary Route160 composites and reversals. One epimorphic leg and compatible legs for elementary rotations suffice for independence, unique routes, composition and the site168 conclusions. Constructing such legs unconditionally remains open.",
+    "- For fully faithful Hom transitions, obtain a representing cone from a split projection in the common image and a counit invertible there, without eventual stabilization. The splitting data are inputs.",
+    "- Identify genuine extension edges as a closed equalizer inside compact metric triples of two local witnesses and a transport isomorphism. Derive the edge metric, compactness, endpoint continuity and continuous decoding under continuous raw projections and separating continuous composite tests.",
+    "- Break predicted cost ties by random bits. A pathwise 3/2 bound uses initial potential and the sum of empirical worst prediction errors over each finite pool, with no random penalty. This uses full previous costs and does not establish unrestricted minimax optimality.",
+    "- Blind all-pairs dispatch reaches every destination within D + k*l ticks under bounded latency, a surviving initial source and per-target quiet periods following their first slots. No post-crash read of destinations. No guarantee under unbounded repeated target failures."
+  ],
+  "validation": {
+    "run": 52060995497,
+    "jobs": [
+      [
+        160973744664,
+        "sandbox",
+        "success"
+      ],
+      [
+        160975315063,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 28,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Raw171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "action171": [],
+        "blind171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cancel171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "coherent171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compete171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "decode171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "descent171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "error171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "expanded171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "forget171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "hit171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "images171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "inject171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "natural171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "path171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "persist171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "play171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "prediction171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "project171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "range171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "schedule171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "score171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "slot171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "split171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tests171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "transfer171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "f6edc4da6da028464199c8111829561b380eb351",
+      "candidate_blob": "595b40836b1a4be760c42a95e90866d003a2bf92",
+      "candidate_head": "21221ab530521df24bb521fa68850ca50906f71b",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "96b5ef1fdc9a8a0effaeba8107773ca9d704ca6268b0559adefe6b00a7615c39",
+        "candidate-blob.txt": "cf2c7860079020f3e1c21058847041a885342b939a797f429881d8a316e41b2a",
+        "candidate.lean": "917aff53b9823d00f13ee5c30587648e3585b07daa049c7a90c500136da89e6a",
+        "closure.txt": "7c642e12c097022b1745888cced5d49f651671786c8e25a3dd4878a830ead27f",
+        "direct-axioms.json": "9329e083c0c065db7bca05438eacc4da296e6c9b1c0743dd5d50a9270d68125d",
+        "direct-receipt.json": "68776cd5f96fa322dfad87806e2376e942004edaa284f588da389f1f85fd3b43",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "18640d16b8c13ccbfcc10f9df0e034c4a8328f24f93f17d5e54ab1bbddd05621",
+        "parents.json": "50643fca622bd473431e9a4eec955de6545b95d8f723f46ff9d7e7987ecc3515",
+        "proposal.txt": "1d6555161f63504fdfb525f3aae3143fd8a7a8fdc5105161473e69b4a83521e8"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000468265,
+      "mcp_axioms": {
+        "blind171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cancel171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "coherent171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compete171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "decode171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "descent171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expanded171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hit171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inject171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "natural171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "path171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "persist171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "project171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "range171": [
+          "Quot.sound",
+          "propext"
+        ],
+        "split171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "transfer171": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "f6410413c4091d3500d4d74201debc525259cd51d34695c685690d0835c8b4fa",
+      "sandbox_runner": 1000468171,
+      "sandbox_zip_sha256": "689275d216d0e46e8be8ade2ac374d6620cd2f39826a6f360b01c9d8b7c65515",
+      "source_sha256": "917aff53b9823d00f13ee5c30587648e3585b07daa049c7a90c500136da89e6a",
+      "status": "DO_ETA_V171_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "detect163",
+        "oneRoot164",
+        "site168",
+        "paste169",
+        "intersection169",
+        "assemble169",
+        "compact170",
+        "balance165",
+        "safe169"
+      ],
+      "closure": 26934,
+      "lake": "9c3462c194809ea9ae2906d6943c40bf82f97c646f682847ed694552d2a102a8",
+      "direct": "d74734a6943ba16e0b723e80fbc0cbacc1fd603350a3d43724c9f8a66345076c",
+      "parent_olean": "6468b7f1c6820d6c54e70c107f9346097b27d6db9f93fec8bb91d10fa7804f2a"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "39642c657cad5e374902cc464025c75b41a7427b",
+      "run": 52060554918,
+      "jobs": [
+        [
+          160972344503,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160973360973,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:264:14: error: Internal error in mkElimApp: Expected first 4 arguments of motive in conclusion to be one of the targets:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:399:48: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:416:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV171.range171`:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:448:4: error: Tactic `apply` failed: could not unify the conclusion of `isCompact_iff_compactSpace.mp`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:567:58: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:568:28: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:578:25: error: don't know how to synthesize implicit argument `l`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV171.lean:578:17: error(lean.inferBinderTypeFailed): Failed to infer type of binder `j`",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Generalize Route160 induction, specify dependent pairs and slot indices, restrict topology parameters, use compactness of univ and explicit Fin product inverse. Count faults only on source addresses."
+    }
+  ]
+}
