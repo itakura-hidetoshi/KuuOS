@@ -1,0 +1,58 @@
+name: R85DH tree V2
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85dh-v2.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          run-id: 52168419457
+          github-token: ${{ github.token }}
+          pattern: segment-*
+          merge-multiple: true
+      - run: |
+          set -euo pipefail
+          d=research/minimal_core/integration
+          cat "$d"/r85dc_t1.xz.?? | xz -dc > tree.txt
+          g++ -O3 -march=native -ffp-contract=off -std=c++17 "$d/r85dh_join.cpp" -o join
+          ./join > full.txt
+          sha256sum full.txt
+          awk '/^= /{n++} END{print n}' full.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dh-tree
+          path: full.txt
+          retention-days: 7
+  validate:
+    needs: assemble
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+        part: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          name: dh-tree
+      - run: |
+          set -euo pipefail
+          sha256sum full.txt
+          d=research/minimal_core/integration
+          g++ -fopenmp -O3 -march=native -ffp-contract=off -std=c++17 -ftrapv "$d/r85dh_verify.cpp" -o verify
+          if [ "${{ matrix.role }}" = sandbox ]; then arg=candidate; else arg=reference; fi
+          python3 -I -B "$d/r85dh_check.py" "$arg" ${{ matrix.part }}
