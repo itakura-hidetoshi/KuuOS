@@ -1,0 +1,33 @@
+name: R85DH tree V3
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85dh-v3.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+        part: [5]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          run-id: 52180950752
+          github-token: ${{ github.token }}
+          name: dh-tree
+      - run: |
+          set -euo pipefail
+          echo 'f609d3abf83a7eb995d1026f84808e584394e740fddc7be6119b65c7f9ed56d1  full.txt' | sha256sum -c -
+          d=research/minimal_core/integration
+          g++ -fopenmp -O3 -march=native -ffp-contract=off -std=c++17 -ftrapv "$d/r85dh_verify.cpp" -o verify
+          if [ "${{ matrix.role }}" = sandbox ]; then arg=candidate; else arg=reference; fi
+          python3 -I -B "$d/r85dh_refine.py" "$arg" ${{ matrix.part }}
