@@ -294,3 +294,78 @@ jobs:
               assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
           assert sum(s.startswith("CASE ") for s in lines)==1024
           PY
+          python "$dir/marginal_grammar.py" check "$RUNNER_TEMP/measure/gaincases"
+      - name: Verify K14 source binding and kernel regressions
+        run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          python -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+      - name: Run a non-privileged isolated observation service
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          seen=set()
+          for name in ["KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36","KUUOS_CENTRAL_CORE_NATIVE_R37_R60","KUUOS_CENTRAL_CORE_NATIVE_R61_R63","KUUOS_CENTRAL_CORE_NATIVE_R64_R65"]:
+              manifest=json.loads(Path("docs/"+name+"_CANDIDATE.json").read_text())
+              for p,r in manifest["source_members"].items():
+                  assert subprocess.check_output(["git","hash-object",p],text=True).strip()==r["git_blob"]
+                  assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==r["sha256"]
+                  seen.add(p)
+          assert len(seen)==185
+          print("Native sources",len(seen))
+          PY
+          for seed in 3211 3212; do
+          for stride in 1 16; do
+
+          work=$(mktemp -d)
+          key="$seed-$stride"
+          sudo -n systemd-run --unit="k14-$key-$GITHUB_RUN_ID-$GITHUB_JOB-${{ matrix.role }}" \
+            --uid="$(id -u)" --gid="$(id -g)" --wait --collect --pipe \
+            --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+            --property=MemoryAccounting=yes --property=CPUAccounting=yes \
+            --property=RuntimeMaxSec=240 --property=MemoryMax=1G \
+            --setenv=K14_WORK="$work" --setenv=K14_SEED="$seed" --setenv=K14_STRIDE="$stride" \
+            --working-directory="$PWD" --setenv=K14_SCOPE="$GITHUB_SHA" \
+            --setenv=LD_LIBRARY_PATH="$LD_LIBRARY_PATH" \
+            "$(command -v python)" -B research/minimal_core/kansho_release/marginal_grammar.py "${{ matrix.role }}"
+          for f in summary meter records; do cp "$work/$f.json" "$RUNNER_TEMP/measure/$key-$f.json"; done
+          done
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: run-${{ matrix.role }}
+          path: ${{ runner.temp }}/measure/
+  agreement:
+    needs: cycle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: run-*
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          assert Path("run-candidate/cases").read_bytes()==Path("run-reference/cases").read_bytes()
+          assert Path("run-candidate/tracecases").read_bytes()==Path("run-reference/tracecases").read_bytes()
+          assert Path("run-candidate/probecases").read_bytes()==Path("run-reference/probecases").read_bytes()
+          assert Path("run-candidate/rulecases").read_bytes()==Path("run-reference/rulecases").read_bytes()
+          assert Path("run-candidate/frontcases").read_bytes()==Path("run-reference/frontcases").read_bytes()
+          totals={}
+          assert Path("run-candidate/axiscases").read_bytes()==Path("run-reference/axiscases").read_bytes()
+          assert Path("run-candidate/gaincases").read_bytes()==Path("run-reference/gaincases").read_bytes()
+          for seed in [3211,3212]:
+              for stride in [1,16]:
+                  key=f"{seed}-{stride}"
+                  a,b=[Path("run-"+arm) for arm in ["candidate","reference"]]
+                  for f in ("summary","records"):
+                      assert (a/f"{key}-{f}.json").read_bytes()==(b/f"{key}-{f}.json").read_bytes()
+                  d=json.loads((a/f"{key}-summary.json").read_bytes())
+                  assert d["cycles"]==4096 and d["seed"]==seed and d["stride"]==stride and not d["authority"]
+                  meters=[json.loads((p/f"{key}-meter.json").read_bytes()) for p in (a,b)]
+                  assert meters[0]["boot"]!=meters[1]["boot"]
+                  print("MARGINAL_RESULT",key,json.dumps(d["stats"],sort_keys=True),d["trace"])
+          PY

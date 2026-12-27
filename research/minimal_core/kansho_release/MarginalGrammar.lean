@@ -14,7 +14,7 @@ theorem increase (s a : Nat → Bool) (xs : List Nat) :
   | cons i xs ih =>
     unfold delta count at *
     cases hs : s i <;> cases ha : a i <;>
-      simp [List.filter_cons,hs,ha] <;> omega
+      simp [hs,ha] <;> omega
 
 theorem decompose (s a : Nat → Bool) (xs : List Nat) :
     count a xs = delta s a xs + overlap s a xs := by
@@ -23,7 +23,7 @@ theorem decompose (s a : Nat → Bool) (xs : List Nat) :
   | cons i xs ih =>
     unfold delta overlap count at *
     cases hs : s i <;> cases ha : a i <;>
-      simp [List.filter_cons,hs,ha] <;> omega
+      simp [hs,ha] <;> omega
 
 theorem redundant (s a : Nat → Bool) (xs : List Nat) :
     delta s a xs = 0 ↔ count a xs = overlap s a xs := by
@@ -38,7 +38,7 @@ theorem diminishing (s t a : Nat → Bool) (h : ∀ i, s i = true → t i = true
     have e := h i
     unfold delta count at *
     cases hs : s i <;> cases ht : t i <;> cases ha : a i <;>
-      simp [List.filter_cons,hs,ht,ha] at e ⊢ <;> omega
+      simp [hs,ht,ha] at e ⊢ <;> omega
 
 -- A production is present only with a current witness for its two symbols.
 def edge (a b : Nat → Bool) (xs : List Nat) := decide (0 < overlap a b xs)
