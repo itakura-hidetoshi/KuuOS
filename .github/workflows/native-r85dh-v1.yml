@@ -1,0 +1,185 @@
+name: R85DH tree V1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85dh-v1.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          cat r85dc_t1.xz.?? | xz -dc > tree.txt
+          echo 'ab59bec9233b46551ba13a0b512a009800e17533d624561e0cd9259a18467e18  tree.txt' | sha256sum -c -
+          sha256sum tree.txt
+          g++ -fopenmp -O3 -march=native -ffp-contract=off -std=c++17 r85dh_spread.cpp -o spread
+          mkdir bin{0..13}
+          OMP_NUM_THREADS=4 ./spread
+          du -sh bin*
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin0
+          path: research/minimal_core/integration/bin0
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin1
+          path: research/minimal_core/integration/bin1
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin2
+          path: research/minimal_core/integration/bin2
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin3
+          path: research/minimal_core/integration/bin3
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin4
+          path: research/minimal_core/integration/bin4
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin5
+          path: research/minimal_core/integration/bin5
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin6
+          path: research/minimal_core/integration/bin6
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin7
+          path: research/minimal_core/integration/bin7
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin8
+          path: research/minimal_core/integration/bin8
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin9
+          path: research/minimal_core/integration/bin9
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin10
+          path: research/minimal_core/integration/bin10
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin11
+          path: research/minimal_core/integration/bin11
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin12
+          path: research/minimal_core/integration/bin12
+          retention-days: 1
+      - uses: actions/upload-artifact@v6
+        with:
+          compression-level: 1
+          name: bin13
+          path: research/minimal_core/integration/bin13
+          retention-days: 1
+  split:
+    needs: replay
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          name: bin${{ matrix.part }}
+          path: bin${{ matrix.part }}
+      - run: |
+          set -euo pipefail
+          d=research/minimal_core/integration
+          cat "$d"/r85dc_t1.xz.?? | xz -dc > tree.txt
+          g++ -fopenmp -O3 -march=native -ffp-contract=off -std=c++17 "$d/r85dh_spread.cpp" -o spread
+          OMP_NUM_THREADS=2 ./spread ${{ matrix.part }}
+          python3 -I "$d/r85dh_merge.py" segment > part${{ matrix.part }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: segment-${{ matrix.part }}
+          path: part${{ matrix.part }}
+          retention-days: 3
+  assemble:
+    needs: split
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: segment-*
+          merge-multiple: true
+      - run: |
+          set -euo pipefail
+          python3 -I research/minimal_core/integration/r85dh_merge.py > full.txt
+          sha256sum full.txt
+          awk '/^= /{n++} END{print n}' full.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dh-tree
+          path: full.txt
+          retention-days: 7
+  validate:
+    needs: assemble
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+        part: [0,1,2,3,4,5,6]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/download-artifact@v7
+        with:
+          name: dh-tree
+      - run: |
+          set -euo pipefail
+          sha256sum full.txt
+          d=research/minimal_core/integration
+          g++ -fopenmp -O3 -march=native -ffp-contract=off -std=c++17 -ftrapv "$d/r85dh_verify.cpp" -o verify
+          if [ "${{ matrix.role }}" = sandbox ]; then arg=candidate; else arg=reference; fi
+          python3 -I -B "$d/r85dh_check.py" "$arg" ${{ matrix.part }}
