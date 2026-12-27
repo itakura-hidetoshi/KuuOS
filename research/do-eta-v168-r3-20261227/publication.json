@@ -1,0 +1,532 @@
+{
+  "tag": "do-eta-v168-r3-20261227",
+  "canonical_publication": true,
+  "main_observed": "d6d372537514d410e98ee899e61358a33f795d97",
+  "merge": "d6d372537514d410e98ee899e61358a33f795d97",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV168.lean",
+  "blob": "c416307c882c008a5f792d422fb7b0204c7409a3",
+  "pr": 4175,
+  "formal_head": "46b8210ee8f2c3dad47536ebe8039b18b270afc2",
+  "formal_base": "82f2ca72258868d8370f3bc14c744690cd7a4863",
+  "parallel_changes": [
+    {
+      "filename": "formal/KUOS/Architecture/QiC60CatalogueV7_147.lean",
+      "status": "added",
+      "additions": 1226,
+      "deletions": 0,
+      "changes": 1226,
+      "previous_filename": null
+    },
+    {
+      "filename": "formal/KUOS/Architecture/QiC60KanV7_143.lean",
+      "status": "added",
+      "additions": 840,
+      "deletions": 0,
+      "changes": 840,
+      "previous_filename": null
+    }
+  ],
+  "governance": {
+    "run": 52040231513,
+    "jobs": [
+      [
+        160906991827,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160907211900,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160907211916,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160907212165,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160909199116,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52041008228,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52041008270,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52041008285,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52041008237,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52041008382,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- Prove cancellation and faithful transport of raw Link composites, and the elementary whiskering exchange. Reduce all five contextual spin equations to raw link equalities, retaining the site equivalences and both swallowtails. The raw pentagon, nested exchange and unconditional tricategorical universality remain open.",
+    "- Construct a representing cone from a meet in the special case of subsingleton 1-cell and 2-cell types. Arbitrary transitions need not be equivalences. No unconditional existence for arbitrary bicategories.",
+    "- Construct a continuous surjection from selected Five streams onto all compatible sequences retaining actual extension isomorphisms, iff every stage fills, under finite objects and finite Hom assumptions.",
+    "- Prove optimal competitive ratio 3/2 for deterministic feasible online selection under charge165 with current pool and wire known. Lower bound uses zero wire, arbitrary state, adaptive pools, empty common seed and arbitrary additive constant. For unknown costs sublinear regret holds under sublinear cumulative forecast error and drift.",
+    "- Execute and replay list-based recovery. Given initial integrity, one surviving source in the roster each round, at most one local failure per step, and enough cumulative locally quiet steps, all local copies persist after each repair."
+  ],
+  "validation": {
+    "run": 52038973123,
+    "jobs": [
+      [
+        160902986472,
+        "sandbox",
+        "success"
+      ],
+      [
+        160904692376,
+        "independent",
+        "failure"
+      ]
+    ],
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v6",
+        "success"
+      ],
+      [
+        "Materialize exact first parent without a second network checkout",
+        "success"
+      ],
+      [
+        "Bind exact candidate, catalog source scope and certified parent",
+        "success"
+      ],
+      [
+        "Restore verified current canonical cache",
+        "success"
+      ],
+      [
+        "Restore dependency workspace",
+        "success"
+      ],
+      [
+        "Reuse dependencies only from the workspace cache",
+        "success"
+      ],
+      [
+        "Install exact Lean",
+        "success"
+      ],
+      [
+        "Require verified cache before parent build",
+        "success"
+      ],
+      [
+        "Verify pins, materialize missing parent target, and check actual import",
+        "success"
+      ],
+      [
+        "Verify the reflection and universal comparison in Lean",
+        "success"
+      ],
+      [
+        "Verify 17 actual theorems with pinned Lean MCP",
+        "success"
+      ],
+      [
+        "Bind distinct runner and compare independent records",
+        "failure"
+      ],
+      [
+        "Preserve actual success or failure evidence",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v6",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "audit_replay": {
+      "head": "484da236244c82108776279e63a5c2368d040ca9",
+      "run": 52040175253,
+      "jobs": [
+        [
+          160906811743,
+          "independent",
+          "success"
+        ]
+      ]
+    },
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 28,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Edge168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "action168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "chain168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cone168": [
+          "propext"
+        ],
+        "events168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "exchange168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fill168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "found168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "inject168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "lower168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "match168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "meet168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "normalize168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paths168": [],
+        "persistent168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ratio168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawLocal168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawPentagon168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawSquare168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reduction168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "regret168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "replay168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "retract168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scan168": [],
+        "scheduled168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "site168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "state168": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "57138a46eafa8dfdc8cfec6160cdadcfcff06145",
+      "candidate_blob": "c416307c882c008a5f792d422fb7b0204c7409a3",
+      "candidate_head": "01a4faff3dca5580613c700e1ff92a5323ec3132",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "4cd88d1ef08a961c2c396cfb947dea70111470076bedd61e654e435f3da893c7",
+        "candidate-blob.txt": "82bcc1a62f376e3f3d0d41ec112ebc2f176b00b57aeece78d2eeb9ca0038950e",
+        "candidate.lean": "fb37633f6ce79ac18c627759030d9592b6466d8afbf97cb3c8aeaab771ca7f7f",
+        "closure.txt": "9e1e0478d4d8d7bdb27418850492ac073fe394aac451bfc8829f277881debe87",
+        "direct-axioms.json": "5289b0034f7577302d2a514f73129aac74385c72dd928cc051b5da51afafa618",
+        "direct-receipt.json": "73fff120462b5b58bc1b77522d6fd2041d5e229155d329e7097f06793b5aacff",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "da7655bc111e6da4d0850306bb276eb239cc7347294c9a3696790893d08e564e",
+        "parents.json": "577d17dea0bfbb83cf4a15ecf9f0c3afaf8b291a60311fce5aece255f8138b42",
+        "proposal.txt": "7e61c5c2967680f922dae76242de1f4b58a791adeca8568b54b58177b8ae92b0"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000467584,
+      "independent_zip_sha256": "30035e46c74a42c3d1211b65df2ec363fd4f83e7596ba59e3aa373aa4c95bc7b",
+      "mcp_axioms": {
+        "chain168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exchange168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fill168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "found168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "inject168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "lower168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "meet168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "persistent168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ratio168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawPentagon168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawSquare168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reduction168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "regret168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "replay168": [
+          "Quot.sound",
+          "propext"
+        ],
+        "retract168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scheduled168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "site168": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "original_failure": "stale v166 proof dependency list",
+      "original_run": 52038973123,
+      "receipt_digest": "b320e401526ae11b09c91d62f8685408ae7c99a65405089c1e6047c90e915fb6",
+      "sandbox_runner": 1000467580,
+      "sandbox_zip_sha256": "833d64a51b568e6b02d6a675ce7594b9c85ced515a36ce09616dfe0f48f60459",
+      "source_sha256": "fb37633f6ce79ac18c627759030d9592b6466d8afbf97cb3c8aeaab771ca7f7f",
+      "status": "DO_ETA_V168_R3_INDEPENDENT_REPLAY_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "site164",
+        "composition165",
+        "criterion167",
+        "spinLink161",
+        "represent167",
+        "selectedV7131Detect",
+        "decode167",
+        "localFinite164",
+        "finiteStage164",
+        "balance165",
+        "regret166",
+        "mobile166",
+        "integrity161"
+      ],
+      "closure": 20058,
+      "lake": "d8a53d806515f0b838f30a48ec0352ae54d178a260ad83bda57421d7d59c603d",
+      "direct": "0e113d5c120747131c7a63fe7f1723cb025c2a33c18186b58ee4eef3b96861a1",
+      "parent_olean": "a668253794d1c3a079ca81d157673741cf5fe0d70bc3f1075c1c32ee089e7983"
+    }
+  },
+  "repairs": [
+    {
+      "head": "d12d3f53309ce63332e170ebb82a76337591eb1f",
+      "run": 52037978243,
+      "jobs": [
+        [
+          160899817052,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160901092882,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:342:7: error: unused variable `n`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:555:6: error: omega could not prove the goal:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:661:4: error(lean.unknownIdentifier): Unknown identifier `run161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:666:8: error(lean.unknownIdentifier): Unknown identifier `run161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:676:6: error(lean.unknownIdentifier): Unknown identifier `crash161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:677:4: error(lean.unknownIdentifier): Unknown identifier `schedule166`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:678:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:699:14: error(lean.unknownIdentifier): Unknown constant `scheduled168`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:704:6: error(lean.unknownIdentifier): Unknown identifier `crash161`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:711:14: error(lean.unknownIdentifier): Unknown identifier `missing166`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:708:77: error: unsolved goals",
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Remove unused glue binder. Reduce zero wire costs before arithmetic. Reopen v161 and v166 in executable recovery section after noncomputable scope."
+    },
+    {
+      "head": "b1b9099aa219668fac5af691ea37f831481c2ed3",
+      "run": 52038434917,
+      "jobs": [
+        [
+          160901267887,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160902833682,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:673:14: error: Tactic `rfl` failed: The left-hand side",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:673:14: error: Tactic `rfl` failed: The left-hand side",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:693:37: error: Invalid argument name `s` for function `Iff.mpr`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV168.lean:694:51: error: Application type mismatch: The argument",
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Make executable send branch pointwise for definitional replay against send161. Give destination membership its full filter type."
+    },
+    {
+      "head": "01a4faff3dca5580613c700e1ff92a5323ec3132",
+      "run": 52038973123,
+      "jobs": [
+        [
+          160902986472,
+          "sandbox",
+          "success"
+        ],
+        [
+          160904692376,
+          "independent",
+          "failure"
+        ]
+      ],
+      "errors": [
+        "AssertionError: width165",
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Independent runner passed Lean MCP, then failed on stale v166 width165 dependency. Replayed the digest-pinned original evidence against the actual v168 reuse list on a fresh runner. No Lean source change."
+    }
+  ]
+}
