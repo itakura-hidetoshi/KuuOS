@@ -1,0 +1,66 @@
+name: K14 native prerequisite audit
+on:
+  push:
+    branches: [research/kansho-k14-resource-rollback-20261227]
+    paths: [.github/workflows/kansho-native-prerequisites.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 643dd8882210be4630984fb78371ece9b7337b2b
+          persist-credentials: false
+      - name: Check current sources against the native manifests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 643dd8882210be4630984fb78371ece9b7337b2b
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          paths=set()
+          for name in ["KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36","KUUOS_CENTRAL_CORE_NATIVE_R37_R60","KUUOS_CENTRAL_CORE_NATIVE_R61_R63","KUUOS_CENTRAL_CORE_NATIVE_R64_R65"]:
+              m=json.loads(Path("docs/"+name+"_CANDIDATE.json").read_text())
+              for p,rec in m["source_members"].items():
+                  assert subprocess.check_output(["git","hash-object",p],text=True).strip()==rec["git_blob"],p
+                  assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==rec["sha256"],p
+                  paths.add(p)
+              print("SOURCE",name,len(m["source_members"]))
+          print("DISTINCT",len(paths))
+          PY
+      - name: Verify historic archive availability without unpacking or executing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          for name,aid in {"r61.zip":"16571958127","r60r6.zip":"16568392191","r62r1.zip":"16574097618","r62r2.zip":"16575116970","r62i.zip":"16574134762","r63r1.zip":"16575659997","r63r2.zip":"16578037870","r63i.zip":"16582106580","formalr1.zip":"16582930714","formalr2.zip":"16584062674","r64-independent.zip":"16588835208","r65-r1-failure.zip":"16589066167","r65-r2-failure.zip":"16590565811","r65-r3-failure.zip":"16590263679","r65-r4-failure.zip":"16596267595","r65-r5-failure.zip":"16596553774"}.items():
+              url=os.environ["GITHUB_API_URL"]+"/repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/artifacts/"+aid
+              def fetch(suffix):
+                  return subprocess.run(["curl","--retry","2","-fsSL","-H","Authorization: Bearer "+os.environ["GH_TOKEN"],url+suffix],stdout=subprocess.PIPE)
+              meta=fetch("")
+              if meta.returncode:
+                  print("ARCHIVE",name,aid,"NO_DATA")
+                  continue
+              info=json.loads(meta.stdout)
+              assert str(info["id"])==aid
+              if info["expired"]:
+                  print("ARCHIVE",name,aid,"EXPIRED")
+                  continue
+              data=fetch("/zip")
+              if data.returncode:
+                  print("ARCHIVE",name,aid,"NO_DATA")
+                  continue
+              digest=hashlib.sha256(data.stdout).hexdigest()
+              assert info["digest"]=="sha256:"+digest,aid
+              print("ARCHIVE",name,aid,"MATCH",digest,info["expires_at"])
+          PY
