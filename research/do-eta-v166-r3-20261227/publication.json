@@ -1,0 +1,393 @@
+{
+  "stage": "do-eta-v166-r3-20261227",
+  "parallel": {
+    "current": "2a386dc887089c10b3a273181b59365509536c2e",
+    "changes": [
+      [
+        "formal/KUOS/Architecture/QiC60SelectionV7_146.lean",
+        "added"
+      ]
+    ]
+  },
+  "base": "8608263bb2e57ca70b92cc6b3d7d4757a4915f1c",
+  "validation": "fd5480375386f69f7a9db25f3b428b01b147dc52",
+  "formal": "62f70cf23cdcc17e2703b7fbc2e73af178a90c40",
+  "pr": 4170,
+  "merge": "e1dca22f61308746e4c41b357484ac6d83273200",
+  "lean": "formal/KUOS/Architecture/DependentOriginationEtaV166.lean",
+  "blob": "be8dc4b6a63a000d9e337fa435b56ef12b47ef11",
+  "run": 52027571617,
+  "jobs": [
+    160866031417,
+    160867669930
+  ],
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 34,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Peak166": [],
+      "View166": [
+        "propext"
+      ],
+      "channel166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classify166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "code166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comp166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "continuous166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forecast166": [],
+      "four166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "graph166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "invert166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "learn166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lift166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "loss166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "missing166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "mobile166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "need166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "overlap166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pentagon166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullCell166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pullObj166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "regret166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repair166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "schedule166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "settle166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "square166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symbol166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twice166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "vertical166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "8608263bb2e57ca70b92cc6b3d7d4757a4915f1c",
+    "candidate_blob": "be8dc4b6a63a000d9e337fa435b56ef12b47ef11",
+    "candidate_head": "fd5480375386f69f7a9db25f3b428b01b147dc52",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "7af3cb95654085ede90aa16b81d4b8bdf39c1f55b095b3242aa91cff7bf660ad",
+      "candidate-blob.txt": "e27ec538b2ce80e0db48db1ff82076f3a6e0a65ae6b0ba28a4eaf9bae317b756",
+      "candidate.lean": "f4fa5a5e073241f2a4a662d3fb58b9611fa73c9be8440358b1e10a1300e34a5c",
+      "closure.txt": "8675bbf8175aed7224dc29b7bd90db0ffe61a78aa3b6b08e0f255ab2c0efad19",
+      "direct-axioms.json": "6b5a32c971aea9423923e7a40c7c6f6367e144844ab9d470d09e492eea144fb7",
+      "direct-receipt.json": "84f84776b2c3b4003d9171f60d5c72f9bce0142772dab59e70f75694cc625311",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "a8185d6ff8a9e2755f545f943e76b1b798228858c1ab577d009d6204b9acffd8",
+      "parents.json": "c497463bab7e4a98d339c3e809e6d0776bf49e1c053ececcc307725d43a965b6",
+      "proposal.txt": "8b5995083845ada641e3f19a6f5b8aee1dff9a1004f41321ccb6b396d13f557a"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000467390,
+    "mcp_axioms": {
+      "classify166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "continuous166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "five166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "four166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "graph166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "invert166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lift166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "loss166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mobile166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "overlap166": [
+        "Quot.sound",
+        "propext"
+      ],
+      "regret166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repair166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "settle166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symbol166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "twice166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "vertical166": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "4efcf2df762d3b3263710d5036b2e7ff5f15b62c5e03822495cb8340799754cd",
+    "sandbox_runner": 1000467377,
+    "sandbox_zip_sha256": "7d7b5b29111b83b9013d58bf7cc5355655c9d100be5bdac8b01f87c2775c8765",
+    "source_sha256": "f4fa5a5e073241f2a4a662d3fb58b9611fa73c9be8440358b1e10a1300e34a5c",
+    "status": "DO_ETA_V166_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "site164",
+      "composition165",
+      "width165",
+      "rotations162",
+      "cell162",
+      "lower162",
+      "transition161",
+      "genuineJoint",
+      "selectedV7131Detect",
+      "choice165",
+      "balance165",
+      "integrity161",
+      "surviveCrash161"
+    ],
+    "closure": 27158,
+    "lake": "88d76e463574ad29c0ca5e074684ffe5d197bc5a19ee7b5728e12e25e1ab81b0",
+    "direct": "700cfacc6e6cae9f0bcf8721c1fb766d0dbad6a4e5e1c76015ccbc593c633104",
+    "parent_olean": "5145b435a77401e1a8e23f40a44a6420efc798fa7dacdabf1c71c5a249448e35"
+  },
+  "governance": {
+    "a": [
+      52028715513,
+      "KuuOS PR Governance Gate",
+      "completed",
+      "success"
+    ],
+    "jobs": [
+      [
+        160869710635,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160869890229,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160869890300,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160869890481,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160872245130,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ],
+    "sha": "62f70cf23cdcc17e2703b7fbc2e73af178a90c40"
+  },
+  "prior": [
+    {
+      "run": 52027154168,
+      "sha": "ca82a7662af5c2fd343b79da4338cf8bcf926107",
+      "job": 160864698142,
+      "step": [
+        "Bind exact candidate, catalog source scope and certified parent"
+      ],
+      "diagnostics": [
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Bind parent by the verified v165 blob and separate declaration names from the theorem list for MCP."
+    },
+    {
+      "run": 52027213729,
+      "sha": "5fb8e3f3cfeb75243497adaca955b8bf3cbbbf2e",
+      "job": 160864892142,
+      "step": [
+        "Verify the reflection and universal comparison in Lean"
+      ],
+      "diagnostics": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV166.lean:372:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV166.lean:400:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV166.lean:418:57: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV166.lean:439:76: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV166.lean:634:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV166.loss166`:",
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Use componentwise naturality and pentagon equations after reassociation, qualify map_id, evaluate the indexed list before unfolding, scope loss166 without DecidableEq V."
+    }
+  ],
+  "scope": "Classify actual peaks at arbitrary depth. Give a necessary and sufficient square and pentagon criterion, reducing width four to pentagons alone. General commutation and full tricategorical coherence remain open. Construct Hom-tower test functors, their 2-cell action and invertible compositor without assuming transition equivalences. No representability assumption is inferred. Derive continuous genuine Five stream readout and closed shift matching. This does not encode arbitrary local fillers. Improve the fixed-price bound to factor two plus the seed cost. Prove a general previous-cost predictor bound with variation and state terms. Bound deficits under changing destinations and erasure, with stabilization under a surviving source schedule and eventual protection.\n\n[Independent validation](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52027571617). Validation base 8608263bb2e57ca70b92cc6b3d7d4757a4915f1c formal base 2a386dc887089c10b3a273181b59365509536c2e validation fd5480375386f69f7a9db25f3b428b01b147dc52 blob be8dc4b6a63a000d9e337fa435b56ef12b47ef11 receipt 4efcf2df762d3b3263710d5036b2e7ff5f15b62c5e03822495cb8340799754cd."
+}
