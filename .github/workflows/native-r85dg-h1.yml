@@ -1,0 +1,40 @@
+name: R85DG opposite H1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85dg-h1.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+        part: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: research/minimal_core/integration
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          p=${{ matrix.role }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          if [ "$p" = sandbox ]; then role=candidate; else role=reference; fi
+          g++ -std=c++17 -O3 -ftrapv "$d/r85dg_branch.cpp" -o branch
+          python -I -B "$d/r85dg_h1.py" "$role" ${{ matrix.part }} | tee "$p/result.json"
+          cat "$p/boot"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: dg-h1-${{ matrix.role }}-${{ matrix.part }}
+          path: ${{ matrix.role }}
