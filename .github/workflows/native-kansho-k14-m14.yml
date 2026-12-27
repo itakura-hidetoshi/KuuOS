@@ -1,0 +1,39 @@
+name: Kansho K14 m14
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k14-m14.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 44d1528dd37f3921e71f7bc3b99e385304b7bb93
+          p=${{ matrix.lane }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          sha256sum "$d"/{kansho_k2.py,kansho_k4.py,kansho_k5_trial1.py,kansho_k6_trial1.py,kansho_k10_counterfactual.py,kansho_k11_unknown.py,kansho_k12_guard.py,kansho_k14_memory.py} | tee "$p/inputs"
+          python -I -B "$d/kansho_k14_memory.py" "$p" > "$p/result.json"
+          sha256sum "$p/result.json"
+          echo "abd343cb8584fed9552c29fb93dfb0ddd956cf8226bf9f7e0adec37902347abc  $p/result.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kansho-k14-m14-${{ matrix.lane }}
+          path: ${{ matrix.lane }}
