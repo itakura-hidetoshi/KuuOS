@@ -1,0 +1,450 @@
+{
+  "tag": "do-eta-v179-r3-20261227",
+  "canonical_publication": true,
+  "main_observed": "5a883a1930396b20d2e7d66a3f0d117733da302c",
+  "merge": "5a883a1930396b20d2e7d66a3f0d117733da302c",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV179.lean",
+  "blob": "9c85acb8e742882ec77164a548eea76adfdd65ba",
+  "parallel_additions": [
+    ".github/workflows/kansho-pareto-observers.yml",
+    "formal/KUOS/Architecture/QiC60KanV7_150.lean",
+    "research/minimal_core/kansho_release/ObserverFront.lean",
+    "research/minimal_core/kansho_release/observer_front.py"
+  ],
+  "pr": 4204,
+  "pre_merge_main": "07037f96db644713f9f2cf23e4658480a2b4d5f9",
+  "formal_head": "75b2226ff86426d316c40674afe61b375fbe24b5",
+  "formal_base": "dc25a17049fd0efb35827ca6ecbf8d3d314541af",
+  "governance": {
+    "run": 52099514591,
+    "jobs": [
+      [
+        161096906283,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161097096582,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161097096587,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161097096603,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161098637374,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52100129709,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52100129900,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52100129641,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52100129648,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52100129774,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "represented179 uses v52 repModExt for actual representables. repAnchor179 transfers this to a component through a functor injective on its endomorphisms. The existence of this comparison for every extension is not established.",
+    "residual179 tests only the v178 core pairs surviving compatibility across objects. bridge179 uses two parallel maps. defect179 kills actual elementary rotations under coverage by the paired tests, without requiring either core to be empty. Unconditional tricategorical universality remains open.",
+    "stage179, test179 and apex179 allow an arbitrary finite observation stage in a nonstationary tower with fully faithful transition functors on all hom categories. A cone with the identity leg up to isomorphism at that stage represents the pseudolimit.",
+    "ball179 and classify179 characterize tied minima in the PiNat ultrametric on genuine Five joint coordinates. patch179 realizes a specified optimum by a continuous selector. paths179 equates global uniqueness of continuous optimal selectors with pointwise uniqueness.",
+    "hidden179 gives NB(1−1/k) for fixed k, a seed space of arbitrary support, normalized event masses, past labels and a hidden current label. equalizer179 gives equality under uniform marginals. This concerns extra charges, excluding switching and the offline comparator.",
+    "epoch179 and grants179 derive invalidation epochs and allocation from observations. exact179 identifies the current barrier with simultaneous readiness. restart179 characterizes repeated restarts under cofinal losses. The model assumes instantaneous readings and sufficient physical capacity."
+  ],
+  "validation": {
+    "run": 52098332658,
+    "jobs": [
+      [
+        161093160254,
+        "sandbox",
+        "success"
+      ],
+      [
+        161094748974,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 30,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "apex179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "at179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ball179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "best179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bill179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bridge179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "classify179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "defect179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "epoch179": [],
+        "epochBound179": [
+          "Quot.sound",
+          "propext"
+        ],
+        "equalizer179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exact179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fix179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gap179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "grants179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hidden179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "idle179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paired179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "patch179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paths179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ready179": [],
+        "repAnchor179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represented179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residual179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stage179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "test179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "up179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "valid179": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "dc25a17049fd0efb35827ca6ecbf8d3d314541af",
+      "candidate_blob": "9c85acb8e742882ec77164a548eea76adfdd65ba",
+      "candidate_head": "67f57ddd8cf01141ecd9d24453726a77362c7ae3",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "f154b18db5325b8dc4b854cf3a7d6ea4cf8484fb2c81e0f42f914ef0de072314",
+        "candidate-blob.txt": "040a158ace17ac8b3571d748384cf43383be6fdd555c83ee2789358f6ab370fe",
+        "candidate.lean": "284c996eea91f7a82f220e70e615fcf443891044b6778566836f4069f2979baf",
+        "closure.txt": "e06153c4a4be2700ec35ab76018e3677e964a377f47b1d1eb26470ee4f6eba39",
+        "direct-axioms.json": "2cc655b1de3736f7430acfe3f15c1eff7471dda76ad2064190c6cc09e26af648",
+        "direct-receipt.json": "ae2be41dd1391abbe20571f99227cf728df0d47318db2c76141e753d429d1739",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "71783f38f88cb0b5798fc93d70d88f59dc6f7ec8b72cdee5be9252949958b580",
+        "parents.json": "df45ec012c050fea8738ab581d1a89066ab12b7986d73ba102eef3ad1c8cc5d0",
+        "proposal.txt": "43b06fadfb1870047f2c72a7efd2b280d196d329c87e3b06e499b298ed18edd7"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000471139,
+      "mcp_axioms": {
+        "apex179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ball179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bridge179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "classify179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "defect179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "epochBound179": [
+          "Quot.sound",
+          "propext"
+        ],
+        "equalizer179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exact179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fix179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fresh179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "hidden179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "idle179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "patch179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paths179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "repAnchor179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represented179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residual179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stage179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "test179": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "valid179": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "03014dbfd8a17fa622184bf9e726834d09a9ef2fc84b307146ad54b8fe53aaed",
+      "sandbox_runner": 1000471052,
+      "sandbox_zip_sha256": "362691ddece921075c26e00b876135be25b45b6f492ca0c0bf6b3515b875ec7c",
+      "source_sha256": "284c996eea91f7a82f220e70e615fcf443891044b6778566836f4069f2979baf",
+      "status": "DO_ETA_V179_R3_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "repModExt",
+        "doubleCore178",
+        "elementary165",
+        "zeroS",
+        "comparison169",
+        "nearest178",
+        "safeEpoch175"
+      ],
+      "closure": 20720,
+      "lake": "1e4e567c825324b8eb5d96980b7e733c4ab22a67cf9c305d2bdc8ff4c96ededa",
+      "direct": "6a4ac4d4103439c1d0cf035f4f748c3eca80596a1ca5df80f94e75ca17765a52",
+      "parent_olean": "764642f0005bb7992155895e9d5d85a66a00bc7acab664261c95655fc8776512"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "36ab5d991aec53df3421d3e1ff2ed998221322cf",
+      "run": 52097421130,
+      "jobs": [
+        [
+          161090219767,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161091269636,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:7c7e3640e43f7d5f890f91ae5af4512ff602e90e2fa19eeaef8145e383254f0d"
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:397:33: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:397:14: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:472:31: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:492:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV179.equalizer179`:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:553:4: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:558:30: error: This simp argument is unused:"
+      ],
+      "revision": "Reverse the conjugation for the lifted arrow, use NeZero.pos, omit the redundant instance and derive the Boolean complement. Add parallel probes and continuous optimal patching."
+    },
+    {
+      "head": "06c1868566914d9214856deb1d87692c7764a332",
+      "run": 52097812431,
+      "jobs": [
+        [
+          161091474342,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161092926449,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:04171ddd7c7948f0a8128e4791502f303c580f582e8ec09979281cbaca99f7b9"
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:494:10: error(lean.unknownIdentifier): Unknown identifier `isClosed_iff_isOpen_compl.mpr`",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:495:4: error: No goals to be solved",
+        "formal/KUOS/Architecture/DependentOriginationEtaV179.lean:510:4: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal"
+      ],
+      "revision": "Use open complement via neighborhoods and expose the conditional selector by beta reduction."
+    }
+  ]
+}
