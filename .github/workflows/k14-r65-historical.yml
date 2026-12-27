@@ -20,6 +20,9 @@ jobs:
           ref: 29f25121b8ec7dff9b7b8d5768a26a58075ed43d
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
       - name: Bind exact merged canonical source and historical verification inputs
         shell: bash
         env:
@@ -113,6 +116,16 @@ jobs:
           done
           "$PY" -I -B "$F/research/minimal_core/integration/r64_live_stale_request_rejection.py" finish "$F" "$RUNNER_TEMP/r64-r62-fixed" "$T" "$D/reexecution"
           "$PY" -I -B 'research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py' finish "$GITHUB_WORKSPACE" "$R" "$F" "$T" "$D"
+      - name: Preserve CPU and elapsed observations on refusal
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,sys
+          print("INTERPRETER",sys.version)
+          for p in sorted((pathlib.Path(os.environ["RUNNER_TEMP"])/"r64-evidence").glob("r65-cycle-*.json")):
+              rec=json.loads(p.read_bytes())
+              print("METER",p.name,{k:v for k,v in rec.items() if type(v) in (int,str) and ("cpu" in k or "elapsed" in k or "reason" in k)})
+          PY
       - uses: actions/upload-artifact@v6
         if: always()
         with:
