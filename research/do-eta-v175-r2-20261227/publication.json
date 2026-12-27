@@ -1,0 +1,449 @@
+{
+  "tag": "do-eta-v175-r2-20261227",
+  "canonical_publication": true,
+  "main_observed": "250c97c82dffe5d8f12b8d5d5a39fbcf8d2a0b3f",
+  "merge": "250c97c82dffe5d8f12b8d5d5a39fbcf8d2a0b3f",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV175.lean",
+  "blob": "e05f192a581cb0f9f31038b32a91f27abc5b18b1",
+  "pr": 4191,
+  "parallel_pr": 4190,
+  "tree_excluding_research_and_github": "c3b0e6231ecf70314b6ef516b2ac8500768696b3",
+  "formal_head": "7c85cf91deadd0ee4e93ad8597c82a4d2ff87732",
+  "formal_base": "6f0fdab985ee64cdb79d7e1828deba78be586652",
+  "governance": {
+    "run": 52081229110,
+    "jobs": [
+      [
+        161038209598,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161038428384,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161038428394,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161038428440,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161040497020,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52082004004,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52082003970,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52082004051,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52082003945,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52082003946,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- siteDepth175 returns the least successful finite stage or none on the actual observed site components. The construction uses classical existence tests. resolve175 derives coverage without an input rank when each nonempty subset contains a seed or a component detected by finitely many outside components.",
+    "- force175 instead considers the support moved by a modification. Only automorphisms satisfying endomorphism naturality need detection across that cut. No finite observer bound is needed. root175, separate175, pentagon175 and universal175 connect this to the actual rotations. The general cut condition and unconditional tricategorical universality remain open. obstruction175 retains unavailable depths and excludes short chains when independence fails.",
+    "- apex175 represents the intersection by stage one with tail lifting and fully faithful transitions. split175 constructs the idempotence isomorphism for a retraction of the first transition.",
+    "- rawIff175 characterizes continuous surjectivity from the genuine joint stream range to metric Raw171 by compactness and nonemptiness. This parametrization uses the first projection and does not assert preservation of endpoints.",
+    "- For the specific play171 rule and arbitrary observation masks, alternating tie breaks force exact costs 3N versus 2N with zero wire costs. Even with additive slack, this gives a 3/2 lower bound for this rule, not a minimax claim over all policies.",
+    "- eventual175 characterizes eventual continuous readiness by eventual simultaneous correctness under validity, causality, fair refresh, bounded epochs and invalidation of stale positive reports. No unrestricted liveness under permanent partitions."
+  ],
+  "validation": {
+    "run": 52079941967,
+    "jobs": [
+      [
+        161034057371,
+        "sandbox",
+        "success"
+      ],
+      [
+        161035907616,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 33,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "absent175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "apex175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "choice175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cost175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cover175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cut175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depth175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depthSpec175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "detects175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "eventual175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "finiteCut175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "flip175": [],
+        "force175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independent175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mono175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "naturalCut175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "noise175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "play175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pool175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "raw175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawIff175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "renewal175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "resolve175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "root175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safeEpoch175": [
+          "propext"
+        ],
+        "separate175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "siteDepth175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "split175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tail175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "81a51e37c9b687c2018c261873206f4cef29129d",
+      "candidate_blob": "e05f192a581cb0f9f31038b32a91f27abc5b18b1",
+      "candidate_head": "d9fec8a92d6bfeb54c7db33a385d3c6b2869d111",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "dbe5cc1340724663bae3dcb556f2f2b59e3c91001d247d61fb9cabc4ee07440d",
+        "candidate-blob.txt": "c273bbecd88d5883446a207466caae2db17d7ffa4d6df0a06fecf5dfdd1c5333",
+        "candidate.lean": "48410f3b27e394bd2ff6bbf397abe9331044c32ecb572db5a6f452c840507608",
+        "closure.txt": "3cce971688dd6c7ad6c2f41925c764497be83d61f2770d2d5188fe4e3100937d",
+        "direct-axioms.json": "b123f208013e0ee5b347322e0262bea61a98eb620511621f855061b54b54a453",
+        "direct-receipt.json": "8bb17fdd8b5c5ffaebdab378878a322f7a3d67e510914b2112cced844350deb6",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "5a048769386c31f9466d159fac48260f3f8c1a17367cd516ffd48d7b5a0d99f8",
+        "parents.json": "2a42445f558cb022b2f5c8df8170a4fe3b0e36ce10dd6944485db7ee672830af",
+        "proposal.txt": "bc6fbc330ac262c45e1613c4dac769452ccc464afefeb54481c6927d124dcbd0"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000469794,
+      "mcp_axioms": {
+        "absent175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "apex175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "choice175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cost175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cover175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "depthSpec175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "eventual175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "force175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "independent175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mono175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "raw175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawIff175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "renewal175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "resolve175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "root175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safeEpoch175": [
+          "propext"
+        ],
+        "separate175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "split175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tail175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal175": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "cb769c822dc07cc03f306e3a076d9f418af29ae0d10489ccc3a969c171bd78c4",
+      "sandbox_runner": 1000469793,
+      "sandbox_zip_sha256": "6c64bd886a16be1cab0053d204ec7d5799296d50738a56598ca40118b6a44055",
+      "source_sha256": "48410f3b27e394bd2ff6bbf397abe9331044c32ecb572db5a6f452c840507608",
+      "status": "DO_ETA_V175_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "short165",
+        "root173",
+        "separates172",
+        "universal172",
+        "residualLaw172",
+        "obstruct174",
+        "distinguish173",
+        "intersection169",
+        "faithful166",
+        "compact174",
+        "compact173",
+        "balance165",
+        "sound174",
+        "live174"
+      ],
+      "closure": 25731,
+      "lake": "d3bca56d1c60e695f359701cbcbcfcea80f0503078f6869b7d9e63d337a09826",
+      "direct": "8d09b363d232ef8a5749a12991abe464a5a12c6f55716cb91a9429d544b5ddd3",
+      "parent_olean": "cd894bc530949fab25e34593ea3a89a8dceb61608e076726ba8c02e3491a6be0"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "b5486ebad6ae33dadb599c8e6966e9a057a0da8c",
+      "run": 52079331149,
+      "jobs": [
+        [
+          161032091853,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161033911079,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": "sha256:f818e216d053614c0ece0ff67ea290a03557ef5ef34c74682c83083bff2b552d",
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV175.lean:577:26: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `flip175 (n + 1)` is a value of type"
+      ],
+      "revision": "Replace the Boolean value supplied to rw with its recurrence equation and prove the singleton difference cardinality."
+    }
+  ]
+}
