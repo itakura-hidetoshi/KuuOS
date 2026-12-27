@@ -49,4 +49,4 @@ K2の単方向代表を両方向に拡張。候補は faceAt の直接転記、�
 
 検証 SHA 43277ad24e2281ea8951e9d59116ab8649757a0c。[run 51963285332](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/51963285332) の sandbox 160661211275 と independent 160661211040 は成功。18＋6定理。R1とR2は累積加算しない。Lean 4.30.0-rc2、mathlib 5450b53e5ddc75d46418fabb605edbf36bd0beb6。両ログの全公理を照合し propext、Classical.choice、Quot.sound の範囲。既存入力を含む support の GrayGrade 文字列検査と新規ソースの禁止構文検査を通過。これらは哲学的独立性の証明ではない。別件 R58 run 51963283357 は failure。検証後の R85CV F3 の証拠追加を保持した。
 
-再現は .github/workflows/native-kansho-k3-r3.yml に従う。Python側のみの場合はこのディレクトリで python kansho_k3_oracle_r3.py reference を実行し、第2引数にLean出力の rows を指定すると全行比較になる。
+再現は https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f5cb276784357171370d627b9cdf2735eeb9be2b#native-kansho-k3-r3.yml に従う。Python側のみの場合はこのディレクトリで python kansho_k3_oracle_r3.py reference を実行し、第2引数にLean出力の rows を指定すると全行比較になる。

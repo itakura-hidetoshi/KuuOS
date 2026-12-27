@@ -16,12 +16,12 @@
     "research/minimal_core/integration/KanshoK9_transfer.json": "795e4f6975531011b87aa561f3240a4020f9685819c819f50165e279d7310a76"
   },
   "blobSHA": {
-    ".github/workflows/native-kansho-k9-e1.yml": "0b2e8664f28b77b6f6c27c4693df12e57383af31",
-    ".github/workflows/native-kansho-k9-five-r1.yml": "340d530733e517255bd0a98aee907b3a85c58408",
-    ".github/workflows/native-kansho-k9-r4.yml": "abfdf7f99d7b4d5317b6208662194226a2e3ce33",
-    ".github/workflows/native-kansho-k9-site-s2.yml": "f5ce5d7d7f0388ecadd82f8246b5af3780ccedf3",
-    ".github/workflows/native-kansho-k9-trial1.yml": "75e1b04eab66d765f39af89177678f96fd861a6a",
-    ".github/workflows/native-kansho-k9-trial2.yml": "c46654f070abf62e1903b1ffdd164940b4b09c37",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/0b2e8664f28b77b6f6c27c4693df12e57383af31#native-kansho-k9-e1.yml": "0b2e8664f28b77b6f6c27c4693df12e57383af31",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/340d530733e517255bd0a98aee907b3a85c58408#native-kansho-k9-five-r1.yml": "340d530733e517255bd0a98aee907b3a85c58408",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/abfdf7f99d7b4d5317b6208662194226a2e3ce33#native-kansho-k9-r4.yml": "abfdf7f99d7b4d5317b6208662194226a2e3ce33",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/f5ce5d7d7f0388ecadd82f8246b5af3780ccedf3#native-kansho-k9-site-s2.yml": "f5ce5d7d7f0388ecadd82f8246b5af3780ccedf3",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/75e1b04eab66d765f39af89177678f96fd861a6a#native-kansho-k9-trial1.yml": "75e1b04eab66d765f39af89177678f96fd861a6a",
+    "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/c46654f070abf62e1903b1ffdd164940b4b09c37#native-kansho-k9-trial2.yml": "c46654f070abf62e1903b1ffdd164940b4b09c37",
     "research/minimal_core/integration/KanshoK9Audit_s2.lean": "e8aa76705f18d78b03ce74abde5a331c43454308",
     "research/minimal_core/integration/KanshoK9FiveAudit_r1.lean": "7d9c2f08eff7cbccbe6f0e68ee425392e74e889f",
     "research/minimal_core/integration/KanshoK9Five_r1.lean": "8be2026e9989eed509bf74b901784b0e0ac63744",
@@ -447,7 +447,7 @@
       [
         [
           52027349125,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -457,7 +457,7 @@
       [
         [
           52027694783,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -467,7 +467,7 @@
       [
         [
           52028000373,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -477,7 +477,7 @@
       [
         [
           52027143136,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -487,7 +487,7 @@
       [
         [
           52026967614,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -497,7 +497,7 @@
       [
         [
           52028376964,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -507,7 +507,7 @@
       [
         [
           52027761505,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -517,7 +517,7 @@
       [
         [
           52027842779,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -527,7 +527,7 @@
       [
         [
           52027589814,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]
@@ -537,7 +537,7 @@
       [
         [
           52027655493,
-          ".github/workflows/central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
+          "https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/405f6700d5bdfe23bab80fa55fcbe83481f723bc#central-core-native-r66-r17-r58-robust-acquisition-policy-independent-r2.yml",
           "failure"
         ]
       ]

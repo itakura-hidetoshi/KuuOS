@@ -47,7 +47,21 @@ jobs:
           rm lean.tar.zst
           export PATH="$PWD/$name/bin:$PATH" MATHLIB_NO_CACHE_ON_UPDATE=1
           test -f .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV126.olean
-          lake exe cache get >cache.log 2>&1 || { tail -c 1500 cache.log; exit 1; }
+          echo "$PWD/$name/bin" >> "$GITHUB_PATH"
+          echo "name=$name" >> "$GITHUB_ENV"
+      - name: Acquire pinned mathlib artifacts
+        run: |
+          set -euo pipefail
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
+          for attempt in 1 2 3; do
+            if timeout -k 20s 480s lake exe cache get >cache.log 2>&1; then break; fi
+            tail -c 1800 cache.log
+            if test "$attempt" = 3; then exit 1; fi
+          done
+      - name: Build research prerequisites
+        run: |
+          set -euo pipefail
+          export MATHLIB_NO_CACHE_ON_UPDATE=1
           git -C .lake/packages/mathlib rev-parse HEAD
           p=bridge
           mkdir "$p"
@@ -188,6 +202,12 @@ jobs:
           echo "import Kuu.F112.Physical" > support/Physical.lean
           echo "import Mathlib.CategoryTheory.Discrete.Basic" >> support/Physical.lean
           "$name/bin/lean" -o support/Physical.olean support/Physical.lean
+          echo "LEAN_PATH=$LEAN_PATH" >> "$GITHUB_ENV"
+      - name: Walk certificates and compare finite replays
+        run: |
+          set -euo pipefail
+          p=bridge
+          d=research/minimal_core/integration
           mode=candidate
           if test "${{ matrix.role }}" = independent; then mode=reference; fi
           python -I "$d/kansho_k10_cert_r2.py" "$mode" "$d/KanshoK10_r2.lean"

@@ -6,7 +6,12 @@ here = Path(__file__).resolve().parent
 d = here.parent / "integration"
 manifest = json.loads((here / 'sources.json').read_text())
 for name, sha in manifest['blobs'].items():
-    assert subprocess.check_output(['git','hash-object',str(d/name)],text=True).strip() == sha, name
+    raw = (d/name).read_bytes()
+    if name in manifest['workflow_views']:
+        for wf, oid in manifest['historical_workflows'].items():
+            url = f'https://api.github.com/repos/itakura-hidetoshi/KuuOS/git/blobs/{oid}#{wf}'
+            raw = raw.replace(url.encode(), ('.github/workflows/'+wf).encode())
+    assert subprocess.check_output(['git','hash-object','--stdin'],input=raw).decode().strip() == sha, name
 if sys.argv[1] == 'inputs':
     print("Verified blobs",len(manifest['blobs']))
     sys.exit(0)
