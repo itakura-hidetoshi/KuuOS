@@ -1,0 +1,487 @@
+{
+  "tag": "do-eta-v186-r6-20261228",
+  "pr": 4219,
+  "validation_base": "e6e975e6dfa685dcd06e8de6ace74cff07426e54",
+  "formal_base": "d0c8fdb2e046b88cb4c25e9fd2b3597134edb09a",
+  "pre_merge_main": "d0c8fdb2e046b88cb4c25e9fd2b3597134edb09a",
+  "formal_head": "84563133e2644717cdcd210372ef64e08a7a8eda",
+  "merge": "1fe2fd8cc0b9bb65ea0b7074b7ace2554ec48407",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV186.lean",
+  "blob": "a62415e6d98fe3e749329b01e164657e76e2c9d5",
+  "main_observed": "1fe2fd8cc0b9bb65ea0b7074b7ace2554ec48407",
+  "canonical_publication": true,
+  "scope": "非亜群サイトの実回転に対し、経路の自己同型群内に実閉路の可換部分群を構成する。基本欠陥による生成、残存観測の群準同型の核による整合性判定、左右の別部分木の交換、長さ3以下の固定点を扱う。残る分岐の合流を仮定した普遍性。一般の障害排除・実反例・無条件の三圏的普遍性は未確定。\n\n米田値での検出、根付き比較、可算期待費用と最適性の十分条件、収支保存と損失停止後の受信を含む。既存のstrict空・C60ファイルには変更なし。",
+  "validation": {
+    "run": 52179724505,
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 40,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Separate186": [],
+        "abelian186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "action186": [],
+        "allFixed186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "comp186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dichotomy186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exchange186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "expected186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "faithful186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fuse186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generator186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "harvest186": [
+          "Quot.sound",
+          "propext"
+        ],
+        "holonomy186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "identity186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "kernel186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "left186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "lower186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "move186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "natural186": [
+          "Quot.sound",
+          "propext"
+        ],
+        "observeGroup186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pairId186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "point186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "probe186": [],
+        "receipt186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "received186": [
+          "Quot.sound",
+          "propext"
+        ],
+        "reduce186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "remaining186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "right186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "selector186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "separate186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sibling186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "slide186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "span186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "square186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tail186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unit186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "value186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "yoneda186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "e6e975e6dfa685dcd06e8de6ace74cff07426e54",
+      "candidate_blob": "a62415e6d98fe3e749329b01e164657e76e2c9d5",
+      "candidate_head": "e478e4716792512ffe7f8422270c7af77799dc77",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "5f8674a9c5f2f38af878235a7f09326cf1c9555ab82d3ff1c873c3ebd4dd2e49",
+        "candidate-blob.txt": "76545dd0c49d169246bf576bce5029e459e9ffeab87d3192e73f7d57657ecbc9",
+        "candidate.lean": "9641151ab398cedf046ffbec1a891af8e50fcc27eaee06911e56e933aa70a68d",
+        "closure.txt": "9fc0ebc8fe3107069fbcc983a2117469351e36d96edf4077166a621e367b7ac1",
+        "direct-axioms.json": "85d8aae813ea139def4fbb5fbee99656db4197b84cad9656719ce7929f45a691",
+        "direct-receipt.json": "4638ab9a27cb3a4675c572a2b797f6a973270d90cd037e99f4271a403c633cab",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "dc098a55f439441b32651d7a33521965f671b6a67caeafaf7ed92ac392ba3152",
+        "parents.json": "73bfbfd06a2f60ef06fcfb475c9d2768666cd97c2ea6b767b58085eda4c8ed14",
+        "proposal.txt": "d30b475db2a8b5dd8c19cbf1213a4697ab272bfb8f30b98b24036ae0047b24a8"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000472547,
+      "mcp_axioms": {
+        "abelian186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "allFixed186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dichotomy186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exchange186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "faithful186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fuse186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "generator186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "identity186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "kernel186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "left186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "natural186": [
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pairId186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "point186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "probe186": [],
+        "receipt186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reduce186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "right186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "selector186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "separate186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sibling186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "slide186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "span186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "square186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "tail186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "value186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "yoneda186": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "f2ba0771b95eef96356e3cc54b4f2119d17112866ffe2c9b5815672b45a995eb",
+      "sandbox_runner": 1000472535,
+      "sandbox_zip_sha256": "6faeeff28d8b09f9c180d48b6a595eebb8364597c41fe5a14f827c438361db60",
+      "source_sha256": "9641151ab398cedf046ffbec1a891af8e50fcc27eaee06911e56e933aa70a68d",
+      "status": "DO_ETA_V186_R6_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "beside161",
+        "chain183",
+        "spinLink161",
+        "telescope181",
+        "short165",
+        "rotations162",
+        "spinTest185",
+        "universal183",
+        "policy185",
+        "infinite185",
+        "exact185",
+        "dispatch185",
+        "balance185",
+        "delivery185"
+      ],
+      "closure": 21620,
+      "lake": "4d14d5de45f72169bb25f3159578f8a3fad5ffe89655bb90934649c0d922f337",
+      "direct": "00daac11b497abc5f1902ea160f474fd2260b7f1f4d28562a1b9c1590bf40c62",
+      "parent_olean": "ce0884227369bcdd2199f286dc51c187b6bba99b0ccc1aaa03df22e8f0e7aa9a"
+    }
+  },
+  "governance": {
+    "run": 52181605836,
+    "jobs": [
+      {
+        "id": 161360170525,
+        "name": "Select impacted audit checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 161360610646,
+        "name": "Independent Kuu core and retained public proof API",
+        "conclusion": "success"
+      },
+      {
+        "id": 161360610651,
+        "name": "Strict Lean formal validation",
+        "conclusion": "success"
+      },
+      {
+        "id": 161360610652,
+        "name": "Workflow consolidation integrity",
+        "conclusion": "success"
+      },
+      {
+        "id": 161363494149,
+        "name": "Governance gate and audit summary",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "post_merge": [
+    {
+      "id": 52182725110,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52182725079,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52182725107,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52182725061,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52182725150,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "prior_revisions": [
+    {
+      "revision": 1,
+      "sha": "316c85c1930318a518f07a71699392b1bf3c56c1",
+      "run": 52168542010,
+      "issue": "R1 ambiguous names, inference and kernel timeout"
+    },
+    {
+      "revision": 2,
+      "sha": "e73a344666605492326a36e1cc033d327069a109",
+      "run": 52170068784,
+      "issue": "R2 keep disambiguation and left186 timeout"
+    },
+    {
+      "revision": 3,
+      "sha": "7e1b2c5219e11244cb5c8d3440d3389ffbeb39ba",
+      "run": 52172266096,
+      "issue": "R3 explicit transports resolved timeout, remaining fuse186, separate186 and universal186 errors"
+    },
+    {
+      "revision": 4,
+      "sha": "484e2a641e500232e975a53159c509d6fb4727d8",
+      "run": 52175123402,
+      "issue": "R4 Sandbox passed. Independent assertion used all declarations instead of the theorem list. Fixed list generation in R5."
+    },
+    {
+      "revision": 5,
+      "sha": "6ef90a179fb89497c366be5130fc6714311fc2ed",
+      "run": 52177437012,
+      "issue": "R5 subgroup implicit binders caused type errors at 446, 457, 494. Explicit introductions in R6."
+    }
+  ]
+}
