@@ -5,6 +5,11 @@ from hashlib import sha256
 import json
 import runpy
 import sys
+# Native v0.22 retains flat imports across the R36 support directories.
+support = json.loads(Path("docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json").read_text())
+dirs = {Path(p).parent for p in support["source_members"]
+        if p.startswith("research/minimal_core/") and p.endswith(".py")}
+sys.path.extend(str(p.resolve()) for p in sorted(dirs, reverse=True))
 from runtime import kuuos_autonomous_mission_cycle_kernel_v0_22 as native
 from runtime import kuuos_observation_belief_state_kernel_v0_21 as core
 from runtime.kuuos_observation_belief_state_scenarios_v0_21 import _fixture
