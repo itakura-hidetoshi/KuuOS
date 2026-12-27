@@ -1,0 +1,30 @@
+name: R85DA finite comparisons e1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85da-compare-e1.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: research/minimal_core/integration
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          cd research/minimal_core/integration
+          python -I -B r85da_compare_e1.py ${{ matrix.role }} | tee results.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: da-compare-${{ matrix.role }}
+          path: research/minimal_core/integration/results.json
