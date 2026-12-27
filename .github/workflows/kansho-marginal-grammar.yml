@@ -173,3 +173,124 @@ jobs:
           set -euo pipefail
           for f in closure hash axioms; do cmp "descent-candidate/$f" "descent-reference/$f"; done
           test "$(cat descent-candidate/boot)" != "$(cat descent-reference/boot)"
+  cycle:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: mkdir "$RUNNER_TEMP/measure"
+      - name: Verify resource theorems and bounded integer cases
+        run: |
+          set -euo pipefail
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          echo '5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH" MATHLIB_NO_CACHE_ON_UPDATE=1
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          dir=research/minimal_core/kansho_release
+          lean -DwarningAsError=true -o "$dir/ResourceOffer.olean" "$dir/ResourceOffer.lean" > "$RUNNER_TEMP/out" || { head -60 "$RUNNER_TEMP/out"; exit 1; }
+          grep -v '^CASE ' "$RUNNER_TEMP/out"
+          grep '^CASE ' "$RUNNER_TEMP/out" > "$RUNNER_TEMP/measure/cases"
+          python - "$RUNNER_TEMP/out" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==8
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==12960
+          PY
+          python research/minimal_core/kansho_release/resource_offer.py check "$RUNNER_TEMP/measure/cases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/ReserveTrace.olean" "$dir/ReserveTrace.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^TRACE ' "$RUNNER_TEMP/audit"
+          grep '^TRACE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/tracecases"
+          sed 's/^TRACE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==7
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==5832
+          PY
+          python "$dir/reserve_trace.py" check "$RUNNER_TEMP/measure/tracecases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/ClosedProbe.olean" "$dir/ClosedProbe.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^PROBE ' "$RUNNER_TEMP/audit"
+          grep '^PROBE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/probecases"
+          sed 's/^PROBE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==7
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==1458
+          PY
+          python "$dir/closed_probe.py" check "$RUNNER_TEMP/measure/probecases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/DerivedPolicy.olean" "$dir/DerivedPolicy.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^RULE ' "$RUNNER_TEMP/audit"
+          grep '^RULE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/rulecases"
+          sed 's/^RULE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==11
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==5400
+          PY
+          python "$dir/derived_policy.py" check "$RUNNER_TEMP/measure/rulecases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/ObserverFront.olean" "$dir/ObserverFront.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^FRONT ' "$RUNNER_TEMP/audit"
+          grep '^FRONT ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/frontcases"
+          sed 's/^FRONT /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==12
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==729
+          PY
+          python "$dir/observer_front.py" check "$RUNNER_TEMP/measure/frontcases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/AxisRules.olean" "$dir/AxisRules.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^AXIS ' "$RUNNER_TEMP/audit"
+          grep '^AXIS ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/axiscases"
+          sed 's/^AXIS /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==8
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==625
+          PY
+          python "$dir/axis_rules.py" check "$RUNNER_TEMP/measure/axiscases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true "$dir/MarginalGrammar.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^GAIN ' "$RUNNER_TEMP/audit"
+          grep '^GAIN ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/gaincases"
+          sed 's/^GAIN /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==11
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==1024
+          PY
