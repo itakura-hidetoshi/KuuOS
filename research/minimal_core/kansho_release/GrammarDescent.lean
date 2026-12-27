@@ -86,7 +86,9 @@ theorem liftReadings (r : O → I → Option A) (cover : ∀ i, ∃ o x, r o i =
   · rintro ⟨⟨v',g⟩,⟨h',k⟩,_⟩ u hu i
     have e : u = v' := (uniq u hu).trans (uniq v' h').symm
     subst u
-    exact necessary (encode i (v' i)) (g i) (k i)
+    intro Y Z f hf p q e hq h
+    exact necessary (S := S) (D := D) (E := E) (encode i (v' i)) (g i) (k i)
+      f hf p q e hq h
 
 -- Costs keep the observer and criterion indices. No sum or quotient.
 def Stable {B : Type*} (cost : B → A → Nat) (feasible : B → Prop) (b : B) :=

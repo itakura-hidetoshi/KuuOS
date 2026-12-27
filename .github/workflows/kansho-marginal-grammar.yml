@@ -287,7 +287,8 @@ jobs:
           sed 's/^GAIN /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
           python - "$RUNNER_TEMP/check" <<'PY'
           import sys,re
-          lines=open(sys.argv[1]).read().splitlines()
+          data=open(sys.argv[1]).read()
+          lines=re.sub(r',\s*\n\s*',', ', data).splitlines()
           audit=[s for s in lines if "axioms" in s]
           assert len(audit)==11
           for s in audit:
