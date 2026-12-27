@@ -1,0 +1,393 @@
+{
+  "tag": "do-eta-v167-r3-20261227",
+  "canonical_publication": true,
+  "main_observed": "57138a46eafa8dfdc8cfec6160cdadcfcff06145",
+  "merge": "57138a46eafa8dfdc8cfec6160cdadcfcff06145",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV167.lean",
+  "blob": "855c4985394a82feeb8ba3575826a98a6d5d36b2",
+  "pr": 4172,
+  "formal_head": "697c08dde0fd9eaf039e24490bcc992bdd264377",
+  "formal_base": "d128002da0e581538a9a51448c1a7a61422c2153",
+  "governance": {
+    "run": 52035955136,
+    "jobs": [
+      [
+        160893317094,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160893514859,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160893514878,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160893514909,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160895399372,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "scope": [
+    "- Reduce actual rotation independence at all depths to a contextual pentagon and four exchange schemas. Connect to the non-groupoid site equivalences and both swallowtails. Direct evaluation of the five schemas and unconditional tricategorical universality remain open.",
+    "- Hom towers for arbitrary transitions in locally small bicategories with small Hom categories. Invertible unit, pentagon, both unit laws and a cone representability criterion. Existence of a representing cone is conditional.",
+    "- Continuous surjection via the selected fork stream onto the entire product of finite local witness spaces iff each is inhabited. No compatibility between successive witnesses is asserted.",
+    "- Factor two is sharp for online165 against feasible comparator paths with arbitrary initial state, including additive constants. Sublinear regret for learn166 requires a square-root budget on error and state drift.",
+    "- Local repair after local faults cease with a surviving roster copy at every step. Selection is by classical choice, without a global quiescence hypothesis."
+  ],
+  "validation": {
+    "run": 52034797370,
+    "jobs": [
+      [
+        160889546926,
+        "sandbox",
+        "success"
+      ],
+      [
+        160891128821,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 26,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "allLocal167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cone167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "criterion167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "decode167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "descend167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evolve167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "invertUnit167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "join167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joinLong167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joinSquare167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "left167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "local167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "localRepair167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pick167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "plan167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "run167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "selected167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "site167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sublinear167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "top167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "trace167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "triangle167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unit167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "d128002da0e581538a9a51448c1a7a61422c2153",
+      "candidate_blob": "855c4985394a82feeb8ba3575826a98a6d5d36b2",
+      "candidate_head": "84c7ec8cabbb158c51e159286e7b0a80fcbf9269",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "152051238a17d5770ae17d402b72e4415acefe2cb33f45b022f2b814e51a56b4",
+        "candidate-blob.txt": "532a19f02bb394a24029f91f11bc97dd3dd9399d7699e24e354463ceb52ea285",
+        "candidate.lean": "da7655bc111e6da4d0850306bb276eb239cc7347294c9a3696790893d08e564e",
+        "closure.txt": "736bc10f0b9f6cfbb333bd238134dd65b54ed2daad58b6ef30f8acec4a3a7e8a",
+        "direct-axioms.json": "1947cde84eb52ca1ede7ae3756afb7c7e41a9153747c67f47f48bb051101be5f",
+        "direct-receipt.json": "d581adb830348824cf3b75cb75223cf33d01fbb64501b4812f21185b03f1110d",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "f4fa5a5e073241f2a4a662d3fb58b9611fa73c9be8440358b1e10a1300e34a5c",
+        "parents.json": "212b794abfcde153923211592b9e33d2d5c00add578b2060ded2c1e299e029d0",
+        "proposal.txt": "2943c378946b9ae6377a58df31f03abfdf2c0a6dac485e580b056916a4390f46"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000467524,
+      "mcp_axioms": {
+        "allLocal167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "criterion167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "decode167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "descend167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "invertUnit167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joinLong167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joinSquare167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "left167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "localRepair167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "run167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "selected167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sharp167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "site167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sublinear167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "top167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "triangle167": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "b40a9b0e66b2b4ad404910ca625ef5f0d519862e9fc6e31d144b2c60ea272c36",
+      "sandbox_runner": 1000467516,
+      "sandbox_zip_sha256": "91ee38029b8d84261046b46ea0dacb3027d0be2cbe974bf1f7132ffb588d6393",
+      "source_sha256": "da7655bc111e6da4d0850306bb276eb239cc7347294c9a3696790893d08e564e",
+      "status": "DO_ETA_V167_R3_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "site164",
+        "composition165",
+        "rotations162",
+        "cell162",
+        "lower162",
+        "spin161",
+        "transition161",
+        "comp166",
+        "pullCell166",
+        "selectedV7131Detect",
+        "faithful166",
+        "localFinite164",
+        "choice165",
+        "balance165",
+        "regret166",
+        "settle166",
+        "integrity161"
+      ],
+      "closure": 19934,
+      "lake": "a668253794d1c3a079ca81d157673741cf5fe0d70bc3f1075c1c32ee089e7983",
+      "direct": "e4431631cb5cd09e3503eda80abd8bd720a6acb44f459ae1f8ac7ec9f0137aac",
+      "parent_olean": "88d76e463574ad29c0ca5e074684ffe5d197bc5a19ee7b5728e12e25e1ab81b0"
+    }
+  },
+  "repairs": [
+    {
+      "head": "bb71a7215d869060a8da747d18c0a4d491d4b2e1",
+      "run": 52033547833,
+      "jobs": [
+        [
+          160885458144,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160887527276,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:400:75: error(lean.invalidField): Invalid field `map_bijective`: The environment does not contain `CategoryTheory.Functor.map_bijective`, so it is not possible to project the field `map_bijective` from an expression",
+        "##[error]Process completed with exit code 124."
+      ],
+      "repair": "represent167: replace missing map_bijective by map_injective and map_surjective. Bound decoder instance search with explicit type. Direct Lean timed out (124), increase job-local compile limit."
+    },
+    {
+      "head": "2f16e0e54764e74fda88e227a011d6572d1326e8",
+      "run": 52034245454,
+      "jobs": [
+        [
+          160887737306,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160889332521,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:437:44: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:439:54: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:439:66: error: This simp argument is unused:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:477:56: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:485:63: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:486:75: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:487:68: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "formal/KUOS/Architecture/DependentOriginationEtaV167.lean:544:0: error: automatically included section variable(s) unused in theorem `KUOS.Architecture.DependentOriginationEtaV167.selected167`:",
+        "##[error]Process completed with exit code 1."
+      ],
+      "repair": "Use equality of unpaired index pairs before dependent evaluation in decode167, remove unused section instance and redundant tactic sequencing, connect criterion to site164 and composition165."
+    }
+  ]
+}
