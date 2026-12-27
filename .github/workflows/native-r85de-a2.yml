@@ -1,0 +1,19 @@
+name: R85DE audit A2
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-r85de-a2.yml]
+permissions:
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: List only the jobs for the pinned 32-job tree run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52144313980/jobs?per_page=100" --jq '.jobs[] | {id,name,head_sha,run_id}' | tee jobs.jsonl
+          test "$(wc -l < jobs.jsonl)" = 32
+          jq -e -s 'all(.[]; .head_sha=="323b8f76c8686c373c06a3e207a2ecc54f670102")' jobs.jsonl
