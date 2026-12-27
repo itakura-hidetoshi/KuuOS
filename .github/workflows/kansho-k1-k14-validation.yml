@@ -363,3 +363,35 @@ jobs:
           name: kansho-k14-r14-${{ matrix.lane }}
           path: ${{ matrix.lane }}
 
+
+  models:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          p=${{ matrix.lane }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          sha256sum "$d"/{kansho_k2.py,kansho_k4.py,kansho_k5_trial1.py,kansho_k6_trial1.py,kansho_k10_models.py,kansho_k10_cert_r1.py} | tee "$p/inputs"
+          python -I -B "$d/kansho_k10_models.py" "$p" > "$p/result.json"
+          sha256sum "$p/result.json"
+          echo "bf795fb1604f7d8e908de0ccd63710f5a560c17ce93ba8e65b927ccaf4178b83  $p/result.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kansho-k10-trial1-${{ matrix.lane }}
+          path: ${{ matrix.lane }}

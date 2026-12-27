@@ -294,7 +294,8 @@
     "kansho_k9_replay_e1.py": "91147664d5ac36474c62dd9669ee1ec434a70546",
     "kansho_k9_transfer.py": "3ee18f1ea72d3eb2347b649369034a776997da6e",
     "kansho_pressure.py": "7c51ce33ecb6ca5ee726525f1c924aa5ebb67db8",
-    "r85cv_build_f3.py": "7512e15bfc20d127602934e0bf601e77f4f27d86"
+    "r85cv_build_f3.py": "7512e15bfc20d127602934e0bf601e77f4f27d86",
+    "kansho_k10_cert_r1.py": "5f81d460d93e1dfac6eb5a0c768dc914b1ea3659"
   },
   "modules": [
     [

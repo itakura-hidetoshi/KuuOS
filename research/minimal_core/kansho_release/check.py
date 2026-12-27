@@ -43,9 +43,10 @@ for source, aliases, expected in manifest['modules']:
             audits.remove(audit)
     total += len(roots)
     walk = template.replace('import K14Five','import '+mod)
-    if mod == 'Kansho':
-        # K1 is Init-only with the R85 and WCore fragments.
-        walk = walk.replace(' || project == 0','')
+    if mod in ('Kansho','K5Replay'):
+        # These roots are fragment-local or finite replay lemmas. Require
+        # their observed absence of direct Kuu/KUOS namespace dependencies.
+        walk = walk.replace(' || project == 0',' || project != 0')
     Path('WalkAll.lean').write_text(walk+'#['+','.join(chr(96)+n for n in roots)+']\n')
     assert 'watched=0 GrayGrade=0' in run('lean','WalkAll.lean')
 assert not audits, audits
