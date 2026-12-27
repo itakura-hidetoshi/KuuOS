@@ -1,0 +1,39 @@
+name: Kansho K11 model 1
+on:
+  push:
+    branches: [research/minimal-core-v9-r17-native-cycle-20261208]
+    paths: [.github/workflows/native-kansho-k11-model1.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 64
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = b227826183316eda7c4cbd39b1e4ba773d5d17e0
+          p=${{ matrix.lane }}
+          d=research/minimal_core/integration
+          mkdir "$p"
+          git rev-parse HEAD > "$p/head"
+          cat /proc/sys/kernel/random/boot_id > "$p/boot"
+          python -V > "$p/version"
+          sha256sum "$d"/{kansho_k2.py,kansho_k4.py,kansho_k5_trial1.py,kansho_k6_trial1.py,kansho_k10_counterfactual.py,kansho_k11_models.py} | tee "$p/inputs"
+          python -I -B "$d/kansho_k11_models.py" "$p" > "$p/result.json"
+          sha256sum "$p/result.json"
+          echo "16028e03096564ea0f26f8007ba0c061be687b5759d81c202978ee5b49bfe127  $p/result.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v6
+        with:
+          name: kansho-k11-model1-${{ matrix.lane }}
+          path: ${{ matrix.lane }}
