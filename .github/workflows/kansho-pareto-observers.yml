@@ -1,0 +1,187 @@
+name: K14 pareto observers validation
+on:
+  push:
+    branches: [formal/kansho-pareto-observers-20261227]
+permissions:
+  contents: read
+jobs:
+  cycle:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: mkdir "$RUNNER_TEMP/measure"
+      - name: Verify resource theorems and bounded integer cases
+        run: |
+          set -euo pipefail
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          echo '5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/$name/bin:$PATH" MATHLIB_NO_CACHE_ON_UPDATE=1
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.30.0-rc2
+          dir=research/minimal_core/kansho_release
+          lean -DwarningAsError=true -o "$dir/ResourceOffer.olean" "$dir/ResourceOffer.lean" > "$RUNNER_TEMP/out" || { head -60 "$RUNNER_TEMP/out"; exit 1; }
+          grep -v '^CASE ' "$RUNNER_TEMP/out"
+          grep '^CASE ' "$RUNNER_TEMP/out" > "$RUNNER_TEMP/measure/cases"
+          python - "$RUNNER_TEMP/out" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==8
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==12960
+          PY
+          python research/minimal_core/kansho_release/resource_offer.py check "$RUNNER_TEMP/measure/cases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/ReserveTrace.olean" "$dir/ReserveTrace.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^TRACE ' "$RUNNER_TEMP/audit"
+          grep '^TRACE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/tracecases"
+          sed 's/^TRACE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==7
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==5832
+          PY
+          python "$dir/reserve_trace.py" check "$RUNNER_TEMP/measure/tracecases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/ClosedProbe.olean" "$dir/ClosedProbe.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^PROBE ' "$RUNNER_TEMP/audit"
+          grep '^PROBE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/probecases"
+          sed 's/^PROBE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==7
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==1458
+          PY
+          python "$dir/closed_probe.py" check "$RUNNER_TEMP/measure/probecases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true -o "$dir/DerivedPolicy.olean" "$dir/DerivedPolicy.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^RULE ' "$RUNNER_TEMP/audit"
+          grep '^RULE ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/rulecases"
+          sed 's/^RULE /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==11
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==5400
+          PY
+          python "$dir/derived_policy.py" check "$RUNNER_TEMP/measure/rulecases"
+          LEAN_PATH="$PWD/$dir" lean -DwarningAsError=true "$dir/ObserverFront.lean" > "$RUNNER_TEMP/audit" || { head -40 "$RUNNER_TEMP/audit"; exit 1; }
+          grep -v '^FRONT ' "$RUNNER_TEMP/audit"
+          grep '^FRONT ' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/measure/frontcases"
+          sed 's/^FRONT /CASE /' "$RUNNER_TEMP/audit" > "$RUNNER_TEMP/check"
+          python - "$RUNNER_TEMP/check" <<'PY'
+          import sys,re
+          lines=open(sys.argv[1]).read().splitlines()
+          audit=[s for s in lines if "axioms" in s]
+          assert len(audit)==12
+          for s in audit:
+              assert "does not depend on any axioms" in s or set(re.search(r'\[(.*)\]',s)[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          assert sum(s.startswith("CASE ") for s in lines)==729
+          PY
+          python "$dir/observer_front.py" check "$RUNNER_TEMP/measure/frontcases"
+      - name: Verify K14 source binding and kernel regressions
+        run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          python -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+      - name: Run a non-privileged isolated observation service
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          seen=set()
+          for name in ["KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36","KUUOS_CENTRAL_CORE_NATIVE_R37_R60","KUUOS_CENTRAL_CORE_NATIVE_R61_R63","KUUOS_CENTRAL_CORE_NATIVE_R64_R65"]:
+              manifest=json.loads(Path("docs/"+name+"_CANDIDATE.json").read_text())
+              for p,r in manifest["source_members"].items():
+                  assert subprocess.check_output(["git","hash-object",p],text=True).strip()==r["git_blob"]
+                  assert hashlib.sha256(Path(p).read_bytes()).hexdigest()==r["sha256"]
+                  seen.add(p)
+          assert len(seen)==185
+          print("Native sources",len(seen))
+          PY
+          seed=3211
+          for stride in 1 16; do
+          for mode in prior equal generated; do
+          work=$(mktemp -d)
+          key="$mode-$stride"
+          sudo -n systemd-run --unit="k14-$key-$GITHUB_RUN_ID-$GITHUB_JOB-${{ matrix.role }}" \
+            --uid="$(id -u)" --gid="$(id -g)" --wait --collect --pipe \
+            --property=PrivateNetwork=yes --property=NoNewPrivileges=yes \
+            --property=MemoryAccounting=yes --property=CPUAccounting=yes \
+            --property=RuntimeMaxSec=240 --property=MemoryMax=1G \
+            --setenv=K14_WORK="$work" --setenv=K14_SEED="$seed" --setenv=K14_STRIDE="$stride" \
+            --working-directory="$PWD" --setenv=K14_SCOPE="$GITHUB_SHA" \
+            --setenv=LD_LIBRARY_PATH="$LD_LIBRARY_PATH" \
+            "$(command -v python)" -B research/minimal_core/kansho_release/observer_front.py "${{ matrix.role }}" "$mode"
+          cp "$work/trial.json" "$RUNNER_TEMP/measure/$key-trial.json"
+          done
+          done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: run-${{ matrix.role }}
+          path: ${{ runner.temp }}/measure/
+  agreement:
+    needs: cycle
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          assert Path("run-candidate/cases").read_bytes()==Path("run-reference/cases").read_bytes()
+          assert Path("run-candidate/tracecases").read_bytes()==Path("run-reference/tracecases").read_bytes()
+          assert Path("run-candidate/probecases").read_bytes()==Path("run-reference/probecases").read_bytes()
+          assert Path("run-candidate/rulecases").read_bytes()==Path("run-reference/rulecases").read_bytes()
+          assert Path("run-candidate/frontcases").read_bytes()==Path("run-reference/frontcases").read_bytes()
+          totals={}
+          for stride in [1,16]:
+              results=set()
+              for mode in ["prior","equal","generated"]:
+                  boots=set()
+                  for arm in ["candidate","reference"]:
+                      d=json.loads(Path(f"run-{arm}/{mode}-{stride}-trial.json").read_text())
+                      boots.add(d["boot"])
+                      results.add((d["tip"],d["hits"]))
+                      rows=d["rows"]
+                      i=0
+                      for r in rows:
+                          assert r["i"]==i and 0<=r["n"]<=64
+                          assert not (r["blocked"] and r["n"])
+                          assert all(d["history"][x][0]<i for x in r["active"])
+                          i+=r["n"]
+                      assert i==4096 and not d["authority"] and not d["production"]
+                      assert [r[:2] for r in d["recoveries"]]==[[512*j,v] for j,v in enumerate([4,8,16,80,6,13,22],1)]
+                      risk=sum(r.get("over",False) for r in rows)
+                      lag=sum(x[2] for x in d["recoveries"])
+                      totals.setdefault(mode,[]).append((risk,d["cpu"],lag))
+                      print("SWITCH",stride,mode,arm,sum(r["changed"] for r in rows),sum(r["changed"] and r["n"]>0 for r in rows))
+                      print("OBS",stride,mode,arm,d["hits"],len(rows),risk,d["cpu"],lag,len(d["history"]),max(r["card"] for r in rows),rows[-1]["gen"],sum(r["dormant"] for r in rows),sum(bool(r["n"]) for r in rows))
+                  assert len(boots)==2
+              assert len(results)==1
+          points={m:tuple(map(sum,zip(*v))) for m,v in totals.items()}
+          for m,b in points.items():
+              print("VECTOR",m,*b,not any(a!=b and all(x<=y for x,y in zip(a,b)) for a in points.values()))
+          PY
