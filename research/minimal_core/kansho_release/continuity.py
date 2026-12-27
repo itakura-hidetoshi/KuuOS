@@ -14,6 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+os.chdir(ROOT)
 sys.path.insert(0,str(ROOT))
 S = runpy.run_path(str(HERE/"shadow.py"))
 R40 = runpy.run_path(str(S["D"]/"r40_scoped_resource_policy.py"))
@@ -25,7 +26,11 @@ REF = sys.argv[1] == "reference"
 DB = Path("continuity.db")
 BOOT = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 GROUP = Path("/sys/fs/cgroup") / Path(Path("/proc/self/cgroup").read_text().strip().split("::")[1]).relative_to("/")
-SCOPE = os.environ["K14_SCOPE"]
+SEED = int(os.environ["K14_SEED"])
+STRIDE = int(os.environ["K14_STRIDE"])
+SCOPE = pin([os.environ["K14_SCOPE"],SEED,STRIDE])
+RUN = Path(os.environ["K14_WORK"]).resolve()
+os.chdir(RUN)
 R65 = json.loads((ROOT/"docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json").read_text())
 CPU = R65["whole_cycle_cpu_limit_usec"]
 WALL = R65["whole_cycle_wall_limit_ns"]
@@ -78,17 +83,17 @@ def world(j):
     kind = ("return","grid","irregular","chords","return","irregular","grid","return")[j//32]
     lib = S["lib"]
     c60 = lib["k"]["graph"](REF)
-    graph = (S["old"]["new_graph"](c60,3211,kind) if kind in ("return","chords")
-             else lib["skeleton"](c60,3211,kind))
-    return lib["world"](graph,213211,j,kind,REF)
+    graph = (S["old"]["new_graph"](c60,SEED,kind) if kind in ("return","chords")
+             else lib["skeleton"](c60,SEED,kind))
+    return lib["world"](graph,210000+SEED,j,kind,REF)
 
 
 def pair(i):
     groups = world(i//16)
-    h = mix(3211,i,937)
+    h = mix(SEED,i,937)
     g = groups[h%len(groups)]
     u = (h>>4)%len(g)
-    return g[u],g[(u+1+(h>>12)%(len(g)-1))%len(g)],mix(3211,i,71)%32!=0
+    return g[u],g[(u+1+(h>>12)%(len(g)-1))%len(g)],mix(SEED,i,71)%32!=0
 
 
 def start():
@@ -131,7 +136,7 @@ def cycle(state,meter,bank,off):
         need(again["status"]=="REPLAYED" and again["result_state"]==new,"idempotence")
     step("verify",new["observation_belief_state_digest"])
     before = bank.pack()
-    if ok:
+    if ok and i%STRIDE==0:
         S["baseline"](off,diff,hits[0],Counter())
         bank.learn(diff,hits[1],i,Counter(),REF)
     packed = bank.pack()
@@ -219,6 +224,7 @@ def energy():
 def supervisor():
     need(os.geteuid()!=0 and GROUP.name.startswith("k14-"),"isolated worker")
     need(CPU==R40["CPU"] and WALL==R40["WALL"],"policy drift")
+    need(STRIDE in (1,16) and not R65["authority"] and not R65["execution_permission"],"dry scope")
     need(not DB.exists(),"new invocation")
     need(not R65["production_activation"] and R65["current_native_execution_eligibility"]=="HOLD","scope drift")
     anchor = dict(clock=R40["anchor"](),scope=SCOPE,boot=BOOT,inode=GROUP.stat().st_ino)
@@ -237,6 +243,7 @@ def supervisor():
         print("RECOVERY",mode,expected,flush=True)
         db.close()
     db = connect()
+    need(db.execute("PRAGMA integrity_check").fetchone()==("ok",),"sqlite integrity")
     def reject(fn,expected):
         try:
             fn()
@@ -271,10 +278,10 @@ def supervisor():
     need(meter["numerical_headroom_observed"],"final bounds")
     end = energy()
     energy_delta = {p:end[p]-v for p,v in initial_energy.items() if p in end and end[p]>=v}
-    metrics = dict(cgroup_cpu_usec=meter["cpu_used_usec"],elapsed_ns=meter["elapsed_upper_ns"],
+    metrics = dict(seed=SEED,stride=STRIDE,cgroup_cpu_usec=meter["cpu_used_usec"],elapsed_ns=meter["elapsed_upper_ns"],
                    peak_bytes=int((GROUP/"memory.peak").read_text()),package_energy_uj=energy_delta or "NO_DATA",
                    ledger_seal=seal,boot=BOOT,scope=SCOPE)
-    result = dict(cycles=N,events=N*5,counts=counts,rates=rates,trace=transcript.hexdigest(),
+    result = dict(seed=SEED,stride=STRIDE,cycles=N,events=N*5,counts=counts,rates=rates,trace=transcript.hexdigest(),
                   recoveries=[513,1536],refusals=["stale","revoked","capacity","journal"],
                   production_activation=False,authority=False,qualification="offline observation-plan only")
     for name,obj in (("metrics",metrics),("result",result)):
