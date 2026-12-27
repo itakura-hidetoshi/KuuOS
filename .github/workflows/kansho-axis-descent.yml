@@ -1,0 +1,173 @@
+name: K14 axis validation
+on:
+  push:
+    branches: [formal/kansho-axis-descent-20261227]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  descent:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          persist-credentials: false
+          fetch-depth: 12
+      - run: |
+          mkdir "$RUNNER_TEMP/do-eta"
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" f57cfc71c57205bf839df4ed89a69e70d22153df
+          test "$(git -C canonical rev-parse HEAD:formal)" = "$(git -C proposal rev-parse HEAD:formal)"
+          test "$(git -C canonical rev-parse HEAD:lean)" = "$(git -C proposal rev-parse HEAD:lean)"
+      - name: Restore verified current canonical cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gate="$(mktemp -d "$RUNNER_TEMP/eta-restore.XXXXXXXX")"
+          echo "ETA_RESTORE_GATE=$gate" >> "$GITHUB_ENV"
+          (
+            export GITHUB_OUTPUT="$gate/output"
+            trap 'echo "$?" > "$gate/status.tmp"; mv "$gate/status.tmp" "$gate/status"' EXIT
+            set -euo pipefail
+            out="$RUNNER_TEMP/do-eta"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/52095457980" > "$out/cache-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17970901558" > "$out/cache-artifact.json"
+            jq -e '.id == 52095457980 and .head_sha == "dc25a17049fd0efb35827ca6ecbf8d3d314541af" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+            jq -e '.id == 17970901558 and .size_in_bytes == 1308138652 and .digest == "sha256:1dc8227cbe0fdf4bf2a2557c8b6cfa064c74121555d1f12d15256eee631cf515" and .workflow_run.id == 52095457980 and .workflow_run.head_sha == "dc25a17049fd0efb35827ca6ecbf8d3d314541af" and .expired == false' "$out/cache-artifact.json"
+            GITHUB_SHA=f57cfc71c57205bf839df4ed89a69e70d22153df python3 scripts/ci_verified_lean_project_cache_v1.py restore --base f57cfc71c57205bf839df4ed89a69e70d22153df 2>&1 | tee "$out/cache-restore.log"
+            mkdir -p .lake
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 17970901558
+          ) </dev/null >"$gate/restore.log" 2>&1 &
+      - name: Restore dependency workspace
+        timeout-minutes: 8
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-f57cfc71c57205bf839df4ed89a69e70d22153df
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Reuse dependencies only from the workspace cache
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/.lake
+          if [[ -d .lake/packages && ! -L .lake/packages ]]; then
+            test ! -e canonical/.lake/packages
+            mv .lake/packages canonical/.lake/packages
+          fi
+          # The project build is supplied only by the verified main artifact.
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Require verified cache before parent build
+        id: cache
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          gate="$ETA_RESTORE_GATE"
+          until test -f "$gate/status"; do sleep 1; done
+          cat "$gate/restore.log"
+          test "$(cat "$gate/status")" = 0
+          grep -Fxq 'restored=true' "$gate/output"
+          echo 'restored=true' >> "$GITHUB_OUTPUT"
+      - name: Verify pins, materialize missing parent target, and check actual import
+        timeout-minutes: 10
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          file=research/minimal_core/kansho_release/AxisDescent.lean
+          cp "../proposal/$file" AxisDescent.lean
+          ! grep -Ew 'sorry|admit|native_decide|axiom|sorryAx' AxisDescent.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AxisDescent.olean AxisDescent.lean 2>&1 | tee "$out/axioms"
+          python3 - "$out/axioms" <<'PY'
+          import re,sys
+          lines=[x for x in open(sys.argv[1]) if 'axioms' in x]
+          assert len(lines)==4
+          for x in lines:
+              assert 'does not depend on any axioms' in x or set(re.search(r'\[(.*)\]',x)[1].split(', ')) <= {'propext','Quot.sound','Classical.choice'}
+          PY
+          cat > "$out/Probe.lean" <<'LEAN'
+          import AxisDescent
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`K14AxisDescent.family, `K14AxisDescent.obstruction, `K14AxisDescent.criterion, `K14AxisDescent.necessary]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          timeout -k 15s 120s lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon|sorryAx|native_decide)" "$out/dependencies.log"; then exit 1; fi
+          grep '^DEP ' "$out/dependencies.log" | LC_ALL=C sort > "$out/closure"
+          for n in glueParts readGlobal; do grep "DependentOriginationEtaV122.$n$" "$out/closure"; done
+          cat /proc/sys/kernel/random/boot_id > "$out/boot"
+          sha256sum AxisDescent.lean > "$out/hash"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: descent-${{ matrix.role }}
+          path: |
+            ${{ runner.temp }}/do-eta/closure
+            ${{ runner.temp }}/do-eta/boot
+            ${{ runner.temp }}/do-eta/hash
+            ${{ runner.temp }}/do-eta/axioms
+  descent_agreement:
+    needs: descent
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: descent-*
+      - run: |
+          set -euo pipefail
+          for f in closure hash axioms; do cmp "descent-candidate/$f" "descent-reference/$f"; done
+          test "$(cat descent-candidate/boot)" != "$(cat descent-reference/boot)"
