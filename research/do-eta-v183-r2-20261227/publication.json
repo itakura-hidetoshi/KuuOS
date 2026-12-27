@@ -1,0 +1,432 @@
+{
+  "tag": "do-eta-v183-r2-20261227",
+  "pr": 4213,
+  "validation_base": "9a14825b03c5e1f541ea19f2fb41be0f374005ac",
+  "formal_base": "927fc766777c7a6ad9641cff1b0225ac7516adc8",
+  "parallel_additions": [
+    "#4212 formal/KUOS/Architecture/QiC60KanV7_153.lean"
+  ],
+  "formal_head": "3abb6469d20b68ac7ff19e156a4deff5aac7e741",
+  "merge": "d3ab4d7f91de53d918d7512b21a39c372475d675",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV183.lean",
+  "blob": "6be91bc7212ceef805d0c8f6580ffa7b0ab831bb",
+  "main_observed": "d3ab4d7f91de53d918d7512b21a39c372475d675",
+  "canonical_publication": true,
+  "scope": "For actual non-groupoid site rotations, cancel intermediate frame changes for composition, reversal and identity. Lift any Route160 to a Link between the original gathered legs. At residual generator observations, balance is equivalent to separation by invariant cells and to existence of a compatible family of raw links. No global triviality of centers or unconditional tricategorical universality is claimed.\n\nA jointly epic family of domains with unique maps to the identity gives a split probe. Stage-zero representation for a tower uses an existing cone and live hom lifting. For a rooted index category, compatible epic components and objectwise extensions give a unique natural transformation.\nHistory-dependent Five menus admit repairs, with lower bounds for countable mixtures under summability and coupled finite trajectories under a value inequality. The observed epoch gives a stable suffix, funded service implies revival, permanent deficits freeze the clock, and a batch embedding realizes the instantaneous capacity bound.",
+  "validation": {
+    "run": 52119690019,
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 37,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "apex183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "batch183": [
+          "propext"
+        ],
+        "bound183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cell183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "chain183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "close183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compare183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cover183": [],
+        "diagram183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "edge183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "enough183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "face183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "frame183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "idle183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "intrinsic183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "local183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "loss183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mix183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "outage183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "probes183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "raw183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawCriterion183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawDetect183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawStep183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "residual183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reverse183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "revive183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "separates183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "simultaneous183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "small183": [],
+        "stable183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "suffix183": [
+          "Quot.sound",
+          "propext"
+        ],
+        "total183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "transport183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unfold183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "9a14825b03c5e1f541ea19f2fb41be0f374005ac",
+      "candidate_blob": "6be91bc7212ceef805d0c8f6580ffa7b0ab831bb",
+      "candidate_head": "66b1104dc863c446fe4d49494fae470a03873e52",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "d25bf64f81022535e2a01b773ba15d7b4db495ef48dea391b090569801528377",
+        "candidate-blob.txt": "7387bdf61411c7c7db20dc438e99d11013f5901340586b7f5602787342c47ef1",
+        "candidate.lean": "0736baf92454a64c314d47e837b442a1da3482c04ba521b6e7283751e650edfb",
+        "closure.txt": "6ebc49b6277478b9dcbea6e5fc48021e10b19b4c413abd69b8d7d57c3800fbc1",
+        "direct-axioms.json": "52449a22710d032a75b80bad4448916beff56a22765e802c7c9c8c25011a38a0",
+        "direct-receipt.json": "63fc0498c136b34bd308da4e5f2a92e357a9948fecf66aec00087fe2b6b12627",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "ceb454f6085eeebd027b9973cb899e0d07440a01c94406071c03d4a1daef985f",
+        "parents.json": "88b8042d4a8fc6164388a0434d5cb4da42debbac6beb586ed19b0d850fb39ec9",
+        "proposal.txt": "6e076d715d120454ad676b2d1cb97625262b73144d8ea3e34f4b8b5a257ec1c0"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000471968,
+      "mcp_axioms": {
+        "apex183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "bound183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "chain183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "close183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compare183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cover183": [],
+        "diagram183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "idle183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "intrinsic183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "local183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mix183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "outage183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "probes183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawCriterion183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawDetect183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rawStep183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reverse183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "revive183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "simultaneous183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "suffix183": [
+          "Quot.sound",
+          "propext"
+        ],
+        "transport183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unfold183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal183": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "7634a8bb2e4cef5cd4a5ac8c94cd8b845acc3a03d122e065ed80882f1339f700",
+      "sandbox_runner": 1000471961,
+      "sandbox_zip_sha256": "9e0c9e9f562a8a673de54d8b9f19f32ccdf2d2a030d12971df84f727797f4d31",
+      "source_sha256": "0736baf92454a64c314d47e837b442a1da3482c04ba521b6e7283751e650edfb",
+      "status": "DO_ETA_V183_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "chain183",
+        "unfold183",
+        "split182",
+        "coreRoutes182",
+        "rotation182",
+        "universal182",
+        "coreTest177",
+        "actual165",
+        "composition165",
+        "limit180",
+        "history182",
+        "block182",
+        "window181"
+      ],
+      "closure": 20844,
+      "lake": "2bb93ea8b2d9b37ce5cef8aac4f7646d1637253383fdce6b9f23c70eed349248",
+      "direct": "8869a31d5384b7a43718707ffbf21279e0592dc88568ccab8ca13ffa0d20ea2c",
+      "parent_olean": "b457b1a6e06ca9a63889d8373b85c9292669e5dccea10097ed9cf735fc5dafa4"
+    }
+  },
+  "governance": {
+    "run": 52121283037,
+    "jobs": [
+      {
+        "id": 161166509108,
+        "name": "Select impacted audit checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 161166782585,
+        "name": "Strict Lean formal validation",
+        "conclusion": "success"
+      },
+      {
+        "id": 161166782706,
+        "name": "Workflow consolidation integrity",
+        "conclusion": "success"
+      },
+      {
+        "id": 161166782905,
+        "name": "Independent Kuu core and retained public proof API",
+        "conclusion": "success"
+      },
+      {
+        "id": 161169209848,
+        "name": "Governance gate and audit summary",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "post_merge": [
+    {
+      "id": 52122238590,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52122238538,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52122238513,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52122238521,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52122238539,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "prior_revisions": [
+    {
+      "head": "652e5c49284c762c3b9d2b9993902e929bb6d5eb",
+      "run": 52119189623,
+      "reason": "Specialized Route160 induction failed to elaborate. Replaced with generic close183. Fixed Nat.le step and Fin embedding projection. All checked in R2."
+    }
+  ]
+}
