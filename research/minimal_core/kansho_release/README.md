@@ -10,3 +10,11 @@ Historical reference transport
 ------------------------------
 
 [Workflow integrity findings](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52060815291/job/160973515385) identified research-only paths in six historical records. The main views use immutable Git blob URLs with the source filename as fragment. No historical workflow is installed. This includes the separate R58 failure, which is not a qualifying check. The originals remain at the source snapshot and in the first transfer commit. For each view, check.py reconstructs the original path bytes and compares the entire document with its source Git blob in sources.json. The view does not alter the historical result or the audit authority.
+
+## Post-publication paired run
+
+Only main publication of the shadow harness triggers the long run. It exercises the v0.22 observation route and the same belief kernel as native learning on isolated scenario states. No live R65 service, external writes or mission execution. Sampling is one preselected pair per simulated world per arm. Each episode has its own evidence. The 48-word banks persist across worlds. K14 has 188 bytes of packed learning state, excluding simulation, bookkeeping and workspace.
+
+For seeds 1800–1811 use nine phases of 128 worlds, 256 pairs each. Test before training every sixteenth pair. Suppress readings with probability 1/32 using a shared deterministic mask. Compare the matched one-pass frequency cache with K14 dual-window review (64 learning steps) and single-window review. Measure paired gains and regressions, coverage on readable distinguishable pairs, test workload, retention blocks and kernel requests. A hit must have a separating witness. Unknown stays unknown. This ablation isolates witness review and retention, not every mathematical component of K1–K14.
+
+The nested 1%, 10% and 100% shadow samples are counterfactual, never production traffic. Preserve per-environment regressions. Do not promote on an aggregate improvement alone. Promotion needs a live eligible endpoint, qualified resource policy, explicit execution and deployment authority, runtime monitoring and rollback. Neither the offline gate nor an observation grants these.

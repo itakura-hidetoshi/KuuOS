@@ -30,7 +30,7 @@ jobs:
           python -I research/minimal_core/kansho_release/check.py inputs
           python - <<'PY'
           import scripts.ci_verified_lean_project_cache_v1 as c
-          sha='f6edc4da6da028464199c8111829561b380eb351'
+          sha='0e81d88bd88016748e14ae8427eb03f95e198bdd'
           import os
           s=c.local_scope(c.ROOT,os.environ['GITHUB_SHA'])
           e=c.find_artifact(c.api,s,sha)
@@ -408,6 +408,13 @@ jobs:
           cat /proc/sys/kernel/random/boot_id > "$p/boot"
           python -V > "$p/version"
           sha256sum "$d"/{kansho_k2.py,kansho_k4.py,kansho_k5_trial1.py,kansho_k6_trial1.py,kansho_k10_models.py,kansho_k10_cert_r1.py} | tee "$p/inputs"
+          PYTHONPATH="$PWD" python -B - "$p" <<'PY'
+          import runpy,sys
+          harness=runpy.run_path("research/minimal_core/kansho_release/shadow.py")
+          result=harness["run"](sys.argv[1]=="reference",[1799],1)
+          assert len(result["rows"])==9
+          print("shadow fixture",result["trace"])
+          PY
           python -I -B "$d/kansho_k10_models.py" "$p" > "$p/result.json"
           sha256sum "$p/result.json"
           echo "bf795fb1604f7d8e908de0ccd63710f5a560c17ce93ba8e65b927ccaf4178b83  $p/result.json" | sha256sum -c -

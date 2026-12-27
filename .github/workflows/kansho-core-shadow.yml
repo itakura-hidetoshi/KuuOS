@@ -1,0 +1,47 @@
+name: Central Core Kansho paired shadow
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/kansho-core-shadow.yml
+      - research/minimal_core/kansho_release/shadow.py
+permissions:
+  contents: read
+jobs:
+  pair:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [candidate, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - name: Check lineage and observation kernel
+        run: |
+          set -euo pipefail
+          python -I research/minimal_core/kansho_release/check.py inputs
+          python -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+      - name: Three matched banks and shadow observation plan
+        run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          PYTHONPATH="$PWD" python -B research/minimal_core/kansho_release/shadow.py "${{ matrix.role }}"
+          sha256sum observations.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: paired-${{ matrix.role }}
+          path: observations.json
+  compare:
+    needs: pair
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v6
+      - run: |
+          set -euo pipefail
+          cmp paired-candidate/observations.json paired-reference/observations.json
+          sha256sum paired-*/observations.json
