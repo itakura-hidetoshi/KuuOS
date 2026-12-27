@@ -1,0 +1,534 @@
+{
+  "base": "ea10a4f3c053d32840df621338ce8d9712d7bdcb",
+  "branch": "research/minimal-core-v9-r17-native-cycle-20261208",
+  "pin": "8619787f25cc0b83b4b19483877c4aad0c1cf67c",
+  "scope": "research only",
+  "verified": [
+    {
+      "run_id": 52109263530,
+      "sha": "186885998028467354f79dd36cdf9a2a2c02e3af",
+      "jobs": [
+        {
+          "id": 161128195637,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "e1ca1220-0448-49c3-a7c8-2d73f1199a01",
+          "ax": [
+            "'R85CZ.successor' does not depend on any axioms",
+            "'R85CZ.pullQuery' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.closedTest' does not depend on any axioms",
+            "'R85CZ.extendTag' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.startPositive' does not depend on any axioms",
+            "'R85CZ.noCap' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1560 HITS 0",
+            "CX_DECLS 1642 HITS 0",
+            "cc3442beaa9a31ba58289adcb64e635f054dfc83d84c4a419f634cdc26cc2537  -"
+          ],
+          "artifact": "17976222165",
+          "digest": "4b4e8e1ff30597828fbc350ce51d6efd311898c7f1728b0d7e997ffbbfcc570a"
+        },
+        {
+          "id": 161128195834,
+          "name": "check (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "b4d7363d-6e66-4adc-8a78-68d10e8db04f",
+          "ax": [
+            "'R85CZ.successor' does not depend on any axioms",
+            "'R85CZ.pullQuery' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.closedTest' does not depend on any axioms",
+            "'R85CZ.extendTag' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.startPositive' does not depend on any axioms",
+            "'R85CZ.noCap' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1560 HITS 0",
+            "CX_DECLS 1642 HITS 0",
+            "cc3442beaa9a31ba58289adcb64e635f054dfc83d84c4a419f634cdc26cc2537  -"
+          ],
+          "artifact": "17975769403",
+          "digest": "49ecb37070e6b4c9c0fb299546b80be896e6955fb667e23d4b8a92b444947ee8"
+        }
+      ]
+    },
+    {
+      "run_id": 52109342254,
+      "sha": "aae6b690b6a27c96335333e3cf1750e5cb46dc88",
+      "jobs": [
+        {
+          "id": 161128447850,
+          "name": "replay (decimal)",
+          "status": "success",
+          "checkout": true,
+          "worker": "be2e4084-deeb-4ef5-8441-ea2dc0410fe9",
+          "ax": [],
+          "details": [
+            "add3c98ddaaa41f765f1e911426fd6a6fd253ae6018ce38c84f875d422d02884  tree.txt",
+            "{\"leaves\": 142233, \"minBits\": 18, \"queries\": 29, \"treeDepth\": 45}"
+          ],
+          "artifact": "17976382538",
+          "digest": "bf96b619263240bdd51dbd24b19513a1c8ffb1061ee47ed7c01c07e393b717b7"
+        },
+        {
+          "id": 161128448230,
+          "name": "replay (candidate)",
+          "status": "success",
+          "checkout": true,
+          "worker": "1c73c8d9-1347-440a-877b-42d7af6c1040",
+          "ax": [],
+          "details": [
+            "add3c98ddaaa41f765f1e911426fd6a6fd253ae6018ce38c84f875d422d02884  tree.txt",
+            "{\"leaves\": 142233, \"minBits\": 18, \"queries\": 29, \"treeDepth\": 45}"
+          ],
+          "artifact": "17976655524",
+          "digest": "2c947a5c80d361239688400fe8c3fb71b3ae1d44a8e82d60aae85977e699f80b"
+        }
+      ]
+    },
+    {
+      "run_id": 52109727928,
+      "sha": "19ea45a91fbb838c5064e6f8670a9eb2fc1ecede",
+      "jobs": [
+        {
+          "id": 161129669986,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "c4d272e8-c771-47e9-a088-d4af39a75fdd",
+          "ax": [
+            "'R85CZ.different' depends on axioms: [propext]",
+            "'R85CZ.afterSuffix' depends on axioms: [propext]",
+            "'R85CZ.orientation' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.universalRead' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.fixedBitFails' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.calibrated' depends on axioms: [propext]",
+            "'R85CZ.hiddenOrigin' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 565 HITS 0",
+            "CX_DECLS 415 HITS 0",
+            "aef8a832a3d748549fc5b42753aed148a529c81e745fec83757c34587208b0a6  -"
+          ],
+          "artifact": "17976416493",
+          "digest": "300bc26c3deb8206c074b97995253af1b7a7ffc76d1b763bafb0fe326d61cdb9"
+        },
+        {
+          "id": 161129670228,
+          "name": "check (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "9390947a-2be0-4d05-9c24-59e60d6792b3",
+          "ax": [
+            "'R85CZ.different' depends on axioms: [propext]",
+            "'R85CZ.afterSuffix' depends on axioms: [propext]",
+            "'R85CZ.orientation' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.universalRead' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.fixedBitFails' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.calibrated' depends on axioms: [propext]",
+            "'R85CZ.hiddenOrigin' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 565 HITS 0",
+            "CX_DECLS 415 HITS 0",
+            "aef8a832a3d748549fc5b42753aed148a529c81e745fec83757c34587208b0a6  -"
+          ],
+          "artifact": "17975758128",
+          "digest": "4de455d8c4385eab6789ca5f8d8a3d9d95baea6c3eb57ce6fd576064c69f379a"
+        }
+      ]
+    },
+    {
+      "run_id": 52109441365,
+      "sha": "3912707b2e0fd2999bf7737c7d96f239c98e0560",
+      "jobs": [
+        {
+          "id": 161128756845,
+          "name": "binding (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "7621d5e7-99ad-4c17-8b38-68b67c8ed6dc",
+          "ax": [
+            "'R85CZ.projector' depends on axioms: [Classical.choice]",
+            "'R85CZ.effectiveRetract' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.fromRetractions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.descentFromRetracts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1236 HITS 0",
+            "CX_DECLS 1241 HITS 0",
+            "1578e48b7e14b15a30d53fe05c46e4d621b993207303303a7b203e4148b874ba  -"
+          ],
+          "artifact": "17976427434",
+          "digest": "f3ac930737a8edfd57c61aeb4b8dc2237c17b54dd8d974db19b9f91839df7ee8"
+        },
+        {
+          "id": 161128757059,
+          "name": "binding (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "2f3568f6-49d1-47b5-af01-160a285ff93c",
+          "ax": [
+            "'R85CZ.projector' depends on axioms: [Classical.choice]",
+            "'R85CZ.effectiveRetract' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.fromRetractions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.descentFromRetracts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1236 HITS 0",
+            "CX_DECLS 1241 HITS 0",
+            "1578e48b7e14b15a30d53fe05c46e4d621b993207303303a7b203e4148b874ba  -"
+          ],
+          "artifact": "17976143331",
+          "digest": "93fc80f9fe7e64c59bf4729a0776405dd53afeea249067024b4165d64bfc8f77"
+        }
+      ]
+    },
+    {
+      "run_id": 52109864381,
+      "sha": "536c3095560016427ce264f2970e46405d4d14ec",
+      "jobs": [
+        {
+          "id": 161130123122,
+          "name": "check (independent)",
+          "status": "success",
+          "checkout": true,
+          "worker": "f30faca9-a634-4056-b29e-3bd7fce09137",
+          "ax": [
+            "'R85CZ.possible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.shiftBlock' does not depend on any axioms",
+            "'R85CZ.reducedReturn' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.lockedIff' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1593 HITS 0",
+            "a48dc6bd13e846c90b251904576234929d0076440e63beadf11ac6b15db84dd9  -"
+          ],
+          "artifact": "17975818673",
+          "digest": "c9e5e74bb19f4480c8557e34b776490c3d5fac49050bc84c94d39b95630a713d"
+        },
+        {
+          "id": 161130123468,
+          "name": "check (sandbox)",
+          "status": "success",
+          "checkout": true,
+          "worker": "648ea402-f0cd-454d-a8fd-5ff24f7fa96b",
+          "ax": [
+            "'R85CZ.possible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.forced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "'R85CZ.shiftBlock' does not depend on any axioms",
+            "'R85CZ.reducedReturn' depends on axioms: [propext, Quot.sound]",
+            "'R85CZ.lockedIff' depends on axioms: [propext, Quot.sound]"
+          ],
+          "details": [
+            "CX_DECLS 1593 HITS 0",
+            "a48dc6bd13e846c90b251904576234929d0076440e63beadf11ac6b15db84dd9  -"
+          ],
+          "artifact": "17976153580",
+          "digest": "e7d3e2cafed9cae60ebac1ea8a92a1dcedd43e5fb06b3e232e0135f9e353088f"
+        }
+      ]
+    }
+  ],
+  "observer": {
+    "contexts": 36,
+    "fixed_separated": 24,
+    "blind_correct": 36,
+    "calibrated_correct": 72
+  },
+  "pressure": {
+    "candidate": [
+      [
+        0,
+        100000,
+        100000000,
+        0,
+        7369,
+        0,
+        88
+      ],
+      [
+        0,
+        50000,
+        100000000,
+        0,
+        3812,
+        0,
+        322
+      ],
+      [
+        0,
+        100000,
+        50000000,
+        0,
+        3811,
+        0,
+        322
+      ],
+      [
+        5,
+        100000,
+        100000000,
+        0,
+        7040,
+        0,
+        88
+      ],
+      [
+        5,
+        50000,
+        100000000,
+        0,
+        3593,
+        0,
+        322
+      ],
+      [
+        5,
+        100000,
+        50000000,
+        0,
+        3594,
+        0,
+        322
+      ],
+      [
+        10,
+        100000,
+        100000000,
+        0,
+        6716,
+        0,
+        88
+      ],
+      [
+        10,
+        50000,
+        100000000,
+        0,
+        3459,
+        0,
+        322
+      ],
+      [
+        10,
+        100000,
+        50000000,
+        0,
+        3460,
+        0,
+        322
+      ],
+      [
+        20,
+        100000,
+        100000000,
+        0,
+        6186,
+        0,
+        88
+      ],
+      [
+        20,
+        50000,
+        100000000,
+        0,
+        3181,
+        0,
+        322
+      ],
+      [
+        20,
+        100000,
+        50000000,
+        0,
+        3182,
+        0,
+        322
+      ],
+      [
+        "prior_max",
+        100000,
+        100000000,
+        0,
+        7369,
+        0,
+        88
+      ],
+      [
+        "prior_max",
+        50000,
+        100000000,
+        0,
+        3812,
+        0,
+        322
+      ],
+      [
+        "prior_max",
+        100000,
+        50000000,
+        0,
+        3811,
+        0,
+        322
+      ]
+    ],
+    "reference": [
+      [
+        0,
+        100000,
+        100000000,
+        3,
+        4595,
+        0,
+        322
+      ],
+      [
+        0,
+        50000,
+        100000000,
+        3,
+        2336,
+        0,
+        324
+      ],
+      [
+        0,
+        100000,
+        50000000,
+        3,
+        2336,
+        0,
+        324
+      ],
+      [
+        5,
+        100000,
+        100000000,
+        1,
+        4366,
+        0,
+        322
+      ],
+      [
+        5,
+        50000,
+        100000000,
+        1,
+        2270,
+        0,
+        324
+      ],
+      [
+        5,
+        100000,
+        50000000,
+        1,
+        2270,
+        0,
+        324
+      ],
+      [
+        10,
+        100000,
+        100000000,
+        0,
+        4174,
+        0,
+        322
+      ],
+      [
+        10,
+        50000,
+        100000000,
+        0,
+        2087,
+        0,
+        324
+      ],
+      [
+        10,
+        100000,
+        50000000,
+        0,
+        2087,
+        0,
+        324
+      ],
+      [
+        20,
+        100000,
+        100000000,
+        0,
+        3841,
+        0,
+        322
+      ],
+      [
+        20,
+        50000,
+        100000000,
+        0,
+        1969,
+        0,
+        324
+      ],
+      [
+        20,
+        100000,
+        50000000,
+        0,
+        1969,
+        0,
+        324
+      ],
+      [
+        "prior_max",
+        100000,
+        100000000,
+        3,
+        4582,
+        0,
+        322
+      ],
+      [
+        "prior_max",
+        50000,
+        100000000,
+        3,
+        2330,
+        0,
+        324
+      ],
+      [
+        "prior_max",
+        100000,
+        50000000,
+        3,
+        2330,
+        0,
+        324
+      ]
+    ]
+  },
+  "tree": {
+    "sample": 524288,
+    "length": 38,
+    "seed": 8526,
+    "exploratory": [
+      69747,
+      93087,
+      110705,
+      124298,
+      134826,
+      142233
+    ],
+    "verifiedRound": 6
+  }
+}
