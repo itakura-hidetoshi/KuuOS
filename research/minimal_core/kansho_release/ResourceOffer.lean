@@ -27,7 +27,8 @@ theorem safe (d cpu wall u v : Nat) (hu : 0 < u) (hv : 0 < v) :
 theorem maximal (d cpu wall u v n : Nat) (hu : 0 < u) (hv : 0 < v)
     (h : offer true d cpu wall u v < n) :
     d < n ∨ cpu < n*u ∨ wall < n*v := by
-  have k := (feasible d cpu wall u v n hu hv).not.mp (Nat.not_le_of_lt h)
+  have k : ¬ (n ≤ d ∧ n*u ≤ cpu ∧ n*v ≤ wall) := fun a =>
+    Nat.not_le_of_lt h ((feasible d cpu wall u v n hu hv).mpr a)
   omega
 
 theorem reserve (cap used floor amount : Nat)
