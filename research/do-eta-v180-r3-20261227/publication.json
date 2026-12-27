@@ -1,0 +1,523 @@
+{
+  "tag": "do-eta-v180-r3-20261227",
+  "canonical_publication": true,
+  "main_observed": "c085440078a7cdad0d87000b69fd67fe565db51a",
+  "merge": "c085440078a7cdad0d87000b69fd67fe565db51a",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV180.lean",
+  "blob": "7b04ecf13587b40617d5b367eea4b1e3e59bc7cb",
+  "parallel_additions": [
+    ".github/workflows/kansho-axis-descent.yml",
+    ".github/workflows/kansho-marginal-grammar.yml",
+    "formal/KUOS/Architecture/QiC60KanV7_151.lean",
+    "research/minimal_core/kansho_release/AxisDescent.lean",
+    "research/minimal_core/kansho_release/AxisRules.lean",
+    "research/minimal_core/kansho_release/GrammarDescent.lean",
+    "research/minimal_core/kansho_release/MarginalGrammar.lean",
+    "research/minimal_core/kansho_release/axis_rules.py",
+    "research/minimal_core/kansho_release/marginal_grammar.py"
+  ],
+  "pr": 4206,
+  "pre_merge_main": "c81f18e93a58662abcf736db5e048c65d3cd8bb9",
+  "pr_base_reported": "a80de6da8da94fdff52663cd59f35f9cd7c9cd46",
+  "formal_head": "8701c7361f9d0d5b580531a4869dc6ea24d6b3bf",
+  "formal_base": "5a883a1930396b20d2e7d66a3f0d117733da302c",
+  "governance": {
+    "run": 52105491379,
+    "jobs": [
+      [
+        161116139075,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161116316148,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161116316163,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161116316234,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161118624443,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52106382688,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52106382692,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52106382789,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52106382684,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ],
+    [
+      52106382744,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "evaluation180 derives faithfulness at the Yoneda identity from repEquivalence. faithful180 detects arbitrary parallel modifications of cocontinuous extensions by their generator components through restrictionLocal. No additional faithful probe is assumed.",
+    "Every actual path159 is an equivalence by the recursive gather180 and v150 directFamily. scalar180 embeds its loops multiplicatively into automorphisms of the identity. All elementary defects commute and their commutators vanish. scalarTest180 detects identity on generators. detect180 and universal180 require trivial automorphism groups of identity arrows on the source generator values. Individual unconditional vanishing and full tricategorical universality remain open.",
+    "limit180 drops global full faithfulness of transitions, requiring bijective maps only on pairs of objects occurring along coherent infinite cones. It is a representation criterion, not a general existence theorem.",
+    "rules180 retains the old repair target whenever optimal. history180 and choose180 characterize exactly the attainable outputs and their uniqueness using continuous patching. Unresolved ties remain choices.",
+    "fixed180 and static180 match at ratio 1+B(1−1/k)/2 in a fixed indistinguishable class of k candidates with no current or past cost feedback, free initial draw and unit switching cost. Lower bound uses a constant hidden winner, upper bound uses an unchanged uniform draw. The 2N baseline is attained offline for a constant winner. General partial feedback remains open.",
+    "One slot per tick with fixed delay and the observation-derived epoch179 admits safety under arbitrary losses and recurrent recovery under aligned stable blocks of k+lag+1 ticks. Simultaneous faults are allowed. Physical link availability is assumed."
+  ],
+  "validation": {
+    "run": 52104230567,
+    "jobs": [
+      [
+        161112064077,
+        "sandbox",
+        "success"
+      ],
+      [
+        161113613447,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 37,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "causal180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "choose180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "combine180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commutator180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commute180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "delayed180": [],
+        "detect180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "direct180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluation180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "extend180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "faithful180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gather180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "grow180": [
+          "Classical.choice"
+        ],
+        "history180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "id180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inject180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "invertible180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "limit180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "live180": [],
+        "liveWindow180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "moving180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "multiply180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "named180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "path180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "rotations180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rules180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safety180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "scalar180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scalarTest180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "shift180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stable180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "static180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unitComm180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "zero180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "5a883a1930396b20d2e7d66a3f0d117733da302c",
+      "candidate_blob": "7b04ecf13587b40617d5b367eea4b1e3e59bc7cb",
+      "candidate_head": "f4ea356d92d75bd6adb2f4f81172e5c5697c82a2",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "912bc06f619c7516b78359099d24405b0a5aefce6191bb819373eb003cdf842c",
+        "candidate-blob.txt": "d308ac480d53d6fbb086b072c19c64eb8cd3cfacc23d302f903f428edd839141",
+        "candidate.lean": "f436695c8fd2695a155afdf0311c273d37b1d43b5e5c8560c738d1ce4777b51f",
+        "closure.txt": "051ecc46e2f3c0d42c4b5bd02921d52d1302751a7f9bbdefefebc055f4c81f5e",
+        "direct-axioms.json": "793b44ce0fd6b0e7b40cd55f68f0cb8b31942cb2513b5bd564af39809a78a427",
+        "direct-receipt.json": "6d511d54e2e1e01a7d946d9c61a442fa970b5a1564a38ce8d9459c7d6a548c6b",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "284c996eea91f7a82f220e70e615fcf443891044b6778566836f4069f2979baf",
+        "parents.json": "b3c239c4763234136ced89a9b58c7806cf24a65df5f36bcfd88b10f22fbdfc1e",
+        "proposal.txt": "d2c41f63c63334f80626f67f21035965a6c340115e3e0e7d43031d9d367bbd8d"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000471580,
+      "mcp_axioms": {
+        "causal180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "choose180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "combine180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commutator180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commute180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "detect180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "direct180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "evaluation180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "extend180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "faithful180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gather180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "history180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "id180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inject180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "limit180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "liveWindow180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "multiply180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "named180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "path180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "rotations180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safety180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "scalarTest180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "shift180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stable180": [
+          "Quot.sound",
+          "propext"
+        ],
+        "static180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unitComm180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "zero180": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "e0719cd28ad87230fd47798ae840b5b7cc50aaa8528299ebab7591c15adfba83",
+      "sandbox_runner": 1000471562,
+      "sandbox_zip_sha256": "7f6cec2f9114447a75786cacdcf5b584f00fd8d1fbc3e2c8dc6ca20c0b5da825",
+      "source_sha256": "f436695c8fd2695a155afdf0311c273d37b1d43b5e5c8560c738d1ce4777b51f",
+      "status": "DO_ETA_V180_R3_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "repEquivalence",
+        "restrictionLocal",
+        "cancel177",
+        "universal177",
+        "represent167",
+        "patch179",
+        "equalizer179",
+        "valid179",
+        "schedule178"
+      ],
+      "closure": 21158,
+      "lake": "10c3df23cb0cbe7b72e0ffa7dd54dcf13e0bca5968ea0cba038889ea293ac4eb",
+      "direct": "6bc1fe01c982e2e51869b19a2ddedc0e7190ab34b9cbdafbc434d1bb26389e2a",
+      "parent_olean": "1e4e567c825324b8eb5d96980b7e733c4ab22a67cf9c305d2bdc8ff4c96ededa"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "f8bba9b9ee697cffd63b8ca6033477d42eecda1a",
+      "run": 52101803576,
+      "jobs": [
+        [
+          161104295285,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161108435948,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:a0390cfe174b17a8fde080d95d41ee56a7ca00413ae61ba63ea8a90b8ca692d8"
+      ],
+      "errors": [],
+      "revision": "Exit 124 after scalarTest180. Separate generic composition of invertible legs from the instantiated site recursion."
+    },
+    {
+      "head": "6bc309e64459a34c6928e34a2b499b82b4dbf13c",
+      "run": 52103194486,
+      "jobs": [
+        [
+          161108716124,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161111707621,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "artifact_digest": [
+        "sha256:ad6a9ba85ce5d10492e13c3efcfe60bcb7ca644df8d8301eef8a169f6c447ba4"
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV180.lean:354:8: error: (kernel) deterministic timeout",
+        "formal/KUOS/Architecture/DependentOriginationEtaV180.lean:359:8: error: (kernel) unknown constant 'KUOS.Architecture.DependentOriginationEtaV180.direct180'",
+        "formal/KUOS/Architecture/DependentOriginationEtaV180.lean:641:34: error: omega could not prove the goal:"
+      ],
+      "revision": "Transport with v150 directFamily to avoid reducing transferComp under projection. Supply the exact successor bound in stable180."
+    }
+  ]
+}
