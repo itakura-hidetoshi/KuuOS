@@ -1,0 +1,54 @@
+{
+  "failed": {
+    "run": 52109616087,
+    "sha": "91238133b31cde2ff938f0d6600f93ae4d2b59c3",
+    "jobs": [
+      161129313857,
+      161129314195
+    ],
+    "reason": "Lean -o support source outside project root"
+  },
+  "fixed": {
+    "run_id": 52110034682,
+    "sha": "e701593ce798a79629b9a411dbb5e5e35dd26498",
+    "jobs": [
+      {
+        "id": 161130654806,
+        "name": "binding (independent)",
+        "status": "success",
+        "checkout": true,
+        "worker": "aef2e70b-c0aa-4d54-894b-bb1d90118d95",
+        "ax": [
+          "'Kuu.F112.Physical.czFifteenContext' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.czFifteenBit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.czJoint1415' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "details": [
+          "CX_DECLS 3258 HITS 0",
+          "24014d8ac5d354c7d7a1a724932187de52d865fbb4796d8b2580fe2b605623e7  -"
+        ],
+        "artifact": "17976692074",
+        "digest": "fc3af89d6c9d8e2579a284f70ee04f0df4cc1cb75f093958481ad9370397358b"
+      },
+      {
+        "id": 161130655032,
+        "name": "binding (sandbox)",
+        "status": "success",
+        "checkout": true,
+        "worker": "1bc6fddd-ba0f-4840-a971-fa03bdeccc35",
+        "ax": [
+          "'Kuu.F112.Physical.czFifteenContext' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.czFifteenBit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'Kuu.F112.Physical.czJoint1415' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "details": [
+          "CX_DECLS 3258 HITS 0",
+          "24014d8ac5d354c7d7a1a724932187de52d865fbb4796d8b2580fe2b605623e7  -"
+        ],
+        "artifact": "17975739729",
+        "digest": "961c81be858394b69bad2d7f05b39301b9ac3d6ce150a2502c724023985a4b98"
+      }
+    ]
+  },
+  "pin": "8619787f25cc0b83b4b19483877c4aad0c1cf67c"
+}
