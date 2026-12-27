@@ -1,0 +1,516 @@
+{
+  "tag": "do-eta-v169-r4-20261227",
+  "canonical_publication": true,
+  "main_observed": "0d9d43563a13c0bb63cc8579ba40854766a24fa7",
+  "merge": "0d9d43563a13c0bb63cc8579ba40854766a24fa7",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV169.lean",
+  "blob": "d672156c513170bbbf8ac6bb25e63b20c63ad70e",
+  "pr": 4178,
+  "formal_head": "77a6c3cf39e01f93188ae208cec0bff648472807",
+  "formal_base": "516da9a47c5da80ce38030aa99fada41302d3725",
+  "governance": {
+    "run": 52052633467,
+    "jobs": [
+      [
+        160947040372,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        160947209525,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        160947209546,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        160947209552,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        160949266055,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52053367454,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52053367378,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52053367407,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52053367413,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52053367452,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- Prove two-variable exchange of the actual swapCell and paste it with exchangePentagon. Generator equality and site coherence follow from rigidity of generator legs at a single root. Unconditional nested bracket transport and full tricategorical universality remain open.",
+    "- Construct the split apex at X 0 and, for fully faithful Hom transitions, build a cone from stagewise lifts and prove representability given a fully faithful object realizing the intersection of essential images. No claim that every bicategory has all limits.",
+    "- Continuous retraction from the full product of discrete edge alphabets of arbitrary cardinality onto compatible witnesses when a path exists. Binary decoding via the selected fork iff nonempty and each reachable coordinate range finite.",
+    "- For causal selection with arbitrary random tape space and a monotone event law over an Archimedean ordered field normalized on the actual coordinate partitions, construct an oblivious nested-pool input defeating every ratio below 3/2 with any additive constant. Uses the zero-wire singleton submodel and the expected repeat-cost formula. The deterministic upper bound is ratio168.",
+    "- Integrity under delayed arrivals from historic states, and a sufficient counting bound on successful useful arrivals covering initial missing copies and repeated local faults. No liveness without a delivery condition."
+  ],
+  "validation": {
+    "run": 52051443519,
+    "jobs": [
+      [
+        160943200643,
+        "sandbox",
+        "success"
+      ],
+      [
+        160944850816,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 40,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Word169": [],
+        "after169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "apex169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "assemble169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "before169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "binary169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "coherent169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "comparison169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "components169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "count169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "credit169": [
+          "Quot.sound",
+          "propext"
+        ],
+        "decoder169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "distribution169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "down169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixedCost169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gap169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inAll169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inFlight169": [],
+        "inner169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "intersection169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "leg169": [],
+        "loss169": [
+          "Quot.sound",
+          "propext"
+        ],
+        "mean169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "nested169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "options169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paste169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "post169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "randomLower169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "realized169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recover169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reflect169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retract169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rigid169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "root169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safe169": [
+          "Quot.sound",
+          "propext"
+        ],
+        "stay169": [],
+        "step169": [
+          "Quot.sound",
+          "propext"
+        ],
+        "target169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "516da9a47c5da80ce38030aa99fada41302d3725",
+      "candidate_blob": "d672156c513170bbbf8ac6bb25e63b20c63ad70e",
+      "candidate_head": "8124b5f035c4ef7bc47869780eefe5cab59824c3",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "611b33345f197a366d35a5ecc7999d5e202e22012ad251301a0be4d343766d95",
+        "candidate-blob.txt": "5f7dcbefc1c2944fddaaa001673eed2b746781adcc535629daad7cbf7b4eca34",
+        "candidate.lean": "989ef0a2987f8e34e94415fb1f89261ebdf3cd5cee231b3f34c9bf721e8cd564",
+        "closure.txt": "8cd1f30f8d1a0bb09b02ce40e24d56e25a492c9112f357cc71b2a65758ba6f1a",
+        "direct-axioms.json": "3a9308a8e3ee64de80b11886d414428f6242ba502eda62741e8bf93a1c583d30",
+        "direct-receipt.json": "1c83223544ec6c8e1d72ee0aa10e75e3f9e1acccf588873a5c03b5c8809eefc4",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "d08f68ca39b058c0495fd02e4fa3708ec329f578f6e0d3df27ced573731a81bc",
+        "parents.json": "338d6881451adfdeb43a085b118e38e952e4a9be9470a03b6148367901f00f0e",
+        "proposal.txt": "937c72d4adcbd90d8378d6c98812b395380e32738fb5c0e949f5daab1e717f66"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000467815,
+      "mcp_axioms": {
+        "assemble169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "binary169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "coherent169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "components169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "count169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "decoder169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "distribution169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixedCost169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "gap169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "inner169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "intersection169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "nested169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "obstruction169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paste169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "randomLower169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "realized169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recover169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "retract169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "root169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "safe169": [
+          "Quot.sound",
+          "propext"
+        ],
+        "target169": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "a1f5e289f1c49cd85968fcfc353c65fbf7dfa3fa03112851e0763f9f6330490d",
+      "sandbox_runner": 1000467804,
+      "sandbox_zip_sha256": "f35f1b1a5344948695dbfbfabffdd3d6a90510aec611ea9f6d82fedefb9171dc",
+      "source_sha256": "989ef0a2987f8e34e94415fb1f89261ebdf3cd5cee231b3f34c9bf721e8cd564",
+      "status": "DO_ETA_V169_R4_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "post169",
+        "swapNatural",
+        "exchangePentagon",
+        "oneRoot164",
+        "reduction168",
+        "site168",
+        "stageZeroS",
+        "towerCriterion160",
+        "balance165",
+        "crash161",
+        "decode167",
+        "finiteReachS"
+      ],
+      "closure": 16353,
+      "lake": "ab8371391da301d0d992de7333b47131630a4210d7d1cbc7f9a5d0e52424911c",
+      "direct": "d0d9187d0a0001bc0990e53a7c0543096d0c6f83e4b8cbaa9a045d9a7af09843",
+      "parent_olean": "7426d5ec9d21cd0658ad9c209820fb318bc7c0d5e3cf1e89d88562c85a0e10a6"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "c52b5783802b9c2e44a21b4781d27c527101f084",
+      "run": 52049203478,
+      "jobs": [
+        [
+          160935967457,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160937247571,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:198:2: error: Type mismatch",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:202:41: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:202:55: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:210:2: error: Type mismatch",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:218:4: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:322:86: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:392:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:395:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:424:46: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:424:60: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:425:20: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:425:45: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:425:58: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:430:51: error: Application type mismatch: The argument",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:449:6: error: No goals to be solved",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:579:24: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired",
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:729:6: error: omega could not prove the goal:",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Generalize postcomposition universe parameters. Beta-reduce whiskering functions before rewriting. Correct dependent coordinate type, nonzero alphabet coercion and delayed time association."
+    },
+    {
+      "head": "b2085a4516e6ed09797c3b6e18e9818cab5d2fb4",
+      "run": 52049690011,
+      "jobs": [
+        [
+          160937543652,
+          "sandbox",
+          "failure"
+        ],
+        [
+          160939029518,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV169.lean:403:6: error: Type mismatch",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Supply the preimage witness together with its equality in intersection169. Add the binary coding criterion and combine the randomized lower bound with the comparator cost."
+    },
+    {
+      "head": "26c248fb40c7b62e7814c021b0c15484a9ea46f6",
+      "run": 52050233645,
+      "jobs": [
+        [
+          160939295004,
+          "sandbox",
+          "success"
+        ],
+        [
+          160940738213,
+          "independent",
+          "success"
+        ]
+      ],
+      "errors": [],
+      "revision": "R3 passed both jobs. Extend the lower bound from rational laws to arbitrary Archimedean ordered fields and require normalization only on the coordinate partitions of the actual play."
+    }
+  ]
+}
