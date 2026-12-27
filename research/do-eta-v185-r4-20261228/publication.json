@@ -1,0 +1,428 @@
+{
+  "tag": "do-eta-v185-r4-20261228",
+  "pr": 4217,
+  "validation_base": "ca9d949bdb2ed5486a8e08f0d7e67ab69fa10283",
+  "formal_base": "ca9d949bdb2ed5486a8e08f0d7e67ab69fa10283",
+  "pre_merge_main": "ca9d949bdb2ed5486a8e08f0d7e67ab69fa10283",
+  "formal_head": "315f22034ce34453f59706b9318b7f53c634e498",
+  "merge": "e6e975e6dfa685dcd06e8de6ace74cff07426e54",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV185.lean",
+  "blob": "b3ed58533dc13a5f7609b3991e8546df1b20a27d",
+  "main_observed": "e6e975e6dfa685dcd06e8de6ace74cff07426e54",
+  "canonical_publication": true,
+  "scope": "On non-groupoid site changes the observed loops act regularly. Each loop fixing one comparison already fixes every comparison. Either the selected route family is normalized and invariant on every residual observation or some elementary defect moves every member of every fiber there. A strictly order-preserving injective natural-number ranking suffices for the conditional universal package. Such rankings are not derived unconditionally. Bool negation is an abstract counterexample to the set-invariance inference only.\nThe family of thin sources separates exactly when the identity has subsingleton endomorphisms. Specialize rooted diagram lift and representation to bicategorical hom categories, with explicit comparison and coherence data. Countably many actions with a tail bound admit a selector for supplied expected continuation costs. Infinite horizon verification uses summability and a vanishing tail. Persistent demand, recurring resources and bounded delay provide a service time. Work-conserving dispatch and stock conservation are proved separately from physical receipt.",
+  "validation": {
+    "run": 52160978245,
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 33,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "act185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "balance185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "canonical185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commute185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "construct185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "delivery185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dichotomy185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dispatch185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "eligible185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exact185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fill185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "flip185": [
+          "Quot.sound",
+          "propext"
+        ],
+        "hom185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "individual185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "infinite185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "minimum185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "minimumCost185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "one185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ordered185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "paid185": [
+          "Quot.sound",
+          "propext"
+        ],
+        "points185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "post185": [
+          "propext"
+        ],
+        "regular185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reserve185": [
+          "Quot.sound",
+          "propext"
+        ],
+        "revenue185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "spinTest185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stochastic185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "test185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "thin185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unit185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "ca9d949bdb2ed5486a8e08f0d7e67ab69fa10283",
+      "candidate_blob": "b3ed58533dc13a5f7609b3991e8546df1b20a27d",
+      "candidate_head": "4fe0a64695e2a3d437bd8eea33db2d04570febfb",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "88ef4ebd35ebf88304422857c0a132d03e394b348ad2df08dd24a87b16a7fa22",
+        "candidate-blob.txt": "efe6680245570178322c190e91b7068593af31d7c10ed588203dc746ebc18f6b",
+        "candidate.lean": "dc098a55f439441b32651d7a33521965f671b6a67caeafaf7ed92ac392ba3152",
+        "closure.txt": "27f39dfbee58a86edfb66cdd4555fe3cf060b7affd3cca2d02d8125287a825fc",
+        "direct-axioms.json": "d7177c23e804a90c3b5c480668e6df27d40dcc10b793f249bd37eddce69b3b5b",
+        "direct-receipt.json": "848d8209967b2a240484be268742845419c4501e22264b6665a95b4ccd2a97ec",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "834e5c4efc0f6c20666b1ece4f16efa5c1b45215ce78a08a6bc3d951f46b3c5a",
+        "parents.json": "2e5f4d1733f58bae3de375b3bb4552f5df689cab32fbf912fa4b018fbd511108",
+        "proposal.txt": "718ac0eaa498a58808c84d576c9c1abd5edf6d67e13ebee35c660b8126d0711f"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000472347,
+      "mcp_axioms": {
+        "act185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "balance185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "commute185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "construct185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "delivery185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dichotomy185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "dispatch185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "exact185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fill185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "flip185": [
+          "Quot.sound",
+          "propext"
+        ],
+        "individual185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "infinite185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "minimum185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "minimumCost185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "one185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "policy185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "regular185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "revenue185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "spinTest185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "test185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "thin185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "unit185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal185": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "3b3be0827278bca3c92e7e79556dc71ca67b37990e74d9ae9cbefb2f8312800a",
+      "sandbox_runner": 1000472344,
+      "sandbox_zip_sha256": "7fb8bfd79c44ea8b2aa9ca688b5eae6c4bc5ee3af73a8498374dfa0446e57bd6",
+      "source_sha256": "dc098a55f439441b32651d7a33521965f671b6a67caeafaf7ed92ac392ba3152",
+      "status": "DO_ETA_V185_R4_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "cover183",
+        "path180",
+        "commute180",
+        "generate184",
+        "transport183",
+        "universal184",
+        "evaluations184",
+        "represent184",
+        "policy183",
+        "batch184",
+        "reconnect184"
+      ],
+      "closure": 21384,
+      "lake": "ce0884227369bcdd2199f286dc51c187b6bba99b0ccc1aaa03df22e8f0e7aa9a",
+      "direct": "c9571682faca5a90ad3973e85f327ce80c5288cd81f6154edf1d05541ea7b0bb",
+      "parent_olean": "022979c0ac6f1cd780fdfb3c4a7e42ffa99f9cf27033ffd8e200cc1147eb20a8"
+    }
+  },
+  "governance": {
+    "run": 52162311806,
+    "jobs": [
+      {
+        "id": 161297873942,
+        "name": "Select impacted audit checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 161298084082,
+        "name": "Strict Lean formal validation",
+        "conclusion": "success"
+      },
+      {
+        "id": 161298084101,
+        "name": "Independent Kuu core and retained public proof API",
+        "conclusion": "success"
+      },
+      {
+        "id": 161298084121,
+        "name": "Workflow consolidation integrity",
+        "conclusion": "success"
+      },
+      {
+        "id": 161300482631,
+        "name": "Governance gate and audit summary",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "post_merge": [
+    {
+      "id": 52163211529,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52163211526,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52163211517,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52163211491,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52163211516,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "prior_revisions": [
+    {
+      "head": "9c9c429959fc52430cfd3e14311a751c6c9d4e4d",
+      "run": 52158960140,
+      "reason": "Missing V184 open and notation variable hygiene."
+    },
+    {
+      "head": "cf072480c8d16b969f17468eb1011bc474900300",
+      "run": 52159593896,
+      "reason": "Explicit associativity, ambiguity, subset extension by induction and unused NeZero."
+    },
+    {
+      "head": "e5abe2b2d527bd22f8662b29d7a062743ba5d9d6",
+      "run": 52160271218,
+      "reason": "Replaced deprecated not_imp by Classical.not_imp in R4."
+    }
+  ]
+}
