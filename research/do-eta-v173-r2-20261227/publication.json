@@ -1,0 +1,423 @@
+{
+  "tag": "do-eta-v173-r2-20261227",
+  "canonical_publication": true,
+  "main_observed": "5ff0fc29e4a6a17ad2a56695a5aca3dc63175ec1",
+  "merge": "5ff0fc29e4a6a17ad2a56695a5aca3dc63175ec1",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV173.lean",
+  "blob": "aeb2b28988bde3de0e0b4c57a50d740d20adbead",
+  "pr": 4187,
+  "parallel_additions": [
+    "formal/KUOS/Architecture/QiC60KanV7_146.lean"
+  ],
+  "formal_head": "f7ba8cbfe14216291bb1248b7b4c05b5f3e7b34d",
+  "formal_base": "876f6f5fb90d7e915d37b1ef85268b1478bc54bf",
+  "governance": {
+    "run": 52071849335,
+    "jobs": [
+      [
+        161008272732,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161008430620,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161008430667,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161008430668,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161009840443,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    [
+      52072416241,
+      "KuuOS canonical certified Lean project cache v1",
+      "completed",
+      "success"
+    ],
+    [
+      52072416169,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "completed",
+      "success"
+    ],
+    [
+      52072416170,
+      "Sharded Full Governance Audit v0.2",
+      "completed",
+      "success"
+    ],
+    [
+      52072416173,
+      "KuuOS Runtime Full Check",
+      "completed",
+      "success"
+    ],
+    [
+      52072416168,
+      "KuuOS Lean Formal Validation",
+      "completed",
+      "success"
+    ]
+  ],
+  "scope": [
+    "- Prove the actual spin161 pentagon residual is identity when the observed root components are reached by local naturality tests. Endomorphism naturality anchors the induction. Joint detection by incoming and outgoing whiskerings propagates it.",
+    "- Derive invariant identity and the coherent171 site and path conclusions under that coverage. Without assuming coverage, distinguish173 characterizes failure by a genuine nonidentity defect that every invariant probe misses. No claim of unconditional tricategorical universality.",
+    "- Obtain a common-image approximation and its map to identity by compactness from closed, finitely satisfiable image and Hom tests. A representing apex follows with fully faithful transitions and a splitting hypothesis.",
+    "- Remove finiteness of local and transport witnesses simultaneously using a continuous surjection from a closed subset of compact parameters onto raw triples, with continuous projected endpoints and tests and a separating readout.",
+    "- Cycle through rank classes and keep last observed costs. Derive a 3/2 pathwise cost comparison with a sliding variation term. Under square-root cumulative variation the excess over this benchmark is sublinear. No unrestricted optimality claim.",
+    "- In a self-replicating all-pairs schedule with short delays and all copies initially present, derive per-round survival from sliding fault budgets and simultaneous recovery with sparse affected ticks. Fresh reports characterize readiness, and loss invalidates it. No asynchronous consensus or unconditional quiescence claim."
+  ],
+  "validation": {
+    "run": 52070679695,
+    "jobs": [
+      [
+        161004569769,
+        "sandbox",
+        "success"
+      ],
+      [
+        161005946693,
+        "independent",
+        "success"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 31,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Test173": [],
+        "alive173": [
+          "Quot.sound",
+          "propext"
+        ],
+        "bootstrap173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "check173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compact173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "covers173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cyclic173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "descend173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "detect173": [
+          "propext"
+        ],
+        "distinguish173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "force173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joint173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "propagate173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reached173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ready173": [],
+        "recovery173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "resolved173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart173": [
+          "propext"
+        ],
+        "root173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "round173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "scan173": [
+          "Quot.sound",
+          "propext"
+        ],
+        "select173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "slide173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stale173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stamp173": [
+          "Quot.sound",
+          "propext"
+        ],
+        "stampBound173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sublinear173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "window173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "b1d1cc7254cf0cf76c04f7752566b890d3c1d274",
+      "candidate_blob": "aeb2b28988bde3de0e0b4c57a50d740d20adbead",
+      "candidate_head": "5ade2aaf7076bd6f789ab6fe8459d9246e24db3e",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "fee2b3aab0eca4ba9d7b66ebfd33fd32833f04545e92cd825008d47b4cda06db",
+        "candidate-blob.txt": "12738d3738fe3c810a7029e08bd3c92907d8354d34b965d580471d3ececac748",
+        "candidate.lean": "e208f37c260c1afe0ca4b6cbe55eb4c7494336b4c75aea3c690a85e0e3a851bc",
+        "closure.txt": "982f97734d18a2df6af6988a822d09159b032ec3c06e06fc80fb5e639a8f6dea",
+        "direct-axioms.json": "e8dd78034b9911e7248e1ddf45d90bc4c5dbc96d567cb8f277b2a365a794804d",
+        "direct-receipt.json": "c1fe381de29a2226cd87247e77eac5b1c03a368b5a3a4d7792539986fdb2cd0f",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "33d7ca1048e4840d82141cbff9b4b335e27d0e3c7c90b3e10afd2b41c8974f94",
+        "parents.json": "916e91fcc3168b5210cfcdc70d77d2f56dfa55da6031c1984b3c7964b5e0cf0e",
+        "proposal.txt": "20d06590f750618e42f858b813cc453f0bd72390b45957bd4802b7e119bec550"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000469024,
+      "mcp_axioms": {
+        "bootstrap173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "compact173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cyclic173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "descend173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "detect173": [
+          "propext"
+        ],
+        "distinguish173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "force173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "joint173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentagon173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "propagate173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "recovery173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "represent173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "restart173": [
+          "propext"
+        ],
+        "root173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "round173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "select173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "slide173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stale173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stampBound173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "sublinear173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal173": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "5d9b9c1b714b11d87c4e4ce23ba92c68a785ced8cf35734319614e0352844e7f",
+      "sandbox_runner": 1000468972,
+      "sandbox_zip_sha256": "c4e3df570a67ab4522912d169b5c32f88f78d7dbab988c104952f7e99bc9f4ec",
+      "source_sha256": "e208f37c260c1afe0ca4b6cbe55eb4c7494336b4c75aea3c690a85e0e3a851bc",
+      "status": "DO_ETA_V173_R2_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "oneRoot164",
+        "elementary165",
+        "residualLaw172",
+        "universal172",
+        "apex172",
+        "cover172",
+        "patch172",
+        "decode171",
+        "balance165",
+        "tick172",
+        "persist171",
+        "recurrent172",
+        "stop172"
+      ],
+      "closure": 27085,
+      "lake": "6c3127b13b9528ac5f1fc54c935dda58b60e46c1bbd81708e5affa419560f1a2",
+      "direct": "48d4a99bcad61863d7db28ce6f06bcb291480701060649a473a9ac66d2ca6216",
+      "parent_olean": "a594620fb2a9fff5c7110881cb46df191983c1c9d2ef3a96deb7459783c1eceb"
+    }
+  },
+  "prior_revisions": [
+    {
+      "head": "0e296b8563b4e805068c24471c2760f2e0851ca2",
+      "run": 52070177290,
+      "jobs": [
+        [
+          161002968199,
+          "sandbox",
+          "failure"
+        ],
+        [
+          161004343810,
+          "independent",
+          "skipped"
+        ]
+      ],
+      "errors": [
+        "formal/KUOS/Architecture/DependentOriginationEtaV173.lean:378:35: error: unexpected identifier; expected ','",
+        "formal/KUOS/Architecture/DependentOriginationEtaV173.lean:377:39: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV173.lean:385:35: error: unexpected identifier; expected ','",
+        "formal/KUOS/Architecture/DependentOriginationEtaV173.lean:384:59: error: unsolved goals",
+        "formal/KUOS/Architecture/DependentOriginationEtaV173.lean:508:6: error: omega could not prove the goal:",
+        "formal/KUOS/Architecture/DependentOriginationEtaV173.lean:646:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "##[error]Process completed with exit code 1."
+      ],
+      "revision": "Specify chart binder types and normalize successor arithmetic in drift and refresh proofs. Add distinguish173 to expose real route defects invisible to every invariant probe."
+    }
+  ]
+}
