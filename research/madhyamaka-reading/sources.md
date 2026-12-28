@@ -691,3 +691,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.16（第331回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2810-L2814) L2810末復次、L2811–2812（31c25–26）根本、L2813–2814前半（31c27–28）青目、L2814末復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L952–953、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4434問答（Devadatta）、4435–4436根本、4438解説、4440次論点。
+
+### 23.17（第332回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2814-L2823) L2814末復次、L2815（31c29）、改頁2816、L2817（32a01）根本、2818–2819次18、2820–2821前半青目17対応の共通釈。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L955–956、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4440導入、4442–4443根本、4444–4445次18、4446前半共通釈。固定L2822「有二過故」、別資料「有三過故」未確認。
