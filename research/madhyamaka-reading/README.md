@@ -426,3 +426,7 @@
 - 22.14：[終了と指示不能を分ける](readings/22-14.md)・[Lean単体検査](verification/22-14-lean-web-01.md)。
 - 22.15：[対象を語ることと捉えたと固定すること](readings/22-15.md)・[Lean単体検査](verification/22-15-lean-web-01.md)。
 - 22.16：[共通の否定と対象・作用の差異](readings/22-16.md)・[Lean単体検査](verification/22-16-lean-web-01.md)。
+
+### 観顛倒品 第二十三
+
+- 23.1：[分別・顛倒・三毒、条件と生起・報告の区別](readings/23-01.md)・[Lean候補](lean/Ch23V01.lean)・[実Lean未検査](verification/23-01-lean-local-01.md)。
