@@ -446,3 +446,5 @@
 - 23.7：[六境・六根、接触・受領・評価・反応の区別](readings/23-07.md)・[Lean実検査](verification/23-07-lean-cli-01.md)（26定理、標準公理のみ）。
 
 - 23.8：[陽炎・夢と参照対象、現れの因果条件と観測限界](readings/23-08.md)・[Lean実検査](verification/23-08-lean-cli-01.md)（24定理、標準公理のみ）。
+
+- 23.9：[幻化人・鏡像と浄不浄、評価の因子分解と根拠の区別](readings/23-09.md)・[Lean実検査](verification/23-09-lean-cli-01.md)（23定理、標準公理のみ）。
