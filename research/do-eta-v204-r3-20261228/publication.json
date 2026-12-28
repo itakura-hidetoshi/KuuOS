@@ -1,0 +1,300 @@
+{
+  "series": "DO eta v204 R3",
+  "publication": {
+    "main": "9a78f65150c93c0a5dc06df532e9104426bb227d",
+    "pr": 4252,
+    "head": "6ca607804e48f0ba9cbc48c6e9ab703373af97c7",
+    "formal_base": "edb8403991bbbd6ed078763182a81171a38d6572",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV204.lean",
+    "verified_blob": "57263993e1efb5efb744a84ec63b25d4e30574bf",
+    "validation_run": 52317322856,
+    "governance_run": 52318827855,
+    "governance": [
+      [
+        161808010759,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161808419246,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161808419464,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161808419475,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161815692353,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 22,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "asAut204": [],
+      "center204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cone204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cut204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifth204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedMap204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel204": [
+        "Classical.choice",
+        "propext"
+      ],
+      "lap204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leading204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserve204": [
+        "Classical.choice",
+        "propext"
+      ],
+      "product204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restriction204": [
+        "Classical.choice",
+        "propext"
+      ],
+      "retract204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tests204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unique204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "vanish204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "33bbcd37d9170b4325a3c57bc44e1b968ad5cdac",
+    "candidate_blob": "57263993e1efb5efb744a84ec63b25d4e30574bf",
+    "candidate_head": "9564c3bc158bb759e5968497f3cf7a17f8ac89ee",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "340474d672a9ef9945ee5b2eb4a55f22064ab64bef561b75720f32f97a852c91",
+      "candidate-blob.txt": "c1bab84e12cc3fed8956feeb85f7a6f19efee8383a16e7dc56d5f6e982381a62",
+      "candidate.lean": "f26ccd335cd013522829dcff08c0fdccc36dd4552cab931615d15376a24358e3",
+      "closure.txt": "69a4080cacf4c9e4c93c44015548ca8b7d1a9e5fe184aa32ba3c14fdc69213a6",
+      "direct-axioms.json": "71c65adcd7dea7f76ae9d16618670c703f98e0f2157ef6709c4236aa178a4f5f",
+      "direct-receipt.json": "e0201f19f9cdc65c17d70b9b378ab16b4c9f8a0a6b02c799f986ada90a7ccce2",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "73ce494b0d5b89179aed926f5a98625676017f47dedcbcc07d4838af00037817",
+      "parents.json": "29f037f75a86d137abe5aeb672a2eedc0cc00ee013f551ca81cb931652fe47df",
+      "proposal.txt": "7ee828f4921294c6531af39d12c158d4c4fe8c4ee410466c35cda26d2d80b406"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473914,
+    "mcp_axioms": {
+      "all204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "center204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cut204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifth204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel204": [
+        "Classical.choice",
+        "propext"
+      ],
+      "lap204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leading204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preserve204": [
+        "Classical.choice",
+        "propext"
+      ],
+      "product204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retract204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unique204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "vanish204": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "9881228d038993c60278c0a11642f6a986ad54ac661cfa6e9a79a0a35c932d31",
+    "sandbox_runner": 1000473913,
+    "sandbox_zip_sha256": "df5733cf37ed796f6db539ffd392605d95a727c29717ca3ce88afe8f7ccc3c90",
+    "source_sha256": "f26ccd335cd013522829dcff08c0fdccc36dd4552cab931615d15376a24358e3",
+    "status": "DO_ETA_V204_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "scalar192",
+      "edge201",
+      "point201",
+      "compare202",
+      "single202",
+      "direct202",
+      "rotate203",
+      "all203",
+      "propagate201",
+      "universal203"
+    ],
+    "closure": 16130,
+    "lake": "6613de364b0488f6c642e33f0722bcf7e85cd371cf2929a73ff1ac3ce249d877",
+    "direct": "af5b48c173784033bbc0ccc5de00b5d85742c84c4bc0b36b277aa04ef73d080e",
+    "parent_olean": "dd08304e030f697a4ccd76ecb9283c98035fa89b08213079a1411043ca6c00a6"
+  },
+  "prior_attempts": [
+    {
+      "sha": "a7f56497d1dfa28c0a41bedb24a80963a3cfb3cd",
+      "run": 52313354350,
+      "result": "Aut typing error and runner shutdown"
+    },
+    {
+      "sha": "600261d9c5c5028fc43096e9c4f59b24c9d268fe",
+      "run": 52315871289,
+      "result": "Dependent subgroup rewriting errors, repaired by inclusion in R3"
+    }
+  ],
+  "scope": [
+    "Constant comparison via probe181 equivalent to trivial natural automorphisms of the identity. Object automorphisms allowed. Observations from a rigid constant retract and a constant comparison.",
+    "lap204 expands one circuit. product204 is the general identity for five rebased cyclic cuts. vanish204 needs fifth power identity, no separation required.",
+    "Observation-preserving restrictions use injectivity of the short probe and image inclusion. tests204 permits element-dependent choices. all204 reduces pentagon coherence to atoms and these tests from length five. No canonical geometric restriction asserted."
+  ],
+  "open": [
+    "General constant comparison and construction of the rigid retract",
+    "Actual fifth power vanishing, separation or site counterexample",
+    "Construct tests204 from site data. Unconditional tricategorical equivalence remains open."
+  ]
+}
