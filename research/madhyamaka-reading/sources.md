@@ -667,3 +667,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.10（第325回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2779-L2783) L2779復次、L2780–2781（31b24–25）根本、L2782–2783前半青目注。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L936–937、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4353–4357（L4357 yatとprajñapayemahiの構文指定、此岸彼岸・種芽・長短）、L4358次偈。漢訳不浄、梵文浄の否定を区別。
+
+### 23.11（第326回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2783-L2788) L2783末復次、L2784–2785（31b28–29）根本、L2786改頁、L2787–2788前半（31c01–02）青目。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L939–940、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4358–4362（L4362 yat→śubha、prajñapayemahi→後続 aśubha、此岸彼岸・長短、23.10とは種芽例の差）、L4363次偈。漢訳浄・梵文不浄の否定を区別。
