@@ -1,0 +1,245 @@
+{
+  "series": "DO eta v203 R2",
+  "publication": {
+    "main": "33bbcd37d9170b4325a3c57bc44e1b968ad5cdac",
+    "pr": 4250,
+    "head": "6fa77ed069aee320713d2905a476a4107be2b7c2",
+    "formal_base": "603f039a49b912f9420a57153484f19a6602c83a",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV203.lean",
+    "verified_blob": "df043ea585cc6e1305842b63972448f4a0352d6b",
+    "validation_run": 52307697344,
+    "governance_run": 52309018632,
+    "governance": [
+      [
+        161774598734,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161774954749,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161774954800,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161774954818,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161779460598,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 15,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cone203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordinates203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifth203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflect203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrict203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rotate203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "self203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "substitution203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "total203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unique203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "windows203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "603f039a49b912f9420a57153484f19a6602c83a",
+    "candidate_blob": "df043ea585cc6e1305842b63972448f4a0352d6b",
+    "candidate_head": "bc0b124c544f3765cd3634c0992a1f91c42bafcb",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "cf24766f30f26d0118f6e241e89371146e9ea50b0d276d53adeeb11ce6786648",
+      "candidate-blob.txt": "3b13ab31386822691af41432c54c9ae5ce6313570f2a4ee2d1dcd70cd7ecf83f",
+      "candidate.lean": "73ce494b0d5b89179aed926f5a98625676017f47dedcbcc07d4838af00037817",
+      "closure.txt": "002a3a0649b4bd9a0b57577c4f2af1ad1573a7fe85fa42465d03cfe23fadc1de",
+      "direct-axioms.json": "c20afa7ef1bebb40edcf67d5cdda1b3bf0c6e93e167847a83655875c505ef473",
+      "direct-receipt.json": "e9e18bc6fcb16c5cea85b7fc6dd86a7fdb0982a0f960be71cfc6057693c2ba85",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "fa2a6462c226c513af826cc77805b19dbaf0fe10ebb1ef613c82bc5350d216be",
+      "parents.json": "ce25807c375f17de1a058c9b53299004c0cce828a34a9b8be7f459867589350b",
+      "proposal.txt": "7fb8d36ba8a28942adbd4801d6627637e109304c9b78b76b3913d65d383d81f9"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473840,
+    "mcp_axioms": {
+      "all203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordinates203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifth203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflect203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rotate203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "self203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "substitution203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "total203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unique203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal203": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "bc8068cb6a3b0e2c1ff825f9091c84b86bc374ca68df0bc760e87ec26478d6e8",
+    "sandbox_runner": 1000473837,
+    "sandbox_zip_sha256": "27b0f5eb38bf3ef3cb042df9750c3259221e9a19b422fa72c50b23345111908a",
+    "source_sha256": "73ce494b0d5b89179aed926f5a98625676017f47dedcbcc07d4838af00037817",
+    "status": "DO_ETA_V203_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "direct202",
+      "period202",
+      "cross202",
+      "noGo202",
+      "lengthFive202",
+      "all202",
+      "compare202",
+      "single202",
+      "propagate201",
+      "universal202"
+    ],
+    "closure": 16113,
+    "lake": "dd08304e030f697a4ccd76ecb9283c98035fa89b08213079a1411043ca6c00a6",
+    "direct": "11fb529d65c32006e3238456ea534c9ff8501d443602ea2852d9f798330e7cad",
+    "parent_olean": "69d98450c8d8de7a1189e0fdb4f68c3244f30473d77a4addc74185e60cc44cb4"
+  },
+  "prior_attempts": [
+    {
+      "sha": "40c9ef68590260800ebbbd4cf5e95915d13fc97d",
+      "run": 52306290103,
+      "result": "Implicit interval specialization in all203, repaired by explicit bounds in R2."
+    }
+  ],
+  "scope": [
+    "Constant comparison for a fibre with trivial object automorphisms. Self observation for rigid diagrams with an index.",
+    "Rotation by base change and reversal by inversion. Projection formulae for cubes and fourth powers. Fifth power criterion requires separation.",
+    "all203: four-tip identities and five-tip windows plus detection of every nonidentity joint element on some strictly shorter subinterval (length >=6). No canonical restriction map asserted.",
+    "The product obstruction is abstract. No new direct link to contemplation or two truths is claimed."
+  ],
+  "open": [
+    "General constant comparison and nonrigid splitting",
+    "Actual generator identity, separating probes and cross-coordinate vanishing",
+    "Derive interval detection and window identities from site data. Unconditional tricategorical equivalence remains open."
+  ]
+}
