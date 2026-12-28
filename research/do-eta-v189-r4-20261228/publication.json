@@ -1,0 +1,606 @@
+{
+  "tag": "do-eta-v189-r4-20261228",
+  "pr": 4226,
+  "validation_base": "80275fbafe1241c1dba3940424b2076d89141f02",
+  "formal_base": "fa26fe51d3385ac2aa0f72bec6b0ac363f41a7fa",
+  "pre_merge_main": "fa26fe51d3385ac2aa0f72bec6b0ac363f41a7fa",
+  "formal_head": "8bd0a1f28d099878cb510ebca092969f7546f518",
+  "merge": "7a3f4a1a8c287b2f8010801df9ad8996478b563c",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV189.lean",
+  "blob": "04230af52ecb2801c633b29899df179ac858b418",
+  "main_observed": "7a3f4a1a8c287b2f8010801df9ad8996478b563c",
+  "canonical_publication": true,
+  "scope": {
+    "proved": [
+      "Simultaneous naturality of turned159 on links preserving changes. All three root square laws on spinLink161 without additional hypotheses.",
+      "pent188 suffices for holonomy triviality and universal188 conclusions. Given an initial Link to path0, the expanded pentagon holds iff the fifth transported edge agrees with transported32.symm after aligning four edges.",
+      "Object reconstruction for cones on a pseudofunctor with chosen root arrows and comparison isomorphisms. Compatibility of base change by associators.",
+      "Countable policies normalized from interval weights under a summable envelope. Zero mass uses a point mass at index 0. Infinite horizon optimum for continuous dominated costs on nonempty closed feasible sets.",
+      "Per-route allocation under an interval burst budget and recurring positive supply/capacity. Fair for persistent same-route demand. No duplicate service per time and mean discrepancy tends to zero."
+    ],
+    "open": [
+      "Construct a general seed or a compatible whiskered comparison for arbitrary subtrees, establish fifth edge identity or realized counterexample",
+      "Unconditional tricategorical universality",
+      "Full pseudonatural equivalence of cone categories",
+      "Noncompact policy spaces without tightness, zero-mass continuity",
+      "Endogenous routing and fairness under repeated route changes"
+    ]
+  },
+  "validation": {
+    "run": 52203298399,
+    "artifacts": [
+      [
+        18014280416,
+        "do-eta-v189-r4-20261228-sandbox-52203298399-1"
+      ],
+      [
+        18012469343,
+        "do-eta-v189-r4-20261228-independent-52203298399-1"
+      ]
+    ],
+    "receipt": {
+      "actual_mcp_evaluation": true,
+      "all_declarations": 46,
+      "assembly_direct_lean": true,
+      "axioms": {
+        "Sq189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Weights189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "across189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "align189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "assoc189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "base189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "burst189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cast189": [],
+        "combine189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "connect189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "embed189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "endId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fields189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fifth189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "glue189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "head189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "keep189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "law189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "leftId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mix189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mixId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mixed189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "next189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "object189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "optimal189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentOnly189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "post189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postPair189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postTwice189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "prePair189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "prob189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reverse189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rightId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rigid189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "root189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "routes189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "side189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "squares189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stay189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "swap189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "top189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "turn189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "twice189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "base": "80275fbafe1241c1dba3940424b2076d89141f02",
+      "candidate_blob": "04230af52ecb2801c633b29899df179ac858b418",
+      "candidate_head": "9c33a864fa2c0a31a616798eccb3098fdb65dcc9",
+      "canonical_publication": false,
+      "exact_compared_members": {
+        "base.txt": "0190c088a914ba9ce96e04802736d26b360c32980228e23d2a854bfb71bdb73a",
+        "candidate-blob.txt": "29203f009aa67f78a5985872ab1e203d133edf29f2cf7111e69c852c1c6ba973",
+        "candidate.lean": "85772a217c9b972b92e6150e5a01a71ddb1a440bafed5e7bc3bfbb986f56678b",
+        "closure.txt": "a6ebf9b0c432a53d744b074469dd8256105f0a5b691c66658c9f84dbd3d95e40",
+        "direct-axioms.json": "776511930cab3770088f05f93e55abebd1d149081db517716c44a6c8fa1db111",
+        "direct-receipt.json": "5665de1d5afc9b79750f23c34bcc62844ee374d068a07b629b55ff22718aba22",
+        "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+        "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+        "parent.lean": "9f8b8d6bbb1bda9a9a1aa7be8ea584bdd0a661ee190fcb89b520174e459f3c39",
+        "parents.json": "8d8d333e447a175297cfac64b6edce6c04d7cc6fa2f53821b36f1a45f2df2ff9",
+        "proposal.txt": "c6aab39483c6e7067f0401af6bf80c7a2eb7cad3de1fbc8bb360ba9fc8f1f39d"
+      },
+      "global_strict_three_category_constructed": false,
+      "independent_ci": true,
+      "independent_runner": 1000472850,
+      "mcp_axioms": {
+        "across189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "align189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "assoc189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "base189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "burst189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "cast189": [],
+        "connect189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "embed189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "endId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fields189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fifth189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "fixed189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "glue189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "keep189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "law189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "leftId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mixId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "mixed189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "object189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "optimal189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "pentOnly189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postPair189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "postTwice189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "prePair189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reverse189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rightId189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "rigid189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "routes189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "side189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "squares189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "stay189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "swap189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "top189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "turn189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "twice189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "universal189": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "receipt_digest": "0824836b5f751acfa6cf32dcddd1449c5618fd3723d2f8a97ec8b0e68ccb44ad",
+      "sandbox_runner": 1000472849,
+      "sandbox_zip_sha256": "c7640dbc927484e609373dc48376142db9eecd7eaeed7f08a82fc742ec6c9a41",
+      "source_sha256": "85772a217c9b972b92e6150e5a01a71ddb1a440bafed5e7bc3bfbb986f56678b",
+      "status": "DO_ETA_V189_R4_INDEPENDENT_GREEN"
+    },
+    "metrics": {
+      "reuse": [
+        "pair188",
+        "swapFirst",
+        "turned159",
+        "actualPentagon",
+        "expanded188",
+        "universal188",
+        "minimum187",
+        "long188",
+        "fill185",
+        "delivery185"
+      ],
+      "closure": 22927,
+      "lake": "3f874e2a17d2c2c947bff63b17e00b584554e8dcbcc7aad7afc3796064cd170f",
+      "direct": "7d520bef6fa50435b40a435c9fce20a33a027a488d6ebc9e3621d3cd3ffb75eb",
+      "parent_olean": "b75fc33b395adedcbed321a92a9bd312742043ee3c457956dddb0a519c086f79"
+    }
+  },
+  "governance": {
+    "run": 52205111343,
+    "jobs": [
+      [
+        161435692515,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161435911115,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161435911128,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161435911129,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161438827796,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "post_merge": [
+    {
+      "id": 52206189769,
+      "name": "CodeAI repository-wide prior-proof library index v0.3",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 518,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189769/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189769/logs",
+      "workflow_id": 428635024
+    },
+    {
+      "id": 52206189718,
+      "name": "Sharded Full Governance Audit v0.2",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2939,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189718/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189718/logs",
+      "workflow_id": 303408970
+    },
+    {
+      "id": 52206189742,
+      "name": "KuuOS Runtime Full Check",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4671,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189742/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189742/logs",
+      "workflow_id": 280942338
+    },
+    {
+      "id": 52206189759,
+      "name": "KuuOS Lean Formal Validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 4087,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189759/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189759/logs",
+      "workflow_id": 298015464
+    },
+    {
+      "id": 52206189872,
+      "name": "KuuOS canonical certified Lean project cache v1",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 578,
+      "jobs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189872/jobs",
+      "logs_url": "https://api.github.com/repos/itakura-hidetoshi/KuuOS/actions/runs/52206189872/logs",
+      "workflow_id": 430313810
+    }
+  ],
+  "prior_revisions": [
+    {
+      "sha": "6f01cad506639360193c547afcac29997585a5ff",
+      "branch_name": "validation/do-eta-v189-r1-20261228",
+      "blob": "3d38babed9f6f43dcc630bec0ed7e9c95c701fef",
+      "run": 52199206774,
+      "failure": "Pasting identities and postcomposition elaboration"
+    },
+    {
+      "sha": "d7009048cf8a0bae5cada35ebfaf2175ecc15403",
+      "branch_name": "validation/do-eta-v189-r2-20261228",
+      "blob": "948f0dd230cca4151a4a8a246eaf008be04295b5",
+      "run": 52199911642,
+      "failure": "Ambiguous keep and timeout on tree transport"
+    },
+    {
+      "sha": "a32ff6128fdfa1b1df38ea4917eeb1a4d55114b8",
+      "branch_name": "validation/do-eta-v189-r3-20261228",
+      "blob": "5bca3bf0a5cdd0a0539e03aa0ad682603430e1c5",
+      "run": 52201680058,
+      "failure": "Zero weight probability proof and timeout on tree transport"
+    }
+  ]
+}
