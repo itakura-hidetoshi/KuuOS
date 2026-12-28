@@ -707,3 +707,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.20（第335回・梵独立論点）
 
 [独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L963–964根本20、L39–40第一品第一偈。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4452導入、4454–55根本20、4457共通結論。[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2823-L2834) 19から梵21対応へ進み、20の独立対応偈は見当たらない（理由未確定）。[第一品比較](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L220-L221) L220–221 2b06–07。無因生は第一品に明示、23.20には独立列挙なし。
+
+### 23.21（第336回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2830-L2841) L2831–32（32a15–16）根本、2833–34青目、2835–37次論点導入、2838–39次23.22。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L966–967根本21、944–948比較13–14。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4459導入、4460–61根本、4463解説、4465以降次22。PP4460のnityaṃnaと独立nityaṃ caの表記差、校訂理由未確定。
