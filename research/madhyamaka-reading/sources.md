@@ -679,3 +679,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.13（第328回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2791-L2799) L2791後半–2795問答、L2796–2797（31c10–11）根本、L2798–2799（31c12–13）青目、L2800復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L944–945、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4370–4397（根本4372–4373、四倒4374–4385、無常性4386–4389、4389末表示は前後と緊張・異読未確定、4390–4397引用出典未同定）、L4399次論点。漢訳「無有常」、梵文 nānityaṃ の否定対象差を保持。
+
+### 23.14（第329回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2800-L2805) L2800復次、L2801–2802（31c15–16）根本、L2803–2805前半（31c17–19）青目、L2805末復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L947–948、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4399–4402（根本4400–4401）、L4403–4407引用経 āryadṛḍhāśayaparipṛcchā（独立版未照合）、L4408次問。漢訳非顛倒の成立と梵文反対側の把握への問いを区別。
