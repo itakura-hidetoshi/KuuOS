@@ -659,3 +659,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.8（第323回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2771-L2779) L2771末答曰、L2772–2773根本（31b16–17）、L2774–2775次偈、L2776–2778共同青目注、L2779復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L930–931、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4328–4338（L4330・4336根本、L4334 kevalā 語釈）、根本の漢訳皆空と梵文・月称語釈を区別。
+
+### 23.9（第324回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2774-L2779) L2774–2775（31b18–19）根本、L2776–2778共同青目注、L2779復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L933–934、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4339–4352（L4341–4342根本、L4344両徴表の虚偽性、L4346–4350引用偈出典未同定）、L4353次論点。
