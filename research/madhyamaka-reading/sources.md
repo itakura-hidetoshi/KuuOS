@@ -699,3 +699,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.18（第333回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2818-L2823) L2818–2819（32a02–03）根本、L2821後半–2823前半青目共通釈、2823末復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L958–959、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4444–4445根本、L4446後半半分論証と共通結論、4447次論点。固定の有二過故は具体的同定未実施。
+
+### 23.19（第334回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2823-L2832) L2824–25（32a08–09）根本、2826–30前半青目、2830末復次、2831–32梵21対応。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L961–962根本19、963–964次20。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4447導入、4449–50根本19、4454–55根本20、4457共通結論。漢訳の独立20対応偈は固定範囲に見当たらず、理由未確定。
