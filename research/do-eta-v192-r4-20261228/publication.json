@@ -1,0 +1,466 @@
+{
+  "tag": "do-eta-v192-r4-20261228",
+  "pr": 4233,
+  "validation_base": "930db7ef169dc9fcbf8b85a1029ea3ea3686d8a3",
+  "validation": {
+    "sha": "24d7f0aa17269fafad6ad89c75112fc613831da3",
+    "branch_name": "validation/do-eta-v192-r4-20261228",
+    "b": "d291921c7f0a37816f23add64cce489869d8cac4"
+  },
+  "run": 52227530652,
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 40,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Cone192": [],
+      "Laws192": [],
+      "alternatives192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "apex192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arithmetic192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cat192": [
+        "Quot.sound",
+        "propext"
+      ],
+      "central192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circuit192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classify192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comp192": [],
+      "coprime192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "count192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "embed192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equivalence192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "essential192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "full192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullChange192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inside192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interval192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsic192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "iso192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "left192": [],
+      "mono192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "move192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pre192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preCone192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pseudo192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realize192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relocate192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rootLaw192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scalar192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "size192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "test192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transport192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "two192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unit192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "witness192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "930db7ef169dc9fcbf8b85a1029ea3ea3686d8a3",
+    "candidate_blob": "d291921c7f0a37816f23add64cce489869d8cac4",
+    "candidate_head": "24d7f0aa17269fafad6ad89c75112fc613831da3",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "862f881a363d3beceee9f24368c73b2feec8b039969d65f24b2befb42eccd793",
+      "candidate-blob.txt": "8f3df18efd662f0979535c4842bc68b22e31809bab1727c08bda33f1c376f5ce",
+      "candidate.lean": "741df8d53ff6c3527e09b46f7901ed2fc54d655b2e72e9f56a3be18aea790cd1",
+      "closure.txt": "94cb3489075f7fe32040ad6a93649ac12a833a5d9cbf804be0298c0830068e33",
+      "direct-axioms.json": "63fc74e40384e642ac2fc6ad2823eb95f181c89d52a6ca753417462aea89aaff",
+      "direct-receipt.json": "bc5143863be506f918e5c74d91201a5c28b23c586460b504e900ff0d2e0ca2c2",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "9aa9a84a1939f450e61032555ca88804d6d830b9ad57d4ed3f42773964d1bdd7",
+      "parents.json": "eabfe951e18c682179eb818164f60c6ab9de98b2b176c6e997ffe2adea23fc6a",
+      "proposal.txt": "2644f01ee4532ec70381ca7acdda7a6f7c5133721fa532ef4bb438a6331d6b57"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473137,
+    "mcp_axioms": {
+      "alternatives192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arithmetic192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classify192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comp192": [],
+      "coprime192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "count192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "embed192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "essential192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inside192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interval192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsic192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mono192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "relocate192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rootLaw192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scalar192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "size192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "test192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transport192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "two192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unit192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "witness192": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "c25245b80bfa16fdfdf2d52c0637ad645621895ebd4eeb0d604e6bd9d6d28f6f",
+    "sandbox_runner": 1000473132,
+    "sandbox_zip_sha256": "b86d05bffa469c20d436ec20c7a17ddf09127c04e3d35efd440a7b982d6a796c",
+    "source_sha256": "741df8d53ff6c3527e09b46f7901ed2fc54d655b2e72e9f56a3be18aea790cd1",
+    "status": "DO_ETA_V192_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "count192",
+      "actNatural181",
+      "identity190",
+      "seed190",
+      "reflect190",
+      "real191",
+      "powers191",
+      "group190",
+      "detect187",
+      "path180",
+      "object189",
+      "represent188",
+      "base189"
+    ],
+    "closure": 16177,
+    "lake": "d3785fe56e57d301486a35fc7c3eb64a13aac08cbd15e7f9c32910175f54a666",
+    "direct": "68ff0e92c3de09b88c23fb512b1fb480a6420c6fe6a81819aeeb9e6feb882f14",
+    "parent_olean": "cb09ae0b5ed586fe00e8bfaba6af23aa2f962f81256d09065b54c06f767c5f3b"
+  },
+  "prior_attempts": [
+    {
+      "sha": "9cc8051fdab172161f398c91d351321d6b832496",
+      "branch_name": "validation/do-eta-v192-r1-20261228",
+      "b": "1c69e252fcf3ea19547a95c6876fa2c9bc75a315",
+      "run": 52226133448,
+      "result": "local notation errors"
+    },
+    {
+      "sha": "6d183b5eeb14022ecb5752fdffdd017164040061",
+      "branch_name": "validation/do-eta-v192-r2-20261228",
+      "b": "255007a03b4600a0e13587d1e2b7aba8e7712824",
+      "run": 52226346639,
+      "result": "local notation errors"
+    },
+    {
+      "sha": "5eb8ea16cd83463b026f764e10c3eb6a3ab83b7c",
+      "branch_name": "validation/do-eta-v192-r3-20261228",
+      "b": "85c3849757cb3a2e770d68d58d84eb2ae0bea837",
+      "run": 52226758925,
+      "result": "independent success before adding arithmetic and order classification"
+    }
+  ],
+  "formal_base": "26469eab06dba1612bb7ffebedaa3551059c733d",
+  "formal_head": "887a70f15f58625532774f1aaccdaae704a77548",
+  "governance": 52228241576,
+  "checks": [
+    [
+      161509800362,
+      "Select impacted audit checks",
+      "success",
+      []
+    ],
+    [
+      161510130671,
+      "Strict Lean formal validation",
+      "success",
+      []
+    ],
+    [
+      161510130672,
+      "Workflow consolidation integrity",
+      "success",
+      []
+    ],
+    [
+      161510130674,
+      "Independent Kuu core and retained public proof API",
+      "success",
+      []
+    ],
+    [
+      161512680778,
+      "Governance gate and audit summary",
+      "success",
+      []
+    ]
+  ],
+  "merge": "8cf85bb8726653633b469ebc5f9e9a2b8cfd8004",
+  "post_merge": [
+    [
+      52229206082,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      52229206163,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      52229206274,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      52229206179,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      52229206141,
+      "KuuOS Lean Formal Validation",
+      "success"
+    ]
+  ],
+  "main_observed": "8cf85bb8726653633b469ebc5f9e9a2b8cfd8004",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV192.lean",
+  "blob": "d291921c7f0a37816f23add64cce489869d8cac4",
+  "canonical_publication": true,
+  "scope": [
+    "transport192 sends the actual defect injectively to the long-short spin circuit. Its cyclic subgroup is central and has the circuit order, including the infinite case with orderOf = 0.",
+    "test192 detects every power at core observations. witness192 locates one persistent detecting observation given nontriviality.",
+    "intrinsic192 uses probe181. arithmetic192 derives powers two and three and the fifth comparison from two epimorphic probes with coprime Nat.card automorphism sizes, without assuming empty observation core.",
+    "Cone192 contains all coherent cones. equivalence192 assumes root comparison laws and a root loop iso to identity. full192 derives the laws for thin outgoing root hom categories, chosen root legs and comparison isos. fullChange192 supplies natural base change. unit192, two192 and comp192 are component coherence equations."
+  ],
+  "open": [
+    "Intrinsic availability of sufficient probes or unconditional defect cancellation for arbitrary site changes",
+    "Explicit realized nontrivial defect or concrete nonempty core instance",
+    "Extension beyond these root assumptions and packaging of component equations as a single bicategorical pseudonatural equivalence"
+  ]
+}
