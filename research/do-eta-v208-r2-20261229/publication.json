@@ -1,0 +1,367 @@
+{
+  "series": "DO eta v208 R2",
+  "publication": {
+    "main": "e4afc1c69d1ba068da6f2acd4ebce457bf9e0fdc",
+    "pr": 4259,
+    "head": "3e59f69a0b02e41d739f99d500769754034c7d8b",
+    "formal_base": "7b3e709ae99c976dda5c5d78a103d8312a10d522",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV208.lean",
+    "verified_blob": "4531be360de8b6cb49e7c5b8b8eb4778b143e2f5",
+    "validation_run": 52399545333,
+    "governance_run": 52400974302,
+    "governance": [
+      [
+        162089066434,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162089517845,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162089518042,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162089518045,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162095320880,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 30,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Values208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actual208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "atlas208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blind208": [
+        "Quot.sound"
+      ],
+      "catAtlas208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catCharts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "center208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central208": [],
+      "charts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "densePent208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ends208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "full208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glue208": [
+        "propext"
+      ],
+      "inj208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interval208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftWord208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mark208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "model208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noCharts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noGo208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "parts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pieces208": [
+        "propext"
+      ],
+      "projection208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "read208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "section208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "split208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "7b3e709ae99c976dda5c5d78a103d8312a10d522",
+    "candidate_blob": "4531be360de8b6cb49e7c5b8b8eb4778b143e2f5",
+    "candidate_head": "cd63f8f46dc4cd637a5b54054d5483bed39a8bb1",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "7251fd6d8ddbffdd48fd51cbf41f6b711946e4e979288a1f65ff1692b10398eb",
+      "candidate-blob.txt": "d496a3998191a5336942ad98a349604977822ab127b6a6d69915060f2e650d0e",
+      "candidate.lean": "72c9222e71626d9a62050f0df5b8a2bd56b51ee5bf567ba5d49718517c518439",
+      "closure.txt": "07b29f25288ee11afaf5bbc3170cf0c5c70251c3d3f698d1cf4b78f7141e757b",
+      "direct-axioms.json": "72569b7472ff7a708abcaebeb07e6542dfb356f5daf8080c06b45d1cb0042c5a",
+      "direct-receipt.json": "3c6404fdfb786381042f52d050a526a93e733924e62c9a828e1dd28ab5329704",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "6c70b33d6eb5dcda958fe8187e0a676a8c318b8d7ef61e5ae4c9f91d8d97a305",
+      "parents.json": "e977278f22a93210ac2d39266c65596ad250c9790345ae32561cb133ba33317c",
+      "proposal.txt": "6aabc5180b1b373a83033be9c3016dde57f897434b0e763b3cf669dfa19abadc"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000474194,
+    "mcp_axioms": {
+      "actual208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blind208": [
+        "Quot.sound"
+      ],
+      "catAtlas208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "catCharts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "center208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "charts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "densePent208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ends208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "full208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glue208": [
+        "propext"
+      ],
+      "inj208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interval208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "liftWord208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mark208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noCharts208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noGo208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pieces208": [
+        "propext"
+      ],
+      "projection208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "section208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "split208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step208": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "e2a8695af39dd81962a6a9a092d84c8505dc0e42671aeed20fad639a4f1f324a",
+    "sandbox_runner": 1000474189,
+    "sandbox_zip_sha256": "d38c63d42b5511c867dc224f3c899562e7c0a753fa865381a5b4bcc4669f7c7f",
+    "source_sha256": "72c9222e71626d9a62050f0df5b8a2bd56b51ee5bf567ba5d49718517c518439",
+    "status": "DO_ETA_V208_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "constant207",
+      "admitted206",
+      "fixedMap204",
+      "lift207",
+      "realize207",
+      "realizedEnds207",
+      "faithful205",
+      "interval207",
+      "separate205",
+      "propagate201",
+      "universal205",
+      "pent206"
+    ],
+    "closure": 16260,
+    "lake": "38099be4e0528090f420dd8664d9863bdcdb1add301122db6782086dd7893b4d",
+    "direct": "4ac7951f81931d60fc0295fa5eb9ebdfd656f0059de92bea1e44075d34485a09",
+    "parent_olean": "77f19deff3c188c721ca3f3ecb047032ec4233318d5568db3eb90d1890521f3e"
+  },
+  "prior_attempts": [
+    {
+      "run": 52398076309,
+      "head": "37489b390a3bb06470efa351ec8698c3d3dc000c",
+      "sandbox": "failure",
+      "reason": "Group inference on proof-indexed observations. Repaired by indexing on the core subtype."
+    }
+  ],
+  "scope": [
+    "catAtlas208 and catCharts208 construct actual Cat charts for dense197 cofiltered sites. General charts follow from atlas208 with comparison functors, inverse data and marked objects.",
+    "A nonidentity central family at an admissible value obstructs detect194 and charts207. No concrete counterexample asserted.",
+    "inj208 proves joint short observation injectivity. liftWord208 combines square and cube seed matches. interval208 requires power witnesses for each generator.",
+    "pent208 characterizes all pentagons via atoms and separate square and cube incidence on possibly different shorter intervals. all208 packages conditional universal comparison."
+  ],
+  "open": [
+    "Construct or refute atlas208 in general cocomplete bicategories. Test central families on actual admissible diagrams.",
+    "Derive power witnesses and atom identities independently of pentagon vanishing.",
+    "Unconditional general all-length pentagon coherence and tricategorical universal equivalence remain open."
+  ]
+}
