@@ -1,0 +1,303 @@
+{
+  "series": "DO eta v205 R3",
+  "publication": {
+    "main": "f3f4267878eff3df6cf8e307f06cbc59159a0966",
+    "pr": 4253,
+    "head": "6816a3d391c20d079d864e282eacb88c7da353df",
+    "formal_base": "9a78f65150c93c0a5dc06df532e9104426bb227d",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV205.lean",
+    "verified_blob": "3e8ac5cd7b5a2a549baa576d83bfc8a08a2b4175",
+    "validation_run": 52351829074,
+    "governance_run": 52353544012,
+    "governance": [
+      [
+        161927057441,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161927587304,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161927587454,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161927587489,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161933599595,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 25,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Mark205": [],
+      "actual205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrows205": [],
+      "cancel205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cat205": [
+        "propext"
+      ],
+      "constant205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "force205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "incidence205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inverse205": [
+        "propext"
+      ],
+      "laps205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projected205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projection205": [
+        "propext"
+      ],
+      "range205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retraction205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "root205": [
+        "propext"
+      ],
+      "section205": [
+        "propext"
+      ],
+      "separate205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "split205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "9a78f65150c93c0a5dc06df532e9104426bb227d",
+    "candidate_blob": "3e8ac5cd7b5a2a549baa576d83bfc8a08a2b4175",
+    "candidate_head": "8e5adf8b5e999a82f2d9ee70782cb21bd3675778",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "9f8859a22e3b43fbaaa7970705f2fe7d07d717463580f782d8099b620e80b3bc",
+      "candidate-blob.txt": "6ee6b88f42b1476c200cbafca9d2febc9508594c30e06c56f803280644d3ce6d",
+      "candidate.lean": "87747021f2a80582dc5cf7012cd3c5e8312ae3f83fc5b8e4f5f59f34e665a50d",
+      "closure.txt": "89417de99ff8223dcae03e8106627c28d61261e768d32e6ea1473df57f3d29d0",
+      "direct-axioms.json": "1fe89dd3f5aaf06f124c4a8327316cd7671146dc8768f75a90df23530460a7f1",
+      "direct-receipt.json": "894e836e0b9a2f626e0d151dc370f9df28ab9dd8b5feb56a413dc952051235bb",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "f26ccd335cd013522829dcff08c0fdccc36dd4552cab931615d15376a24358e3",
+      "parents.json": "70fc38dee713e528e0aa077877c474d4864840b8f66c77e0335a87c5aa41809a",
+      "proposal.txt": "25b79157fcabd34fc0864b1e89bfd5abc2a23819032b584d03186c0d4572239e"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473960,
+    "mcp_axioms": {
+      "actual205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cancel205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "force205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inverse205": [
+        "propext"
+      ],
+      "observe205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projected205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "range205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "root205": [
+        "propext"
+      ],
+      "separate205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "split205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal205": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "c15bf340b7365ed26243659c32e3840449fdae34dab508917a4ffd6c38503884",
+    "sandbox_runner": 1000473956,
+    "sandbox_zip_sha256": "f802e31bcb312c5eb1954d992a9908e7e3f2662bbdbf909db6c1581efc39dfc5",
+    "source_sha256": "87747021f2a80582dc5cf7012cd3c5e8312ae3f83fc5b8e4f5f59f34e665a50d",
+    "status": "DO_ETA_V205_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "constantEquiv201",
+      "allowed197",
+      "retract204",
+      "single202",
+      "product204",
+      "lap204",
+      "obstruction203",
+      "detect187",
+      "least199",
+      "all204",
+      "universal204"
+    ],
+    "closure": 16282,
+    "lake": "26b29cdf7f97ea669cce5571949cc7b299f36741ab41d7650c14bb8623e6c399",
+    "direct": "e6a40b08ce2967d60cb82775e02cd86d8dd923a813b0778127903a1e7339ec83",
+    "parent_olean": "6613de364b0488f6c642e33f0722bcf7e85cd371cf2929a73ff1ac3ce249d877"
+  },
+  "prior_attempts": [
+    {
+      "sha": "02138216d1f28f30eb406c567503ce7da9bd365e",
+      "run": 52349270836,
+      "result": "Unspecified endomorphism in force205"
+    },
+    {
+      "sha": "0ac0b205be7020ea38cf495a1fa2f2abb0e3f508",
+      "run": 52350509866,
+      "result": "Left identity rewrite in force205, repaired by equality composition in R3"
+    }
+  ],
+  "scope": [
+    "Every small category is a retract of the marked category with trivial identity endomorphisms. Constant comparison on finite filtered cofiltered sites. Principal coverage suffices for split205.",
+    "actual205 identifies the product of rebased cyclic cuts with the fifth power. projected205 gives the inverse on C2 x C3. The obstruction is abstract.",
+    "Joint separation by actual core observations. range205 tests image containment on generators. incidence205 permits a separate shorter witness for each generator and core component. all205 is conditional."
+  ],
+  "open": [
+    "Arbitrary cofiltered constant comparison and admissibility of the marked constant diagram",
+    "Fifth power vanishing or actual site counterexample, joint separation using finite probes",
+    "Derive incidence205 and atoms. Unconditional tricategorical equivalence remains open."
+  ]
+}
