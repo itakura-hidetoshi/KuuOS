@@ -1,0 +1,465 @@
+{
+  "tag": "do-eta-v193-r5-20261228",
+  "pr": 4235,
+  "validation_base": "8cf85bb8726653633b469ebc5f9e9a2b8cfd8004",
+  "validation": {
+    "sha": "46b8b68ed179b795d1888f45603fae253795e043",
+    "branch_name": "validation/do-eta-v193-r5-20261228",
+    "b": "ad22272a9b4b922bbf234db97e6f7f4b11438a8f"
+  },
+  "run": 52234158115,
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 38,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Site193": [],
+      "actualPent193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrow193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "assoc193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bottom193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coexist193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compare193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "composite193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cones193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "core193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "criterion193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagram193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "enough193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extension193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flip193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "global193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "hit193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kill193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonrigid193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preFaith193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probe193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sample193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sampleCore193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sites193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symmetry193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tests193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transfer193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unitor193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "8cf85bb8726653633b469ebc5f9e9a2b8cfd8004",
+    "candidate_blob": "ad22272a9b4b922bbf234db97e6f7f4b11438a8f",
+    "candidate_head": "46b8b68ed179b795d1888f45603fae253795e043",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "a6d41b6fe4f8a1df52aaaf85457d719aff43ff5e8a2567c65b49cc13da727f4d",
+      "candidate-blob.txt": "c431dcd87fb9f377d332478e5494972cd5c8214106e0491598fe95c1c13d9f45",
+      "candidate.lean": "65992797461f47f307ed055c833d197eb0d7958e31059dd724b3ef3ae906532e",
+      "closure.txt": "cb5ceeeb366a0aa6e911ce9eeb848a8133e9de858480b610d3eec592377f5342",
+      "direct-axioms.json": "451a021fc0f25a26a112284d00f1f5df7f124500af73eabb8aeef17706131b60",
+      "direct-receipt.json": "65c0abd11840c522a6b16736aa6aa952f5532406b72c7d66ca1cfc7ce9e81adc",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "741df8d53ff6c3527e09b46f7901ed2fc54d655b2e72e9f56a3be18aea790cd1",
+      "parents.json": "38ad0febc8cd9607f5cf4497bcc7b6e01ed112126b2b154156f36d7ab28ba246",
+      "proposal.txt": "8672909b2b64685521f6b8b9cf98a2abc71c15908ffc045699c2d244d386d4f2"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473221,
+    "mcp_axioms": {
+      "actualPent193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bottom193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coexist193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "composite193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "core193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "criterion193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "hit193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kill193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonrigid193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "preFaith193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probe193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sampleCore193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transfer193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal193": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "fd5b59bc010a4bb79ec8cabbf0de0c03066127279a08bb2eecf82beb2a737289",
+    "sandbox_runner": 1000473218,
+    "sandbox_zip_sha256": "2c9a9e32a4f5acf919dbc3996738009796f392d9c2125f1641c0338142c454a6",
+    "source_sha256": "65992797461f47f307ed055c833d197eb0d7958e31059dd724b3ef3ae906532e",
+    "status": "DO_ETA_V193_R5_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "arithmetic192",
+      "group190",
+      "probe181",
+      "path180",
+      "universal190",
+      "observedEquiv",
+      "repEquivalence",
+      "isStackBot",
+      "full192",
+      "assemble"
+    ],
+    "closure": 20872,
+    "lake": "bff44b53be0ea8c718ed30849e5c4bc6b5642927d8bb9e6d3a61e19935883800",
+    "direct": "43bdee8045ff3a7b90f834d988f441e9fdb12ede2d7b82dfd6d3644b707adffe",
+    "parent_olean": "d3785fe56e57d301486a35fc7c3eb64a13aac08cbd15e7f9c32910175f54a666"
+  },
+  "prior_attempts": [
+    {
+      "sha": "d0041097fa7cbcbf033d79569a88f69b420a6539",
+      "branch_name": "validation/do-eta-v193-r1-20261228",
+      "b": "2b2925563a99b6d0dd5a88e6712bf85c469cc6dd",
+      "run": 52231204171,
+      "result": "verified cache rejected oversized archive before Lean"
+    },
+    {
+      "sha": "36a896c02f07db154c36e85b7dc964ceb0ace0e7",
+      "branch_name": "validation/do-eta-v193-r2-20261228",
+      "b": "cf57d5ab4b255ab0626b00c3a9f79d0ed97cc65a",
+      "run": 52231494017,
+      "result": "verified cache rejected oversized archive before Lean"
+    },
+    {
+      "sha": "6180b71dba8c7f19727095a4aad77712d18acceb",
+      "branch_name": "validation/do-eta-v193-r3-20261228",
+      "b": "28479ba690d6f7bf8e28c6164e4782d6484ae597",
+      "run": 52231741690,
+      "result": "Lean elaboration errors; replaced by R5"
+    },
+    {
+      "sha": "4ec86c3f644109227a43d17035fd48bedbb205c2",
+      "branch_name": "validation/do-eta-v193-r4-20261228",
+      "b": "39512598c15bc4ce3a7317f3c3e66b267b6c79f3",
+      "run": 52232993528,
+      "result": "Lean elaboration errors; replaced by R5"
+    }
+  ],
+  "cache": {
+    "verified_ancestor": "930db7ef169dc9fcbf8b85a1029ea3ea3686d8a3",
+    "delta": [
+      "DependentOriginationEtaV192",
+      "QiC60KanV7_164"
+    ],
+    "method": "Restored with exact original scope and digest. Incremental Lake parent build on validation_base."
+  },
+  "formal_base": "8f583d711902612975335b2c4de7da78c218a8c6",
+  "formal_head": "43f7e6b2a774eb8f5499f2c18a86e38381abcec2",
+  "governance": 52235068061,
+  "checks": [
+    [
+      161531401938,
+      "Select impacted audit checks",
+      "success",
+      []
+    ],
+    [
+      161531728486,
+      "Strict Lean formal validation",
+      "success",
+      []
+    ],
+    [
+      161531728489,
+      "Workflow consolidation integrity",
+      "success",
+      []
+    ],
+    [
+      161531728612,
+      "Independent Kuu core and retained public proof API",
+      "success",
+      []
+    ],
+    [
+      161534926947,
+      "Governance gate and audit summary",
+      "success",
+      []
+    ]
+  ],
+  "merge": "0c2fd482669bb926652a10a761a54f650f3c1427",
+  "post_merge_at_publication": [
+    [
+      52236287870,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ],
+    [
+      52236287912,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      52236287919,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      52236287873,
+      "KuuOS Lean Formal Validation",
+      "in_progress"
+    ],
+    [
+      52236287892,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ]
+  ],
+  "main_observed": "0c2fd482669bb926652a10a761a54f650f3c1427",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV193.lean",
+  "blob": "ad22272a9b4b922bbf234db97e6f7f4b11438a8f",
+  "canonical_publication": true,
+  "scope": [
+    "criterion193: existence of a coprime pair iff probe181. The construction uses identity twice, with automorphism sizes 1 and 1. No distinctness claim.",
+    "pull193, transfer193, source193: Yoneda evaluation and locally faithful transport establish the probe from admissible representables in Cat. kill193 gives order one; pent193 and universal193 apply when tests hold on subintervals. actualPent193 and all193 require no additional tests for bottom topologies.",
+    "coexist193: singleton discrete site, bottom topology, identity changes, extension of constant one-object additive integer category. Nonempty core with flat190 on every interval starting at zero with a bracket.",
+    "global193: bicategorical equivalence of Yoneda and the pseudofunctor of full coherent cones for equal hom universes, small index bicategory and the specified root data."
+  ],
+  "open": [
+    "Arbitrary topologies without admissibility of representables and general non-Cat target bicategories",
+    "General tricategorical universality beyond the precise universal190 package",
+    "Distinct nontrivial coprime probe construction not established"
+  ]
+}
