@@ -1,0 +1,359 @@
+{
+  "series": "DO eta v209 R3",
+  "publication": {
+    "main": "abb16ea1ee9f5fae4e9e769c59dbffe6d43645b9",
+    "pr": 4261,
+    "head": "ca808980d5e49cd00ae0fdc68cef0f5bda075db9",
+    "formal_base": "d314096ac076af268e66145ba0b3edeba17182e3",
+    "parallel_delta": [
+      "formal/KUOS/Architecture/QiC60KanV7_175.lean"
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV209.lean",
+    "verified_blob": "19e04803d4bac90c22375326f6a513379e3ebf3f",
+    "validation_run": 52406718043,
+    "governance_run": 52408214626,
+    "governance": [
+      [
+        162113423565,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162113697522,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162113697525,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162113697540,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162118404267,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 30,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Sample209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "adjacent209": [
+        "propext"
+      ],
+      "all209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circular209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "close209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cut209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cuts209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "derived209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extract209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feedback209": [
+        "propext"
+      ],
+      "feedbackPent209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fiber209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "images209": [],
+      "induct209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointWitness209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "monotone209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "primitive209": [
+        "propext"
+      ],
+      "readFeedback209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recover209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residual209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rule209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "simple209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sound209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unit209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "value209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "e4afc1c69d1ba068da6f2acd4ebce457bf9e0fdc",
+    "candidate_blob": "19e04803d4bac90c22375326f6a513379e3ebf3f",
+    "candidate_head": "d2ccb48588f30caa8c5889315aca991a1d55f0d9",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "4cb28811530075d9c8b11366f6ebf047b9f8eba293d812d58c59f57ce18b9d8c",
+      "candidate-blob.txt": "74272017da130b5a24a1574243e543b73ffb9b292bee1a40e060c62bd544002d",
+      "candidate.lean": "1d3abb5bc9e8a589d958c9847cd0c79831520b8bf8934519ff3bde7bf277c566",
+      "closure.txt": "253c59949c29a971e4314e4530132ea22b621c4b87a97c9e744b14739037d095",
+      "direct-axioms.json": "7ba589a3e90e2ba87dbdc38a063eb276ca620071120a1764da8062a8cda0904b",
+      "direct-receipt.json": "7a857b56b39b3c82fcbfacaecce65e005d2873c8b76cc358ecac2a640950ba31",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "72c9222e71626d9a62050f0df5b8a2bd56b51ee5bf567ba5d49718517c518439",
+      "parents.json": "8f240cd7828bffaf4f157de12489185485ba8c33d86571d4a856ef07139c3f98",
+      "proposal.txt": "4fe3b57275b27e4b5dd30fc9e6db595794084c8c702fe36d05610b4b49a932b5"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000474264,
+    "mcp_axioms": {
+      "adjacent209": [
+        "propext"
+      ],
+      "all209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "circular209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "close209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cuts209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extract209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feedback209": [
+        "propext"
+      ],
+      "feedbackPent209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "induct209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointWitness209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "monotone209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "readFeedback209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recover209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residual209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "simple209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sound209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unit209": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "e2f2b8d726655231326604641bb410639da58f91134b408875d0b1e489ae35ba",
+    "sandbox_runner": 1000474241,
+    "sandbox_zip_sha256": "339df57b5c36a915f1aa16ad2bb018c3d2949a1a78f22f1c7dbfb4bdeffa3713",
+    "source_sha256": "1d3abb5bc9e8a589d958c9847cd0c79831520b8bf8934519ff3bde7bf277c566",
+    "status": "DO_ETA_V209_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "allRoots199",
+      "least199",
+      "separate205",
+      "inj208",
+      "read208",
+      "pent208",
+      "all208"
+    ],
+    "closure": 14082,
+    "lake": "49ed0333fdcf3a2651a345d43fcccf66a036c68539d613d3686ebafa52404c86",
+    "direct": "ae042670900d254c1522a8f0f3039a744c5aa83ca8e2119e89cd8bd115750a04",
+    "parent_olean": "38099be4e0528090f420dd8664d9863bdcdb1add301122db6782086dd7893b4d"
+  },
+  "prior_attempts": [
+    {
+      "run": 52404006165,
+      "head": "59e2f8d2293ec3392a2d5721cc0d7333f176e3f8",
+      "sandbox": "failure"
+    },
+    {
+      "run": 52405402614,
+      "head": "dc820e92ff09b57ff3e2e08446a2be500588bef1",
+      "sandbox": "failure"
+    }
+  ],
+  "scope": [
+    "Under the stated small cocompleteness, obstruction209 characterizes pentagon failure by a nonidentity prime-order or infinite-order power of an actual seed observation. jointWitness209 gives the independent group-level characterization using read208.",
+    "circular209 exhibits self-support. exact209, cuts209 and residual209 analyze the least closure. The cut criterion is equivalent to coherence and its verification is open.",
+    "induct209 and readFeedback209 give sufficient conditions via well-founded dependencies or nilpotent endomorphisms. all209 recovers the conditional comparison package."
+  ],
+  "open": [
+    "Construct dependencies with verified local transfers or nilpotent operators from actual incidence. Exclude both kinds of witnesses or construct an actual counterexample.",
+    "Unconditional general pentagon coherence and tricategorical universal equivalence remain open."
+  ]
+}
