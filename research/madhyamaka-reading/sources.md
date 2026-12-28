@@ -651,3 +651,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.6（第321回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2763-L2767) 根本 L2763–2764（31b07–08）、青目 L2765–2767前半、問曰は次偈。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L925–926、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4314–4321（根本L4316・4320、間の散文重複表示は異版由来未確定）、L4323次対論。
+
+### 23.7（第322回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2767-L2771) L2767末問曰、L2768–2769根本（31b12–13）、L2770–2771前半青目、末答曰は次偈。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L928–929、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4323–4327、L4328次偈。漢訳は問者、月称釈は答者の譲歩的提示。教学参照 [T0251 固定XML](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T08/T08n0251.xml#L152-L154) 848c10–12（根・境・界の列挙）。
