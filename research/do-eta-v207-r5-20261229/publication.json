@@ -1,0 +1,412 @@
+{
+  "series": "DO eta v207 R5",
+  "publication": {
+    "main": "8d38025431b799f8f511651b3ce5438c376074ce",
+    "pr": 4257,
+    "head": "58c153fde5f746da29dedf1633fbf79718542263",
+    "formal_base": "822fa38b337f761f54504a064626914e7912b515",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV207.lean",
+    "verified_blob": "f3e9e891e2ae2f0fadcf6e9ef0cd79ec601192ea",
+    "validation_run": 52377523338,
+    "governance_run": 52379061991,
+    "governance": [
+      [
+        162014563157,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162015022330,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162015022488,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162015022752,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162021070369,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 34,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrow207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "carry207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "charts207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cocycle207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coherent207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "comp207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compatible207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cone207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ends207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "family207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifth207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interval207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "label207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "labels207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lift207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "marked207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "match207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "move207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair207": [
+        "propext"
+      ],
+      "pent207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "projection207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realize207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizedEnds207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflect207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "restrictFunctor207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stack207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transport207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unity207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "822fa38b337f761f54504a064626914e7912b515",
+    "candidate_blob": "f3e9e891e2ae2f0fadcf6e9ef0cd79ec601192ea",
+    "candidate_head": "d55caf4b82ef88e686bea1e26338fa433e4ecead",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "4a28940e521ad76e1560743605f4f31fcbc10ec91a8d0f6164baba096814dd75",
+      "candidate-blob.txt": "c60782e94d0eb591df182e6d129203c1a29372a75d7744ce877d3c95dd197739",
+      "candidate.lean": "6c70b33d6eb5dcda958fe8187e0a676a8c318b8d7ef61e5ae4c9f91d8d97a305",
+      "closure.txt": "a853f25778a570e0078942059e8e104325e2fbc15ade057bf4fa39c9aa0099df",
+      "direct-axioms.json": "437fcfada86e9857a7d5df777341fd1b8d20a5f97a476668d0e5f50f83fbe467",
+      "direct-receipt.json": "ac10255f84938315d50f6317be9c06de42129233159ca531765ed1641038cea4",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "dd53d0a09cacc1751ba7abf2ad2f087643287c1c518dd64b4d8a850e02e0658d",
+      "parents.json": "9b2cda544386831c38a408793f0fa7640e354f37c985b4515ef66bbae974e34a",
+      "proposal.txt": "bc744aa3767fbb375a342af778ae0f8d4271426b79a0c87464b5774a03a12017"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000474123,
+    "mcp_axioms": {
+      "all207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arrow207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "carry207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cocycle207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coherent207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "constant207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ends207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fifth207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "interval207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "labels207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lift207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "match207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "move207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair207": [
+        "propext"
+      ],
+      "pent207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realize207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "realizedEnds207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflect207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transport207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "unity207": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "3b07dbd9daeee0ded6ad4dde304cb058442bec408830dfcf3b932a1509ef6804",
+    "sandbox_runner": 1000474120,
+    "sandbox_zip_sha256": "c72cfd6b110f2942bc2ea536bfb8c8d6ec2230c23dfde49b240afa9fb503925b",
+    "source_sha256": "6c70b33d6eb5dcda958fe8187e0a676a8c318b8d7ef61e5ae4c9f91d8d97a305",
+    "status": "DO_ETA_V207_R5_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "leg202",
+      "equivalence200",
+      "refine197",
+      "split206",
+      "admitted206",
+      "observe196",
+      "pent206",
+      "fifth206",
+      "universal206",
+      "range205",
+      "restriction204"
+    ],
+    "closure": 16227,
+    "lake": "77f19deff3c188c721ca3f3ecb047032ec4233318d5568db3eb90d1890521f3e",
+    "direct": "73e38975d688cc1c34f9b6f5fdba75edaecb1b5251ec2c0ff2c42a7063c6106f",
+    "parent_olean": "795b71079f10833406cfd57a8bbf20e4544f67409459659d0d9572ceaec0f876"
+  },
+  "prior_attempts": [
+    {
+      "run": 52371906559,
+      "head": "0810a3c8c53193193bd53a2e59f6fcb051669555",
+      "sandbox": "failure"
+    },
+    {
+      "run": 52373277473,
+      "head": "0e3d43f1819e6341a13d16e8a03cd8ef2a528ed1",
+      "sandbox": "failure"
+    },
+    {
+      "run": 52374784399,
+      "head": "17a19713a71fa3670574aa744984311c82233b5a",
+      "sandbox": "failure"
+    },
+    {
+      "run": 52376163654,
+      "head": "9d70cd0be58162edff269d3accb8a683f839ac21",
+      "sandbox": "failure"
+    }
+  ],
+  "scope": [
+    "Common refinement of spans gives compatible labels without a global incoming cone. Finite comparisons are extended via faithful restriction and the stack condition.",
+    "constant207 and detect207 for admissible Cat-valued diagrams on arbitrary small cofiltered sites with dense197.",
+    "pent207, fifth207 and all207 under the stated small cocompleteness hypothesis. all207 packages local and essential comparison, swallowtails, admissibility, route uniqueness and composition.",
+    "realize207 and realizedEnds207 use local marked realizations. interval207 requires short observation injectivity and generator lifts and preserves observed nonidentity."
+  ],
+  "open": [
+    "Construct charts207 intrinsically for arbitrary cocomplete bicategories.",
+    "Derive short observation injectivity and generator lifts from actual incidence, including nontrivial examples.",
+    "Unconditional general all-length pentagon coherence and tricategorical universal equivalence remain open."
+  ]
+}
