@@ -1,0 +1,393 @@
+{
+  "series": "DO eta v200 R3",
+  "publication": {
+    "main": "0ed498e080b505c6a9a0d325ada7add0f8d08a9a",
+    "pr": 4246,
+    "head": "af6e8784b8a90459785c9704e8202aab01cb76ed",
+    "formal_base": "de54b0e042c44db551b8c04152e63d9765023200",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV200.lean",
+    "verified_blob": "7e4338fa16758e0b040ef0b05ba18c9fc31735f8",
+    "validation_run": 52289102139,
+    "governance_run": 52288354229,
+    "governance": [
+      [
+        161705417626,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161705707668,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161705707965,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161705708093,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161709514498,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ],
+    "canonical_publication": true
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 28,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "back200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chart200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cover200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "datum200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "denseProbe200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equal200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equivalence200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exists200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exponent200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "full200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "glue200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsic200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "long200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noGo200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pointwise200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probes200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflect200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "short200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortJoint200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "small200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "span200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trivial200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "witness200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "f3cde9028f5f796bb8cf11b158279bd9528b4ec2",
+    "candidate_blob": "7e4338fa16758e0b040ef0b05ba18c9fc31735f8",
+    "candidate_head": "40d6cbfbdd6e97049f98a5478a6c94615cc13a20",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "9745b0e3dcd80cc80bea955886155a69a3b859007562077257913e0e87ff7389",
+      "candidate-blob.txt": "6030d24cee68f80fc335c99584ed90d3ef71520550dbead5add21727bc46c41d",
+      "candidate.lean": "2e353590b7b1d125bcc3c85137cd629bdd0ae7a1b2957a2b39485606c13c3648",
+      "closure.txt": "e36f96b0270a1636e8c5b6a86bfe21e290d270c63980b1b99f59466d026902dd",
+      "direct-axioms.json": "ef6f7a255281c15b6baf02705ee01bfef4ed574b17d27d71d6d97da00fff1afd",
+      "direct-receipt.json": "22daf971432dcbc299e9413e3296c3d5da5cbaa70787ccedfbb67f5eb229ef99",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "565c94688beee10b545801ec15d6ef33d9a48b8b6fb5ee77c5ee0a0ea9e9906d",
+      "parents.json": "175764a52ca1c4de2b9453ae4303173d46c0eae3adb693a5aeb1afa6ea5ba681",
+      "proposal.txt": "5f1de29f94e4ea27cef8858390440544ac53ef5eeff93436759e2049f45dac95"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473688,
+    "mcp_axioms": {
+      "back200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "chart200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cover200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "denseProbe200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descent200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equal200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equivalence200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exists200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exponent200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "full200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "intrinsic200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "noGo200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pointwise200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probes200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reflect200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "short200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shortJoint200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "span200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "trivial200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "witness200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "6b69948f182d03d5ff6b5c25c15d61df7956a8854e834d1852a027444d4a0e3f",
+    "sandbox_runner": 1000473683,
+    "sandbox_zip_sha256": "a4281bf125c62edde653ccc0f66f986f75866532b7ee8bddef7c3da18fb2e778",
+    "source_sha256": "2e353590b7b1d125bcc3c85137cd629bdd0ae7a1b2957a2b39485606c13c3648",
+    "status": "DO_ETA_V200_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "refine197",
+      "chartFaithful",
+      "count192",
+      "powers191",
+      "source197",
+      "inside199",
+      "span186",
+      "universal190"
+    ],
+    "closure": 15136,
+    "lake": "ef7f672de05e05064a8861cf537ff7e87c94fe77cfb0c29f5d144e0fed10e0bf",
+    "direct": "d95b196bd790b35fc054215cbfa77b3b7bebc868a5915a85137e66be0b74f301",
+    "parent_olean": "98a4261b0774c542177e2e645a7cb62c994dbd9aaf0ad85c1b29386d00319b03"
+  },
+  "prior_attempts": [
+    "52285611624 Lean diagnostics",
+    "52287040082 sandbox success, MCP manifest missed multiline pointwise200. R3 verifies unchanged source."
+  ],
+  "scope": [
+    "equivalence200: any restriction of a Cat-valued stack on the nonempty-sieve topology of a small cofiltered category is an equivalence. No monomorphism or section assumption.",
+    "back200, cover200: propagation without mono; a split per Y suffices. witness200 uses rigidity. pointwise200 uses only identity automorphisms.",
+    "pair200: existence of both epi probes with cardinal dividing 2 and 3 iff probe181. The canonical witness under rigidity is the identity, cardinal 1. No exact order claim.",
+    "span200: criterion for equality with holonomy. shortJoint200 covers length <4. pent200 and universal200 retain the long-interval hypothesis."
+  ],
+  "open": [
+    "Unconditional local splitting for arbitrary targets",
+    "Construct nondegenerate exact-order probes or exclude them in concrete sites",
+    "Long intervals, actual counterexample or vanishing, unconditional tricategorical equivalence"
+  ],
+  "post_merge_snapshot": [
+    [
+      52291551801,
+      "KuuOS Runtime Full Check",
+      "in_progress"
+    ],
+    [
+      52291551672,
+      "KuuOS Lean Formal Validation",
+      "pending"
+    ],
+    [
+      52291551696,
+      "Sharded Full Governance Audit v0.2",
+      "queued"
+    ],
+    [
+      52291551757,
+      "KuuOS canonical certified Lean project cache v1",
+      "in_progress"
+    ],
+    [
+      52291551651,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "in_progress"
+    ]
+  ]
+}
