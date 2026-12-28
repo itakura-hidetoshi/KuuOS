@@ -703,3 +703,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.19（第334回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2823-L2832) L2824–25（32a08–09）根本、2826–30前半青目、2830末復次、2831–32梵21対応。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L961–962根本19、963–964次20。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4447導入、4449–50根本19、4454–55根本20、4457共通結論。漢訳の独立20対応偈は固定範囲に見当たらず、理由未確定。
+
+### 23.20（第335回・梵独立論点）
+
+[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L963–964根本20、L39–40第一品第一偈。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4452導入、4454–55根本20、4457共通結論。[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2823-L2834) 19から梵21対応へ進み、20の独立対応偈は見当たらない（理由未確定）。[第一品比較](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L220-L221) L220–221 2b06–07。無因生は第一品に明示、23.20には独立列挙なし。
