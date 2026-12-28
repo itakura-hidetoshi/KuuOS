@@ -432,3 +432,5 @@
 - 23.1：[分別・顛倒・三毒、条件と生起・報告の区別](readings/23-01.md)・[Lean候補](lean/Ch23V01.lean)・[実Lean未検査](verification/23-01-lean-local-01.md)。
 
 - 23.1 追記：[固定Lean v4.30.0-rc2 CLI実検査完了・公理監査](verification/23-01-lean-cli-02.md)（6定理、標準公理のみ、CI未実施）。
+
+- 23.2：[条件依存、自性否定と世俗的生起](readings/23-02.md)・[Lean実検査](verification/23-02-lean-cli-01.md)（10定理、依存公理なし）。
