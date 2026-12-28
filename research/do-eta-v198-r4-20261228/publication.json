@@ -1,0 +1,344 @@
+{
+  "series": "DO eta v198 R4",
+  "publication": {
+    "main": "be341d3db6fb0a3a697bc23f03ab19d0a9b13870",
+    "pr": 4243,
+    "head": "1dc2d62a927ec1359cc0636f2c48e79faf44764c",
+    "parallel_parent": "b193d69f6eadd797699b3f47d90c0efa55f76efe",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV198.lean",
+    "verified_blob": "ad66cb70b2757daefa728045624d049166821b53",
+    "validation_run": 52273618765,
+    "governance_run": 52274840862,
+    "governance": [
+      [
+        161660440847,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161660747659,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161660747788,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161660747886,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161666607008,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ],
+    "canonical_publication": true
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 22,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "actual198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "back198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "center198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cyclic198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixed198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedNormal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generate198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "order198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "periods198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reconstruct198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refineEquiv198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "support198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tests198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "7c3c565b6f0c852b57d2079625b53dfafb677253",
+    "candidate_blob": "ad66cb70b2757daefa728045624d049166821b53",
+    "candidate_head": "ef4c31a9750069d181974d7be4bdceac38b05bd4",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "68e914e5f3cec4c1e9712277ec1cf5e171a3636f0bf8a4346e5ddbbba3b90670",
+      "candidate-blob.txt": "c317d256f9a9a1d60aa87da2e3d649d8e5cb0bc6f1956b6a845a81ac37c6448b",
+      "candidate.lean": "f318c8b1fdf6e45d62b687779155065c8d343e67ff01d50a4ae9679d8926b389",
+      "closure.txt": "019f5478185ff750c413d8e94f007ba369ac07f92e496172255ffdbb86a99fb4",
+      "direct-axioms.json": "9f4e2dd1d36fcd4c50295816a45d9362d73d86c9bca7b7a5f5847ed024ded8a2",
+      "direct-receipt.json": "b0e081faca856bea24fa8e2815a0689271bdda208126bf99a9bd51915df26bec",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "c7eb446eb8d4e29c9f330b71061db5bd4a93604e8ae4523ef59a35d931092b99",
+      "parents.json": "956b80e189b4ae23bda02642995f471fe01e6069025c1c8e1f5e5735805118ab",
+      "proposal.txt": "891606e2c6c005ea6fa168ccb17f0041a059d457045b8bdf612965c7cb87279d"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473536,
+    "mcp_axioms": {
+      "actual198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "back198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "center198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cyclic198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "faithful198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixedNormal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generate198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "order198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "periods198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reconstruct198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refineEquiv198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "support198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal198": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "488d995365f0dc2459b28ebde61d0cd05cd3f46597f99917de9cb6fcdd3bb27d",
+    "sandbox_runner": 1000473528,
+    "sandbox_zip_sha256": "455e2b342f0fa9a58a5baa0bd75126663948941c21df6f08dfbc8df6e474ec72",
+    "source_sha256": "f318c8b1fdf6e45d62b687779155065c8d343e67ff01d50a4ae9679d8926b389",
+    "status": "DO_ETA_V198_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "classify197",
+      "image197",
+      "embed197",
+      "necessary197",
+      "defect190",
+      "agreement197",
+      "back197",
+      "universal190"
+    ],
+    "closure": 15126,
+    "lake": "2e079fe69646aac25bab23af0e75671abb8c02d84ffa0fefc8e61d8b2d7b20f3",
+    "direct": "94b17a6989863203dfed96635cf5143155bda327d0785d870ec556035e50d802",
+    "parent_olean": "29e792c69da49e181e34c8da96390ccdc4d048d52ae04355bc7031be1951fdf3"
+  },
+  "prior_attempts": [
+    52271116914,
+    52271881419,
+    52272379353
+  ],
+  "scope": [
+    "Faithful single-arrow restriction on cofiltered nonempty-sieve sites. Equivalence and backward split transport when a composite refinement is mono.",
+    "Cone-free sufficient cover tests using local splits or rigidity.",
+    "Center and normality criteria, normal pointwise stabilizers. Each actual defect on its own path2 has compatible coordinates, exact support and period tests. Tests equivalent to pent188. Conditional universal190 package."
+  ],
+  "open": [
+    "Arbitrary cofiltered equivalence without a mono refinement",
+    "Unconditional local split and coverage, general chartless observation",
+    "Joint subgroup across paths with explicit transport, actual vanishing or counterexample",
+    "Unconditional tricategorical universality"
+  ],
+  "post_merge_snapshot": [
+    [
+      52276888607,
+      "Sharded Full Governance Audit v0.2",
+      "in_progress"
+    ],
+    [
+      52276888546,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "in_progress"
+    ],
+    [
+      52276888711,
+      "KuuOS canonical certified Lean project cache v1",
+      "pending"
+    ],
+    [
+      52276888694,
+      "KuuOS Runtime Full Check",
+      "in_progress"
+    ],
+    [
+      52276888559,
+      "KuuOS Lean Formal Validation",
+      "in_progress"
+    ]
+  ]
+}
