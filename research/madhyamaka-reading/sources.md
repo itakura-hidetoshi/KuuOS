@@ -683,3 +683,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.14（第329回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2800-L2805) L2800復次、L2801–2802（31c15–16）根本、L2803–2805前半（31c17–19）青目、L2805末復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L947–948、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4399–4402（根本4400–4401）、L4403–4407引用経 āryadṛḍhāśayaparipṛcchā（独立版未照合）、L4408次問。漢訳非顛倒の成立と梵文反対側の把握への問いを区別。
+
+### 23.15（第330回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2805-L2810) L2805末復次、L2806–2807（31c20–21）根本、L2808–2810前半（31c22–24）青目、L2810末復次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L950–951、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4408問答、4409–4410根本、4412–4432解説（4414/4418,4420,4423以前の偈、4425無因への問い、4429自性不生、4432別説明）、4434次問。
