@@ -1,0 +1,434 @@
+{
+  "tag": "do-eta-v194-r2-20261228",
+  "pr": 4236,
+  "validation_base": "0c2fd482669bb926652a10a761a54f650f3c1427",
+  "validation": {
+    "sha": "7e1679e393c41ec3047d1d5f17aca3640a6dd619",
+    "branch_name": "validation/do-eta-v194-r2-20261228",
+    "b": "e7a1ec0536dc857321ed80167c85d218d5957b33"
+  },
+  "run": 52244726435,
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 35,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "Group194": [],
+      "Three194": [],
+      "Two194": [],
+      "admitted194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitrary194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "automatic194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bijective194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundary194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coexist194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detect194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "diagram194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "empty194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "enough194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "extension194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "general194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independent194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joint194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kill194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "left194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixed194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonrigid194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observed194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "read194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rep194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "right194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sample194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sampleCore194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symmetry194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "translation194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "0c2fd482669bb926652a10a761a54f650f3c1427",
+    "candidate_blob": "e7a1ec0536dc857321ed80167c85d218d5957b33",
+    "candidate_head": "7e1679e393c41ec3047d1d5f17aca3640a6dd619",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "3691656a0224324a7f1283bd817ca778e42240e60aa015b22a1858685b7f7982",
+      "candidate-blob.txt": "ff4491ce47681d6d2c10314220f93423814848d476068dacf45fac0b14543511",
+      "candidate.lean": "398db03fa629d9f8988dd81155b33660dcffe0592ec272edabff2628da0dc9df",
+      "closure.txt": "41ffecfad414658ddaf2f07095c0a39876765b8b5d65a3274733a310db10b64c",
+      "direct-axioms.json": "5e9d47fb3ec36277be7635c7be0bda197f174b5cb4802fdb00f541aa9e9e1919",
+      "direct-receipt.json": "5d4bdc404c551896aecc22f684478f11f87352edbb4b66e8d9b004555bc0c3ec",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "65992797461f47f307ed055c833d197eb0d7958e31059dd724b3ef3ae906532e",
+      "parents.json": "ce20502ce86efe3ba19b328e87b06b0fe356944175dc6bb840b38aba34b9f07a",
+      "proposal.txt": "3c4dbd248bb6ba00e6ddd54ce56fba7d827536d94090d92b62ba0d8b275067fd"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473276,
+    "mcp_axioms": {
+      "admitted194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "arbitrary194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "automatic194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bijective194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "boundary194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coexist194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "empty194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "general194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independent194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joint194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kill194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mixed194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nonrigid194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observed194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pull194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rep194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sampleCore194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "site194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "source194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal194": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "1ffa2778344ef42892a12f6cc0127e119680a3bd528e5799deded73adb283a0c",
+    "sandbox_runner": 1000473275,
+    "sandbox_zip_sha256": "b3e2b7aebaf98f8c4847619a5679bd6096c5d79cbd66bc940e2e63aecee3761f",
+    "source_sha256": "398db03fa629d9f8988dd81155b33660dcffe0592ec272edabff2628da0dc9df",
+    "status": "DO_ETA_V194_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "arithmetic192",
+      "group190",
+      "path180",
+      "universal190",
+      "transfer193",
+      "reverse193",
+      "hit193",
+      "forcedTerminal",
+      "groupoidStackTest",
+      "emptyHomIff",
+      "repEquivalence"
+    ],
+    "closure": 16159,
+    "lake": "5d50c4c0b59ef2b2c8846b5a1c0763fbdd61fa714d66ecf3047d9f04d4e44195",
+    "direct": "813f70bf7687ef3269a29b5009b42a69b81fcb175868dc4cc21d9e4de24bf2bf",
+    "parent_olean": "bff44b53be0ea8c718ed30849e5c4bc6b5642927d8bb9e6d3a61e19935883800"
+  },
+  "prior_attempts": [
+    {
+      "sha": "53d134401107e5d0aba7ca3099500318dcb9fbeb",
+      "branch_name": "validation/do-eta-v194-r1-20261228",
+      "b": "a7a4734310c48495651b0cdd55b91e410b130f50",
+      "run": 52244018872,
+      "result": "Lean elaboration failed on map_injective parameter names and unknown identifier not_or_self, fixed in R2"
+    }
+  ],
+  "cache": {
+    "verified_ancestor": "930db7ef169dc9fcbf8b85a1029ea3ea3686d8a3",
+    "delta": [
+      "DependentOriginationEtaV192",
+      "QiC60KanV7_164",
+      "DependentOriginationEtaV193",
+      "QiC60KanV7_165"
+    ],
+    "method": "Restored with exact original scope and digest. Incremental Lake parent build on validation_base."
+  },
+  "formal_base": "0c2fd482669bb926652a10a761a54f650f3c1427",
+  "formal_head": "27d63e56e62da25be64acc0e460061f918970c71",
+  "governance": 52245733187,
+  "checks": [
+    [
+      161565249475,
+      "Select impacted audit checks",
+      "success",
+      []
+    ],
+    [
+      161565519554,
+      "Workflow consolidation integrity",
+      "success",
+      []
+    ],
+    [
+      161565519644,
+      "Independent Kuu core and retained public proof API",
+      "success",
+      []
+    ],
+    [
+      161565519681,
+      "Strict Lean formal validation",
+      "success",
+      []
+    ],
+    [
+      161568806254,
+      "Governance gate and audit summary",
+      "success",
+      []
+    ]
+  ],
+  "merge": "86df19c6b045cf3bb6fa3591a69bfb66d6e0a354",
+  "post_merge_at_publication": [
+    [
+      52246941051,
+      "KuuOS Runtime Full Check",
+      "success"
+    ],
+    [
+      52246941082,
+      "Sharded Full Governance Audit v0.2",
+      "success"
+    ],
+    [
+      52246941070,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "success"
+    ],
+    [
+      52246941110,
+      "KuuOS Lean Formal Validation",
+      "in_progress"
+    ],
+    [
+      52246941071,
+      "KuuOS canonical certified Lean project cache v1",
+      "success"
+    ]
+  ],
+  "main_observed": "86df19c6b045cf3bb6fa3591a69bfb66d6e0a354",
+  "path": "formal/KUOS/Architecture/DependentOriginationEtaV194.lean",
+  "blob": "e7a1ec0536dc857321ed80167c85d218d5957b33",
+  "canonical_publication": true,
+  "scope": [
+    "rep194 gives an exact admissibility criterion on groupoid sites. boundary194 derives rigidity from empty-cover descent for every bicategory target. mixed194 and site194 combine both cases.",
+    "arbitrary194 proves flatness, pent188 and trivial holonomy on all subintervals for all compatible Cat-valued changes between groupoid sites at arbitrary topologies. general194 supplies the universal190 package for bracketed intervals.",
+    "pull194, kill194, flat194, pent194 and universal194 cover general small-cocomplete targets under detect194 on the appropriate composites.",
+    "independent194 and observed194 realize two jointly bijective coordinates of orders 2 and 3 on identity automorphisms of an admissible diagram. coexist194 proves nonempty core and vanishing actual defects for identity changes."
+  ],
+  "open": [
+    "General detection outside groupoid sites or with arbitrary cocomplete targets",
+    "No universal independent nontrivial epi pair on each change. The concrete diagram coordinates are distinct from the epi pair of criterion193.",
+    "Unrestricted tricategorical universal equivalence beyond universal190"
+  ]
+}
