@@ -635,3 +635,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.2（第317回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2743-L2746) 根本 L2743–2744（31a17–18）、青目 L2745–2746 前半、復次は第三偈導入。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L914–915、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4286–4290。
+
+### 23.3（第318回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2747-L2750) 根本 L2747–2748（31a21–22）、青目 L2749–2750、L2751次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArika.htm) L917–918、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4294–4298、対論 L4300は第四偈へ。
