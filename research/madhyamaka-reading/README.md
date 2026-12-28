@@ -450,3 +450,5 @@
 - 23.9：[幻化人・鏡像と浄不浄、評価の因子分解と根拠の区別](readings/23-09.md)・[Lean実検査](verification/23-09-lean-cli-01.md)（23定理、標準公理のみ）。
 
 - 23.10：[浄不浄の方向差、比較相手の忘却と単項因子分解](readings/23-10.md)・[Lean実検査](verification/23-10-lean-cli-01.md)（28定理、標準公理のみ）。
+
+- 23.11：[浄不浄の逆方向、評価基準変更と原因識別](readings/23-11.md)・[Lean実検査](verification/23-11-lean-cli-01.md)（29定理、標準公理のみ）。
