@@ -1,0 +1,409 @@
+{
+  "series": "DO eta v199 R2",
+  "publication": {
+    "main": "f3cde9028f5f796bb8cf11b158279bd9528b4ec2",
+    "pr": 4244,
+    "head": "1a39863bda05f8d36813ace5acc5f2e762ddf43f",
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV199.lean",
+    "verified_blob": "ae924c94eef4178e1807394b70e5bd3584fa64c2",
+    "validation_run": 52279112669,
+    "attempt": 2,
+    "governance_run": 52283405738,
+    "governance": [
+      [
+        161688904107,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        161689254923,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        161689254928,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        161689254977,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        161693162307,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ],
+    "canonical_publication": true
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 30,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "allRoots199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "based199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basedMem199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bound199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choice199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordinate199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cube199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failure199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "image199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independent199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inside199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joint199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joint199_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointPower199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "least199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "local199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normal199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rebase199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scalar199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "section199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "seeds199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleBound199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "square199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "be341d3db6fb0a3a697bc23f03ab19d0a9b13870",
+    "candidate_blob": "ae924c94eef4178e1807394b70e5bd3584fa64c2",
+    "candidate_head": "540b218c7a039006d9376d907d13e40b125a9b4b",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "b389659fb0ab0d2d1464675cee12db3d361b6fb756b540dffb9494882613d941",
+      "candidate-blob.txt": "a2acfbb4fd48aef3edf023dcef4ae2d38dd2a97a4fa5f596786170483ccb7438",
+      "candidate.lean": "565c94688beee10b545801ec15d6ef33d9a48b8b6fb5ee77c5ee0a0ea9e9906d",
+      "closure.txt": "4013c64da2f640c578d091cba9cc7e4ff57962034a76458e77267ea818ca3cad",
+      "direct-axioms.json": "690118a78743ee3163f639b512cbb920fd5744b680cbf47cb8da109cb1dbb6df",
+      "direct-receipt.json": "897ea25140cfdc5049a07f8039e8572b7a706350d0e9fc1f1be6e81d7cb7adbc",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "f318c8b1fdf6e45d62b687779155065c8d343e67ff01d50a4ae9679d8926b389",
+      "parents.json": "6baf010084ab494c47e315394fcc47252511aacadbb53d046679b9e7c57f583e",
+      "proposal.txt": "b934c7c4cb218844d0a7130f2dade4e3a516afec377e37e8271362238a273f49"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000473610,
+    "mcp_axioms": {
+      "allRoots199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basedMem199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bound199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "central199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choice199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coordinate199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cube199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failure199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "flat199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "image199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independent199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inside199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "joint199_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "jointPower199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "least199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "local199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normal199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "observe199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rebase199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "section199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleBound199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "square199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universal199": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "b85af3e0984d50dc658fc792f19b559a89145b1442d7bb4f99fa7f8c4c060373",
+    "sandbox_runner": 1000473607,
+    "sandbox_zip_sha256": "9fb7f23bf6380a8e267dfcac1c25a730366b0d0fb2522c453490b44f4acaf386",
+    "source_sha256": "565c94688beee10b545801ec15d6ef33d9a48b8b6fb5ee77c5ee0a0ea9e9906d",
+    "status": "DO_ETA_V199_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "transport192",
+      "inside192",
+      "commute180",
+      "count192",
+      "powers191",
+      "periods198",
+      "back198",
+      "universal190"
+    ],
+    "closure": 15131,
+    "lake": "98a4261b0774c542177e2e645a7cb62c994dbd9aaf0ad85c1b29386d00319b03",
+    "direct": "785910b883aee4f338791ef9666d6aadbe4c0d0ad43a8ae3b2f73f129b9c7f12",
+    "parent_olean": "2e079fe69646aac25bab23af0e75671abb8c02d84ffa0fefc8e61d8b2d7b20f3"
+  },
+  "prior_attempts": [
+    "52277640797 certified subset",
+    "52279112669 attempt 1 cache timeout before Lean"
+  ],
+  "scope": [
+    "section199, local199, observe199: split epis and local split witnesses without a global cone.",
+    "Based circuits on each interval with arbitrary rebasing isomorphism. Least central normal subgroup generated by actual pentagon circuits, contained in holonomy. Exact rebase image.",
+    "Square and cube bounds separately from epi probes with automorphism cardinal dividing 2 or 3. Joint exponent iff coordinate bounds. Pentagon iff trivial joint groups on all subintervals. Failure iff a coordinate violates a power test.",
+    "Conditional universal190 package. No unconditional tricategorical equivalence claimed."
+  ],
+  "open": [
+    "Cofiltered equivalence without refinements or sections",
+    "Intrinsic local splitting and coverage, general chartless detection",
+    "Construct actual independent probes or detect a concrete failing site",
+    "Unconditional tricategorical comparison"
+  ],
+  "post_merge_snapshot": [
+    [
+      52284835541,
+      "Sharded Full Governance Audit v0.2",
+      "queued"
+    ],
+    [
+      52284835322,
+      "KuuOS Lean Formal Validation",
+      "pending"
+    ],
+    [
+      52284835376,
+      "KuuOS Runtime Full Check",
+      "in_progress"
+    ],
+    [
+      52284835397,
+      "CodeAI repository-wide prior-proof library index v0.3",
+      "in_progress"
+    ],
+    [
+      52284835374,
+      "KuuOS canonical certified Lean project cache v1",
+      "in_progress"
+    ]
+  ]
+}
