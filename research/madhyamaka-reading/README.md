@@ -438,3 +438,5 @@
 - 23.3：[主体と煩悩の有無、成立証拠の移送条件](readings/23-03.md)・[Lean実検査](verification/23-03-lean-cli-01.md)（11定理、標準公理のみ）。
 
 - 23.4：[煩悩の帰属、依所と固定主体の区別](readings/23-04.md)・[Lean実検査](verification/23-04-lean-cli-01.md)（14定理、標準公理のみ）。
+
+- 23.5：[両方向の五求、相互依存と成立・収束の区別](readings/23-05.md)・[Lean実検査](verification/23-05-lean-cli-01.md)（19定理、標準公理のみ）。
