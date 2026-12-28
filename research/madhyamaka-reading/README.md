@@ -452,3 +452,5 @@
 - 23.10：[浄不浄の方向差、比較相手の忘却と単項因子分解](readings/23-10.md)・[Lean実検査](verification/23-10-lean-cli-01.md)（28定理、標準公理のみ）。
 
 - 23.11：[浄不浄の逆方向、評価基準変更と原因識別](readings/23-11.md)・[Lean実検査](verification/23-11-lean-cli-01.md)（29定理、標準公理のみ）。
+
+- 23.12：[貪瞋の成立条件、新規生成と既存状態残存の分離](readings/23-12.md)・[Lean実検査](verification/23-12-lean-cli-01.md)（34定理、標準公理のみ）。
