@@ -474,3 +474,5 @@
 - 23.21：[実有の仮定、判断正誤・認証・適用条件の分離](readings/23-21.md)・[Lean実検査](verification/23-21-lean-cli-01.md)（40定理、標準公理のみ）。
 
 - 23.22：[相因待、部分述語の相対否定・意味論的境界](readings/23-22.md)・[Lean実検査](verification/23-22-lean-cli-01.md)（47定理、標準公理のみ）。
+
+- 23.23：[顛倒・無明・諸行の条件付き停止、残留と有効更新](readings/23-23.md)・[Lean実検査](verification/23-23-lean-cli-01.md)（47定理、標準公理のみ）。
