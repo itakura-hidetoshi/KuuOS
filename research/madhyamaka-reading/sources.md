@@ -711,3 +711,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.21（第336回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2830-L2841) L2831–32（32a15–16）根本、2833–34青目、2835–37次論点導入、2838–39次23.22。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L966–967根本21、944–948比較13–14。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4459導入、4460–61根本、4463解説、4465以降次22。PP4460のnityaṃnaと独立nityaṃ caの表記差、校訂理由未確定。
+
+### 23.22（第337回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2835-L2843) L2835–37反論導入、2838–39（32a22–23）根本、2840–41青目・無相因待故、2842–43次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L969–970。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4465導入、4466–67根本、4468釈、4469次論点。漢根本に無我の独立列挙なし、青目前後四事、梵anātmā明示。理由未確定。
