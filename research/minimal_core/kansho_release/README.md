@@ -22,3 +22,7 @@ Only main publication of the shadow harness triggers the long run. It exercises 
 For seeds 1800–1811 use nine phases of 128 worlds, 256 pairs each. Test before training every sixteenth pair. Suppress readings with probability 1/32 using a shared deterministic mask. Compare the matched one-pass frequency cache with K14 dual-window review (64 learning steps) and single-window review. Measure paired gains and regressions, coverage on readable distinguishable pairs, test workload, retention blocks and kernel requests. A hit must have a separating witness. Unknown stays unknown. This ablation isolates witness review and retention, not every mathematical component of K1–K14.
 
 The nested 1%, 10% and 100% shadow samples are counterfactual, never production traffic. Preserve per-environment regressions. Do not promote on an aggregate improvement alone. Promotion needs a live eligible endpoint, qualified resource policy, explicit execution and deployment authority, runtime monitoring and rollback. Neither the offline gate nor an observation grants these.
+
+## 観測の盲点と生成規則
+
+[観測軸の生成と未知環境への転用](BLIND_V1.md) では、中枢核の再観測要求を使い、既存規則の再利用と再生成を比較しています。
