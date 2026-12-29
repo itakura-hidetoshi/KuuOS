@@ -1,0 +1,369 @@
+{
+  "series": "DO eta v217 R3",
+  "publication": {
+    "main": "bc3fe82f9b31d6381bcfb9a681478d607441f366",
+    "pr": 4288,
+    "head": "4a5c4a07aaa52018fad35b602b1db5e0162e976a",
+    "formal_base": "e36e3164bdf878150174ee100e00ea677d9f5d5d",
+    "test_merge": "e9e98fb13ceddfabbe53fce4a46842ce6fa931c0",
+    "parallel_delta": [
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_184.lean",
+        "added"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV217.lean",
+    "verified_blob": "fd87c54f03efb756ead41dc6037222d00b93e102",
+    "validation_run": 52505387503,
+    "governance_run": 52510706156,
+    "governance": [
+      [
+        162455477531,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162455808942,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162455808956,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162455809076,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162463793411,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 28,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "avoid217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bound217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choose217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collide217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compress217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cost217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "covers217": [
+        "Quot.sound",
+        "propext"
+      ],
+      "equivalence217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "external217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteKill217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "freePoints217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageBound217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "infiniteWord217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimum217": [
+        "Quot.sound",
+        "propext"
+      ],
+      "multiple217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oddLift217": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pass217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "powerBlind217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "powerMember217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "private217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "probe217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residual217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "select217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "simultaneous217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symmetry217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "9a9083db87b98e6f9906291035e9e87e1685ebe7",
+    "candidate_blob": "fd87c54f03efb756ead41dc6037222d00b93e102",
+    "candidate_head": "63fcfe36cf13e49a610faae256cf9ca806b165c0",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "a8c6e0ae70bfcc1d2289ac1fd50785a61de449c8cda392640f81f7b5fd886277",
+      "candidate-blob.txt": "e801ef8e01ccd2e52cceea693a90ba042700c210df812ac112dc6339b0ee8905",
+      "candidate.lean": "0991fd2e3dbe5ff9d84f76ced8c87d9c5ed66ccd07a68c501e8d92a9f7537aa5",
+      "closure.txt": "2c07380731916be3b54ab61e98b98914fb0a0b19ebdbcd944250da3a3c5c56c7",
+      "direct-axioms.json": "8c4f6a4a6270c8d56557770873c454bbd7d767ae99e729d7c680266b3cd480e1",
+      "direct-receipt.json": "33b66ac9f90fe62eb359b46def645b040ddd350a0479ea7b69f55c999f701783",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "0109b8e5a552cfa3b76f02ca8a0eee10431cf9b16c55bac83a33f77504c86313",
+      "parents.json": "41f465b89ff848f55a31ac6c99c52c4e03e4bc90200258fa199507a8d25a1bf2",
+      "proposal.txt": "05b0764b4767f6b2345af50a3b182b0ac2a088772707e113c4de8f789d141b34"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000475547,
+    "mcp_axioms": {
+      "all217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "avoid217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bound217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "choose217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "collide217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compress217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cost217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "equivalence217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "exact217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteKill217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageBound217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "infiniteWord217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "multiple217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "oddLift217": [
+        "Quot.sound",
+        "propext"
+      ],
+      "pass217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "powerBlind217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "powerMember217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "private217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residual217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "select217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "simultaneous217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symmetry217": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "cddcb831c0d54eb8bd3a6517a99e7b950b715e47810f357d5bb8b93013c47138",
+    "sandbox_runner": 1000475540,
+    "sandbox_zip_sha256": "4fe3d3b8f749b6507ff7c9b304b8bab4ef5e1452545ab814b1e1462fd9b6794f",
+    "source_sha256": "0991fd2e3dbe5ff9d84f76ced8c87d9c5ed66ccd07a68c501e8d92a9f7537aa5",
+    "status": "DO_ETA_V217_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "finiteIff216",
+      "infinite216",
+      "sound216",
+      "pent216",
+      "observe209",
+      "lower212",
+      "localSound216",
+      "recheckUnit",
+      "symmetry216",
+      "all216"
+    ],
+    "closure": 29440,
+    "lake": "d48c121cbaa20d8ca7211f50e423be3ea877202cc01dbc1ce20a619947f60ce7",
+    "direct": "ea0939f3e765ee5b04e713f68f9ffffbebd45c98b4627ed3ae0f1d9ce2227fcc",
+    "parent_olean": "ade75d261afe23df1204187eac5c1605f0c2cd302f3d6f886ecfda8492109d2a"
+  },
+  "prior_attempts": [
+    {
+      "run": 52501249856,
+      "stage": "Direct Lean timed out after oddLift217. Factored out shared power proof."
+    },
+    {
+      "run": 52505354600,
+      "stage": "Superseded after discovering accidental self-reference in finiteKill217. Repaired in R3."
+    }
+  ],
+  "scope": [
+    "Reflexive word tests are exactly multiples of the base order. pass216 is equivalent to pent188. Infinite image gives a seed with injective powers. A collision code for the first k+1 powers bounds order by k.",
+    "A finite membership budget and detection yield a minimum external family with private witnesses and 2^m <= k. For each residual prime under finite budget, one positive seed power is invisible on all external prime-avoiding probes and visible at the base.",
+    "Odd periods and square lifts yield cube lifts. External detection with finite budgets implies the conditional comparison package."
+  ],
+  "open": [
+    "Derive independent collision bounds or an actual admissible counterexample. Derive external detection and valid budgets, or replace them. No direct Kansho integration.",
+    "Separating action views, odd periods and square lifts remain hypotheses. No unconditional pentagon or tricategorical equivalence."
+  ]
+}
