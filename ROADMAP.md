@@ -11,7 +11,7 @@
 | [DO η](#2-dependent-origination) | A pentagon defect can be tested through joint observations on the same group. | Derive the one-state bound for actual minimal failures, or construct a compatible change exhibiting a nonidentity defect. |
 | [Inclusion](#mandala-inclusion) | Characterize finite reachability with an invariant trap or a decreasing rank. | Specify the transition and target, then construct an independent rank or an outside trap. |
 | [Qi and C60](#3-qi-and-c60) | Distinguish information lost by observation from a failure of the underlying geometry. | Construct compatible local repairs in the Kan model and check the remaining six-line search branches separately. |
-| [K14 and WORLD](#4-central-core-native-and-world) | Measure the extra distinctions obtained by one more observation. | Compare frozen and adaptive observers on unfamiliar streams with matched budgets. |
+| [観照 and WORLD](#4-central-core-native-and-world) | Measure the extra distinctions obtained by one more observation. | Compare frozen and adaptive observers on unfamiliar streams with matched budgets. |
 | [Strict Kuu](#1-strict-kuu-and-the-living-engi-cycle) · [CodeAI](#5-codeai) · [VerifyOS](#6-verifyos) | Recover the source and hypotheses behind a decision. | Test conflicting sources, missing evidence and invalid reuse across contexts. |
 
 ## 1. Strict Kuu and the Living Engi Cycle
@@ -111,11 +111,11 @@ For a total deterministic map $T:X\to X$ and target $C$, [`inclusionIff`](formal
 
 ## 4. Central Core Native and WORLD
 
-**本番実行資格はHOLDです。** [R64–R65](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json) records no execution permission or production activation. [R36](https://github.com/itakura-hidetoshi/KuuOS/pull/3742), [R37–R60](https://github.com/itakura-hidetoshi/KuuOS/pull/3753), [R61–R63](https://github.com/itakura-hidetoshi/KuuOS/pull/3755) and [R64–R65](https://github.com/itakura-hidetoshi/KuuOS/pull/3759) document the earlier bounded native work. The K14 observation studies below do not grant external action.
+**本番実行資格はHOLDです。** [R64–R65](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json) records no execution permission or production activation. [R36](https://github.com/itakura-hidetoshi/KuuOS/pull/3742), [R37–R60](https://github.com/itakura-hidetoshi/KuuOS/pull/3753), [R61–R63](https://github.com/itakura-hidetoshi/KuuOS/pull/3755) and [R64–R65](https://github.com/itakura-hidetoshi/KuuOS/pull/3759) document the earlier bounded native work. The observation studies below do not grant external action.
 
-**観照K14以降の主経路は中枢核の研究ブランチです。** [#4275](https://github.com/itakura-hidetoshi/KuuOS/pull/4275) designates `research/minimal-core-v9-r17-native-cycle-20261208` for continued K14 research. Start from its current HEAD. Record candidates, experiments and counterexamples there. Compare dependencies and verification scope when reusing [published work on main](research/minimal_core/kansho_release/). Formal publication remains on `main`.
+**観照の研究と正式公開は `main` に集約します。** Start from the current `main` HEAD. Keep candidates, comparisons and counterexamples together on a working branch. Merge reviewed changes into `main` after verification and Governance.
 
-[K14 research route](research/minimal_core/AGENTS.md) · [K14 results](https://github.com/itakura-hidetoshi/KuuOS/blob/169ded6d588290c0a1cdcd957dcbef874b5b08cb/research/minimal_core/integration/KanshoK14_Results.md) · [R85DH research record](https://github.com/itakura-hidetoshi/KuuOS/blob/169ded6d588290c0a1cdcd957dcbef874b5b08cb/research/minimal_core/design/R85DH_INDEX.md)
+[観照の研究方針](research/minimal_core/AGENTS.md) · [K14 results](research/minimal_core/integration/KanshoK14_Results.md) · [R85DH research record](https://github.com/itakura-hidetoshi/KuuOS/blob/169ded6d588290c0a1cdcd957dcbef874b5b08cb/research/minimal_core/design/R85DH_INDEX.md)
 
 The linked R85DH record reports a numerically checked pair of histories whose shortest distinguishing input has length 48. This is one pair. The maximum over all pairs and the question of infinitely many distinct responses remain open. This research record grants no production authority.
 

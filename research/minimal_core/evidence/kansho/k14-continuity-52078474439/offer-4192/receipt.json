@@ -1,0 +1,1461 @@
+{
+  "pr": 4192,
+  "base": "250c97c82dffe5d8f12b8d5d5a39fbcf8d2a0b3f",
+  "candidate": "e50353cc9189f426ada95489e34d3102738824f4",
+  "published": "875c49e2e36601a8f9c7769eb094b00dd2681a08",
+  "tree": "e8e0c0c38882b62966a35c4754adc054c094c9f7",
+  "sandbox": 52083150711,
+  "first_failed": 52083063084,
+  "governance": 52083156013,
+  "post": [
+    52085258931,
+    52085258935
+  ],
+  "jobs": [
+    [
+      161044498200,
+      "Select impacted audit checks",
+      "success"
+    ],
+    [
+      161044669175,
+      "Strict Lean formal validation",
+      "success"
+    ],
+    [
+      161044671150,
+      "KuuOS GitHub CI Durable Reentry Inbox v1.3",
+      "success"
+    ],
+    [
+      161044671154,
+      "Repository-wide governance audit shard 4/8",
+      "success"
+    ],
+    [
+      161044671176,
+      "KuuOS GitHub CI Completion Reentry v1.1",
+      "success"
+    ],
+    [
+      161044671179,
+      "Repository-wide governance audit shard 8/8",
+      "success"
+    ],
+    [
+      161044671180,
+      "Repository-wide governance audit shard 6/8",
+      "success"
+    ],
+    [
+      161044671187,
+      "Repository-wide governance audit shard 7/8",
+      "success"
+    ],
+    [
+      161044671189,
+      "Regge Zero governance validation",
+      "success"
+    ],
+    [
+      161044671196,
+      "Repository-wide governance audit shard 3/8",
+      "success"
+    ],
+    [
+      161044671200,
+      "DecisionOS cumulative validation",
+      "success"
+    ],
+    [
+      161044671209,
+      "Repository-wide governance audit shard 5/8",
+      "success"
+    ],
+    [
+      161044671211,
+      "Repository-wide governance audit shard 1/8",
+      "success"
+    ],
+    [
+      161044671212,
+      "Evidence Cycle OS cumulative validation",
+      "success"
+    ],
+    [
+      161044671215,
+      "KuuOS GitHub Public CI Poll Reentry v1.2",
+      "success"
+    ],
+    [
+      161044671221,
+      "MemoryOS JSON governance",
+      "success"
+    ],
+    [
+      161044671223,
+      "OpenClaw audit observation intake v0.3",
+      "success"
+    ],
+    [
+      161044671235,
+      "Repository-wide governance audit shard 2/8",
+      "success"
+    ],
+    [
+      161044671237,
+      "Cumulative KuuOS runtime regression",
+      "success"
+    ],
+    [
+      161044671240,
+      "OpenClaw audit cross-process serialization v0.6",
+      "success"
+    ],
+    [
+      161044671243,
+      "OpenClaw closed-loop supervisor v0.5",
+      "success"
+    ],
+    [
+      161044671247,
+      "OpenClaw Gateway event subscriber v0.4",
+      "success"
+    ],
+    [
+      161044671248,
+      "KuString runtime finality",
+      "success"
+    ],
+    [
+      161044671273,
+      "PlanOS cumulative validation",
+      "success"
+    ],
+    [
+      161044671288,
+      "Qi process tensor review",
+      "success"
+    ],
+    [
+      161044671303,
+      "MemoryOS WORLD Observe intake v0.39 focused validation",
+      "success"
+    ],
+    [
+      161044671322,
+      "Minimal Core native store integration v0.1",
+      "success"
+    ],
+    [
+      161044671351,
+      "Pinned Lean MCP bounded repair and CI routing contracts",
+      "success"
+    ],
+    [
+      161044673748,
+      "KuuOS lifecycle independent authorization v0.7",
+      "success"
+    ],
+    [
+      161044673766,
+      "KuuOS checkpoint recovery proposal v0.1",
+      "success"
+    ],
+    [
+      161044673790,
+      "KuuOS apoptosis dependency review v0.3",
+      "success"
+    ],
+    [
+      161044673805,
+      "KuuOS apoptosis authority review v0.4",
+      "success"
+    ],
+    [
+      161044673807,
+      "KuuOS apoptosis observation v0.1",
+      "success"
+    ],
+    [
+      161044673808,
+      "KuuOS apoptosis quiescence review v0.5",
+      "success"
+    ],
+    [
+      161044673819,
+      "KuuOS apoptosis external review v0.6",
+      "success"
+    ],
+    [
+      161044673836,
+      "KuuOS lifecycle bounded execution preparation v0.8",
+      "success"
+    ],
+    [
+      161044673856,
+      "KuuOS apoptosis candidate v0.2",
+      "success"
+    ],
+    [
+      161044673874,
+      "KuuOS lifecycle apoptosis closure review v0.31",
+      "success"
+    ],
+    [
+      161044675448,
+      "KuuOS lifecycle archive v0.35",
+      "success"
+    ],
+    [
+      161044675452,
+      "KuuOS lifecycle bounded authorization decision v0.12",
+      "success"
+    ],
+    [
+      161044675554,
+      "KuuOS lifecycle bounded operation completion v0.15",
+      "success"
+    ],
+    [
+      161044675559,
+      "KuuOS lifecycle bounded decision review v0.11",
+      "success"
+    ],
+    [
+      161044675562,
+      "KuuOS lifecycle bounded operation start v0.14",
+      "success"
+    ],
+    [
+      161044675581,
+      "KuuOS lifecycle bounded operation approval v0.13",
+      "success"
+    ],
+    [
+      161044675601,
+      "KuuOS lifecycle bounded post-operation review v0.16",
+      "success"
+    ],
+    [
+      161044676294,
+      "KuuOS lifecycle bounded repository mutation authorization v0.27",
+      "success"
+    ],
+    [
+      161044676399,
+      "KuuOS lifecycle bounded repository mutation execution preparation v0.28",
+      "success"
+    ],
+    [
+      161044676468,
+      "KuuOS lifecycle bounded repository mutation execution v0.29",
+      "success"
+    ],
+    [
+      161044676873,
+      "KuuOS lifecycle bounded repository mutation review v0.26",
+      "success"
+    ],
+    [
+      161044676997,
+      "KuuOS lifecycle bounded state adoption v0.25",
+      "success"
+    ],
+    [
+      161044677019,
+      "KuuOS lifecycle bounded transition completion review v0.23",
+      "success"
+    ],
+    [
+      161044677026,
+      "KuuOS lifecycle bounded transition decision v0.18",
+      "success"
+    ],
+    [
+      161044677029,
+      "KuuOS lifecycle bounded transition completion v0.24",
+      "success"
+    ],
+    [
+      161044677038,
+      "KuuOS lifecycle bounded transition approval v0.20",
+      "success"
+    ],
+    [
+      161044677176,
+      "KuuOS lifecycle bounded transition preparation v0.19",
+      "success"
+    ],
+    [
+      161044677724,
+      "KuuOS lifecycle bounded transition review v0.17",
+      "success"
+    ],
+    [
+      161044677850,
+      "KuuOS lifecycle bounded transition start authorization v0.21",
+      "success"
+    ],
+    [
+      161044677996,
+      "KuuOS lifecycle bounded transition start v0.22",
+      "success"
+    ],
+    [
+      161044678284,
+      "KuuOS lifecycle completion v0.36",
+      "success"
+    ],
+    [
+      161044678413,
+      "KuuOS lifecycle execution result review v0.30",
+      "success"
+    ],
+    [
+      161044678555,
+      "KuuOS lifecycle post-apoptosis quarantine v0.32",
+      "success"
+    ],
+    [
+      161044678584,
+      "KuuOS lifecycle bounded request v0.10",
+      "success"
+    ],
+    [
+      161044678594,
+      "KuuOS lifecycle post-apoptosis observation v0.33",
+      "success"
+    ],
+    [
+      161044678613,
+      "KuuOS lifecycle long-term memory v0.34",
+      "success"
+    ],
+    [
+      161044678692,
+      "KuuOS lifecycle review v0.9",
+      "success"
+    ],
+    [
+      161044679268,
+      "KuuOS repository application authorization v0.91",
+      "success"
+    ],
+    [
+      161044679462,
+      "KuuOS repository atomic application v0.92",
+      "success"
+    ],
+    [
+      161044679765,
+      "KuuOS repository atomic checkpoint creation v1.02",
+      "success"
+    ],
+    [
+      161044680059,
+      "KuuOS repository atomic reference update v0.97",
+      "success"
+    ],
+    [
+      161044680147,
+      "KuuOS repository bounded blob guards v1.19",
+      "success"
+    ],
+    [
+      161044680231,
+      "KuuOS repository bounded blob v1.19",
+      "success"
+    ],
+    [
+      161044680266,
+      "KuuOS repository bounded blob accounting v1.19",
+      "success"
+    ],
+    [
+      161044680312,
+      "KuuOS repository local frontier checkpoint authorization v1.01",
+      "success"
+    ],
+    [
+      161044680322,
+      "KuuOS repository checkpoint atomic CAS transition v1.16",
+      "success"
+    ],
+    [
+      161044680374,
+      "KuuOS repository certificate chain v0.82",
+      "success"
+    ],
+    [
+      161044680935,
+      "KuuOS repository checkpoint candidate v1.09",
+      "success"
+    ],
+    [
+      161044681056,
+      "KuuOS repository checkpoint CAS authorization decision v1.15",
+      "success"
+    ],
+    [
+      161044681311,
+      "KuuOS repository checkpoint CAS authorization request v1.14",
+      "success"
+    ],
+    [
+      161044681610,
+      "KuuOS repository checkpoint CAS coherence v1.13",
+      "success"
+    ],
+    [
+      161044681851,
+      "KuuOS repository checkpoint creation receipt v1.03",
+      "success"
+    ],
+    [
+      161044681980,
+      "KuuOS repository checkpoint evolution workspace v1.04",
+      "success"
+    ],
+    [
+      161044682015,
+      "KuuOS repository checkpoint live Git preflight v1.17",
+      "success"
+    ],
+    [
+      161044682038,
+      "KuuOS repository checkpoint namespace gate v1.08",
+      "success"
+    ],
+    [
+      161044682069,
+      "KuuOS repository checkpoint live reference CAS v1.18",
+      "success"
+    ],
+    [
+      161044682207,
+      "KuuOS repository checkpoint reflog accounting v1.24",
+      "success"
+    ],
+    [
+      161044682445,
+      "KuuOS repository checkpoint reflog guards v1.24",
+      "success"
+    ],
+    [
+      161044682747,
+      "KuuOS repository checkpoint reflog v1.24",
+      "success"
+    ],
+    [
+      161044682867,
+      "KuuOS repository checkpoint stability v1.05",
+      "success"
+    ],
+    [
+      161044683110,
+      "KuuOS repository checkpoint validated CAS intake v1.12",
+      "success"
+    ],
+    [
+      161044683394,
+      "KuuOS repository commit candidate v0.93",
+      "success"
+    ],
+    [
+      161044683541,
+      "KuuOS repository constructed commit publication v1.21",
+      "success"
+    ],
+    [
+      161044683543,
+      "KuuOS repository constructed commit publication accounting v1.21",
+      "success"
+    ],
+    [
+      161044683550,
+      "KuuOS repository alternate index accounting v1.22",
+      "success"
+    ],
+    [
+      161044683593,
+      "KuuOS repository constructed commit publication guards v1.21",
+      "success"
+    ],
+    [
+      161044683661,
+      "KuuOS repository alternate index guards v1.22",
+      "success"
+    ],
+    [
+      161044683910,
+      "KuuOS repository dedicated index v1.22",
+      "success"
+    ],
+    [
+      161044684356,
+      "KuuOS repository evolution admission v0.89",
+      "success"
+    ],
+    [
+      161044684485,
+      "KuuOS repository external approval v0.90",
+      "success"
+    ],
+    [
+      161044684745,
+      "KuuOS repository frontier certificate v0.86",
+      "success"
+    ],
+    [
+      161044684887,
+      "KuuOS repository Git revision adapter v0.83",
+      "success"
+    ],
+    [
+      161044685027,
+      "KuuOS repository incremental preservation v0.81",
+      "success"
+    ],
+    [
+      161044685200,
+      "KuuOS repository alignment normal form v0.80",
+      "success"
+    ],
+    [
+      161044685212,
+      "KuuOS repository local frontier finality v1.00",
+      "success"
+    ],
+    [
+      161044685223,
+      "KuuOS repository object materialization authorization v0.94",
+      "success"
+    ],
+    [
+      161044685282,
+      "KuuOS repository merge certificate v0.84",
+      "success"
+    ],
+    [
+      161044685360,
+      "KuuOS repository object materialization receipt v0.95",
+      "success"
+    ],
+    [
+      161044685834,
+      "KuuOS repository reference stability and reachability v0.99",
+      "success"
+    ],
+    [
+      161044685947,
+      "KuuOS repository reference update authorization v0.96",
+      "success"
+    ],
+    [
+      161044686042,
+      "KuuOS repository reference update receipt v0.98",
+      "success"
+    ],
+    [
+      161044686300,
+      "KuuOS repository repair routing v1.07",
+      "success"
+    ],
+    [
+      161044686368,
+      "KuuOS repository review v1.06",
+      "success"
+    ],
+    [
+      161044686695,
+      "KuuOS repository runtime frontier v0.97",
+      "success"
+    ],
+    [
+      161044686708,
+      "KuuOS repository runtime frontier v0.98",
+      "success"
+    ],
+    [
+      161044686729,
+      "KuuOS repository runtime frontier v0.96",
+      "success"
+    ],
+    [
+      161044686791,
+      "KuuOS repository revision DAG v0.85",
+      "success"
+    ],
+    [
+      161044686834,
+      "KuuOS repository runtime frontier v0.99",
+      "success"
+    ],
+    [
+      161044687121,
+      "KuuOS repository runtime frontier v1.00",
+      "success"
+    ],
+    [
+      161044687254,
+      "KuuOS repository runtime frontier v1.01",
+      "success"
+    ],
+    [
+      161044687409,
+      "KuuOS repository runtime frontier v1.02",
+      "success"
+    ],
+    [
+      161044687665,
+      "KuuOS repository runtime frontier v1.03",
+      "success"
+    ],
+    [
+      161044687808,
+      "KuuOS repository runtime frontier v1.04",
+      "success"
+    ],
+    [
+      161044687965,
+      "KuuOS repository runtime frontier v1.05",
+      "success"
+    ],
+    [
+      161044688138,
+      "KuuOS repository runtime v1.06",
+      "success"
+    ],
+    [
+      161044688192,
+      "KuuOS repository runtime v1.07",
+      "success"
+    ],
+    [
+      161044688238,
+      "KuuOS repository runtime v1.08",
+      "success"
+    ],
+    [
+      161044688396,
+      "KuuOS repository runtime v1.09",
+      "success"
+    ],
+    [
+      161044688578,
+      "KuuOS repository runtime v1.10",
+      "success"
+    ],
+    [
+      161044688585,
+      "KuuOS repository runtime v1.11",
+      "success"
+    ],
+    [
+      161044688777,
+      "KuuOS repository runtime v1.12",
+      "success"
+    ],
+    [
+      161044689004,
+      "KuuOS repository runtime v1.13",
+      "success"
+    ],
+    [
+      161044689189,
+      "KuuOS repository runtime v1.14",
+      "success"
+    ],
+    [
+      161044689342,
+      "KuuOS repository runtime v1.15",
+      "success"
+    ],
+    [
+      161044689486,
+      "KuuOS repository runtime v1.16",
+      "success"
+    ],
+    [
+      161044689593,
+      "KuuOS repository runtime v1.17",
+      "success"
+    ],
+    [
+      161044689611,
+      "KuuOS repository runtime v1.18",
+      "success"
+    ],
+    [
+      161044689935,
+      "KuuOS repository runtime v1.19",
+      "success"
+    ],
+    [
+      161044690036,
+      "KuuOS repository runtime v1.20",
+      "success"
+    ],
+    [
+      161044690042,
+      "KuuOS repository runtime v1.21",
+      "success"
+    ],
+    [
+      161044690236,
+      "KuuOS repository runtime v1.22",
+      "success"
+    ],
+    [
+      161044690426,
+      "KuuOS repository runtime v1.23",
+      "success"
+    ],
+    [
+      161044690667,
+      "KuuOS repository runtime v1.24",
+      "success"
+    ],
+    [
+      161044690964,
+      "KuuOS repository sandbox accounting v1.23",
+      "success"
+    ],
+    [
+      161044691063,
+      "KuuOS repository sandbox reflection guards v1.23",
+      "success"
+    ],
+    [
+      161044691181,
+      "KuuOS repository sandbox reflection v1.23",
+      "success"
+    ],
+    [
+      161044691232,
+      "KuuOS repository self-evolution portfolio v0.87",
+      "success"
+    ],
+    [
+      161044691349,
+      "KuuOS repository self-evolution shadow v0.88",
+      "success"
+    ],
+    [
+      161044691540,
+      "KuuOS repository tree and commit accounting v1.20",
+      "success"
+    ],
+    [
+      161044691616,
+      "KuuOS repository tree and commit objects v1.20",
+      "success"
+    ],
+    [
+      161044691632,
+      "KuuOS repository tree and commit guards v1.20",
+      "success"
+    ],
+    [
+      161044691802,
+      "CI audit fast gate self-test",
+      "success"
+    ],
+    [
+      161044691943,
+      "CodeAI selected kernel memory v0.4 and research admission contracts",
+      "success"
+    ],
+    [
+      161044692253,
+      "CodeAI immutable combined kernel memory v0.5 and research admission contracts",
+      "success"
+    ],
+    [
+      161044692403,
+      "CodeAI whole-source prior-proof recall v0.3 and governance boundary",
+      "success"
+    ],
+    [
+      161044692547,
+      "CodeAI prior-proof and subject-recall source, review, and governance contracts",
+      "success"
+    ],
+    [
+      161044692709,
+      "CodeAI v0.61 exact source/CI routing and HOLD memory boundary",
+      "success"
+    ],
+    [
+      161044693029,
+      "Independent Kuu core and retained public proof API",
+      "success"
+    ],
+    [
+      161044693045,
+      "Governance shard partition self-test",
+      "success"
+    ],
+    [
+      161044693046,
+      "Explicit historical formal contracts without auto-repair promotion",
+      "success"
+    ],
+    [
+      161044693091,
+      "Kuu fixture boundary and historical Lean-LSP workspace regressions",
+      "success"
+    ],
+    [
+      161044693352,
+      "Lean 4 reproducible build entrypoint",
+      "success"
+    ],
+    [
+      161044693511,
+      "Migrated PR entry self-test",
+      "success"
+    ],
+    [
+      161044694056,
+      "Modular registry and migrated entry self-test",
+      "success"
+    ],
+    [
+      161044694157,
+      "Verified canonical Lean cross-PR cache trust and transport",
+      "success"
+    ],
+    [
+      161044694328,
+      "Verified additive PR base overlay and unchanged Strict Lean routing",
+      "success"
+    ],
+    [
+      161044694506,
+      "Verified bounded PR lineage overlay and preserved Strict Lean routing",
+      "success"
+    ],
+    [
+      161044694668,
+      "WORLD v0.53-v0.59 focused validation",
+      "success"
+    ],
+    [
+      161044694685,
+      "Workflow consolidation integrity",
+      "success"
+    ],
+    [
+      161050887628,
+      "Governance gate and audit summary",
+      "success"
+    ],
+    [
+      161044384905,
+      "cycle (reference)",
+      "success"
+    ],
+    [
+      161044385191,
+      "cycle (candidate)",
+      "success"
+    ],
+    [
+      161045335679,
+      "agreement",
+      "success"
+    ]
+  ],
+  "observations": [
+    {
+      "worker": "8f01ff1a-c462-408c-abaf-6916a97c8e21",
+      "id": 161044385191,
+      "forecasts": [
+        "FORECAST 3211 1 2008 0 0 0",
+        "FORECAST 3211 16 2216 0 0 0",
+        "FORECAST 3212 1 2464 0 0 0",
+        "FORECAST 3212 16 2344 0 0 0",
+        "FORECAST 3213 1 2344 0 0 0",
+        "FORECAST 3213 16 2160 0 0 0"
+      ],
+      "metrics": [
+        {
+          "boot": "be0cb46f-482e-4bc0-937f-1923cf23bf60",
+          "cgroup_cpu_usec": 15543208,
+          "elapsed_ns": 18226271095,
+          "ledger_seal": "8c82edbc9db4f37faa6535ddd954f5995e0187ca2aea7c85c8fc5c491100dcfb",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 131096576,
+          "scope": "112ed6319041e57f78fc8c514e1d86eb700ae6339096d5f7c21738915fb193c8",
+          "seed": 3211,
+          "stride": 1
+        },
+        {
+          "boot": "be0cb46f-482e-4bc0-937f-1923cf23bf60",
+          "cgroup_cpu_usec": 15231687,
+          "elapsed_ns": 15242252762,
+          "ledger_seal": "c51e0917eacc0d7d546ff099428fd66e95a01856bfca381e477d04223fa9a7b1",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 133550080,
+          "scope": "4e8dc73df659fb1898889c0805c943147d21febe13d06f5a15791a273c2ab1a4",
+          "seed": 3211,
+          "stride": 16
+        },
+        {
+          "boot": "be0cb46f-482e-4bc0-937f-1923cf23bf60",
+          "cgroup_cpu_usec": 15281872,
+          "elapsed_ns": 15304413041,
+          "ledger_seal": "1bfa11a1c9eac50e97237eb8037d2e37058564112c176de0b857b5dc1c4e5199",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 131874816,
+          "scope": "bcb99be2f675fa611e0d7324585a264aab242a45fc4f145543bd314e18a85810",
+          "seed": 3212,
+          "stride": 1
+        },
+        {
+          "boot": "be0cb46f-482e-4bc0-937f-1923cf23bf60",
+          "cgroup_cpu_usec": 15151145,
+          "elapsed_ns": 15085995368,
+          "ledger_seal": "1f911bb1af6d8546f1a3361890ada3ce7bb0fe93c297683b82dadba5aaef9386",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 132722688,
+          "scope": "94e1b019c114a0853c1dea9a6d383fa027b29e5b39e47cfe0a90acdbebc3d77d",
+          "seed": 3212,
+          "stride": 16
+        },
+        {
+          "boot": "be0cb46f-482e-4bc0-937f-1923cf23bf60",
+          "cgroup_cpu_usec": 15486436,
+          "elapsed_ns": 15511029642,
+          "ledger_seal": "5dd3bafd13d0b85ad912e0c16d203a0d7ab7a72946002ea70e22bc0bb74f3b3c",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 131710976,
+          "scope": "751632b68be85eccd46fb5426c8a663d1502fbcab2eb1317987d420168d4a104",
+          "seed": 3213,
+          "stride": 1
+        },
+        {
+          "boot": "be0cb46f-482e-4bc0-937f-1923cf23bf60",
+          "cgroup_cpu_usec": 15320939,
+          "elapsed_ns": 15303408421,
+          "ledger_seal": "5266008666a079d4b7bbf79a005290134c72d121c00ee63b4a6a96c2839691e2",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 133849088,
+          "scope": "899c73e34e12349cf6adf2f2e5517d0c688669d4e42d00438f2454121726c61e",
+          "seed": 3213,
+          "stride": 16
+        }
+      ],
+      "results": [
+        {
+          "authority": false,
+          "counts": {
+            "dual": 3285,
+            "eligible": 3759,
+            "off": 3287,
+            "readable": 3994,
+            "routed": 3286,
+            "used": 1973
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 768,
+            "4": 2816,
+            "8": 512
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3211,
+          "stride": 1,
+          "trace": "02785617e1f3a6c7a9a109bef68c3460dd0ee0878de373e6427178ec706b42f5"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 2537,
+            "eligible": 3759,
+            "off": 2528,
+            "readable": 3994,
+            "routed": 2556,
+            "used": 2179
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 640,
+            "4": 2624,
+            "8": 832
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3211,
+          "stride": 16,
+          "trace": "5995225749083a9a94a23df15fd84f2e47e18187ee917703cdcd6ca6bd4690b8"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 3264,
+            "eligible": 3746,
+            "off": 3240,
+            "readable": 3960,
+            "routed": 3257,
+            "used": 2398
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 576,
+            "4": 2240,
+            "8": 1280
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3212,
+          "stride": 1,
+          "trace": "94fa658b057f4ba7d58df99b2bbdfe666d6aec1fcbe45cdb2dc3eca9266012ca"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 2699,
+            "eligible": 3746,
+            "off": 2662,
+            "readable": 3960,
+            "routed": 2712,
+            "used": 2281
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 640,
+            "4": 2368,
+            "8": 1088
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3212,
+          "stride": 16,
+          "trace": "523aa0a2ba6aa7fe0bda7bf26add98e26bd5130d830119998d166ba63bfb5db6"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 3171,
+            "eligible": 3735,
+            "off": 3145,
+            "readable": 3977,
+            "routed": 3155,
+            "used": 2289
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 640,
+            "4": 2368,
+            "8": 1088
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3213,
+          "stride": 1,
+          "trace": "d47f33b1a5e8e3b3969c4382c2cd1f2b35df71c6e7e48e86043f381173e6fb5f"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 2434,
+            "eligible": 3735,
+            "off": 2428,
+            "readable": 3977,
+            "routed": 2467,
+            "used": 2115
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 704,
+            "4": 2624,
+            "8": 768
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3213,
+          "stride": 16,
+          "trace": "344f5ef22cded761e47ac30f04da509687afd0268d36585bf35920e5587bfb87"
+        }
+      ],
+      "audit": [
+        "'K14Budget.rejected' depends on axioms: [propext]",
+        "'K14Budget.unknown' depends on axioms: [propext]",
+        "'K14Budget.feasible' depends on axioms: [propext]",
+        "'K14Budget.safe' depends on axioms: [propext]",
+        "'K14Budget.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K14Budget.reserve' depends on axioms: [propext, Quot.sound]",
+        "'K14Budget.realized' does not depend on any axioms",
+        "'K14Budget.noForecastGuarantee' does not depend on any axioms",
+        "LEAN_PYTHON 12960"
+      ]
+    },
+    {
+      "worker": "20b0f497-aa83-48df-9314-ddc222fa1127",
+      "id": 161044384905,
+      "forecasts": [
+        "FORECAST 3211 1 2008 0 0 0",
+        "FORECAST 3211 16 2216 0 0 0",
+        "FORECAST 3212 1 2464 0 0 0",
+        "FORECAST 3212 16 2344 1 1 0",
+        "FORECAST 3213 1 2344 1 1 0",
+        "FORECAST 3213 16 2160 1 1 0"
+      ],
+      "metrics": [
+        {
+          "boot": "b92ffa6e-c8de-4083-8384-2e229ad2a08a",
+          "cgroup_cpu_usec": 21414254,
+          "elapsed_ns": 22360031073,
+          "ledger_seal": "42fca68b8b2e79e22e8536dde5b18a9c33d7bbcac341bf412c8b5fa4f5a61eed",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 131198976,
+          "scope": "112ed6319041e57f78fc8c514e1d86eb700ae6339096d5f7c21738915fb193c8",
+          "seed": 3211,
+          "stride": 1
+        },
+        {
+          "boot": "b92ffa6e-c8de-4083-8384-2e229ad2a08a",
+          "cgroup_cpu_usec": 20519661,
+          "elapsed_ns": 20515980517,
+          "ledger_seal": "73cb238a9672736e039f4ac08b4beeb5378a5e93af56040be6493097f720f581",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 133246976,
+          "scope": "4e8dc73df659fb1898889c0805c943147d21febe13d06f5a15791a273c2ab1a4",
+          "seed": 3211,
+          "stride": 16
+        },
+        {
+          "boot": "b92ffa6e-c8de-4083-8384-2e229ad2a08a",
+          "cgroup_cpu_usec": 21079715,
+          "elapsed_ns": 21182950888,
+          "ledger_seal": "0e50f91a3821e784d5e1b596191a7664d03be774ad9bb22c15bdbdf627eb7bc2",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 131137536,
+          "scope": "bcb99be2f675fa611e0d7324585a264aab242a45fc4f145543bd314e18a85810",
+          "seed": 3212,
+          "stride": 1
+        },
+        {
+          "boot": "b92ffa6e-c8de-4083-8384-2e229ad2a08a",
+          "cgroup_cpu_usec": 20279138,
+          "elapsed_ns": 20338328435,
+          "ledger_seal": "0b05d5947e3808c4ef87961c1e25bc09d8a0fb4ee954e2db7b36149b389db382",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 132775936,
+          "scope": "94e1b019c114a0853c1dea9a6d383fa027b29e5b39e47cfe0a90acdbebc3d77d",
+          "seed": 3212,
+          "stride": 16
+        },
+        {
+          "boot": "b92ffa6e-c8de-4083-8384-2e229ad2a08a",
+          "cgroup_cpu_usec": 21373304,
+          "elapsed_ns": 21377350632,
+          "ledger_seal": "225a8472ee9b1ae29602d86408fb2fa36bac78f5dce1451b779cef35579a3595",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 131579904,
+          "scope": "751632b68be85eccd46fb5426c8a663d1502fbcab2eb1317987d420168d4a104",
+          "seed": 3213,
+          "stride": 1
+        },
+        {
+          "boot": "b92ffa6e-c8de-4083-8384-2e229ad2a08a",
+          "cgroup_cpu_usec": 20500021,
+          "elapsed_ns": 20556325548,
+          "ledger_seal": "276531c0c38723fd21713a2352f36b13925ced389d9d40fdd5b4f58f390e52cf",
+          "package_energy_uj": "NO_DATA",
+          "peak_bytes": 133906432,
+          "scope": "899c73e34e12349cf6adf2f2e5517d0c688669d4e42d00438f2454121726c61e",
+          "seed": 3213,
+          "stride": 16
+        }
+      ],
+      "results": [
+        {
+          "authority": false,
+          "counts": {
+            "dual": 3285,
+            "eligible": 3759,
+            "off": 3287,
+            "readable": 3994,
+            "routed": 3286,
+            "used": 1973
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 768,
+            "4": 2816,
+            "8": 512
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3211,
+          "stride": 1,
+          "trace": "02785617e1f3a6c7a9a109bef68c3460dd0ee0878de373e6427178ec706b42f5"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 2537,
+            "eligible": 3759,
+            "off": 2528,
+            "readable": 3994,
+            "routed": 2556,
+            "used": 2179
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 640,
+            "4": 2624,
+            "8": 832
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3211,
+          "stride": 16,
+          "trace": "5995225749083a9a94a23df15fd84f2e47e18187ee917703cdcd6ca6bd4690b8"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 3264,
+            "eligible": 3746,
+            "off": 3240,
+            "readable": 3960,
+            "routed": 3257,
+            "used": 2398
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 576,
+            "4": 2240,
+            "8": 1280
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3212,
+          "stride": 1,
+          "trace": "94fa658b057f4ba7d58df99b2bbdfe666d6aec1fcbe45cdb2dc3eca9266012ca"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 2699,
+            "eligible": 3746,
+            "off": 2662,
+            "readable": 3960,
+            "routed": 2712,
+            "used": 2281
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 640,
+            "4": 2368,
+            "8": 1088
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3212,
+          "stride": 16,
+          "trace": "523aa0a2ba6aa7fe0bda7bf26add98e26bd5130d830119998d166ba63bfb5db6"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 3171,
+            "eligible": 3735,
+            "off": 3145,
+            "readable": 3977,
+            "routed": 3155,
+            "used": 2289
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 640,
+            "4": 2368,
+            "8": 1088
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3213,
+          "stride": 1,
+          "trace": "d47f33b1a5e8e3b3969c4382c2cd1f2b35df71c6e7e48e86043f381173e6fb5f"
+        },
+        {
+          "authority": false,
+          "counts": {
+            "dual": 2434,
+            "eligible": 3735,
+            "off": 2428,
+            "readable": 3977,
+            "routed": 2467,
+            "used": 2115
+          },
+          "cycles": 4096,
+          "events": 20480,
+          "production_activation": false,
+          "qualification": "offline observation-plan only",
+          "rates": {
+            "1": 704,
+            "4": 2624,
+            "8": 768
+          },
+          "recoveries": [
+            513,
+            1536
+          ],
+          "refusals": [
+            "stale",
+            "revoked",
+            "capacity",
+            "journal"
+          ],
+          "seed": 3213,
+          "stride": 16,
+          "trace": "344f5ef22cded761e47ac30f04da509687afd0268d36585bf35920e5587bfb87"
+        }
+      ],
+      "audit": [
+        "'K14Budget.rejected' depends on axioms: [propext]",
+        "'K14Budget.unknown' depends on axioms: [propext]",
+        "'K14Budget.feasible' depends on axioms: [propext]",
+        "'K14Budget.safe' depends on axioms: [propext]",
+        "'K14Budget.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'K14Budget.reserve' depends on axioms: [propext, Quot.sound]",
+        "'K14Budget.realized' does not depend on any axioms",
+        "'K14Budget.noForecastGuarantee' does not depend on any axioms",
+        "LEAN_PYTHON 12960"
+      ]
+    }
+  ],
+  "artifact_digests": [
+    "100f7bb375b393f64b853be35a34e22460c76f9f96757d8d28c641d885779b1e",
+    "f015c5a477a466160ae0190cb1ad8c15914989e72b40bae74260f3b2931c18b8"
+  ],
+  "activation": false,
+  "authority": false
+}

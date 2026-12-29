@@ -28,7 +28,7 @@ The [core charter](docs/KUOS_CORE_CHARTER_v0_1.md) describes the project’s com
 | 問い | How KuuOS approaches it |
 | --- | --- |
 | **縁起**　何を根拠に判断したか | Keep the source, context and path of each report. [Agreement of observations](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) recovers agreement of sources under a faithfulness condition. |
-| **観照**　何を見落とす観測方法だったか | Inspect the test itself. A source identifier might separate two cases that the text alone cannot distinguish. [K14](ROADMAP.md#4-central-core-native-and-world) measures the value of adding a test. |
+| **観照**　何を見落とす観測方法だったか | Inspect the test itself. A source identifier might separate two cases that the text alone cannot distinguish. [The experiment](ROADMAP.md#4-central-core-native-and-world) measures the value of adding a test. |
 | **包摂**　違いを残して何を一緒に扱えるか | Retain distinct histories and conflicts. Check whether [local accounts agree on overlaps](ROADMAP.md#2-dependent-origination) and record any obstruction to combining them. |
 | **二諦と行為**　何を再利用し、何を保留するか | Reuse supported conclusions within scope. Reobserve missing evidence, retain counterexamples and check action permissions separately. |
 
@@ -46,7 +46,7 @@ This example separates three questions. Can we represent every state? Can the re
 | [Qi Kan v7.179 R2](formal/KUOS/Architecture/QiC60KanV7_179.lean) | A finite Boolean model identifies indispensable observations. Compatible local choices assemble. A failing plan can sometimes be repaired at one point. | Does every normalized pair of opposite tracks admit a suitable plan? |
 | [C60 · 五行・周易](ROADMAP.md#six-line-observations-and-symmetry) | A six-line representation links oriented faces to changes of state. With symmetry of order 20 the sharp single-line edge score is 40. | Can Lean verify every branch of the separate 56-edge search? |
 | [包摂 / Inclusion](formal/KUOS/Architecture/MandalaInclusionV1.lean) | For a total deterministic map, universal finite reachability is equivalent to absence of an outside trap and to existence of a decreasing natural rank. | Which concrete systems supply a rank independently of the desired conclusion? |
-| [観照 / K14](research/minimal_core/kansho_release/) | Experiments compare observation choices under a fixed budget. | Can a new rule improve performance on unfamiliar inputs after accounting for its cost? |
+| [観照](research/minimal_core/kansho_release/) | Experiments compare observation choices under a fixed budget. | Can a new rule improve performance on unfamiliar inputs after accounting for its cost? |
 
 固定サイトでの双圏同値と、サイト変更を重ねた場合の三圏的普遍性は異なる主張です。後者の一般形は未解決です。Kan系列と五行・周易系列は独立に進みます。
 
@@ -89,7 +89,7 @@ Implementation maturity varies across these components. See the formal [PlanOS g
 
 **本番実行資格は保留中です。** 観測・再計画・復旧を隔離環境で検査しています。実行権限の付与や本番への切り替えは行っていません。
 
-観照K14以降の研究は[中枢核の研究ブランチ](https://github.com/itakura-hidetoshi/KuuOS/tree/research/minimal-core-v9-r17-native-cycle-20261208/research/minimal_core/integration)で進めます。正式公開先は `main` です。The two branches carry different evidence. See the [research routing instructions](research/minimal_core/AGENTS.md) before reusing an implementation.
+観照の研究は `main` から始め、検証した成果を PR で `main` に統合します。[研究方針と過去の実験記録](research/minimal_core/AGENTS.md)
 
 The [R64–R65 manifest](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json) records `HOLD` and `production_activation: false`. The [observation and recovery experiments](ROADMAP.md#4-central-core-native-and-world) measure specific workloads. They leave the original whole-service qualification in force. In particular, a longer diagnostic run cannot certify a shorter CPU budget.
 
@@ -114,7 +114,7 @@ A reset sends both 0 and 1 to 0. The resulting bit answers a question about the 
 lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KuuOSFormal
 ```
 
-For the K14 results above, consult the [dedicated workflow](.github/workflows/kansho-marginal-grammar.yml) and its [recorded run](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52102419388). The public aggregate and the research checks under `research/` have different scopes. The recorded run pins its base and uses isolated Linux workers.
+For the observation results above, consult the [dedicated workflow](.github/workflows/kansho-marginal-grammar.yml) and its [recorded run](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52102419388). The public aggregate and the research checks under `research/` have different scopes. The recorded run pins its base and uses isolated Linux workers.
 
 [Contributing](CONTRIBUTING.md) · [Research rules](AGENTS.md) · [Governance](GOVERNANCE.md) · [Open research questions](ROADMAP.md)
 
