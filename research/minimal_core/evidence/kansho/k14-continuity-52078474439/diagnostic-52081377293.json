@@ -1,0 +1,51 @@
+{
+  "run": 52081377293,
+  "head": "4e41a109bcba9efa86362a634354f6cacec8804f",
+  "prior_receipt": "6a6e0ca70e282e7367c50f263d25ccd8f264620e",
+  "scope": "Historical R65 diagnostic only, not current K14. Different prospective headroom. No R65 finish or credential. No change to canonical limits or historical failures.",
+  "production_activation": false,
+  "observations": [
+    {
+      "id": 161038693505,
+      "worker": "27732c8e-0da4-43aa-8aa2-56f59faf07e1",
+      "obs": [
+        "2026-12-27T08:31:45.8367720Z R64 normal old crash retained; new invocation completed after rejection probe; CPU 81077972 82720071",
+        "2026-12-27T08:34:36.9545415Z R64 optimized old crash retained; new invocation completed after rejection probe; CPU 84604078 84464008",
+        "2026-12-27T08:34:37.8460885Z INTERPRETER 3.12.10 (main, Apr  8 2025, 22:38:13) [GCC 13.3.0]",
+        "2026-12-27T08:34:37.8461335Z CPU_MODEL model name\t: Intel(R) Xeon(R) 6975P-C",
+        "2026-12-27T08:34:37.8461935Z STATE r65-cycle-cpu.json [('exit_code', -9), ('drained', True), ('kill_issued', True), ('refusal', 'CPU_BUDGET'), ('limits', {'cpu_usec': 400000, 'wall_ns': 5000000000})]",
+        "2026-12-27T08:34:37.8462538Z METER r65-cycle-cpu.json {'elapsed_ns': 467588467, 'monitor_cpu_usec': 5976, 'total_cpu_usec': 402433}",
+        "2026-12-27T08:34:37.8463147Z STATE r65-cycle-nonzero.json [('exit_code', 9), ('drained', True), ('kill_issued', False), ('refusal', 'WORKER_NONZERO'), ('limits', {'cpu_usec': 180000000, 'wall_ns': 5000000000})]",
+        "2026-12-27T08:34:37.8463742Z METER r65-cycle-nonzero.json {'elapsed_ns': 62103143, 'monitor_cpu_usec': 1928, 'total_cpu_usec': 36889}",
+        "2026-12-27T08:34:37.8464498Z STATE r65-cycle-normal.json [('exit_code', 0), ('drained', True), ('kill_issued', False), ('refusal', None), ('limits', {'cpu_usec': 300000000, 'wall_ns': 360000000000})]",
+        "2026-12-27T08:34:37.8465090Z METER r65-cycle-normal.json {'elapsed_ns': 164926404779, 'monitor_cpu_usec': 1217763, 'total_cpu_usec': 165141914}",
+        "2026-12-27T08:34:37.8465672Z STATE r65-cycle-optimized.json [('exit_code', 0), ('drained', True), ('kill_issued', False), ('refusal', None), ('limits', {'cpu_usec': 300000000, 'wall_ns': 360000000000})]",
+        "2026-12-27T08:34:37.8466255Z METER r65-cycle-optimized.json {'elapsed_ns': 169427708046, 'monitor_cpu_usec': 1382451, 'total_cpu_usec': 170738057}",
+        "2026-12-27T08:34:37.8466843Z STATE r65-cycle-wall.json [('exit_code', -9), ('drained', True), ('kill_issued', True), ('refusal', 'WALL_BUDGET'), ('limits', {'cpu_usec': 180000000, 'wall_ns': 1000000000})]",
+        "2026-12-27T08:34:37.8467395Z METER r65-cycle-wall.json {'elapsed_ns': 1035116952, 'monitor_cpu_usec': 11132, 'total_cpu_usec': 44053}"
+      ]
+    },
+    {
+      "id": 161038693854,
+      "worker": "a2cf21a2-923e-491d-8fc1-bf1174d193b9",
+      "obs": [
+        "2026-12-27T08:33:12.3953664Z R64 normal old crash retained; new invocation completed after rejection probe; CPU 113483942 114573329",
+        "2026-12-27T08:37:01.6942872Z R64 optimized old crash retained; new invocation completed after rejection probe; CPU 114861968 116024724",
+        "2026-12-27T08:37:03.0339483Z INTERPRETER 3.12.10 (main, Apr  8 2025, 22:38:13) [GCC 13.3.0]",
+        "2026-12-27T08:37:03.0340187Z CPU_MODEL model name\t: INTEL(R) XEON(R) PLATINUM 8573C",
+        "2026-12-27T08:37:03.0341247Z STATE r65-cycle-cpu.json [('exit_code', -9), ('drained', True), ('kill_issued', True), ('refusal', 'CPU_BUDGET'), ('limits', {'cpu_usec': 400000, 'wall_ns': 5000000000})]",
+        "2026-12-27T08:37:03.0342461Z METER r65-cycle-cpu.json {'elapsed_ns': 488387097, 'monitor_cpu_usec': 6865, 'total_cpu_usec': 406880}",
+        "2026-12-27T08:37:03.0343770Z STATE r65-cycle-nonzero.json [('exit_code', 9), ('drained', True), ('kill_issued', False), ('refusal', 'WORKER_NONZERO'), ('limits', {'cpu_usec': 180000000, 'wall_ns': 5000000000})]",
+        "2026-12-27T08:37:03.0345089Z METER r65-cycle-nonzero.json {'elapsed_ns': 62847451, 'monitor_cpu_usec': 2688, 'total_cpu_usec': 47499}",
+        "2026-12-27T08:37:03.0346492Z STATE r65-cycle-normal.json [('exit_code', 0), ('drained', True), ('kill_issued', False), ('refusal', None), ('limits', {'cpu_usec': 300000000, 'wall_ns': 360000000000})]",
+        "2026-12-27T08:37:03.0348226Z METER r65-cycle-normal.json {'elapsed_ns': 225069231556, 'monitor_cpu_usec': 1888960, 'total_cpu_usec': 230109786}",
+        "2026-12-27T08:37:03.0349766Z STATE r65-cycle-optimized.json [('exit_code', 0), ('drained', True), ('kill_issued', False), ('refusal', None), ('limits', {'cpu_usec': 300000000, 'wall_ns': 360000000000})]",
+        "2026-12-27T08:37:03.0351046Z METER r65-cycle-optimized.json {'elapsed_ns': 226704633066, 'monitor_cpu_usec': 1902808, 'total_cpu_usec': 233161749}",
+        "2026-12-27T08:37:03.0352380Z STATE r65-cycle-wall.json [('exit_code', -9), ('drained', True), ('kill_issued', True), ('refusal', 'WALL_BUDGET'), ('limits', {'cpu_usec': 180000000, 'wall_ns': 1000000000})]",
+        "2026-12-27T08:37:03.0353859Z METER r65-cycle-wall.json {'elapsed_ns': 1033448489, 'monitor_cpu_usec': 10270, 'total_cpu_usec': 53931}"
+      ]
+    }
+  ],
+  "analysis": "All four completed under diagnostic 300 CPU / 360 elapsed. Two exceeded 180 CPU while below 240 elapsed. Two hosts, one sample per mode per host. Not a hardware causal claim or p95. Original censored durations remain unknown.",
+  "recommendation": "Separate service latency, recovery correctness and paired task quality from CPU cost per completed operation. Calibrate on target hosts under representative load before changing limits."
+}

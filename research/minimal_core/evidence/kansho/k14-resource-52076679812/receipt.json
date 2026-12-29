@@ -1,0 +1,353 @@
+{
+  "canonical": "643dd8882210be4630984fb78371ece9b7337b2b",
+  "experiment": "9b24ce9dc5bfd356c03f94d8dd17ec0ace153b85",
+  "inventory": "7936fb343a582187e7021541383564214e517523",
+  "runs": [
+    52076679812,
+    52076782611
+  ],
+  "jobs": [
+    {
+      "id": 161023585134,
+      "name": "pair (reference)",
+      "conclusion": "success",
+      "worker": "d32f56cf-a917-401b-8262-63acb3feedd8"
+    },
+    {
+      "id": 161023585425,
+      "name": "pair (candidate)",
+      "conclusion": "success",
+      "worker": "a4777ad3-f308-4459-b9f8-0be45b82b74c"
+    },
+    {
+      "id": 161024670635,
+      "name": "compare",
+      "conclusion": "success"
+    },
+    {
+      "id": 161023914888,
+      "name": "inventory (independent)",
+      "conclusion": "success",
+      "worker": "304251a6-ec0b-4f90-8c06-6eeac61295ee"
+    },
+    {
+      "id": 161023915107,
+      "name": "inventory (sandbox)",
+      "conclusion": "success",
+      "worker": "a76280d2-8837-4c70-b8d9-f095fa73dedc"
+    }
+  ],
+  "candidate": {
+    "worker": "a4777ad3-f308-4459-b9f8-0be45b82b74c",
+    "result": {
+      "counts": {
+        "blocked": 182,
+        "changed_on_fallback": 260606,
+        "corrupt": 576,
+        "dual_hits": 1438161,
+        "dual_requests": 1318,
+        "eligible": 1614711,
+        "exception": 576,
+        "fallback_pairs": 884736,
+        "gain": 27772,
+        "loss": 18865,
+        "missing": 55290,
+        "no_data": 576,
+        "off_hits": 1429254,
+        "off_requests": 1345,
+        "ok": 3456,
+        "over_budget": 576,
+        "pairs": 1769472,
+        "recovered": 3456,
+        "restored": 216,
+        "revoked": 576,
+        "routed_requests": 1334,
+        "stale": 576
+      },
+      "digest": "500d3d7b42d93fd38d27562e13b0d9b37cc4109eaa89e8c5ef3ded5b44e42e46",
+      "production_activation": false,
+      "seed_delta": [
+        [
+          2000,
+          694
+        ],
+        [
+          2001,
+          410
+        ],
+        [
+          2002,
+          762
+        ],
+        [
+          2003,
+          408
+        ],
+        [
+          2004,
+          753
+        ],
+        [
+          2005,
+          893
+        ],
+        [
+          2006,
+          1019
+        ],
+        [
+          2007,
+          1300
+        ],
+        [
+          2008,
+          846
+        ],
+        [
+          2009,
+          613
+        ],
+        [
+          2010,
+          659
+        ],
+        [
+          2011,
+          550
+        ]
+      ]
+    },
+    "metrics": {
+      "belief": {
+        "cpu_ns": 70959324300,
+        "median_ns": 3530274,
+        "n": 20736,
+        "p95_ns": 5496607,
+        "p99_ns": 5741672
+      },
+      "dual": {
+        "cpu_ns": 8549535779,
+        "median_ns": 1132070,
+        "n": 6912,
+        "p95_ns": 1899460,
+        "p99_ns": 2100125
+      },
+      "gate": {
+        "cpu_ns": 54108430,
+        "median_ns": 5866,
+        "n": 6912,
+        "p95_ns": 9407,
+        "p99_ns": 14677
+      },
+      "off": {
+        "cpu_ns": 7677228989,
+        "median_ns": 1014150.5,
+        "n": 6912,
+        "p95_ns": 1698225,
+        "p99_ns": 1836845
+      },
+      "whole_process_maxrss_KiB": 41420
+    },
+    "digest": "738eee3a11279893fa47671f58bd52776df784d4b3bacf0c9162ee1df1d5f7f3"
+  },
+  "reference": {
+    "worker": "d32f56cf-a917-401b-8262-63acb3feedd8",
+    "result": {
+      "counts": {
+        "blocked": 182,
+        "changed_on_fallback": 260606,
+        "corrupt": 576,
+        "dual_hits": 1438161,
+        "dual_requests": 1318,
+        "eligible": 1614711,
+        "exception": 576,
+        "fallback_pairs": 884736,
+        "gain": 27772,
+        "loss": 18865,
+        "missing": 55290,
+        "no_data": 576,
+        "off_hits": 1429254,
+        "off_requests": 1345,
+        "ok": 3456,
+        "over_budget": 576,
+        "pairs": 1769472,
+        "recovered": 3456,
+        "restored": 216,
+        "revoked": 576,
+        "routed_requests": 1334,
+        "stale": 576
+      },
+      "digest": "500d3d7b42d93fd38d27562e13b0d9b37cc4109eaa89e8c5ef3ded5b44e42e46",
+      "production_activation": false,
+      "seed_delta": [
+        [
+          2000,
+          694
+        ],
+        [
+          2001,
+          410
+        ],
+        [
+          2002,
+          762
+        ],
+        [
+          2003,
+          408
+        ],
+        [
+          2004,
+          753
+        ],
+        [
+          2005,
+          893
+        ],
+        [
+          2006,
+          1019
+        ],
+        [
+          2007,
+          1300
+        ],
+        [
+          2008,
+          846
+        ],
+        [
+          2009,
+          613
+        ],
+        [
+          2010,
+          659
+        ],
+        [
+          2011,
+          550
+        ]
+      ]
+    },
+    "metrics": {
+      "belief": {
+        "cpu_ns": 65551859983,
+        "median_ns": 3233194,
+        "n": 20736,
+        "p95_ns": 5087271,
+        "p99_ns": 5288317
+      },
+      "dual": {
+        "cpu_ns": 9130853686,
+        "median_ns": 1199521,
+        "n": 6912,
+        "p95_ns": 2054714,
+        "p99_ns": 2292113
+      },
+      "gate": {
+        "cpu_ns": 97939923,
+        "median_ns": 11026,
+        "n": 6912,
+        "p95_ns": 17897,
+        "p99_ns": 21772
+      },
+      "off": {
+        "cpu_ns": 8352817066,
+        "median_ns": 1090550.5,
+        "n": 6912,
+        "p95_ns": 1874738,
+        "p99_ns": 2049546
+      },
+      "whole_process_maxrss_KiB": 51884
+    },
+    "digest": "738eee3a11279893fa47671f58bd52776df784d4b3bacf0c9162ee1df1d5f7f3"
+  },
+  "native_inventory": [
+    "SOURCE KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36 95",
+    "SOURCE KUUOS_CENTRAL_CORE_NATIVE_R37_R60 72",
+    "SOURCE KUUOS_CENTRAL_CORE_NATIVE_R61_R63 9",
+    "SOURCE KUUOS_CENTRAL_CORE_NATIVE_R64_R65 9",
+    "DISTINCT 185",
+    "ARCHIVE r61.zip 16571958127 MATCH c83f5d3fc738cddf3d0a57e233e17b035531c8a6c3f5b88d309d43f40a9c2aed 2027-03-11T21:42:04Z",
+    "ARCHIVE r60r6.zip 16568392191 MATCH 90801cc16eb951046b5cc15962cb87841aca6d9154919d6b8b7b3b08468af8c2 2027-03-11T20:52:04Z",
+    "ARCHIVE r62r1.zip 16574097618 MATCH 587c04999cec4b0665d9aeb420f45c423ee26cddd97aeee7ca1348279740ff85 2027-03-11T21:58:05Z",
+    "ARCHIVE r62r2.zip 16575116970 MATCH db09989b9a9983a22dc666ceaee80eb2046b7ca0bc3ee36b7612e877725c011c 2027-03-11T22:15:07Z",
+    "ARCHIVE r62i.zip 16574134762 MATCH 4de19935dbc22d5ea2fac857b468bb38ec79bd520f7b89fc156aabb7ed461f97 2027-03-11T22:21:27Z",
+    "ARCHIVE r63r1.zip 16575659997 MATCH b6fc86865513b74d7c16a50498a802446481d93d812a90013c62a4f83472cf4c 2027-03-11T22:35:19Z",
+    "ARCHIVE r63r2.zip 16578037870 MATCH b688a46cae0a23f8089205c4c20c8e057f6dcf4f55b454a89556a1941b65afee 2027-03-11T22:50:39Z",
+    "ARCHIVE r63i.zip 16582106580 MATCH d73cc824035ab9408cda3e9c8985cda447147123fdafa9f0c7900031ff931f5b 2027-03-11T23:26:29Z",
+    "ARCHIVE formalr1.zip 16582930714 MATCH 569a25bb70e3aadf50fddb8475c13a5ce9f72cb72790b30b4a98f03b67cb6473 2027-03-11T23:39:19Z",
+    "ARCHIVE formalr2.zip 16584062674 MATCH 591d6d68d95a2ead7c0522bc6d0dd924145c11725c3f7b07165b5b90ee63814e 2027-03-11T23:53:15Z",
+    "ARCHIVE r64-independent.zip 16588835208 MATCH 735095b5f63a324c9bab633baab9fa001e81d5498fbdd5453e98dac07cd6ddc4 2027-03-12T00:59:00Z",
+    "ARCHIVE r65-r1-failure.zip 16589066167 MATCH befed3c4fd9154286b2a59b04d0855f36e40ca1db5660922001a6adab7f94038 2027-03-12T01:17:03Z",
+    "ARCHIVE r65-r2-failure.zip 16590565811 MATCH ad39a22c5c9b2553371d401020327d9073e413704b3531547f2274255672f684 2027-03-12T01:25:44Z",
+    "ARCHIVE r65-r3-failure.zip 16590263679 MATCH 80218b444c9414e31d67cf29a2255cd35484394edc5ae220590742b7883d0d4e 2027-03-12T01:39:09Z",
+    "ARCHIVE r65-r4-failure.zip 16596267595 MATCH 42626a75e6f089cb0ff00f3d35869fa5c4f32c6dd00af07c422d07d4b5f18079 2027-03-12T03:42:01Z",
+    "ARCHIVE r65-r5-failure.zip 16596553774 MATCH 2103e19ed602007331a60c6c8e584723ffaca53f1a3cee2f45a106f0ee8d7b91 2027-03-12T04:06:11Z"
+  ],
+  "digest_references": {
+    "r61.zip": [
+      "r62_live_native_service_crash_reentry.py",
+      "r62_live_native_service_crash_reentry_r2.py",
+      "r62_live_native_service_crash_reentry_independent.py"
+    ],
+    "r60r6.zip": [
+      "r61_crash_bound_execution_recovery_sandbox.py",
+      "r62_live_native_service_crash_reentry.py",
+      "r62_live_native_service_crash_reentry_r2.py",
+      "r61_crash_bound_execution_recovery_independent.py",
+      "r62_live_native_service_crash_reentry_independent.py"
+    ],
+    "r62r1.zip": [
+      "r62_live_native_service_crash_reentry_r2.py",
+      "r62_live_native_service_crash_reentry_independent.py"
+    ],
+    "r62r2.zip": [
+      "r62_live_native_service_crash_reentry_independent.py"
+    ],
+    "r62i.zip": [
+      "r63_fresh_native_invocation_after_crash.py",
+      "r63_fresh_native_invocation_after_crash_r2.py"
+    ],
+    "r63r1.zip": [
+      "r63_fresh_native_invocation_after_crash_r2.py"
+    ],
+    "r63r2.zip": [
+      "r63_fresh_native_invocation_after_crash_independent.py"
+    ],
+    "r63i.zip": [
+      "prepare_central_core_native_r63_formal_candidate_r2.py"
+    ],
+    "formalr1.zip": [
+      "prepare_central_core_native_r63_formal_candidate_r2.py"
+    ],
+    "formalr2.zip": [
+      "r64_live_stale_request_rejection.py"
+    ],
+    "r64-independent.zip": [
+      "r65_bounded_whole_cycle_native.py",
+      "r65_bounded_whole_cycle_native_r2.py"
+    ],
+    "r65-r1-failure.zip": [
+      "r65_bounded_whole_cycle_native_r2.py"
+    ],
+    "r65-r2-failure.zip": [
+      "r65_bounded_whole_cycle_native_r3.py"
+    ],
+    "r65-r3-failure.zip": [
+      "r65_bounded_whole_cycle_native_r4.py",
+      "r65_bounded_whole_cycle_native_r5.py",
+      "r65_bounded_whole_cycle_native_r6.py"
+    ],
+    "r65-r4-failure.zip": [
+      "r65_bounded_whole_cycle_native_r5.py",
+      "r65_bounded_whole_cycle_native_r6.py"
+    ],
+    "r65-r5-failure.zip": [
+      "r65_bounded_whole_cycle_native_r6.py"
+    ]
+  },
+  "historical_r63_formal_blob": "0dda052528302c23770322ffa2193438342d53a4",
+  "production_activation": false
+}

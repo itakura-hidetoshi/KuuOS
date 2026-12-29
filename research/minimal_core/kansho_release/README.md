@@ -1,4 +1,8 @@
-# 観照 K1–K14
+# 観照
+
+[研究方針](../AGENTS.md)に沿って、`main` を起点に研究と成果の統合を進めます。
+
+## K1–K14
 
 Source snapshot [2c690a915c6101b70c60095ed16f8ca806fa98db](https://github.com/itakura-hidetoshi/KuuOS/tree/2c690a915c6101b70c60095ed16f8ca806fa98db/research/minimal_core/integration). See sources.json for original blobs and import names. Results and historical qualification are in [integration](../integration), from [K1](../integration/Kansho_r3_evidence.md) through [K14](../integration/KanshoK14_Results.md). Use the transfer workflow for a clean reconstruction. Modules with the same alias run sequentially in their own Lean processes. The aggregate count of axiom outputs includes definitions and intermediate statements.
 
