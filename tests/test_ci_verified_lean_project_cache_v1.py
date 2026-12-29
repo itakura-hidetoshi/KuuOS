@@ -94,6 +94,50 @@ class Transport(unittest.TestCase):
         out=p/"payload"
         c.pack_payload(build,out,SCOPE,HEAD,7,2,log)
         return out,{"source_head":HEAD,"run_id":7,"run_attempt":2,"scope_digest":c.digest(SCOPE)}
+    def test_bounded_publication_round_trip(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            build=p/"build"
+            files={c.SENTINEL.as_posix():b"root", "lib/lean/X.olean":b"olean",
+                   "lib/lean/X.trace":b"trace", "lib/lean/X.ir":b"ir",
+                   "lib/lean/X.ilean":b"editor", "ir/X.c":b"c"*32,
+                   "ir/X.c.hash":b"hash", "ir/Y.c":b"tiny"}
+            for name, data in files.items():
+                path=build/name
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes(data)
+            self.assertEqual(c.overlay_omissions(build),set())
+            budget=sum(map(len,files.values()))-36
+            with patch.object(c,"MAX_TAR",budget):
+                self.assertEqual(c.overlay_omissions(build),{"ir/X.c","ir/X.c.hash"})
+                log=p/"log"
+                log.write_text("Build completed successfully (1 jobs).\n")
+                out=p/"payload"
+                c.pack_payload(build,out,SCOPE,HEAD,7,2,log)
+                e={"source_head":HEAD,"run_id":7,"run_attempt":2,"scope_digest":c.digest(SCOPE)}
+                c.verify_payload(out,p/"restored",SCOPE,e)
+                for name,data in files.items():
+                    restored=p/"restored"/name
+                    if name in {"ir/X.c","ir/X.c.hash"}:
+                        self.assertFalse(restored.exists())
+                    else:
+                        self.assertEqual(restored.read_bytes(),data)
+            with patch.object(c,"MAX_TAR",1):
+                with self.assertRaises(c.Miss):
+                    c.overlay_omissions(build)
+
+    def test_count_and_editor_fallback(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)
+            (p/"lib/lean").mkdir(parents=True)
+            (p/c.SENTINEL).write_bytes(b"root")
+            (p/"lib/lean/X.ilean").write_bytes(b"editor")
+            with patch.object(c,"MAX_MEMBERS",3):
+                self.assertEqual(c.overlay_omissions(p),{"lib/lean/X.ilean"})
+            (p/"lib/lean/bad.ilean").symlink_to(p/c.SENTINEL)
+            with self.assertRaises(c.Miss):
+                c.overlay_omissions(p)
+
     def test_round_trip(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)
