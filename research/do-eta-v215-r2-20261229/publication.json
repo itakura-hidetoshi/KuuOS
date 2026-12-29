@@ -1,0 +1,330 @@
+{
+  "series": "DO eta v215 R2",
+  "publication": {
+    "main": "11aa7434db03888abff3024bf428776ca5b2713d",
+    "pr": 4284,
+    "head": "24293aad357401f5559f2bb4e9018d39dfdc0f94",
+    "formal_base": "1bf420a94901aeb3ba7ec2de0d9b3ab261aa9544",
+    "test_merge": "94383c457de27bdc0fab7a5d82b91901401d2606",
+    "parallel_delta": [
+      [
+        "README.md",
+        "modified"
+      ],
+      [
+        "ROADMAP.md",
+        "modified"
+      ],
+      [
+        "research/minimal_core/AGENTS.md",
+        "modified"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/README.md",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/diagnostic-52081377293.json",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/offer-4192/README.md",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/offer-4192/pressure.json",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/offer-4192/pressure.py",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/offer-4192/receipt.json",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-continuity-52078474439/receipt.json",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-resource-52076679812/README.md",
+        "added"
+      ],
+      [
+        "research/minimal_core/evidence/kansho/k14-resource-52076679812/receipt.json",
+        "added"
+      ],
+      [
+        "research/minimal_core/kansho_release/README.md",
+        "modified"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV215.lean",
+    "verified_blob": "693c19d3d9fc07992c016cf4781344d059c83882",
+    "validation_run": 52479440657,
+    "governance_run": 52483523952,
+    "governance": [
+      [
+        162363755280,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162364014080,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162364014092,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162364014154,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162372301281,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 19,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "avoid215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cert215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cyclic215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failure215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatedPool215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageClear215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imagePent215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imagePeriod215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageSound215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageTest215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalize215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pairs215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pool215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positive215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ranked215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reader215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse215": [
+        "Quot.sound"
+      ]
+    },
+    "base": "147858879648277f92126c2c7f8dc11508532302",
+    "candidate_blob": "693c19d3d9fc07992c016cf4781344d059c83882",
+    "candidate_head": "107de3e33c98f4073c6de870e251f7b3bcded7bc",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "cfef24827664b323f135efd6f42f971a11612ee390cd296bd804632313f16f43",
+      "candidate-blob.txt": "46fa187d3c6f717fee887ede71e0f8a1aef37918ed72073003842cf9d405f9c0",
+      "candidate.lean": "f6bbea203a41100e8b39e6d4df52d52e24246d7d79ffc4545c71d3f77c5ae054",
+      "closure.txt": "31ca689610d584e6abc9df29a283495eca2a441c6866b07d31b18fe14e10edc7",
+      "direct-axioms.json": "833a2864df9c80392417af7fca16e4d054080c095994893c88a2013c3267bb81",
+      "direct-receipt.json": "4c2351b7af7f615d600368f44c5b50daac1f4257861716801dbc57339b86ce11",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "edb5faa0ae140e10d1d91229838f12291ae3165cd228210b7b36a78bb480527d",
+      "parents.json": "db009d714890c97c874a48e103c8bea9550da40637e75b2db664e68184371417",
+      "proposal.txt": "757a2f148790b2f581f9c9a93dcce7cff6df6f8cf42646eb643213490f651eb2"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000475379,
+    "mcp_axioms": {
+      "all215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "avoid215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cert215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cyclic215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "failure215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generatedPool215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageClear215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imagePent215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imagePeriod215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "imageSound215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "normalize215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "obstruction215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "positive215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ranked215": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse215": [
+        "Quot.sound"
+      ]
+    },
+    "receipt_digest": "a466a8ac8691562eb07de11dda49eca47ebef40f10303fb1902fa6c265cb75ab",
+    "sandbox_runner": 1000475374,
+    "sandbox_zip_sha256": "dfa488ee4e08e193bbee3585d9d19746d4afe063262f38d0e85523b21b6b05ca",
+    "source_sha256": "f6bbea203a41100e8b39e6d4df52d52e24246d7d79ffc4545c71d3f77c5ae054",
+    "status": "DO_ETA_V215_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "common214",
+      "detects214",
+      "pair214",
+      "finite214",
+      "primes214",
+      "finiteCheck214",
+      "finiteObstruction214",
+      "ranked214",
+      "all214",
+      "action214",
+      "badFixed"
+    ],
+    "closure": 16935,
+    "lake": "5d9f98ec8ce5bef3f1bd48d153c105bc88e36cd8417b56de911c4cd35561b947",
+    "direct": "8d46e2590034ed121844091826c44dccc4a3d91b55c8b7fdb0f81119661c3d7f",
+    "parent_olean": "7c155f1d4a4882222bb74ceb7ad35234428d2d98f23ce6d561c61ecd873916ab"
+  },
+  "prior_attempts": [
+    {
+      "run": 52477141807,
+      "stage": "cyclic215 exceeded heartbeats in a dependent rewrite. Extracted reverse215 over arbitrary groups."
+    }
+  ],
+  "scope": [
+    "Normalize test214 by the maximal divisor pool, retaining spectrum and nonemptiness. A nonempty failed pool admits a witness invisible on the entire pool but visible at the base.",
+    "Finite upstream image gives a positive imageTest215, even without ambient finiteness. This does not assert test214. Avoidance for image tests yields pent188 via common214.",
+    "Under positive tests, a pentagon failure yields a fixed observation and one prime obstructing every avoiding pair. pairs215 suffices for ranked215 and all215.",
+    "Pointwise two or five step return and forward stability imply backward stability and unique descent. No fixed global phase. No new direct import of observation research."
+  ],
+  "open": [
+    "Derive positive periods and prime-avoiding families from admissibility or exhibit actual counterexamples. Construct forward stability and coordinate matching for physical actions.",
+    "No unconditional tricategorical equivalence."
+  ]
+}
