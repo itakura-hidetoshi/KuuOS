@@ -731,3 +731,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.1（第341回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2857-L2875) L2857題32b11、2858問曰32b12、2859–60根本32b13–14、2861–62次偈、2869–74青目32b23–28。 [独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L980–981。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4536題、4538問者、4539–40根本、4541–47比喩、4549–50苦・集。問者の空無所有→無生滅→無四諦という異論。
+
+### 24.2（第342回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2861-L2875) L2861–62根本32b15–16、2863–64次偈、2874–75青目32b28–29。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L983–984、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4553前段、4555導入、4556–57根本、4559釈、4561–63次。漢苦集滅道、梵苦集道滅、列挙順を時間順にしない。問者の反論。
