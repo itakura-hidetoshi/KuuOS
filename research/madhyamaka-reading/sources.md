@@ -747,3 +747,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.5（第345回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2867-L2883) L2867–68 32b21–22根本、2879–81青目32c03–05、2882–83次偈。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L991–992。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4568前半、4595再掲、4596–98諸説明、4600後半、4601釈、4603–06次。問者の反論、共同不在と片方不在の区別。
+
+### 24.6（第346回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2882-L2893) L2882–83 32c06–07根本、2884–85青目、2885–86答曰、2887–88次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L994–995。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4603導入、4605–06根本、4607 śūnyatāṃ bruvāṇaの補足・望ましい/望ましくない果・世俗用法、4609–10回答。漢因果と梵果の存在の表現差、問者の最終反論。
