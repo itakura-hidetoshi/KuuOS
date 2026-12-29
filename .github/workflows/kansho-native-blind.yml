@@ -1,0 +1,24 @@
+name: Native blind request verification
+on:
+  push:
+    branches: [validation/kansho-native-blind-20261230]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check session boundaries and compare full held-out record
+        run: |
+          set -euo pipefail
+          python3 -m unittest research.minimal_core.kansho_release.test_blind{,_session}
+          python3 -m research.minimal_core.kansho_release.blind_native > native.json
+          echo "276e09f9e9854d8b053cb8700bcf8224c61235b2eed161baf801816acc43d970  native.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v7
+        with:
+          name: native-session
+          path: native.json
+          if-no-files-found: error
