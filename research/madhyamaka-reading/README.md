@@ -484,3 +484,5 @@
 - 24.1：[空と全不在、生滅・支持の文脈と四諦への橋仮定](readings/24-01.md)・[Lean実検査](verification/24-01-lean-cli-01.md)（38定理、公理依存なし）。
 
 - 24.2：[四諦と四実践、必要条件・観測・介入・実施・証拠の分離](readings/24-02.md)・[Lean実検査](verification/24-02-lean-cli-01.md)（44定理、標準公理のみ）。
+
+- 24.3：[果の成立可能性・向得の役割・実績と前史](readings/24-03.md)・[Lean実検査](verification/24-03-lean-cli-01.md)（41定理、標準公理のみ）。
