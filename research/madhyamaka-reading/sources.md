@@ -791,3 +791,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.16（第356回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2933-L2941) L2933–34 33b01–02根本、2935–39青目、2940–41次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1021–22。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4716導入、4717–18根本、4720因縁非依存、4722以降次。定値観測と自性の主張を区別。
+
+### 24.17（第357回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2940-L2944) L2940–41 33b08–09根本、2942青目、2943–44次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1024–25。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4722–26、壺・粘土・車輪・陶工・製作・生滅・果、4727–30次。定性想定と因果成立の区別。次偈の漢訳根本「即是無」と青目「即是空」を区別。
