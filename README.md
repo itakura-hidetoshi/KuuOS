@@ -1,16 +1,14 @@
 # KuuOS / 空OS
 
-**何を観測すれば、いま区別できないものを区別できるか。**
+**AIは、自分の判断が何に依存しているかを確かめ、条件が変わったときに判断の仕方まで見直せるか。**
 
-空OSは、AIが観測から判断を組み立て、その判断を支える条件が変わったときに、何を問い直すべきかを研究するプロジェクトです。観察者自身が選ぶ評価軸や、軸を選ぶ規則も研究対象です。数理モデルをLean 4で検証し、隔離した実験環境で観測方法を比較しています。
+空OSは、空・縁起・二諦・中道をAIの設計に生かす研究プロジェクトです。観測から判断に至る経路を残し、複数の見方がどこで両立し、どこで食い違うかを調べます。AI自身が選んだ観測方法や評価基準も検討の対象です。
 
-**What can the next observation distinguish that the current ones cannot?**
+KuuOS studies how an AI can trace a judgment to its sources, combine local accounts and revise its own way of observing. Lean 4 checks mathematical claims under explicit hypotheses. Controlled experiments measure the behavior of particular implementations. **Production execution of the native core remains on HOLD.**
 
-KuuOS studies how an AI system can trace a judgment to its sources, combine local accounts and revise the way it observes. The project pairs categorical models and Lean 4 proofs with controlled experiments. The native core remains on **HOLD** for production execution.
+[研究計画 / Roadmap](ROADMAP.md) · [Results](#what-is-on-main) · [Experiments](#an-experiment-in-choosing-observations) · [Lean build](#reproduce-the-public-build) · [Governance](GOVERNANCE.md)
 
-[Research roadmap](ROADMAP.md) · [Experiments](#an-experiment-in-choosing-observations) · [Lean build](#reproduce-the-public-build) · [Core charter](docs/KUOS_CORE_CHARTER_v0_1.md) · [Governance](GOVERNANCE.md)
-
-[Reviewed main `c085440078` · 27 December 2026 JST](https://github.com/itakura-hidetoshi/KuuOS/commit/c085440078a7cdad0d87000b69fd67fe565db51a)
+[Reviewed main `5ed396cfea` · 29 December 2026 JST](https://github.com/itakura-hidetoshi/KuuOS/commit/5ed396cfeaf531419dc4f2e513f449170d7264ff)
 
 ## 空・縁起・二諦・中道
 
@@ -21,17 +19,36 @@ KuuOS studies how an AI system can trace a judgment to its sources, combine loca
 | **二諦 · Two truths** | 固定的な実体を置かずに、どの範囲でこの判断を使えるか。 | Use a model within its established scope while keeping its assumptions visible. |
 | **中道 · Middle way** | 何を保留し、何を確かめ、どこまで進めるか。 | Preserve unresolved differences and continue where the evidence and authority suffice. |
 
-The [fourfold core](docs/KUOS_FOURFOLD_CORE_v0_1.md) gives a philosophical interpretation of the project. Lean checks the mathematical statements with their declared assumptions. Experiments test how particular implementations behave.
+The [core charter](docs/KUOS_CORE_CHARTER_v0_1.md) describes the project’s commitments. The [fourfold core](docs/KUOS_FOURFOLD_CORE_v0_1.md) gives a philosophical interpretation of the project. Lean checks the mathematical statements with their declared assumptions. Experiments test how particular implementations behave.
 
 ## From observation to judgment
 
-Suppose two reports agree. They may describe independent observations, or one may repeat the other. If both cite the same source, counting the reports twice exaggerates the evidence. If the citations are missing, independence remains an open question.
+二つの報告が一致していても、同じ記録の転載なら独立した裏付けは一つです。出所が分からない間は、独立性の判断を保留します。あとから一方の出所が訂正されたとき、どの結論を再検討すればよいでしょうか。
 
-KuuOS keeps three questions separate.
+| 問い | How KuuOS approaches it |
+| --- | --- |
+| **縁起**　何を根拠に判断したか | Keep the source, context and path of each report. [Agreement of observations](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) recovers agreement of sources under a faithfulness condition. |
+| **観照**　何を見落とす観測方法だったか | Inspect the test itself. A source identifier might separate two cases that the text alone cannot distinguish. [K14](ROADMAP.md#4-central-core-native-and-world) measures the value of adding a test. |
+| **包摂**　違いを残して何を一緒に扱えるか | Retain distinct histories and conflicts. Check whether [local accounts agree on overlaps](ROADMAP.md#2-dependent-origination) and record any obstruction to combining them. |
+| **二諦と行為**　何を再利用し、何を保留するか | Reuse supported conclusions within scope. Reobserve missing evidence, retain counterexamples and check action permissions separately. |
 
-1. **What does the observation preserve?** [Strict Kuu](formal/Kuu/Strict.lean) works with [paths and declared relations](formal/Kuu/Presentation.lean). A [source-aware criterion](formal/Kuu/LivingEngi/SourceAwareOverlapDescentCriterion.lean) identifies the additional faithfulness needed to recover agreement of sources from agreement of observations.
-2. **Can the local reports be combined?** [DO η](ROADMAP.md#2-dependent-origination) studies extension from contexts to compatible local data. A missing report calls for more evidence. Conflicting values on the same overlap supply an obstruction worth preserving.
-3. **What would another observation add?** Once a test already distinguishes a pair, a second test on that same pair adds no new coverage. It may still matter for another pair or for another purpose, such as recovery after failure.
+### A small example of inclusion
+
+五行と六十四卦を局所的に番号付けすると、整数を5と64で割った余りの組で、320通りの座標を一巡できます。ところが **2と322** は同じ座標でも、半分にした **1と161** は異なる座標になります。次の変化を判断するには、元の数や履歴が必要な場合があります。
+
+This example separates three questions. Can we represent every state? Can the representation predict the next step? Does every starting point reach the target? [Mandala inclusion](ROADMAP.md#mandala-inclusion) gives three equivalent tests for the last question.
+
+## What is on main?
+
+| Track | Established scope | Open question |
+| --- | --- | --- |
+| [DO η](ROADMAP.md#2-dependent-origination) · [v212 R2](formal/KUOS/Architecture/DependentOriginationEtaV212.lean) | On a fixed site, restriction and extension give a bicategorical equivalence under the stated hypotheses. For changing sites, v212 characterizes pentagon coherence by a bound on joint observations. | Can we derive that bound for general changes or exhibit a surviving defect? |
+| [Qi Kan v7.179 R2](formal/KUOS/Architecture/QiC60KanV7_179.lean) | A finite Boolean model identifies indispensable observations. Compatible local choices assemble. A failing plan can sometimes be repaired at one point. | Does every normalized pair of opposite tracks admit a suitable plan? |
+| [C60 · 五行・周易](ROADMAP.md#six-line-observations-and-symmetry) | A six-line representation links oriented faces to changes of state. With symmetry of order 20 the sharp single-line edge score is 40. | Can Lean verify every branch of the separate 56-edge search? |
+| [包摂 / Inclusion](formal/KUOS/Architecture/MandalaInclusionV1.lean) | For a total deterministic map, universal finite reachability is equivalent to absence of an outside trap and to existence of a decreasing natural rank. | Which concrete systems supply a rank independently of the desired conclusion? |
+| [観照 / K14](research/minimal_core/kansho_release/) | Experiments compare observation choices under a fixed budget. | Can a new rule improve performance on unfamiliar inputs after accounting for its cost? |
+
+固定サイトでの双圏同値と、サイト変更を重ねた場合の三圏的普遍性は異なる主張です。後者の一般形は未解決です。Kan系列と五行・周易系列は独立に進みます。
 
 ## An experiment in choosing observations
 
@@ -49,19 +66,6 @@ Here a “word” is a feature of a C60 observation. A test word distinguishes a
 In the feedback experiment each method chooses which examples to read next. All methods face the same held-out tests. The two columns have different denominators. Compare methods **within** a column. The runs use two seeds and two learning intervals with repeated inputs. The rates describe this benchmark only. They give no estimate of general AI accuracy or production readiness.
 
 [Experiment and limitations](ROADMAP.md#the-eight-word-experiment) · [Implementation](research/minimal_core/kansho_release/marginal_grammar.py) · [Lean model](research/minimal_core/kansho_release/MarginalGrammar.lean) · [#4205](https://github.com/itakura-hidetoshi/KuuOS/pull/4205) · [Independent checks](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52102419388)
-
-## What is on main?
-
-DO ηでは生成子から変換の一致を判定する条件を、Qiでは高次の証拠や経路を保つ条件を研究しています。観照（K14）では、観測の仕方を変えたときに判断がどう変わるかを実験しています。
-
-| Research track | What the result establishes | What remains open |
-| --- | --- | --- |
-| [DO η v180 R3](formal/KUOS/Architecture/DependentOriginationEtaV180.lean) · [#4206](https://github.com/itakura-hidetoshi/KuuOS/pull/4206) | Generator components detect parallel modifications of the specified cocontinuous extensions. The elementary rotation defects commute. | Commuting defects may still be nontrivial. The general tricategorical claim remains open. |
-| [Qi Kan v7.150 R4](formal/KUOS/Architecture/QiC60KanV7_150.lean) · [#4203](https://github.com/itakura-hidetoshi/KuuOS/pull/4203) | Finite meshes support boundary-preserving approximation and patch reduction under compatibility and common-tetrahedron hypotheses. | General coordinate selection, elimination of internal edges and unconditional identification of $\pi_2$. |
-| [C60 · 五行・周易 v7.148 R6](formal/KUOS/Architecture/QiC60DihedralV7_148.lean) · [#4179](https://github.com/itakura-hidetoshi/KuuOS/pull/4179) | The order-20 symmetry class has a sharp edge score of 40. The six-line transport model detects obstructions around loops. | The separate 56-edge search still needs a complete proof of exhaustiveness. |
-| [K14 · 観照](research/minimal_core/kansho_release/) · [#4205](https://github.com/itakura-hidetoshi/KuuOS/pull/4205) | A partial observation table can lift to a unique family of global arrows under coverage, agreement and compatibility of the supplied encoding. | Connecting the entire running system to that encoding and testing transfer to unfamiliar environments. |
-
-The Kan and six-line investigations have separate version sequences. The [roadmap](ROADMAP.md) traces their dependencies and describes how to challenge these claims.
 
 ## From observation to action
 
@@ -84,6 +88,8 @@ Implementation maturity varies across these components. See the formal [PlanOS g
 ### KuuOS Central Core Native / 空OS中枢核
 
 **本番実行資格は保留中です。** 観測・再計画・復旧を隔離環境で検査しています。実行権限の付与や本番への切り替えは行っていません。
+
+観照K14以降の研究は[中枢核の研究ブランチ](https://github.com/itakura-hidetoshi/KuuOS/tree/research/minimal-core-v9-r17-native-cycle-20261208/research/minimal_core/integration)で進めます。正式公開先は `main` です。The two branches carry different evidence. See the [research routing instructions](research/minimal_core/AGENTS.md) before reusing an implementation.
 
 The [R64–R65 manifest](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json) records `HOLD` and `production_activation: false`. The [observation and recovery experiments](ROADMAP.md#4-central-core-native-and-world) measure specific workloads. They leave the original whole-service qualification in force. In particular, a longer diagnostic run cannot certify a shorter CPU budget.
 
@@ -120,4 +126,4 @@ Bibliographic details follow the recorded project citation. Live Zenodo metadata
 
 **Research, authorship and design — Hidetoshi Itakura (板倉英俊).** Copyright and licensing follow the relevant notices and [LICENSE](LICENSE) (Apache License 2.0).
 
-[Previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/c085440078a7cdad0d87000b69fd67fe565db51a/README.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/c085440078a7cdad0d87000b69fd67fe565db51a/ROADMAP.md)
+[Previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/5ed396cfeaf531419dc4f2e513f449170d7264ff/README.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/5ed396cfeaf531419dc4f2e513f449170d7264ff/ROADMAP.md)
