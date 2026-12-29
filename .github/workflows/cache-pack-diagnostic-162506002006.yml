@@ -1,0 +1,35 @@
+name: Cache pack diagnostic
+on:
+  push:
+    branches: [validation/cache-size-profile-162506002006]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Read only canonical cache pack failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18141061372/zip" > build.zip
+          echo "6a427d7d8ed8890b9d07bf57400f78832d1e17d0c26d70b8c0d39ba325d4a949  build.zip" | sha256sum -c -
+          unzip -p build.zip build.tar.gz | python3 -c '
+          import tarfile,sys,collections
+          count=collections.Counter()
+          sizes=collections.Counter()
+          groups=collections.Counter()
+          with tarfile.open(fileobj=sys.stdin.buffer,mode="r|gz",bufsize=1024*1024) as t:
+              for m in t:
+                  key=m.name.rsplit(".",1)[-1] if "." in m.name else "dir"
+                  count[key]+=1
+                  sizes[key]+=m.size
+                  groups[m.name.split("/")[-1][:10]]+=m.size
+          print("TOTAL",sum(count.values()),sum(sizes.values()))
+          print(count.most_common(14))
+          print(sizes.most_common(14))
+          print(groups.most_common(15))
+          '
