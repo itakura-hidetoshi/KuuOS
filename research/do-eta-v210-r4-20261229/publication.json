@@ -1,0 +1,332 @@
+{
+  "series": "DO eta v210 R4",
+  "publication": {
+    "main": "c7a0e15aafbc089550731bcd9f4ee23e27e9fca4",
+    "pr": 4264,
+    "head": "3c520a4311311c4e08a19d63a876322ce524a8a0",
+    "formal_base": "17bb17d30c51756032b5fb0d82f0e38543a075fb",
+    "parent_before_merge": "3c3cc02add60f5fe3ffb83671a6e3860f4e1206d",
+    "parallel_delta": [
+      "formal/KUOS/Architecture/DependentOriginationEtaV209Comparison.lean",
+      "formal/KUOS/Architecture/QiC60KanV7_176.lean"
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV210.lean",
+    "verified_blob": "02749775055e65b3adff04e0f15bd3ff5c97db26",
+    "validation_run": 52415006096,
+    "governance_run": 52418597260,
+    "governance": [
+      [
+        162148473467,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162148766923,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162148767048,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162148767148,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162153372686,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 26,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blocked210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bottom210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "down210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "downPow210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "edge210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feedback210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "infinite210": [
+        "propext"
+      ],
+      "liftInfinite210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mask210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maskedPent210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "masks210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimum210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nil210": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noGo210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prime210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "return210": [
+        "Quot.sound",
+        "propext"
+      ],
+      "short210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "single210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "span210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "test210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transport210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "wf210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "abb16ea1ee9f5fae4e9e769c59dbffe6d43645b9",
+    "candidate_blob": "02749775055e65b3adff04e0f15bd3ff5c97db26",
+    "candidate_head": "21b2fd8e5f2dab370a6c11e0270f021459f2c04c",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "9579e6453b8744bbf60e56e870e9b7210102f053c0ae4f145a1f950cb5101552",
+      "candidate-blob.txt": "7088c8f5122c3238f30c8ef3a874c5a938c1f9d80d2539ddc7ec6aea74dbd3ce",
+      "candidate.lean": "4a064dffd92f357ab8adede6ebb5f6e9e41c0e58d9be22d77200ccea87396eb2",
+      "closure.txt": "91d01ca99daa03b20b33c6b59f5d0e85aa6b900d46a9a23c34f6f2d71973896f",
+      "direct-axioms.json": "db36368445295cb2a990a126502956cd2fbe16625f8e14157b6684b080e5a09c",
+      "direct-receipt.json": "fef15b020d654c4d6684dd5bdc178349ae140354e5a1a209e12f7f95aa603709",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "1d3abb5bc9e8a589d958c9847cd0c79831520b8bf8934519ff3bde7bf277c566",
+      "parents.json": "ef2ca128a43ea59f656196b8d503578e9ebbe0a45f7939f0ba1fa9ececf7a5dc",
+      "proposal.txt": "c91286e8338b704b33192114f7fc94cf510fd6caa9d175c4e65ef522af8dfe09"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000474350,
+    "mcp_axioms": {
+      "all210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bottom210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "downPow210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "feedback210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "infinite210": [
+        "propext"
+      ],
+      "liftInfinite210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "maskedPent210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "masks210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimum210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "nil210": [
+        "Quot.sound",
+        "propext"
+      ],
+      "noGo210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prime210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "short210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "single210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "span210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "transport210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "wf210": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "9a6d14ab4ab008e52b1ce0a55452d85a8d459a681e4263f9ad5b390bfcc30490",
+    "sandbox_runner": 1000474323,
+    "sandbox_zip_sha256": "6f76c5856ee0b63999986ea711e2397944941d6a8ad576a5e466410242b67790",
+    "source_sha256": "4a064dffd92f357ab8adede6ebb5f6e9e41c0e58d9be22d77200ccea87396eb2",
+    "status": "DO_ETA_V210_R4_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "exact209",
+      "cuts209",
+      "obstruction209",
+      "jointWitness209",
+      "readFeedback209",
+      "residual209",
+      "all209",
+      "rebase199"
+    ],
+    "closure": 14120,
+    "lake": "c528f8e4e3a537d17c1e74bf3e7a9cb270aebf20ce3868718f89c6b8d9b8682d",
+    "direct": "b3fd48ade63105e8fd66e1a0daefde0d30b2b8fe1fe95b590b849c48058cf84c",
+    "parent_olean": "49ed0333fdcf3a2651a345d43fcccf66a036c68539d613d3686ebafa52404c86"
+  },
+  "prior_attempts": [
+    52411032279,
+    52412327377,
+    52413694698
+  ],
+  "scope": [
+    "Rebase at fixed endpoints and well-founded interval descent. No samples below length four.",
+    "A shortest failure blocks shorter joint transports of all powers not divisible by the witness prime, or all positive powers for infinite order. Infinite order lifts to the joint subgroup.",
+    "Complementary observation masks yield square-zero feedback. Seed fixation suffices. The comparison package all210 is conditional."
+  ],
+  "open": [
+    "Length-four generator calculation, actual shortening maps and seed fixation remain open. No admissible counterexample established.",
+    "Unconditional all-length coherence and tricategorical universality remain open. The parallel V209Comparison is not a dependency."
+  ]
+}
