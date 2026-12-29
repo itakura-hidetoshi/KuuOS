@@ -1,0 +1,44 @@
+name: Kansho blind native replay
+on:
+  push:
+    branches: [validation/kansho-blind-replay-20261230]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [primary, followup]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test native observation and reproduce comparison
+        env:
+          STUDY: ${{ matrix.study }}
+          PYTHONHASHSEED: '794'
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m unittest research.minimal_core.kansho_release.test_blind
+          opts=()
+          if [ "$STUDY" = followup ]; then opts+=(--followup); fi
+          python3 -m research.minimal_core.kansho_release.blind_trial "${opts[@]}" > "$STUDY.json"
+          sha256sum "$STUDY.json"
+          python3 - "$STUDY.json" <<'PY'
+          import json,sys
+          x=json.load(open(sys.argv[1]))
+          print(x["test_sha256"],x["native_calls"])
+          assert x['production'] is False
+          assert len(x['rows'])==(252 if sys.argv[1]=='followup.json' else 432)
+          assert all(r['test']['native']==16 for r in x['rows'])
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blind-${{ matrix.study }}
+          path: ${{ matrix.study }}.json
+          if-no-files-found: error
+          retention-days: 30
