@@ -44,6 +44,7 @@ HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_ZIP = 3 * 1024**3
 MAX_LOG = 100 * 1024**2
 MAX_TAR = 12 * 1024**3
+MAX_MEMBERS = 150000
 SENTINEL = Path("lib/lean/KuuOSFormal.olean")
 PAYLOAD = {"manifest.json", "build.tar.gz", "strict.log"}
 
@@ -259,18 +260,55 @@ def strict_log_ok(log):
          for l in lines), "unexpected Lean panic")
 
 
+def overlay_omissions(build):
+    """Budget before compression. Keep imports, traces and runtime IR intact."""
+    total = count = 0
+    optional = []
+    for p in build.rglob("*"):
+        info = p.lstat()
+        mode = info.st_mode
+        need(stat.S_ISREG(mode) or stat.S_ISDIR(mode), "unsafe overlay source")
+        count += 1
+        if not stat.S_ISREG(mode):
+            continue
+        total += info.st_size
+        name = p.relative_to(build).as_posix()
+        # Drop only regenerable outputs, largest first within each class.
+        # Prefer preserving editor indexes. Never drop Lean .ir or .olean files.
+        if name.startswith("ir/") and name.endswith(".c"):
+            optional.append((0, -info.st_size, name))
+        elif name.startswith("lib/lean/") and name.endswith(".ilean"):
+            optional.append((1, -info.st_size, name))
+    before = total
+    omitted = set()
+    for _, negative_size, name in sorted(optional):
+        if total <= MAX_TAR and count <= MAX_MEMBERS:
+            break
+        omitted.add(name)
+        total += negative_size
+        count -= 1
+        sidecar = name + ".hash"
+        if (build/sidecar).is_file():
+            omitted.add(sidecar)
+            total -= (build/sidecar).stat().st_size
+            count -= 1
+    need(total <= MAX_TAR and count <= MAX_MEMBERS, "required overlay exceeds restore budget")
+    print(f"LEAN_CACHE_PLAN bytes={before} packed_bytes={total} omitted={len(omitted)}")
+    return omitted
+
+
 def pack_payload(build, out, scope, head, run_id, attempt, log):
     need(build.is_dir() and not build.is_symlink() and (build/SENTINEL).is_file(),
          "missing complete project overlay")
     strict_log_ok(log)
-    for p in build.rglob("*"):
-        m = p.lstat().st_mode
-        need(stat.S_ISREG(m) or stat.S_ISDIR(m), "unsafe overlay source")
+    omitted = overlay_omissions(build)
     out.mkdir(parents=True, exist_ok=False)
     archive = out/"build.tar.gz"
     with tarfile.open(archive,"w:gz",compresslevel=1,dereference=True) as t:
         for p in sorted(build.iterdir()):
-            t.add(p,arcname=p.name,recursive=True)
+            t.add(p,arcname=p.name,recursive=True,filter=lambda m: None if m.name in omitted else m)
+        # Validate the actual inventory in memory, without another gzip pass.
+        safe_members(t.members)
     need(archive.stat().st_size <= MAX_ZIP, "oversized project archive")
     shutil.copyfile(log,out/"strict.log")
     m = {"schema":SCHEMA,"scope":scope,"scope_digest":digest(scope),"source_head":head,
@@ -286,7 +324,7 @@ def checked_members(t):
     seen = set()
     total = 0
     for m in t:
-        need(len(seen) < 150000 and m.size >= 0, "invalid archive inventory")
+        need(len(seen) < MAX_MEMBERS and m.size >= 0, "invalid archive inventory")
         p = m.name
         need(p and not PurePosixPath(p).is_absolute() and "\\" not in p
              and all(x not in ("", ".", "..") for x in p.split("/")), "unsafe archive path")
