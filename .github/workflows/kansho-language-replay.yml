@@ -1,0 +1,38 @@
+name: Native conservative grammar replay
+on:
+  push:
+    branches: [validation/kansho-language-replay-20261230]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: language_trial
+            digest: 12fb7257b428419dd7b8e769de0b0f1a3721874ee9045da5b5bc25a73f07f970
+          - module: language_shift
+            digest: 1d91bf3e071531f8b83aaa80e6db786349032bf89ac54f0a76ef2e7096e92b97
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check native session, retained witnesses, grammar growth and matched comparisons
+        env:
+          MOD: ${{ matrix.module }}
+          EXPECT: ${{ matrix.digest }}
+          PYTHONHASHSEED: '692'
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m unittest research.minimal_core.kansho_release.{test_blind,test_blind_session,test_language}
+          python3 -m "research.minimal_core.kansho_release.$MOD" > "$MOD.json"
+          echo "$EXPECT  $MOD.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.module }}
+          path: ${{ matrix.module }}.json
+          if-no-files-found: error
