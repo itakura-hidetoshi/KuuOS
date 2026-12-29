@@ -1,7 +1,5 @@
-# 観照 K14 の研究経路
+# 観照の研究方針
 
-この指定は観照 K14 とその後続研究に限る。
+観照の研究は [KuuOS の main](https://github.com/itakura-hidetoshi/KuuOS/blob/main/research/minimal_core/AGENTS.md) に合流した。今後は main の最新 HEAD から再開し、検証後の統合先も main とする。研究名は「観照」とし、版番号は過去の成果を特定するときに使う。
 
-- 「進めて」「続けて」を含む通常の研究は、[中枢核の研究ブランチ](https://github.com/itakura-hidetoshi/KuuOS/tree/research/minimal-core-v9-r17-native-cycle-20261208/research/minimal_core/integration)（`research/minimal-core-v9-r17-native-cycle-20261208`）を主経路とする。毎回その最新 HEAD を確認し、[K14 の結果](integration/KanshoK14_Results.md) と後続の研究記録から再開する。候補、比較実験、反例、検証記録はこの系列に追記する。
-- [main の公開成果](https://github.com/itakura-hidetoshi/KuuOS/tree/main/research/minimal_core/kansho_release) も再利用する。特に #4190 から #4205 にかけての観照の追加成果は研究側と収録範囲が異なる。必要な実装・証明と推移的依存を照合し、移送時には出典 SHA と検証範囲を記録する。
-- KuuOS の正式公開先は引き続き `main`。正式統合時は対象差分だけを現行の正本に移し、適用される検証と Governance を通す。研究側への記録だけで本番実行資格は変わらない。
+このブランチの[過去の記録](integration/KanshoK14_Results.md)は参照用に保持する。[合流記録 #4283](https://github.com/itakura-hidetoshi/KuuOS/pull/4283) を参照。観照以外の研究の経路は変更しない。
