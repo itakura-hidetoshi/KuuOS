@@ -218,8 +218,9 @@ def anchor192 : Plan178 δ ε :=
 
 theorem selectedV7192Anchor (j : Fin P.size) (x : T₈) (u : Triple j)
     (h : (x,u) ∈ closure (raw181 (anchor192 P) Set.univ j)) : u.2.2 = u.1 := by
-  have c : IsClosed {z : T₈ × Triple j | z.2.2.2 = z.2.1} :=
-    isClosed_eq (by fun_prop) (by fun_prop)
+  have c := isClosed_eq
+    (show Continuous (fun z : T₈ × Triple j => z.2.2.2) by fun_prop)
+    (show Continuous (fun z : T₈ × Triple j => z.2.1) by fun_prop)
   refine closure_minimal ?_ c h
   rintro ⟨y,v⟩ ⟨_,_,e⟩
   change v = data181 (anchor192 P) j y at e
@@ -253,7 +254,8 @@ theorem selectedV7192Fan (x : T₈) :
   rw [selectedV7192Anchor P i x u l,selectedV7192Anchor P j x v r]
   cases b
   · exact (k i u l t).trans (k j v r t).symm
-  simp only [if_true,selectedV7147Fixed]
+  change R₇ N₂ (P.cell i) (L₇ u.1 u.1 t) = R₇ N₂ (P.cell j) (L₇ v.1 v.1 t)
+  rw [selectedV7147Fixed,selectedV7147Fixed]
   exact (selectedV7181Ends (anchor192 P) Set.univ i x u l).1.trans
     (selectedV7181Ends (anchor192 P) Set.univ j x v r).1.symm
 
