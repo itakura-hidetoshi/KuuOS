@@ -185,7 +185,8 @@ theorem selectedV7188Charts (δ ε : Γ₈) :
   obtain ⟨J,e,d⟩ := selectedV7182Selector (fun j => (A j).S) (fun j => (A j).parts) c
   refine ⟨n,A,c,d.mono ?_⟩
   intro x a
-  have k : ∀ᶠ y in 𝓝 x, J y = J x := interior_subset a
+  have k : ∀ᶠ y in 𝓝 x, J y = J x :=
+    interior_subset (s := {x | ∀ᶠ y in 𝓝 x, J y = J x}) a
   exact Set.mem_iUnion.mpr ⟨J x,mem_interior_iff_mem_nhds.mpr
     (Filter.mem_of_superset k (fun y h => (show J y = J x from h) ▸ e y))⟩
 
@@ -417,6 +418,34 @@ theorem selectedV7188Label (f g : P₂) (a : ∀ s, test176 N₂ f.map s)
   exact ((selectedV7177Classify f).mp a).trans
     ((congrArg rep177 e).trans ((selectedV7177Classify g).mp b).symm)
 
+theorem selectedV7188Example :
+    ∃ A B : Plan178 (Path.refl z₀) (Path.refl z₀),
+      Dense (bulk182 A) ∧ Dense (bulk182 B) ∧ bad188 B ⊂ bad188 A ∧ good178 B := by
+  obtain ⟨A,Q,_,_,d,g,x,_,_,f⟩ := selectedV7184Counterexample
+  have h : fit188 A Q Set.univ := by
+    refine ⟨isOpen_univ,fun y _ => (selectedV7179Local Q).mp g y,?_⟩
+    intro y m
+    simp at m
+  obtain ⟨B,b,k,u,_⟩ := selectedV7188Strict A Q _ d h x f (Set.mem_univ x)
+  refine ⟨A,B,d,b,k,(selectedV7179Local B).mpr ?_⟩
+  intro y
+  exact interior_subset (s := {z | stable179 B z}) (u (Set.mem_univ y))
+
+theorem selectedV7188Panels (D : Set T₈) (x : T₈)
+    (p : Panels (fun _ => fibre182 P D x)) :
+    (∀ f g c h k, ∃ s ∈ group182 P D x, s (p f c h) = p g c k) ↔
+      ∃! a : Link → Bool → I → X₀,
+        panelsOf (A := fun _ => Bool → I → X₀) a =
+          (fun f c h => read182 P D x (p f c h)) := by
+  rw [← starDescent]
+  constructor
+  · intro l f g c h k
+    exact funext fun b => funext fun t =>
+      (selectedV7182Orbit P D x _ _).mp (l f g c h k) b t
+  intro l f g c h k
+  exact (selectedV7182Orbit P D x _ _).mpr fun b t =>
+    congrFun (congrFun (l f g c h k) b) t
+
 #print axioms selectedV7188Charts
 #print axioms selectedV7188Priority
 #print axioms selectedV7188Splice
@@ -430,5 +459,7 @@ theorem selectedV7188Label (f g : P₂) (a : ∀ s, test176 N₂ f.map s)
 #print axioms selectedV7188Kernel
 #print axioms selectedV7188Comparison
 #print axioms selectedV7188Label
+#print axioms selectedV7188Example
+#print axioms selectedV7188Panels
 end
 end KUOS.Architecture.QiC60KanV7188
