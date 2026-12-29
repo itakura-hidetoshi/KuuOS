@@ -26,3 +26,7 @@ The nested 1%, 10% and 100% shadow samples are counterfactual, never production 
 ## 観測の盲点と生成規則
 
 [観測軸の生成と未知環境への転用](BLIND_V1.md) では、中枢核の再観測要求を使い、既存規則の再利用と再生成を比較しています。
+
+## 観測言語の拡張
+
+[旧軸を保持する生成文法と転用試験](LANGUAGE_V2.md) では、入れ子の観測条件を生成し、通常の環境と記号の対応が失われた環境を比較します。
