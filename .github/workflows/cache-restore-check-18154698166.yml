@@ -1,0 +1,28 @@
+name: Cache restore check
+on:
+  push:
+    branches: [validation/cache-restore-check-18154698166]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 30da9ed3b11a7910a9a1b97720eaf4e6203ae448
+          persist-credentials: false
+      - name: Restore the published project without recompilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          GITHUB_SHA=30da9ed3b11a7910a9a1b97720eaf4e6203ae448 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 30da9ed3b11a7910a9a1b97720eaf4e6203ae448 | tee "$RUNNER_TEMP/restore.log"
+          grep KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$RUNNER_TEMP/restore.log" | grep -q 18154698166
+          test -s .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_186.olean
+          test -s .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_186.trace
+          python3 -c 'from pathlib import Path; p=Path(".lake/build"); print("RESTORED_BYTES",sum(f.stat().st_size for f in p.rglob("*") if f.is_file()),"SETUP_MAPS",len(list(p.rglob("*.setup.json"))))'
+          echo "RESTORE_SECONDS=$((SECONDS-start))"
