@@ -490,6 +490,81 @@ theorem selectedV7190Milnor (y : G₀) :
   subst j
   exact k rfl
 
+theorem selectedV7190Bound {k : ℕ} (p : Fin k → T₈ → J) :
+    (∃ i, ∀ y, aligned190 A (p i) Set.univ y) ↔
+      ∀ F : Finset T₈, F.card ≤ k → (∀ y ∈ F, y ∉ b₉) →
+        ∃ i, ∀ y ∈ F, aligned190 A (p i) Set.univ y := by
+  constructor
+  · rintro ⟨i,h⟩ F _ _
+    exact ⟨i,fun y _ => h y⟩
+  intro h
+  by_contra z
+  push Not at z
+  choose u g using z
+  let F := Finset.univ.image u
+  have b : F.card ≤ k := Finset.card_image_le.trans (by simp)
+  have r (y : T₈) (m : y ∈ F) : y ∉ b₉ := by
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp m
+    intro t
+    apply g i
+    intro j l _ _ c
+    exact (selectedV7190Carrier _ _ _ _).mpr fun v _ =>
+      (selectedV7185Rim (A j) _ t c v).trans (selectedV7185Rim (A l) _ t c v).symm
+  obtain ⟨i,w⟩ := h F b r
+  exact g i (w (u i) (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩))
+
+theorem selectedV7190Window (K : SSet.{0}) (L : Finset (Δ[n] ⟶ S₆ K)) :
+    ∃ S : Finset (S₂ n), ∀ F ∈ L, test176 K F S ↔ ∀ T, test176 K F T := by
+  choose U a using fun F : Δ[n] ⟶ S₆ K => selectedV7176Point K F
+  refine ⟨L.biUnion U,?_⟩
+  intro F h
+  constructor
+  · rintro ⟨q,l⟩
+    exact a F ⟨q,fun t m => l t (Finset.mem_biUnion.mpr ⟨F,h,m⟩)⟩
+  exact fun g => g _
+
+theorem selectedV7190Higher (K : SSet.{0}) {Z : SSet.{0}} (i : Z ⟶ Δ[n]) (g : Z ⟶ K)
+    (L : Finset (Δ[n] ⟶ S₆ K))
+    (cover : ∀ f : Δ[n] ⟶ K, i ≫ f = g → f ≫ U₆ K ∈ L) :
+    ∃ S : Finset (S₂ n), (∃! f : Δ[n] ⟶ K, i ≫ f = g) ↔
+      ∃! F : Δ[n] ⟶ S₆ K, F ∈ L ∧ i ≫ F = g ≫ U₆ K ∧ test176 K F S := by
+  obtain ⟨S,k⟩ := selectedV7190Window K L
+  refine ⟨S,?_⟩
+  rw [selectedV7176Restriction i g]
+  have inside (F : Δ[n] ⟶ S₆ K) (e : i ≫ F = g ≫ U₆ K) (h : ∀ s, test176 K F s) :
+      F ∈ L := by
+    obtain ⟨f,rfl,_⟩ := (selectedV7175Strict K F).mpr h
+    exact cover f (selectedV7145Faithful K _ _ ((Category.assoc i f (U₆ K)).trans e))
+  constructor
+  · rintro ⟨F,⟨e,h⟩,u⟩
+    refine ⟨F,⟨inside F e h,e,h S⟩,?_⟩
+    rintro G ⟨m,l,r⟩
+    exact u G ⟨l,(k G m).mp r⟩
+  rintro ⟨F,⟨m,e,h⟩,u⟩
+  refine ⟨F,⟨e,(k F m).mp h⟩,?_⟩
+  rintro G ⟨l,r⟩
+  exact u G ⟨inside G l r,l,r S⟩
+
+theorem selectedV7190Block (y : G₀) (z : defect183 y ≠ 0) :
+    ∃ γ v w : Γ₈, C₉ γ = defect183 y ∧ SelectedV7139Closed γ ∧
+      track172 γ.symm v ∧ track172 (sq172 γ).symm w ∧
+      ∀ (n k : ℕ) (B : Fin n → Plan178 (normalized173 v) (normalized173 w))
+        (p : Fin k → T₈ → Fin n), (∀ i x, regular190 B (p i) Set.univ x) →
+        ∃ F : Finset T₈, F.card ≤ k ∧ (∀ x ∈ F, x ∉ b₉) ∧
+          ∀ i, ∃ x ∈ F, ¬ aligned190 B (p i) Set.univ x := by
+  rcases selectedV7189Milnor y with h|⟨γ,v,w,e,c,l,r,h⟩
+  · exact (z ((selectedV7183Milnor y).mp h)).elim
+  refine ⟨γ,v,w,e,c,l,r,?_⟩
+  intro n k B p a
+  have t : ¬ ∃ i, ∀ x, aligned190 B (p i) Set.univ x := by
+    rintro ⟨i,b⟩
+    obtain ⟨Q,_,d,g⟩ := selectedV7190Global (δ := normalized173 v) (ε := normalized173 w)
+      ⟨n,B,p i,fun x => ⟨a i x,b x⟩⟩
+    exact h Q d g
+  have u := mt (selectedV7190Bound B p).mpr t
+  push Not at u
+  exact u
+
 #print axioms selectedV7190Join
 #print axioms selectedV7190Carrier
 #print axioms selectedV7190Counter
@@ -508,5 +583,9 @@ theorem selectedV7190Milnor (y : G₀) :
 #print axioms selectedV7190Regenerate
 #print axioms selectedV7190Kernel
 #print axioms selectedV7190Milnor
+#print axioms selectedV7190Bound
+#print axioms selectedV7190Window
+#print axioms selectedV7190Higher
+#print axioms selectedV7190Block
 end
 end KUOS.Architecture.QiC60KanV7190
