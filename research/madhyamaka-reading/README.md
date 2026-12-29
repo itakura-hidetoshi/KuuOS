@@ -504,3 +504,5 @@
 - 24.11：[誤把握、誤観測・保留・実行・損失帰属の分離](readings/24-11.md)・[Lean実検査](verification/24-11-lean-cli-01.md)（51定理、標準公理のみ）。
 
 - 24.12：[教示・準備・推定と成功集合、期限・誤報告の分離](readings/24-12.md)・[Lean実検査](verification/24-12-lean-cli-01.md)（57定理、標準公理のみ）。
+
+- 24.13：[空亦復空、誤帰属・反証・支持条件の自己適用](readings/24-13.md)・[Lean実検査](verification/24-13-lean-cli-01.md)（53定理、標準公理のみ）。
