@@ -1,0 +1,306 @@
+{
+  "series": "DO eta v211 R3",
+  "publication": {
+    "main": "abfdaaf96a6f63fca5aea93b433ff48244df1a56",
+    "pr": 4270,
+    "head": "ecf23e0d51fd3c5fda02426b7e7629da59854e6f",
+    "formal_base": "b3da3b6d3e935a99d3a8cbe7003c69018a817463",
+    "parent_before_merge": "7e6abc2a1778188adf77ae2d601d2c3bb124faaf",
+    "parallel_delta": [
+      [
+        "docs/MANDALA_INCLUSION_GATE_ORBIT_v0_2.md",
+        "added"
+      ],
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_178.lean",
+        "added"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV211.lean",
+    "verified_blob": "dad795f49b502259a7897a636635145ed9444cc2",
+    "validation_run": 52434959533,
+    "governance_run": 52438554289,
+    "governance": [
+      [
+        162215590126,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162215828275,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162215828351,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162215828393,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162222046737,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 24,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "anchor211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "builds211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cap211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "count211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "digits211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "distinct211": [
+        "propext"
+      ],
+      "fits211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "infinite211": [
+        "propext"
+      ],
+      "infiniteWindow211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inject211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lift211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimal211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "odd211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recover211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "savings211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scale211": [
+        "propext"
+      ],
+      "square211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "trial211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "upper211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "view211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "word211": []
+    },
+    "base": "b3da3b6d3e935a99d3a8cbe7003c69018a817463",
+    "candidate_blob": "dad795f49b502259a7897a636635145ed9444cc2",
+    "candidate_head": "a43308fe43800aa5bca3f0994a8f2f67c32b46c9",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "8c67086f6e70668baf7e4405bef9868ef2110b1e2f8cfd8d15c9423eb7950da6",
+      "candidate-blob.txt": "0acbcc1b169d1c646796578e928868b79a9829a660db1c00c3ec3a14d6f9f33f",
+      "candidate.lean": "7d63aac26a50b29d63503b0ba91127faf155056e4455edb7d1c739b5833674bf",
+      "closure.txt": "c20d18dae3d44ae5dd5d26f9be3e2404003ab2e3c413774f71d3ebe692b6d73c",
+      "direct-axioms.json": "36de7fadc8a8b41faf4cb0f54117e0b465770ee26cf1f3cf8be241f69a89d78e",
+      "direct-receipt.json": "83658b4c6562781735cd12166a8d357f9bbbb95a3d97ddc97228b511b57a9cd8",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "ef282c6751ed71f5132b40029e22d6fbc960f7ce2308d0f782bc09bbd2a11cfe",
+      "parents.json": "734e82d80427ce5d3e19f37923c9dcc4b07e5571eb0e113c4a69a1a560e49dcc",
+      "proposal.txt": "6dc6400799324ab8c912d9a34ba4cd17b860dc3fc522acea70bcd4e1c78bc422"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000474562,
+    "mcp_axioms": {
+      "all211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "anchor211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "builds211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cap211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "count211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "digits211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "infinite211": [
+        "propext"
+      ],
+      "infiniteWindow211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inject211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lift211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimal211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "odd211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "recover211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "square211": [
+        "Quot.sound",
+        "propext"
+      ],
+      "upper211": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "f436f7503fede20fd9d8facdd1518a1d67357296073933a7e0718b452f8fca2c",
+    "sandbox_runner": 1000474556,
+    "sandbox_zip_sha256": "7a02d8e90937927dace15a897638a1b8e762e74556d5db00ca11c8efc44386d9",
+    "source_sha256": "7d63aac26a50b29d63503b0ba91127faf155056e4455edb7d1c739b5833674bf",
+    "status": "DO_ETA_V211_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "prime210",
+      "anchored",
+      "recover209",
+      "minimum210",
+      "incompatible",
+      "pentCompare",
+      "pentCross",
+      "allCross"
+    ],
+    "closure": 14847,
+    "lake": "f3aafd13160b55c9d93a8c06ebbb7c4dcca8343b2c7df86395731cb5771935a1",
+    "direct": "aba935ffddb0f3984a82be3c9d610b3e1652bf7918f8cf79e394945208fd6030",
+    "parent_olean": "d4d914f71a475e7595df70af287ecf3f281292b227d6e97910d0f6ff22906937"
+  },
+  "prior_attempts": [
+    {
+      "run": 52434012070,
+      "stage": "cache reference outside shallow history"
+    },
+    {
+      "run": 52434411957,
+      "stage": "cache expanded size limit"
+    }
+  ],
+  "scope": [
+    "The C60 five-cycle gives equality of squared anchor values. Odd prime order and infinite order recover digits from products. The two-symbol view retains a local anchor.",
+    "For q equal to the witness prime or any q for an infinite-order witness, the sharp budget on s independent windows is (q^60)^s. The indexed powers lift through the actual joint observation. This does not assert realizability by dynamics.",
+    "The unbounded savings hypothesis for the same full observation is equivalent to triviality for q >= 2. The proof uses the internal V209Comparison pattern, no external analytic theorem."
+  ],
+  "open": [
+    "Derive admissible correlated configurations from the actual diagram and compare bounds on exactly the same admissible domain.",
+    "No unconditional all-length coherence or tricategorical equivalence. No actual counterexample established."
+  ]
+}
