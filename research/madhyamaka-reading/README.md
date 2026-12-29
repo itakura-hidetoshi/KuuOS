@@ -476,3 +476,5 @@
 - 23.22：[相因待、部分述語の相対否定・意味論的境界](readings/23-22.md)・[Lean実検査](verification/23-22-lean-cli-01.md)（47定理、標準公理のみ）。
 
 - 23.23：[顛倒・無明・諸行の条件付き停止、残留と有効更新](readings/23-23.md)・[Lean実検査](verification/23-23-lean-cli-01.md)（47定理、標準公理のみ）。
+
+- 23.24：[相対的不変性、断の証人・機構変更と潜在発現の区別](readings/23-24.md)・[Lean実検査](verification/23-24-lean-cli-01.md)（49定理、標準公理のみ）。
