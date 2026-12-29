@@ -512,3 +512,5 @@
 - 24.15：[過失の帰属、極小矛盾核、時刻と権限の分離](readings/24-15.md)・[Lean実検査](verification/24-15-lean-cli-01.md)（46定理、標準公理のみ）。
 
 - 24.16：[定性と因縁非依存、座標独立・許容経路・支持と来歴](readings/24-16.md)・[Lean実検査](verification/24-16-lean-cli-01.md)（51定理、標準公理のみ）。
+
+- 24.17：[因果・作者・手段・生滅、実行と結果記録・履歴の分離](readings/24-17.md)・[Lean実検査](verification/24-17-lean-cli-01.md)（54定理、標準公理のみ）。
