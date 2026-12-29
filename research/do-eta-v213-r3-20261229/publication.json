@@ -1,0 +1,347 @@
+{
+  "series": "DO eta v213 R3",
+  "publication": {
+    "main": "8da4c3b01ed5df7f77ce8b5d6932c19dd67cc03e",
+    "pr": 4279,
+    "head": "47c8818f86f94466c4988855c2d75100b29b2c0d",
+    "formal_base": "81d28e920c9f4cfec4108f28961e958e4aab313f",
+    "parallel_delta": [
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_180.lean",
+        "added"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV213.lean",
+    "verified_blob": "f841df84935d022fcdc3894cdd2dc754bfef3f27",
+    "validation_run": 52459039191,
+    "governance_run": 52462934519,
+    "governance": [
+      [
+        162295937666,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162296176939,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162296176964,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162296177110,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162304013287,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 27,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "anti213": [
+        "Quot.sound",
+        "propext"
+      ],
+      "bound213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "code213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose213": [
+        "Quot.sound",
+        "propext"
+      ],
+      "conjugate213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "connected213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "escape213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullCost213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "include213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independentModel213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inner213": [
+        "propext"
+      ],
+      "lifts213": [
+        "propext"
+      ],
+      "localPeriods213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orbit213": [
+        "propext"
+      ],
+      "ordered213": [
+        "Quot.sound",
+        "propext"
+      ],
+      "path213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pole213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "primeMask213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reach213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residual213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "split213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "thirty213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "2b24ecbffff89be3c79b739a1b5ac4af93b8451f",
+    "candidate_blob": "f841df84935d022fcdc3894cdd2dc754bfef3f27",
+    "candidate_head": "56521d309910f001da3fbc3a3be6732958d0f0f5",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "d54153dc69584c191d54d196ffccd3a0c9f7ee6fceb4c6a677b8a9e2ff8c6bf7",
+      "candidate-blob.txt": "d5c49231867f6b047531fd75f3c84143c13275229a08fdbd1031d334a736897a",
+      "candidate.lean": "643688c4fea5c6c84a3a9336956583b61734e5faa6c5179916736a9019503e37",
+      "closure.txt": "68f918bda969d3b389204aa71667b01be17c71f666bfc5098bf5ed0c07aff14c",
+      "direct-axioms.json": "060565e1e2576bb61f1a7fecd912b9108bf463bf78957aa75bc66c514da8d0aa",
+      "direct-receipt.json": "cfd4385af3616a3fa64fd7fd30cd95a7f082393b4a0cc507f0ee2b3a1a5f624d",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "8e8a0ae3c64acd70a298819d7531ba466d9b206444f092e2b8924d72ffa69d3a",
+      "parents.json": "84eeaf9a0113ce0832d66deb89166281fd6abd76e1b9c4caccfdca5a8a655dcd",
+      "proposal.txt": "e1c74920b76a049ead27ec381f4a5a39a0bff38a8a74800b9dd2a17dea485586"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000475032,
+    "mcp_axioms": {
+      "all213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "anti213": [
+        "Quot.sound",
+        "propext"
+      ],
+      "bound213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "code213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compose213": [
+        "Quot.sound",
+        "propext"
+      ],
+      "conjugate213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "connected213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fullCost213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "include213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "independentModel213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "inner213": [
+        "propext"
+      ],
+      "orbit213": [
+        "propext"
+      ],
+      "path213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "period213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pole213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "primeMask213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "residual213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rigid213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "split213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "step213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "thirty213": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "f21b06e376e4519cdeb478587595ba837042e94bfdabe4d41d700568e2026c92",
+    "sandbox_runner": 1000475026,
+    "sandbox_zip_sha256": "dc82b71db5e42a8d65e7a055b47bbf055d196a80494233d037c0c1b04e230123",
+    "source_sha256": "643688c4fea5c6c84a3a9336956583b61734e5faa6c5179916736a9019503e37",
+    "status": "DO_ETA_V213_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "link176",
+      "read212",
+      "pair212",
+      "lower212",
+      "cross212",
+      "connectedDarts",
+      "badFixed",
+      "fixedSpectrum",
+      "pent212",
+      "all212"
+    ],
+    "closure": 15125,
+    "lake": "961eaa62aedbfc469b4f72172c55fedcf9f7bbb0cd08392192017eaa0e72a624",
+    "direct": "c51af639512d08cbabbab0828f329683ac658b9b95393feb287145ecb93b94a3",
+    "parent_olean": "7bdf8612d3731daf404c7e455b70d1bfceb423e1fd2089a2ba9b8dfb530d0caf"
+  },
+  "prior_attempts": [
+    {
+      "run": 52455727195,
+      "stage": "Lean residual identity in pent213"
+    },
+    {
+      "run": 52457496001,
+      "stage": "Definitional equality timeout in conjugate213 resolved via inner213"
+    }
+  ],
+  "scope": [
+    "Naturality propagates actual kernel inclusion along link176 chains. One-way cross-edge comparability bounds the number of independent positions by 30. Mutual reach gives a 30-bit code. All-edge mutual reach gives one bit.",
+    "Independent coordinate kernels on a product group disprove a combinatorics-only 30-bit bound. This does not exhibit an admissible DO counterexample.",
+    "Lift composition and orbit separation are conditional. Conjugation preserves kernels. If z^p=1 in the joint group for p prime, powers prime to p preserve support. A prime-order observation alone does not suffice.",
+    "A nonunit fixed witness imposes constraints on both site spectra and every upstream local period for the same lift. Escape213 is equivalent to coherence."
+  ],
+  "open": [
+    "Construct actual reachability or independent kernels from admissible diagrams. Prove or refute escape via upstream periods. Unconditional pentagon and tricategorical universality remain open."
+  ]
+}
