@@ -739,3 +739,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.3（第343回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2863-L2878) L2863–64根本32b17–18、L2865–66次、L2875–77青目32b29–c01。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L985–986。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4561導入、4562–63根本、4565–66次、4569注釈四果、4571以降十五心等。漢得向・梵phalasthā/pratipannakāḥ、根本と注釈を分離。問者の反論。
+
+### 24.4（第344回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2865-L2879) L2865–66 32b19–20根本、2867–68次、2878–79青目32c02–03。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L988–989。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4565–66根本、4582八分類、4590経引用、4591僧、4592証法・教法、4594後半再掲、4595次。問者の反論。
