@@ -767,3 +767,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.10（第350回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2903-L2911) L2903世俗不要論、2904–05 33a02–03根本、2906–09青目、2910–11次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1005–1006。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4654問答、4657–58根本、4660水を求める人の容器の譬え、4662次。漢「不得」、梵 na deśyate、青目「不可說」を区別。
+
+### 24.11（第351回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2910-L2918) L2910–11 33a08–09根本、2912–15青目、2916–17次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1007–1008。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4662導入、4664–65根本（表示19）、4666–74二諦と両極、4675譬喩、4678–79次。誤把握と空そのものを区別。
