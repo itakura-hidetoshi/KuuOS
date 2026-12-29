@@ -1,0 +1,387 @@
+{
+  "series": "DO eta v214 R2",
+  "publication": {
+    "main": "c222f1200443f3e5f06e258ddeb859d315202197",
+    "pr": 4281,
+    "head": "94a147ea68a8287e54b5b51ec43a162a8b0bdbf9",
+    "formal_base": "77df1048686d73140603db20298861adb783eee1",
+    "parallel_delta": [
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_181.lean",
+        "added"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV214.lean",
+    "verified_blob": "32f4933b6864d8e798732e486349d11f767b617a",
+    "validation_run": 52468407235,
+    "governance_run": 52472780731,
+    "governance": [
+      [
+        162328199534,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162328449294,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162328449313,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162328449369,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162336189722,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 34,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "action214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actions214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "certificate214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "common214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coprime214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descend214": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "detects214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "divides214": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exact214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finite214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteCheck214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteObstruction214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixed214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "generated214": [],
+      "join214": [],
+      "kill214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leaf214": [],
+      "lift214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "order214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outer214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pole214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "primes214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ranked214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retract214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "route214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "shift214": [
+        "Quot.sound"
+      ],
+      "single214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "size214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "test214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "three214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "turn214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "8da4c3b01ed5df7f77ce8b5d6932c19dd67cc03e",
+    "candidate_blob": "32f4933b6864d8e798732e486349d11f767b617a",
+    "candidate_head": "8f57f3b54673f990b67a5b0f5af48605f850647f",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "785b77853f5f2bff79b7388d5fd6f07b8f47d816aa168737a26f5351b5570cdd",
+      "candidate-blob.txt": "c4c48198dc26c62b8854e24b29822eb873fa4e3d4484deb43f4f997b3df07445",
+      "candidate.lean": "edb5faa0ae140e10d1d91229838f12291ae3165cd228210b7b36a78bb480527d",
+      "closure.txt": "2f504e155e3e100d8e10599d48ff163725b19deca732443dfefb99369fed56de",
+      "direct-axioms.json": "4e44b1c5d40864084d221e77017c28ea4323862009eb6c5b2367235795575527",
+      "direct-receipt.json": "152c517f5e729d0b2b815a32741739bd72f6e51cb0be1acce5ff1605cadd5a0c",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "643688c4fea5c6c84a3a9336956583b61734e5faa6c5179916736a9019503e37",
+      "parents.json": "32f648df7e6c3e89f96763b2ce90b87121643f3e0cbc9f6454a75bd1f3a6356c",
+      "proposal.txt": "180ee8a93f2c0f80b1b110560cc0455f51a8a8f2997f0501314c29a022cfb65c"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000475112,
+    "mcp_axioms": {
+      "action214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "actions214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "common214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "coprime214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "descend214": [
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "divides214": [
+        "Quot.sound",
+        "propext"
+      ],
+      "exact214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finite214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteCheck214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteObstruction214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fixed214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "join214": [],
+      "kill214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "leaf214": [],
+      "lift214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "order214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "outer214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "primes214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ranked214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "retract214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "route214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "single214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "three214": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "439dd3c176809c1cec6bca0994a7b51f75cdbfc4fea1a87882de6478cb155f53",
+    "sandbox_runner": 1000475106,
+    "sandbox_zip_sha256": "6243b3386a2850b3adca80db0ed6c001eea87f353eeaacadcf8db5fd7d136f4e",
+    "source_sha256": "edb5faa0ae140e10d1d91229838f12291ae3165cd228210b7b36a78bb480527d",
+    "status": "DO_ETA_V214_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "link176",
+      "period213",
+      "localPeriods213",
+      "residual213",
+      "recheckUnit",
+      "trapIffPent",
+      "rankIffPent",
+      "pent213",
+      "all213"
+    ],
+    "closure": 16986,
+    "lake": "7c155f1d4a4882222bb74ceb7ad35234428d2d98f23ce6d561c61ecd873916ab",
+    "direct": "601e42e86a8ca0a325843f9791794d2bbc5f6d4d3a6c10d3573dd2a8f7916288",
+    "parent_olean": "961eaa62aedbfc469b4f72172c55fedcf9f7bbb0cd08392192017eaa0e72a624"
+  },
+  "prior_attempts": [
+    {
+      "run": 52466434193,
+      "stage": "Explicit pent188 type required for ranked214"
+    }
+  ],
+  "scope": [
+    "Reflexive upstream periods are exactly multiples of base order. A section up to isomorphism generates a link.",
+    "Nontrivial product groups have outer pole and slot shifts. Joint action descent and compatibility require image stability and matching.",
+    "Local automorphism cardinalities give LCM tests via joint kernel detection. Gcd closure contains one iff every prime is avoided. One positive period bounds primes to test at that sample. Three tests 6,10,15 suffice if present.",
+    "Finite upstream automorphism groups exclude infinite-order powers at the base. Each fixed observation having a positive test removes the infinite branch. The comparison package and ranked/no-trap results require certificates. Recheck uses the existing two-truths test. No direct K14 import."
+  ],
+  "open": [
+    "Construct positive tests and avoid each residual prime on actual fixed observations, prove stability of actual joint images, or produce admissible counterexamples.",
+    "No unconditional all-length coherence or tricategorical equivalence."
+  ]
+}
