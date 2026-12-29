@@ -488,3 +488,5 @@
 - 24.3：[果の成立可能性・向得の役割・実績と前史](readings/24-03.md)・[Lean実検査](verification/24-03-lean-cli-01.md)（41定理、標準公理のみ）。
 
 - 24.4：[僧宝・法宝への二枝、成立条件と観測・記録の区別](readings/24-04.md)・[Lean実検査](verification/24-04-lean-cli-01.md)（44定理、標準公理のみ）。
+
+- 24.5：[三宝への反論、相互依存と循環的自己支持・最小認証の区別](readings/24-05.md)・[Lean実検査](verification/24-05-lean-cli-01.md)（49定理、標準公理のみ）。
