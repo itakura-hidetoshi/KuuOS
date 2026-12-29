@@ -1,0 +1,343 @@
+{
+  "series": "DO eta v216 R3",
+  "publication": {
+    "main": "9a9083db87b98e6f9906291035e9e87e1685ebe7",
+    "pr": 4286,
+    "head": "a7388d1b7ae7091c90ea6418b20d9ec7e89ce518",
+    "formal_base": "5bd01d01239b90e65c3a1c29c2e1cae18ffb711d",
+    "test_merge": "2bdc519ace9e4024774bcb1527daa5b5a734d1eb",
+    "parallel_delta": [
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_183.lean",
+        "added"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV216.lean",
+    "verified_blob": "6b4f45808bfd2c9f64f799922ca877da52ce8e13",
+    "validation_run": 52490582506,
+    "governance_run": 52496401241,
+    "governance": [
+      [
+        162407088837,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162407396669,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162407396671,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162407396759,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162417360680,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 24,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "all216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blind216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bounded216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "brackets216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "family216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fg216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteIff216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteSeeds216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forward216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "infinite216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "local216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localSound216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pass216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physical216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rangeFinite216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refine216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "seed216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleWord216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sound216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symmetry216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "tests216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "torsion216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triple216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "11aa7434db03888abff3024bf428776ca5b2713d",
+    "candidate_blob": "6b4f45808bfd2c9f64f799922ca877da52ce8e13",
+    "candidate_head": "3fb182ae6a56f7be3755010ebbcc936baca3c803",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "ed78f2bcd3f4046457918c22e8ea5323a78b45d8521ffff9e99d88580bc52e44",
+      "candidate-blob.txt": "fcd4715fd43b8d73674ae65a5ea12d9b99bf42b8c93900bf7eca7c6af38f4889",
+      "candidate.lean": "0109b8e5a552cfa3b76f02ca8a0eee10431cf9b16c55bac83a33f77504c86313",
+      "closure.txt": "1eb31e56923325bb56c6f68c6e81081997285f7431a7a6b4090e156d5b8d359c",
+      "direct-axioms.json": "56cf597a55c3ff17aa254fbd52f6a9c2b8401c0a889e39fa9e8d16bd7406a6a8",
+      "direct-receipt.json": "6c27a3f5e41088f1f1924be309cca6938bd027c21d6e3b5a2a1c50a1c328fab3",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "f6bbea203a41100e8b39e6d4df52d52e24246d7d79ffc4545c71d3f77c5ae054",
+      "parents.json": "37a1e52987999d7e0131a11636f3390bfc5115e0498a04e193a7282cbc493c2f",
+      "proposal.txt": "816cc2b3b063f0863c2667be8e5452b1b308f85c0226938968652fad6f0c7ab0"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000475464,
+    "mcp_axioms": {
+      "all216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "blind216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bounded216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "brackets216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "family216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "fg216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteIff216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "finiteSeeds216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forward216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "infinite216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "localSound216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "physical216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "rangeFinite216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "refine216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleWord216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sound216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "symmetry216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "torsion216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "triple216": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "02b2830f87ea72121876158e86693f61c447fd1a19415f4cd7e3a456dfb4b7b5",
+    "sandbox_runner": 1000475455,
+    "sandbox_zip_sha256": "a68bf32fa1a84124937383ca1208535f3a95202b571f8052938c28f758e2ecc2",
+    "source_sha256": "0109b8e5a552cfa3b76f02ca8a0eee10431cf9b16c55bac83a33f77504c86313",
+    "status": "DO_ETA_V216_R3_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "span158",
+      "commute180",
+      "seeds199",
+      "joint199",
+      "reader215",
+      "imageSound215",
+      "recheckUnit",
+      "include213",
+      "common214",
+      "badFixed",
+      "glue208",
+      "cyclic215",
+      "pole214",
+      "turn214",
+      "all213"
+    ],
+    "closure": 29396,
+    "lake": "ade75d261afe23df1204187eac5c1605f0c2cd302f3d6f886ecfda8492109d2a",
+    "direct": "82eaf2d0c20d5165fc4e91957cd8625c5068ac911f3776a91db5f95fc2eb7920",
+    "parent_olean": "5d9f98ec8ce5bef3f1bd48d153c105bc88e36cd8417b56de911c4cd35561b947"
+  },
+  "prior_attempts": [
+    {
+      "run": 52487404838,
+      "stage": "Expanded cache rejected before Lean. Restored previously certified smaller cache with explicit parent delta."
+    },
+    {
+      "run": 52488144286,
+      "stage": "Explicit Group instance and closure_le rewrite needed."
+    }
+  ],
+  "scope": [
+    "Bracket and seed finiteness, joint finite generation. Each local image is finite iff all its seed readings have finite order iff it admits a positive common exponent. Infinite image implies a seed of infinite order.",
+    "An individual seed period can still be used. Joint tests over arbitrary families, explicit triple inclusion, reach refinement. A nonunit power gives an invisible witness on the local pool and excludes successful Recheck there.",
+    "Forward image stability follows from square and cube lifts on generators. Pole and slot returns use an injective compatible view. The comparison result depends on pass216."
+  ],
+  "open": [
+    "No general proof of torsion for all seeds or construction of an actual infinite image. Prime avoidance and exclusion of invisible witnesses are open. No direct Kansho integration.",
+    "Construct separating equivariant views and generator lifts. Unconditional pentagon and tricategorical equivalence remain open."
+  ]
+}
