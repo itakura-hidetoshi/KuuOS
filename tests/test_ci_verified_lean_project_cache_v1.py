@@ -94,6 +94,31 @@ class Transport(unittest.TestCase):
         out=p/"payload"
         c.pack_payload(build,out,SCOPE,HEAD,7,2,log)
         return out,{"source_head":HEAD,"run_id":7,"run_attempt":2,"scope_digest":c.digest(SCOPE)}
+    def test_only_runner_local_setup_maps_are_excluded_by_default(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            build=root/"build"
+            (build/"ir/KUOS").mkdir(parents=True)
+            (build/"lib/lean").mkdir(parents=True)
+            files={"ir/KUOS/X.setup.json":b"path map"*200,
+                   "ir/KUOS/X.json":b"other", "ir/KUOS/X.c":b"code",
+                   "lib/lean/X.setup.json":b"outside", "lib/lean/X.ilean":b"index",
+                   "lib/lean/X.trace":b"trace", "lib/lean/X.olean":b"compiled",
+                   c.SENTINEL.as_posix():b"root"}
+            for name,data in files.items():
+                (build/name).write_bytes(data)
+            self.assertEqual(c.overlay_omissions(build),{"ir/KUOS/X.setup.json"})
+            log=root/"log"
+            log.write_text("Build completed successfully (1 jobs).\n")
+            with patch.object(c,"MAX_TAR",128):
+                c.pack_payload(build,root/"out",SCOPE,HEAD,7,2,log)
+                e={"source_head":HEAD,"run_id":7,"run_attempt":2,"scope_digest":c.digest(SCOPE)}
+                c.verify_payload(root/"out",root/"restored",SCOPE,e)
+            self.assertFalse((root/"restored/ir/KUOS/X.setup.json").exists())
+            for name,data in files.items():
+                if name!="ir/KUOS/X.setup.json":
+                    self.assertEqual((root/"restored"/name).read_bytes(),data)
+
     def test_bounded_publication_round_trip(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)
