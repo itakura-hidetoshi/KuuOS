@@ -799,3 +799,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.18（第358回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2943-L2954) L2943–44 33b11–12根本「即是無」、2945–46独立梵24.19相当、2947–51青目「即是空」「空亦復空」、2952–54次偈寄りの青目。[校注L5111–13](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L5111-L5113) 0033005第十四偈表記、無＝空、0033006自【大】有【聖】、0033007相【大】〔－〕【聖】。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1027–28。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4727–38、車輪等に依待した施設、縁起の別称、二辺、L4741–42次。根本と注を区別、型同一への還元なし。
+
+### 24.19（第359回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2943-L2956) L2945–46 33b13–14根本（24.18と同lg）、2947–54共同青目、2952–53性相と因縁、2955–56次。[校異L5113](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L5113) 相【大】〔－〕【聖】。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1029–30。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4739–59、恒常存在への批判・引文、4759表示綴り未校訂、4761–67次。全称範囲と独立橋仮定を区別。
