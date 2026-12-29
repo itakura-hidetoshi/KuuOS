@@ -470,6 +470,156 @@ theorem selectedV7192Higher (K : SSet.{0}) {Z : SSet.{0}} (i : Z ⟶ Δ[n]) (g :
   obtain ⟨S,l⟩ := u H a h
   exact l (b S)
 
+section Apex
+local notation "bd" => selectedV7120D
+local notation "ac" => selectedV7120Act
+variable (q : D₂ m) (a i j k : Fin (m+1))
+
+def edge192 : ℤ := q.val.1 0 i - q.val.1 0 a + bd (q.val.2 0 a i)
+def face192 : ℤ × ℤ :=
+  ac (-(q.val.1 0 a)) (q.val.2 0 a i + q.val.2 0 i j - q.val.2 0 a j)
+
+theorem selectedV7192Tail (l : a ≤ i) (h : i ≤ j) :
+    edge192 q a i = q.val.1 a i ∧ face192 q a i j = q.val.2 a i j := by
+  have e := q.property.2.2.1 0 a i (Fin.zero_le _) l
+  have f := q.property.2.2.2 0 a i j (Fin.zero_le _) l h
+  unfold SelectedV7120Triangle at e
+  unfold SelectedV7120Tetra at f
+  unfold edge192 face192
+  exact ⟨by omega,by rw [f,add_sub_cancel_right,selectedV7166Invert]⟩
+
+theorem selectedV7192Triangle (h : i ≤ j) :
+    edge192 q a j - edge192 q a i + bd (face192 q a i j) = q.val.1 i j := by
+  have e := q.property.2.2.1 0 i j (Fin.zero_le _) h
+  unfold SelectedV7120Triangle at e
+  unfold edge192 face192
+  rw [(selectedV7120Crossed _ _ 0).1,map_sub,map_add]
+  omega
+
+theorem selectedV7192Tetra (h : i ≤ j) (l : j ≤ k) :
+    ac (-(edge192 q a i)) (face192 q a i j + face192 q a j k - face192 q a i k) =
+      q.val.2 i j k := by
+  have e := q.property.2.2.2 0 i j k (Fin.zero_le _) h l
+  unfold SelectedV7120Tetra at e
+  have d : face192 q a i j + face192 q a j k =
+      ac (edge192 q a i) (q.val.2 i j k) + face192 q a i k := by
+    have z : ac (edge192 q a i) (q.val.2 i j k) =
+        ac (-(q.val.1 0 a)) (ac (q.val.1 0 i) (q.val.2 i j k)) := by
+      unfold edge192
+      rw [(selectedV7120Action _ _ _ 0).2.1,(selectedV7120Crossed 0 _ _).2,
+        add_sub_cancel_left,← (selectedV7120Action _ _ _ 0).2.1,show q.val.1 0 i - q.val.1 0 a = -(q.val.1 0 a) + q.val.1 0 i by abel]
+    unfold face192
+    rw [z,← (selectedV7120Action _ 0 _ _).2.2,← (selectedV7120Action _ 0 _ _).2.2]
+    congr 1
+    rw [show ac (q.val.1 0 i) (q.val.2 i j k) =
+      q.val.2 0 i j + q.val.2 0 j k - q.val.2 0 i k by rw [e,add_sub_cancel_right]]
+    abel
+  rw [d,add_sub_cancel_right,selectedV7166Invert]
+
+theorem selectedV7192Apex :
+    ∃ w : D₂ (m+1),
+      (∀ i j : Fin (m+1), w.val.1 i.succ j.succ = q.val.1 i j) ∧
+      (∀ i j k : Fin (m+1), w.val.2 i.succ j.succ k.succ = q.val.2 i j k) ∧
+      ∀ i j : Fin (m+1), a ≤ i → i ≤ j →
+        w.val.1 0 i.succ = q.val.1 a i ∧ w.val.2 0 i.succ j.succ = q.val.2 a i j := by
+  let g : Fin (m+1+1) → ℤ := Fin.cases 0 (edge192 q a)
+  let b : Fin (m+1+1) → Fin (m+1+1) → ℤ × ℤ :=
+    Fin.cases (fun _ => 0) (fun i => Fin.cases 0 (face192 q a i))
+  have dg (r) : b r r = 0 := by
+    cases r using Fin.cases with
+    | zero => rfl
+    | succ i =>
+      change face192 q a i i = 0
+      unfold face192
+      rw [q.property.2.1 0 i i (.inr le_rfl),add_zero,sub_self]
+      unfold selectedV7120Act
+      split <;> rfl
+  obtain ⟨w,e,t⟩ := selectedV7166Build g b dg
+  refine ⟨w,?_,?_,?_⟩
+  · intro i j
+    rcases le_total i j with h|h
+    · rw [e _ _ (Fin.succ_le_succ_iff.mpr h)]
+      exact selectedV7192Triangle q a i j h
+    rw [w.property.1 _ _ (Fin.succ_le_succ_iff.mpr h),q.property.1 _ _ h]
+  · intro i j k
+    rcases le_total i j with h|h
+    · rcases le_total j k with l|l
+      · rw [t _ _ _ (Fin.succ_le_succ_iff.mpr h) (Fin.succ_le_succ_iff.mpr l)]
+        exact selectedV7192Tetra q a i j k h l
+      rw [w.property.2.1 _ _ _ (.inr (Fin.succ_le_succ_iff.mpr l)),q.property.2.1 _ _ _ (.inr l)]
+    rw [w.property.2.1 _ _ _ (.inl (Fin.succ_le_succ_iff.mpr h)),q.property.2.1 _ _ _ (.inl h)]
+  intro i j h l
+  rw [e _ _ (Fin.zero_le _),t _ _ _ (Fin.zero_le _) (Fin.succ_le_succ_iff.mpr l)]
+  change edge192 q a i - 0 + bd 0 = _ ∧ ac (-(0 : ℤ)) (0 + face192 q a i j - 0) = _
+  rw [sub_zero,map_zero,add_zero,neg_zero,zero_add,sub_zero,(selectedV7120Action 0 0 _ 0).1]
+  exact selectedV7192Tail q a i j h l
+
+end Apex
+
+theorem selectedV7192Wedge (q : N₂ _⦋m⦌) (r : N₂ _⦋n⦌) :
+    ∃ (w : N₂ _⦋m+n+1⦌) (f : ⦋m⦌ ⟶ ⦋m+n+1⦌) (g : ⦋n⦌ ⟶ ⦋m+n+1⦌),
+      (N₂).map f.op w = q ∧ (N₂).map g.op w = r ∧
+      f 0 = g 0 := by
+  let A := Fin (m+n+1+1)
+  let l : Fin (m+1) →o A :=
+    ⟨fun i => ⟨i.val,by omega⟩,fun _ _ h => h⟩
+  let p : Fin (n+1) →o A :=
+    ⟨fun i => if i = 0 then 0 else ⟨m+1+i.val,by omega⟩,by
+      intro i j h
+      by_cases z : i = 0
+      · rw [if_pos z]
+        exact Fin.zero_le _
+      have u : j ≠ 0 := fun e => z (le_antisymm (h.trans (le_of_eq e)) (Fin.zero_le _))
+      rw [if_neg z,if_neg u]
+      exact Nat.add_le_add_left h _⟩
+  let L := fun i : A => if h : i.val < m+1 then (⟨i.val,h⟩ : Fin (m+1)) else 0
+  let R := fun i : A => (⟨i.val - (m+1),by unfold A at i; omega⟩ : Fin (n+1))
+  have ll (i) : L (l i) = i := by
+    apply Fin.ext
+    change (if h : i.val < m+1 then (⟨i.val,h⟩ : Fin (m+1)) else 0).val = i.val
+    rw [dif_pos i.isLt]
+  have lr (i) : L (p i) = 0 := by
+    by_cases h : i = 0
+    · subst i
+      exact ll 0
+    change L (if i = 0 then 0 else ⟨m+1+i.val,by omega⟩) = _
+    rw [if_neg h]
+    exact dif_neg (show ¬ m+1+i.val < m+1 by omega)
+  have rl (i) : R (l i) = 0 := by
+    apply Fin.ext
+    change i.val - (m+1) = 0
+    omega
+  have rr (i) : R (p i) = i := by
+    by_cases h : i = 0
+    · subst i
+      exact rl 0
+    change R (if i = 0 then 0 else ⟨m+1+i.val,by omega⟩) = _
+    rw [if_neg h]
+    apply Fin.ext
+    change m+1+i.val - (m+1) = i.val
+    omega
+  let Q : D₂ m := q
+  let T : D₂ n := r
+  let a := fun i => Q.val.1 0 (L i) + T.val.1 0 (R i)
+  let b := fun i j => Q.val.2 0 (L i) (L j) + T.val.2 0 (R i) (R j)
+  have diag (i) : b i i = 0 := by
+    unfold b
+    rw [Q.property.2.1 _ _ _ (.inr le_rfl),T.property.2.1 _ _ _ (.inr le_rfl),add_zero]
+  obtain ⟨w,e,t⟩ := selectedV7166Build a b diag
+  refine ⟨w,SimplexCategory.Hom.mk l,SimplexCategory.Hom.mk p,?_,?_,?_⟩
+  · apply selectedV7166Restrict a b w e t Q l
+    · intro i
+      simp only [a,ll,rl,T.property.1 0 0 le_rfl,add_zero]
+    intro i j
+    simp only [b,ll,rl,T.property.2.1 0 0 0 (.inr le_rfl),add_zero]
+  · apply selectedV7166Restrict a b w e t T p
+    · intro i
+      simp only [a,lr,rr,Q.property.1 0 0 le_rfl,zero_add]
+    intro i j
+    simp only [b,lr,rr,Q.property.2.1 0 0 0 (.inr le_rfl),zero_add]
+  rfl
+
+
 #print axioms selectedV7192Limit
 #print axioms selectedV7192Point
 #print axioms selectedV7192Thin
@@ -490,5 +640,10 @@ theorem selectedV7192Higher (K : SSet.{0}) {Z : SSet.{0}} (i : Z ⟶ Δ[n]) (g :
 #print axioms selectedV7192Kernel
 #print axioms selectedV7192Milnor
 #print axioms selectedV7192Higher
+#print axioms selectedV7192Tail
+#print axioms selectedV7192Triangle
+#print axioms selectedV7192Tetra
+#print axioms selectedV7192Apex
+#print axioms selectedV7192Wedge
 end
 end KUOS.Architecture.QiC60KanV7192
