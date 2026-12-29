@@ -299,7 +299,10 @@ theorem selectedV7191Compact {X : Type} (R : X → X → Fin n → Fin n → Pro
   have cl (z : X × X) : IsClosed (C z) := by
     let E : Set (Fin n × Fin n) := {u | R z.1 z.2 u.1 u.2}
     have a : IsClosed E := (Set.toFinite E).isClosed
-    exact a.preimage ((continuous_apply z.1).prodMk (continuous_apply z.2))
+    have l : Continuous (fun p : X → Fin n => p z.1) := continuous_apply _
+    have r : Continuous (fun p : X → Fin n => p z.2) := continuous_apply _
+    have t : Continuous (fun p : X → Fin n => (p z.1,p z.2)) := l.prodMk r
+    exact a.preimage t
   have f (L : Finset (X × X)) : (Set.univ ∩ ⋂ z ∈ L, C z).Nonempty := by
     obtain ⟨p,k⟩ := h (L.image Prod.fst ∪ L.image Prod.snd)
     refine ⟨p,Set.mem_univ _,Set.mem_iInter.mpr fun z => Set.mem_iInter.mpr fun m => ?_⟩
@@ -449,7 +452,7 @@ theorem selectedV7191Stop (F : Finset T₈) (h : ∀ x ∈ F, ∃ Q : Plan178 δ
       exact ⟨B,fun _ => k⟩
     exact ⟨Q,fun m => (n m).elim⟩
   choose T d using a
-  let C := {Q : Plan178 δ ε | missed191 F Q = ∅}
+  let C : Set (Plan178 δ ε) := fun Q => missed191 F Q = ∅
   let r (Q : Plan178 δ ε) := (missed191 F Q).card
   have g (Q : Plan178 δ ε) (m : Q ∉ C) : r (T Q) < r Q :=
     Finset.card_lt_card (d Q (Finset.nonempty_iff_ne_empty.mpr m))
@@ -458,7 +461,7 @@ theorem selectedV7191Stop (F : Finset T₈) (h : ∀ x ∈ F, ∃ Q : Plan178 δ
 
 theorem selectedV7191Higher (K : SSet.{0}) {Z : SSet.{0}} (i : Z ⟶ Δ[n]) (g : Z ⟶ K) :
     (∃! f : Δ[n] ⟶ K, i ≫ f = g) ↔
-      ∃ L₀ : Finset (Δ[n] ⟶ S₆ K), ∀ L : Finset (Δ[n] ⟶ S₆ K), L₀ ⊆ L →
+      ∃ baseList : Finset (Δ[n] ⟶ S₆ K), ∀ L : Finset (Δ[n] ⟶ S₆ K), baseList ⊆ L →
         ∃ S : Finset (S₂ n), (∀ F ∈ L, test176 K F S ↔ ∀ T, test176 K F T) ∧
           ∃! F : Δ[n] ⟶ S₆ K, F ∈ L ∧ i ≫ F = g ≫ U₆ K ∧ test176 K F S := by
   rw [selectedV7176Restriction i g]
@@ -479,6 +482,71 @@ theorem selectedV7191Higher (K : SSet.{0}) {Z : SSet.{0}} (i : Z ⟶ Δ[n]) (g :
   exact (u G ⟨Finset.mem_insert_self _ _,l,r T⟩).trans
     (u F ⟨Finset.mem_insert_of_mem m,e,q T⟩).symm
 
+
+theorem selectedV7191Two {k : ℕ} (C : (Fin k → Bool) → Plan178 δ ε)
+    (F : Finset T₈) (h : core180 C F) (x y : T₈) (a : x ∈ F) (b : y ∈ F) (e : x ≠ y) :
+    ∃ u v : Fin k → Bool, ∃ B : Plan178 δ ε, germ191 B (C v) x ∧
+      (∀ z ∈ F, z ≠ x → germ191 B (C u) z) ∧ (∀ z ∈ F, stable179 B z) ∧
+      ∀ w, B ≠ C w := by
+  obtain ⟨u,l⟩ := h.2 _ (Finset.erase_ssubset a)
+  obtain ⟨v,r⟩ := h.2 _ (Finset.erase_ssubset b)
+  let S := ((F.erase x : Finset T₈) : Set T₈)ᶜ
+  have o : IsOpen S := (F.erase x).finite_toSet.isClosed.isOpen_compl
+  have m (z : T₈) (p : z ∈ ({x} : Finset T₈)) : z ∈ S := by
+    rw [Finset.mem_singleton.mp p]
+    exact Finset.notMem_erase _ _
+  obtain ⟨B,i,j⟩ := selectedV7191Independent (C u) {x} (fun _ => C v) S o m
+  have f := i x (Finset.mem_singleton_self _)
+  have g (z : T₈) (p : z ∈ F) (q : z ≠ x) : germ191 B (C u) z :=
+    j z (fun t => t (Finset.mem_erase.mpr ⟨q,p⟩))
+  have s (z : T₈) (p : z ∈ F) : stable179 B z := by
+    by_cases q : z = x
+    · subst z
+      exact selectedV7191Germ B _ _ f (r x (Finset.mem_erase.mpr ⟨e,a⟩))
+    exact selectedV7191Germ B _ _ (g z p q) (l z (Finset.mem_erase.mpr ⟨q,p⟩))
+  exact ⟨u,v,B,f,g,s,fun w n => h.1 ⟨w,by rw [← n]; exact s⟩⟩
+
+theorem selectedV7191Extend {k : ℕ} (C : (Fin k → Bool) → Plan178 δ ε)
+    (F : Finset T₈) (h : core180 C F) (B : Plan178 δ ε) (g : ∀ x ∈ F, stable179 B x) :
+    ∃ D : (Fin (k+1) → Bool) → Plan178 δ ε,
+      (∀ w : Fin k → Bool, D (Fin.cons false w) = C w) ∧ (∀ w : Fin k → Bool, D (Fin.cons true w) = B) ∧
+      (∀ w, B ≠ C w) ∧ ∀ L, core180 D L → ∃ x ∈ L, x ∉ F := by
+  let D (w : Fin (k+1) → Bool) := if w 0 then B else C (fun i => w i.succ)
+  have a (w : Fin k → Bool) : D (Fin.cons true w) = B := by simp [D]
+  refine ⟨D,fun w => by simp [D],a,fun w n => h.1 ⟨w,by rw [← n]; exact g⟩,?_⟩
+  intro L l
+  by_contra t
+  apply l.1
+  refine ⟨Fin.cons true (fun _ : Fin k => false),?_⟩
+  rw [a]
+  intro x m
+  exact g x (Classical.byContradiction fun n => t ⟨x,m,n⟩)
+
+theorem selectedV7191Boundary (δ ε : Γ₈) :
+    ∃ D : Set T₈, IsOpen D ∧ Dense D ∧
+      ∀ (k : ℕ) (C : (Fin k → Bool) → Plan178 δ ε) (F : Finset T₈), core180 C F →
+        (∃ B : Plan178 δ ε, (∀ x ∈ F, stable179 B x) ∧ ∀ w, B ≠ C w) ∨
+        ∃ x ∉ D, F = {x} ∧ ∀ Q : Plan178 δ ε, ¬ stable179 Q x := by
+  obtain ⟨D,o,d,p⟩ := selectedV7191Incidence δ ε
+  refine ⟨D,o,d,?_⟩
+  intro k C F h
+  let R := C (fun _ => false)
+  by_cases e : ∀ x ∈ F, ∃ Q : Plan178 δ ε, stable179 Q x
+  · obtain ⟨B,b,_⟩ := selectedV7191Generate R F e Set.univ isOpen_univ (fun _ _ => Set.mem_univ _)
+    exact Or.inl ⟨B,b,fun w n => h.1 ⟨w,by rw [← n]; exact b⟩⟩
+  push Not at e
+  obtain ⟨x,a,b⟩ := e
+  have z : x ∉ D := by
+    intro l
+    obtain ⟨B,u,_⟩ := p R {x} (by simpa using l)
+    exact b B (u x (Finset.mem_singleton_self _))
+  refine Or.inr ⟨x,z,?_,b⟩
+  have j : ({x} : Finset T₈) ⊆ F := Finset.singleton_subset_iff.mpr a
+  by_contra t
+  have u : ¬ F ⊆ ({x} : Finset T₈) := fun r => t (le_antisymm r j)
+  obtain ⟨w,f⟩ := h.2 _ ⟨j,u⟩
+  exact b (C w) (f x (Finset.mem_singleton_self _))
+
 #print axioms selectedV7191Germ
 #print axioms selectedV7191Independent
 #print axioms selectedV7191Generate
@@ -496,5 +564,8 @@ theorem selectedV7191Higher (K : SSet.{0}) {Z : SSet.{0}} (i : Z ⟶ Δ[n]) (g :
 #print axioms selectedV7191Step
 #print axioms selectedV7191Stop
 #print axioms selectedV7191Higher
+#print axioms selectedV7191Two
+#print axioms selectedV7191Extend
+#print axioms selectedV7191Boundary
 end
 end KUOS.Architecture.QiC60KanV7191
