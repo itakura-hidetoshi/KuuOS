@@ -795,3 +795,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.17（第357回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2940-L2944) L2940–41 33b08–09根本、2942青目、2943–44次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1024–25。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4722–26、壺・粘土・車輪・陶工・製作・生滅・果、4727–30次。定性想定と因果成立の区別。次偈の漢訳根本「即是無」と青目「即是空」を区別。
+
+### 24.18（第358回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2943-L2954) L2943–44 33b11–12根本「即是無」、2945–46独立梵24.19相当、2947–51青目「即是空」「空亦復空」、2952–54次偈寄りの青目。[校注L5111–13](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L5111-L5113) 0033005第十四偈表記、無＝空、0033006自【大】有【聖】、0033007相【大】〔－〕【聖】。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1027–28。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4727–38、車輪等に依待した施設、縁起の別称、二辺、L4741–42次。根本と注を区別、型同一への還元なし。
