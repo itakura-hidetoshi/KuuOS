@@ -763,3 +763,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.9（第349回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2892-L2905) L2894–95 32c18–19根本（24.8と同LG）、2896–2903青目両偈の釈、2904–05次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1002–1003。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4652–53根本、4654世俗不要論と応答、4657–58次。区別の必要条件と十分条件を分離。
+
+### 24.10（第350回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2903-L2911) L2903世俗不要論、2904–05 33a02–03根本、2906–09青目、2910–11次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1005–1006。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4654問答、4657–58根本、4660水を求める人の容器の譬え、4662次。漢「不得」、梵 na deśyate、青目「不可說」を区別。
