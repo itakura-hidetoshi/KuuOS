@@ -506,3 +506,5 @@
 - 24.12：[教示・準備・推定と成功集合、期限・誤報告の分離](readings/24-12.md)・[Lean実検査](verification/24-12-lean-cli-01.md)（57定理、標準公理のみ）。
 
 - 24.13：[空亦復空、誤帰属・反証・支持条件の自己適用](readings/24-13.md)・[Lean実検査](verification/24-13-lean-cli-01.md)（53定理、標準公理のみ）。
+
+- 24.14：[空義・成立可能性、観測不変・許容経路と資源制約](readings/24-14.md)・[Lean実検査](verification/24-14-lean-cli-01.md)（54定理、標準公理のみ）。
