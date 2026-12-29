@@ -1,20 +1,18 @@
 # KuuOS / 空OS research roadmap
 
-[Reviewed main `c085440078` · 27 December 2026 JST](https://github.com/itakura-hidetoshi/KuuOS/commit/c085440078a7cdad0d87000b69fd67fe565db51a) · [Overview](README.md) · [Research rules](AGENTS.md) · [Evidence and build](#7-integration-and-reproducibility)
+[Reviewed main `5ed396cfea` · 29 December 2026 JST](https://github.com/itakura-hidetoshi/KuuOS/commit/5ed396cfeaf531419dc4f2e513f449170d7264ff) · [Overview](README.md) · [Research rules](AGENTS.md) · [Evidence and build](#7-integration-and-reproducibility)
 
-**自分の観測方法を見直すとき、何を残し、どの判断を更新するか。**
+**何が変わっても再利用できる知識は何か。何が変われば、観測方法から見直す必要があるか。**
 
-空OSでは、観測の出所、局所的な判断の整合性、行為の権限を別々に記録します。今回の実験では、評価軸を一つ加えたときに新しく識別できる事例数が、軸を選ぶ手がかりになりました。規則を自動生成すること自体の利点は、まだ確認できていません。
+この研究計画では、空・縁起・二諦・中道を出発点に、局所的な観測を合わせる条件、変更の経路に残る差異、観測方法を選び直す費用を調べます。以下の優先課題は研究提案です。数理的な証明、有限探索、実装の計測、本番の実行資格を区別します。
 
-This roadmap distinguishes mathematical results, measurements and proposed tests. A proof applies under its hypotheses. A measurement belongs to the recorded workload. The proposed tests below are research priorities, with no implied release date or deployment grant.
-
-| Track | Result to build on | Next question |
+| Priority | What we can test now | Evidence needed next |
 | --- | --- | --- |
-| [Strict Kuu](#1-strict-kuu-and-the-living-engi-cycle) | Source-aware agreement | Which evidence must survive revision? |
-| [DO η](#2-dependent-origination) | Generator detection and commuting rotation defects | Can a single defect survive every available test? |
-| [Qi and C60](#3-qi-and-c60) | Finite meshes, directed witnesses and six-line transport | Which local choices extend across overlaps? |
-| [K14 and WORLD](#4-central-core-native-and-world) | Marginal coverage and local recovery | Does a new rule repay its cost on an unfamiliar stream? |
-| [CodeAI](#5-codeai) and [VerifyOS](#6-verifyos) | Reuse and claim-bound checks | Which failures would lead to false acceptance? |
+| [DO η](#2-dependent-origination) | A pentagon defect can be tested through joint observations on the same group. | Derive the one-state bound for actual minimal failures, or construct a compatible change exhibiting a nonidentity defect. |
+| [Inclusion](#mandala-inclusion) | Characterize finite reachability with an invariant trap or a decreasing rank. | Specify the transition and target, then construct an independent rank or an outside trap. |
+| [Qi and C60](#3-qi-and-c60) | Distinguish information lost by observation from a failure of the underlying geometry. | Construct compatible local repairs in the Kan model and check the remaining six-line search branches separately. |
+| [K14 and WORLD](#4-central-core-native-and-world) | Measure the extra distinctions obtained by one more observation. | Compare frozen and adaptive observers on unfamiliar streams with matched budgets. |
+| [Strict Kuu](#1-strict-kuu-and-the-living-engi-cycle) · [CodeAI](#5-codeai) · [VerifyOS](#6-verifyos) | Recover the source and hypotheses behind a decision. | Test conflicting sources, missing evidence and invalid reuse across contexts. |
 
 ## 1. Strict Kuu and the Living Engi Cycle
 
@@ -35,6 +33,20 @@ Strict Kuu uses declared replacement independently of Gray evaluation, phase and
 
 **Next test.** Compare two reports copied from a single source, two independent reports and two reports with missing provenance. Ask the same question in each case. Change one source and track which judgments require revision. Preserve the old evidence, any failed comparison and the reason for re-observation.
 
+### Mandala inclusion
+
+**包摂には、異なる記述を共存させる設計上の問いと、すべての経路が目標へ届くかという数学的な問いがあります。** The [inclusion gate](docs/MANDALA_INCLUSION_GATE_v0_1.md) retains scope, provenance, boundaries and obstructions. The [orbit supplement](docs/MANDALA_INCLUSION_GATE_ORBIT_v0_2.md) specifies the second question.
+
+For a total deterministic map $T:X\to X$ and target $C$, [`inclusionIff`](formal/KUOS/Architecture/MandalaInclusionV1.lean) proves the equivalence of three statements.
+
+1. Every start reaches $C$ in finitely many steps, including zero.
+2. No nonempty subset of $X\setminus C$ is closed under $T$.
+3. A natural-valued rank strictly decreases at every step starting outside $C$.
+
+[`boundedHit` and `localCoverage` · #4272](https://github.com/itakura-hidetoshi/KuuOS/pull/4272) give a bound from a rank and a separate coordinate result. After choosing a local phase frame and six-line ordering, each pair of residues modulo 5 and 64 occurs once per 320 consecutive integers. The example `halfObstruction` in the [README](README.md#a-small-example-of-inclusion) explains why equal readings do not determine the next reading.
+
+**次の課題**　探索が止まった地点に欠陥が残る場合があります。実際の還元規則について、欠陥が残り続ける集合を排除できるかを調べます。For a proposed defect reduction, show that a step preserves the evidence needed to recover the original conclusion. A first hitting time defined using the desired result would be circular. Staying in the target also requires forward invariance.
+
 ## 2. Dependent origination
 
 **生成子で比較を識別できることと、すべての比較経路が一致することは別の命題です。** In the notation $\eta:C\to DO(C,W,J,H)$, $W$ specifies which arrows to invert, $J$ specifies covers on $C[W^{-1}]$, and $H$ stands for higher comparison data. The declarations give the precise data for each construction. Arrows outside the chosen localization may remain directed.
@@ -45,12 +57,20 @@ Strict Kuu uses declared replacement independently of Gray evaluation, phase and
 | --- | --- |
 | [v4](formal/KUOS/Architecture/DependentOriginationEtaV4.lean) and [v64](formal/KUOS/Architecture/DependentOriginationEtaV64.lean) | A one-way example exposes a variance obstruction. The groupoid construction supports comparison across compatible atlases. |
 | [v118](formal/KUOS/Architecture/DependentOriginationEtaV118.lean), [v122](formal/KUOS/Architecture/DependentOriginationEtaV122.lean), [v125](formal/KUOS/Architecture/DependentOriginationEtaV125.lean) and [v126](formal/KUOS/Architecture/DependentOriginationEtaV126.lean) | The arbitrary-site construction proceeds through local Hom data and two extension steps. In v122, `glueParts` assembles compatible local arrows and `readGlobal` recovers their restrictions. |
+| [v141](formal/KUOS/Architecture/DependentOriginationEtaV141.lean) · [v142](formal/KUOS/Architecture/DependentOriginationEtaV142.lean) · [v143](formal/KUOS/Architecture/DependentOriginationEtaV143.lean) | On a fixed site, `coherentUniversal` supplies restriction, its inverse and comparison data given the required weights. `completeUniversal` uses small cocompleteness. For Cat-valued inputs before localization, `rawUniversal` characterizes existence of an extension up to equivalence. |
 | [v178](formal/KUOS/Architecture/DependentOriginationEtaV178.lean) and [v179](formal/KUOS/Architecture/DependentOriginationEtaV179.lean) | The tower and detection arguments leading to v180. Check the assumptions on transitions and the observation family before reusing the conclusions. |
 | [v180 R3](formal/KUOS/Architecture/DependentOriginationEtaV180.lean) · [#4206](https://github.com/itakura-hidetoshi/KuuOS/pull/4206) · [verification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52104230567) | `evaluation180` uses Yoneda evaluation at the identity. `faithful180` detects equality of parallel modifications of the specified cocontinuous extensions on generator components. |
+| [v190](formal/KUOS/Architecture/DependentOriginationEtaV190.lean) | `pent190` and `group190` relate the pentagon, vanishing of actual defects and triviality of the corresponding rotation groups. |
+| [v207](formal/KUOS/Architecture/DependentOriginationEtaV207.lean) · [v208](formal/KUOS/Architecture/DependentOriginationEtaV208.lean) | For Cat-valued changes on small cofiltered categories with the nonempty-sieve topology, common refinements supply the required comparisons. In more general targets a nontrivial central family can obstruct rigid detection. Failure of this test alone does not exhibit a pentagon defect. |
+| [v212 R2](formal/KUOS/Architecture/DependentOriginationEtaV212.lean) · [#4274](https://github.com/itakura-hidetoshi/KuuOS/pull/4274) · [checks](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52443208231) | Each bit tests membership in a kernel on one joint group. Two probes give independent bits exactly when their kernels are incomparable. Repeated readings of one anchor show why a shortest failure alone cannot force many independent bits. |
 
 ### What the universality statements quantify over
 
-**Rotation defects.** An elementary change of bracketing can leave a loop of comparisons. `path180` establishes equivalence for the specified paths. `rotations180` and `commutator180` give commutation and identity of the commutator. A commuting family can contain nonidentity elements. `detect180` and `universal180` still assume that the identity arrows on the relevant source generator values have subsingleton automorphism types. Unconditional tricategorical universality remains open.
+**固定サイトでは、許容される文脈系を余連続な拡張から復元できます。** This bicategorical result allows noninvertible site arrows. The next question concerns compatible changes of site. With four composable changes, two ways of moving between the same bracketings must give the same comparison. Rebracketing preserves the order of the changes.
+
+**五角形欠陥は実際の比較経路のずれです。** A commuting family can contain nonidentity elements. Conversely, an undetected automorphism need not be an actual defect. In v208, `pent208` separates four-step cases from propagation using square and cube witnesses on shorter intervals. In v212, `pent212` identifies coherence with `descent212`, a one-state bound for a specified anchored family under the shorter-observation hypothesis. **The general bound and unrestricted tricategorical equivalence remain open.**
+
+**研究の焦点**　[DO η と包摂の接続案 #4276](https://github.com/itakura-hidetoshi/KuuOS/pull/4276) では、より短い区間へ移る探索が停止することと、停止点で欠陥が消えることを分けて検査します。This proposal postdates the reviewed snapshot. Its proof status is tracked on the linked PR.
 
 **Towers.** `limit180` restricts the required bijectivity of transition maps to pairs appearing on coherent cones. This gives a criterion for representation. General existence of bicategorical pseudolimits requires further work.
 
@@ -58,7 +78,7 @@ Strict Kuu uses declared replacement independently of Gray evaluation, phase and
 
 ### Next tests
 
-1. At generator values with nontrivial identity automorphisms, either construct a surviving rotation defect or show that the particular construction forces it to vanish. Keep the commutator test as a separate assertion.
+1. Derive restrictions on the admissible observations from the same diagram used to produce a shortest defect. Compare lower and upper bounds on that same domain. A conditional 30-bit bound does not guarantee 30 independent tests.
 2. Build a concrete encoding for observation keys, restrictions and rule clauses. Test it against agreement, missing coverage and conflicting readings. Identify which equality is needed after transport.
 3. For policy comparisons, vary access to past costs. The v180 bound $1+B(1-1/k)/2$ concerns a fixed indistinguishable class of $k$ candidates, a free initial draw, unit switching cost and no cost feedback. A feedback-driven observation policy has different information.
 
@@ -70,11 +90,16 @@ Strict Kuu uses declared replacement independently of Gray evaluation, phase and
 
 - [Qi v7.103](formal/KUOS/Architecture/QiC60ManyOmegaV7_103.lean) and [v7.110](formal/KUOS/Architecture/QiC60RootPullbackV7_110.lean) connect higher diagrams to recovery of Five morphisms on fixed path slices. Recovery on components alone leaves higher mapping-space comparisons open.
 - [Kan v7.150 R4](formal/KUOS/Architecture/QiC60KanV7_150.lean) · [#4203](https://github.com/itakura-hidetoshi/KuuOS/pull/4203) · [verification](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52097238230). Finite rectangular meshes divide into triangle pairs. With compatible coordinates and the required face data, approximation fixes all four sides. Where the common tetrahedra exist, a patch can pass from the minimum function to the product while retaining the boundary. The termination argument counts unprocessed patches.
-- **Next tests.** Derive compatible coordinates from arbitrary supports. Prove elimination of internal edges and vertices and classify terminal sphere words. Triviality of the winding kernel and the unconditional identification $\pi_2(X,o)\cong\mathbb Z$ remain open in this development. General Milnor comparison and complete Segal conditions also require separate proofs.
+- [Kan v7.179 R2](formal/KUOS/Architecture/QiC60KanV7_179.lean) · [#4273](https://github.com/itakura-hidetoshi/KuuOS/pull/4273). In a finite Boolean family, removing an indispensable bit can prevent recovery. A local repair preserves disjoint readings. Compatible local choices assemble. The constant-loop example has a failing test plan that a single pivot change repairs.
+- **次の判定点**　任意の試験計画が成功するという主張には反例があります。各対象に適した計画が少なくとも一つあるかを調べます。Construct such a plan for every normalized pair of opposite tracks. The winding kernel, the unconditional identification of $\pi_2$ with $\mathbb Z$, the general Milnor comparison and complete Segal conditions remain open.
 
 ### Six-line observations and symmetry
 
+[Local four-image data](formal/KUOS/Architecture/QiC60ZhouyiV7_140.lean) can share one binary reading to form a trigram. Two trigrams give six lines. A separate construction uses the 12 pentagons and 20 hexagons with two orientations per face. Choosing a correspondence with 64 hexagrams does not fix a canonical numbering or a global five-phase origin.
+
 [C60 v7.148 R6](formal/KUOS/Architecture/QiC60DihedralV7_148.lean) · [#4179](https://github.com/itakura-hidetoshi/KuuOS/pull/4179). The classification with order-20 symmetry gives 768 admissible parameter values and six attaining the sharp edge score of 40. These count parameters. Computing orbits requires an additional equivalence analysis. In the transport model with a symmetric graph reachable from the root, return around every loop characterizes the existence of compatible local frames.
+
+[Known 56-edge layouts](formal/KUOS/Architecture/QiC60ConcordanceV7_145.lean) occupy nine orbits totaling 23,500,800 placements. [The symmetry bound](formal/KUOS/Architecture/QiC60CatalogueV7_147.lean) concerns the largest compatible subgroup. The unrestricted 56-edge search and the order-20 optimum answer different questions.
 
 **Next tests.** Finish the independent 56-edge search proof, including coverage of all branches and the reverse inclusion for the proposed representatives. Compare recovery with two failed faces and keep distinct readings separate. The order-20 optimum cannot settle the unrestricted count.
 
@@ -87,6 +112,12 @@ Strict Kuu uses declared replacement independently of Gray evaluation, phase and
 ## 4. Central Core Native and WORLD
 
 **本番実行資格はHOLDです。** [R64–R65](docs/KUUOS_CENTRAL_CORE_NATIVE_R64_R65_CANDIDATE.json) records no execution permission or production activation. [R36](https://github.com/itakura-hidetoshi/KuuOS/pull/3742), [R37–R60](https://github.com/itakura-hidetoshi/KuuOS/pull/3753), [R61–R63](https://github.com/itakura-hidetoshi/KuuOS/pull/3755) and [R64–R65](https://github.com/itakura-hidetoshi/KuuOS/pull/3759) document the earlier bounded native work. The K14 observation studies below do not grant external action.
+
+**観照K14以降の主経路は中枢核の研究ブランチです。** [#4275](https://github.com/itakura-hidetoshi/KuuOS/pull/4275) designates `research/minimal-core-v9-r17-native-cycle-20261208` for continued K14 research. Start from its current HEAD. Record candidates, experiments and counterexamples there. Compare dependencies and verification scope when reusing [published work on main](research/minimal_core/kansho_release/). Formal publication remains on `main`.
+
+[K14 research route](research/minimal_core/AGENTS.md) · [K14 results](https://github.com/itakura-hidetoshi/KuuOS/blob/169ded6d588290c0a1cdcd957dcbef874b5b08cb/research/minimal_core/integration/KanshoK14_Results.md) · [R85DH research record](https://github.com/itakura-hidetoshi/KuuOS/blob/169ded6d588290c0a1cdcd957dcbef874b5b08cb/research/minimal_core/design/R85DH_INDEX.md)
+
+The linked R85DH record reports a numerically checked pair of histories whose shortest distinguishing input has length 48. This is one pair. The maximum over all pairs and the question of infinitely many distinct responses remain open. This research record grants no production authority.
 
 ### The eight-word experiment
 
@@ -140,7 +171,7 @@ The [R85BZ research record](https://github.com/itakura-hidetoshi/KuuOS/commit/03
 
 ### Next experiments
 
-次の優先課題は、未知環境での再現性、規則を維持する費用、観察者を分けることで初めて得られる証拠の検証です。
+次の優先課題は、観測候補の生成と選択の効果を分けて測ることです。未経験の入力で、候補を固定した対照群と、観測に応じて候補を更新する群を比較します。誤りだけでなく、保留、再観測、復旧にかかる費用も記録します。
 
 These are proposed tests. They do not change the production gate.
 
@@ -174,6 +205,6 @@ The [R117 R3 research record](https://github.com/itakura-hidetoshi/KuuOS/pull/36
 
 The separate [4d-mass-gap theorem branch](https://github.com/itakura-hidetoshi/4d-mass-gap/tree/formal/real-hilbert-uniform-coercive-strong-limit) provides a case study in proof reuse. Keep heat-bath time distinct from Euclidean time and a fixed-lattice statement distinct from a continuum result. The continuum Yang–Mills mass gap remains open.
 
-[Previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/c085440078a7cdad0d87000b69fd67fe565db51a/README.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/c085440078a7cdad0d87000b69fd67fe565db51a/ROADMAP.md) · [Publication and attribution](README.md#publication-and-attribution)
+[Previous README](https://github.com/itakura-hidetoshi/KuuOS/blob/5ed396cfeaf531419dc4f2e513f449170d7264ff/README.md) · [Previous roadmap](https://github.com/itakura-hidetoshi/KuuOS/blob/5ed396cfeaf531419dc4f2e513f449170d7264ff/ROADMAP.md) · [Publication and attribution](README.md#publication-and-attribution)
 
 **Research, authorship and design — Hidetoshi Itakura (板倉英俊).** See [LICENSE](LICENSE).
