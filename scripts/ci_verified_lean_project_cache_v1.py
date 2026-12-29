@@ -263,7 +263,9 @@ def strict_log_ok(log):
 def overlay_omissions(build):
     """Budget before compression. Keep imports, traces and runtime IR intact."""
     total = count = 0
+    setup = []
     optional = []
+    omitted = set()
     for p in build.rglob("*"):
         info = p.lstat()
         mode = info.st_mode
@@ -275,12 +277,19 @@ def overlay_omissions(build):
         name = p.relative_to(build).as_posix()
         # Drop only regenerable outputs, largest first within each class.
         # Prefer preserving editor indexes. Never drop Lean .ir or .olean files.
-        if name.startswith("ir/") and name.endswith(".c"):
+        if name.startswith("ir/") and name.endswith(".setup.json"):
+            setup.append((info.st_size, name))
+        elif name.startswith("ir/") and name.endswith(".c"):
             optional.append((0, -info.st_size, name))
         elif name.startswith("lib/lean/") and name.endswith(".ilean"):
             optional.append((1, -info.st_size, name))
     before = total
-    omitted = set()
+    # Lake writes a per-invocation import map with runner-local paths. It is
+    # neither a compiled module nor a build trace. Discard it even for small builds.
+    for size, name in setup:
+        omitted.add(name)
+        total -= size
+        count -= 1
     for _, negative_size, name in sorted(optional):
         if total <= MAX_TAR and count <= MAX_MEMBERS:
             break
@@ -293,7 +302,7 @@ def overlay_omissions(build):
             total -= (build/sidecar).stat().st_size
             count -= 1
     need(total <= MAX_TAR and count <= MAX_MEMBERS, "required overlay exceeds restore budget")
-    print(f"LEAN_CACHE_PLAN bytes={before} packed_bytes={total} omitted={len(omitted)}")
+    print(f"LEAN_CACHE_PLAN bytes={before} expanded_bytes={total} setup_files={len(setup)} omitted={len(omitted)}")
     return omitted
 
 
