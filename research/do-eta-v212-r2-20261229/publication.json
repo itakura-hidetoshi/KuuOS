@@ -1,0 +1,382 @@
+{
+  "series": "DO eta v212 R2",
+  "publication": {
+    "main": "867c66669db1cf37dbddfa76b32fe43f40f98ee8",
+    "pr": 4274,
+    "head": "bf68cc704d4c34d33d070838b04757b60b2002e8",
+    "formal_base": "e4f80abb1389d9c9ced32a75833735b8d22e9e7b",
+    "parent_before_merge": "950e9e71fcbadf94328d616beeef28fa4467d471",
+    "parallel_delta": [
+      [
+        "formal/KUOS/Architecture/MandalaInclusionV1.lean",
+        "added"
+      ],
+      [
+        "formal/KUOS/Architecture/QiC60KanV7_179.lean",
+        "added"
+      ]
+    ],
+    "path": "formal/KUOS/Architecture/DependentOriginationEtaV212.lean",
+    "verified_blob": "21c7b4b7e2afcd6cabe9232468ea47bdbbbe20cd",
+    "validation_run": 52443208231,
+    "governance_run": 52446362064,
+    "governance": [
+      [
+        162241439289,
+        "Select impacted audit checks",
+        "success"
+      ],
+      [
+        162241667479,
+        "Strict Lean formal validation",
+        "success"
+      ],
+      [
+        162241667516,
+        "Independent Kuu core and retained public proof API",
+        "success"
+      ],
+      [
+        162241667548,
+        "Workflow consolidation integrity",
+        "success"
+      ],
+      [
+        162247259897,
+        "Governance gate and audit summary",
+        "success"
+      ]
+    ]
+  },
+  "receipt": {
+    "actual_mcp_evaluation": true,
+    "all_declarations": 36,
+    "assembly_direct_lean": true,
+    "axioms": {
+      "actualPair212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "attainable212": [
+        "propext"
+      ],
+      "base212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "basis212": [
+        "propext"
+      ],
+      "budget212": [
+        "propext"
+      ],
+      "classify212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compare212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflict212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cost212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cross212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cycle212": [],
+      "descent212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detected212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "four212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "free212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "local212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "lower212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimum212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "orbit212": [],
+      "pair212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "phase212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "points212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "read212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeated212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ring212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "separate212": [
+        "propext"
+      ],
+      "shared212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleton212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "types212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "union212": [
+        "propext"
+      ],
+      "upper212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "yin212": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "base": "abfdaaf96a6f63fca5aea93b433ff48244df1a56",
+    "candidate_blob": "21c7b4b7e2afcd6cabe9232468ea47bdbbbe20cd",
+    "candidate_head": "51db87afda9c792636bd3e59f8645380a86026b2",
+    "canonical_publication": false,
+    "exact_compared_members": {
+      "base.txt": "91bdcd05f2c4fbd22c7242609f1babcc8b332a25a90feed270557d008fdefdeb",
+      "candidate-blob.txt": "8ae73a00d52524f501d3e3fa1a5822136f437e4c9ad8f1f9732136ce3736b5d9",
+      "candidate.lean": "8e8a0ae3c64acd70a298819d7531ba466d9b206444f092e2b8924d72ffa69d3a",
+      "closure.txt": "a3df56a2e2366b98b232ec497c15638b2dd9ce14756db1abd1bda156f5f9832f",
+      "direct-axioms.json": "cbabaf1a83063dec1151809038c50961cd2f4684a60814f9410ecdfc47bc34a0",
+      "direct-receipt.json": "250f1ec54f184fbeaeea34ae0e10e252eca0d1853664464337b7388331c9d1bf",
+      "lean-version.log": "be0b4bbfcf4c040c108588190bc4e3bfc3cec16efc28e891d5c41d725483f39c",
+      "locked-dependencies.json": "81933ff8591dc69bc7804d67550ddd760d790d717402130ab16146fa4145200d",
+      "parent.lean": "7d63aac26a50b29d63503b0ba91127faf155056e4455edb7d1c739b5833674bf",
+      "parents.json": "bf7d88eb7fdbd94879e801d9e9c168cc05a1e97390fd8700234ff1bdc77d2de4",
+      "proposal.txt": "9713fa8520dea31b41bf71bfd0a870ed9681343fb16fa7ed2fa36c08d82f2392"
+    },
+    "global_strict_three_category_constructed": false,
+    "independent_ci": true,
+    "independent_runner": 1000474692,
+    "mcp_axioms": {
+      "actualPair212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "all212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "classify212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compare212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "conflict212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cost212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cross212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "detected212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "four212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "free212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "lower212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "minimum212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pair212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "pent212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "phase212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "read212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repeated212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reverse212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "ring212": [
+        "Quot.sound",
+        "propext"
+      ],
+      "shared212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "singleton212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "union212": [
+        "propext"
+      ],
+      "upper212": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "receipt_digest": "9ea5bc25c38600fc7f8577219a0b07009edff3cf431069af87fabe49672aaf2c",
+    "sandbox_runner": 1000474669,
+    "sandbox_zip_sha256": "160e5df1c0c163cbf7e571c08f535675b1d650cbe95261c8601f9f516a93559b",
+    "source_sha256": "8e8a0ae3c64acd70a298819d7531ba466d9b206444f092e2b8924d72ffa69d3a",
+    "status": "DO_ETA_V212_R2_INDEPENDENT_GREEN"
+  },
+  "metrics": {
+    "reuse": [
+      "oddFive",
+      "evenSix",
+      "poleComplement",
+      "recover209",
+      "minimal211",
+      "pent211",
+      "all211"
+    ],
+    "closure": 15172,
+    "lake": "7bdf8612d3731daf404c7e455b70d1bfceb423e1fd2089a2ba9b8dfb530d0caf",
+    "direct": "d4eccc979529e554c1d4deea49380d5cc96acde193f2045f8373c0e262de6d25",
+    "parent_olean": "f3aafd13160b55c9d93a8c06ebbb7c4dcca8343b2c7df86395731cb5771935a1"
+  },
+  "prior_attempts": [
+    {
+      "run": 52441608901,
+      "stage": "Lean coercion from subgroup to set in pair212"
+    }
+  ],
+  "scope": [
+    "One joint element per binary pattern. Observations are identity versus nonidentity in actual residual coordinates for a given extension. Chosen dart indexing is not required to be injective.",
+    "All patterns iff exclusive witnesses. Pair independence iff incomparable kernels. m independent positions and n determining positions on the same family imply m <= n.",
+    "Shared around edges obstruct simultaneous alternation of all hexagons. Four local rotation/complement types for binary pentagons. Pole exchange plus complement is involutive; no global phase is fixed.",
+    "Equality of kernels at each cross pair suffices for a 30-bit code. Minimal failure forces at least two states on any chart retaining its anchor, exactly two for repeated anchor. This is not a forced 60-bit lower bound."
+  ],
+  "open": [
+    "Derive charts with further independent coordinates and kernel relations from the diagram; no universal cross-pair equality assumed.",
+    "The one-state descent criterion is equivalent to coherence. Unconditional coherence and tricategorical universality remain open."
+  ]
+}
