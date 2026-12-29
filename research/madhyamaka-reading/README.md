@@ -510,3 +510,5 @@
 - 24.14：[空義・成立可能性、観測不変・許容経路と資源制約](readings/24-14.md)・[Lean実検査](verification/24-14-lean-cli-01.md)（54定理、標準公理のみ）。
 
 - 24.15：[過失の帰属、極小矛盾核、時刻と権限の分離](readings/24-15.md)・[Lean実検査](verification/24-15-lean-cli-01.md)（46定理、標準公理のみ）。
+
+- 24.16：[定性と因縁非依存、座標独立・許容経路・支持と来歴](readings/24-16.md)・[Lean実検査](verification/24-16-lean-cli-01.md)（51定理、標準公理のみ）。
