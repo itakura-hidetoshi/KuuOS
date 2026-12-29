@@ -566,6 +566,8 @@ theorem selectedV7192Wedge (q : N₂ _⦋m⦌) (r : N₂ _⦋n⦌) :
   let p : Fin (n+1) →o A :=
     ⟨fun i => if i = 0 then 0 else ⟨m+1+i.val,by omega⟩,by
       intro i j h
+      change (if i = 0 then (0 : A) else ⟨m+1+i.val,by omega⟩) ≤
+        (if j = 0 then (0 : A) else ⟨m+1+j.val,by omega⟩)
       by_cases z : i = 0
       · rw [if_pos z]
         exact Fin.zero_le _
