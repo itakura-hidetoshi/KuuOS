@@ -1,0 +1,142 @@
+{
+  "actual_candidate_live_reexecution_required": true,
+  "authority": false,
+  "base": "071957504b510c9e92544f9b7f08d1f2c5f2b318",
+  "base_tree": "ddfcd09f741e299d4731ccebd99e3e08dad03e76",
+  "certified_execution_main": "c9ba6e403ab71ce2fd0f9b021a09261f2a559996",
+  "certified_execution_tree": "eb12826b3ea259e30d17fd4135be8b514cb11166",
+  "current_native_execution_eligibility": "HOLD",
+  "execution_permission": false,
+  "full_live_dependency_closure_certified": false,
+  "historical_evidence_not_committed": true,
+  "historical_variants_not_new_entrypoints": true,
+  "independent_certificates": {
+    "R64": {
+      "evidence_commit": "88c78612e09cc0ee59ee4c3cd967231e4b484275",
+      "members": 652,
+      "receipt_blob": "9a52f6dc628d1488e94216ceeb3964cb4222121f",
+      "receipt_sha256": "1204c151a9d4bc302805e38b0d9a21d6bf2c333d04cd4eacad0171d317c48421",
+      "run_id": "48909665469",
+      "status": "R64_R1_LIVE_STALE_REQUEST_REJECTION_INDEPENDENT_PASS",
+      "tested_head": "e32e91eb6b03c0a30ab531c69b0a83aa66ba6a80",
+      "zip_sha256": "735095b5f63a324c9bab633baab9fa001e81d5498fbdd5453e98dac07cd6ddc4"
+    },
+    "R65": {
+      "evidence_commit": "4a3b3c6f79f358c4f82e618a3d6af1c54e9504d6",
+      "members": 694,
+      "receipt_blob": "1f108ad3dfafb32e5a0c881e1780f52ed3c1c350",
+      "receipt_sha256": "7861dfeee1a7923afbe33c2b8a7e975fabe8448a4faca9fe11067531f99e2207",
+      "run_id": "48932802407",
+      "status": "R65_R6_BOUNDED_WHOLE_CYCLE_NATIVE_INDEPENDENT_PASS",
+      "tested_head": "4255760b0d699e47d170ed8339d4a04a2ef9c3fc",
+      "zip_sha256": "61a60205a276016d0b97049a8179b2dcf92e3e425c53109e78a4c9754a7ddddf"
+    }
+  },
+  "preview_tree": "0014745305a87dbe916db05e9d9f6c093a61a441",
+  "production_activation": false,
+  "retained_prior_source_members": {
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R37_R60_CANDIDATE.json": 72,
+    "docs/KUUOS_CENTRAL_CORE_NATIVE_R61_R63_CANDIDATE.json": 9,
+    "docs/KUUOS_MINIMAL_CORE_NATIVE_V0_22_R36_CANDIDATE.json": 95
+  },
+  "sandbox_certificate": {
+    "evidence_commit": "1c805f1cd1d5aab912b3726d6177de241fb94c73",
+    "members": 691,
+    "receipt_blob": "852e1a2b2639bdf7375a931bf24267e1a8c895dd",
+    "receipt_sha256": "93357473f38ba04c549cf7b169104d46c06fe33827cac986a31aaf14648e02c3",
+    "run_id": "48931342304",
+    "status": "R65_R6_BOUNDED_WHOLE_CYCLE_NATIVE_SANDBOX_PASS",
+    "tested_head": "29f25121b8ec7dff9b7b8d5768a26a58075ed43d",
+    "zip_sha256": "a703a58b0b21d3a698f9ec8b4d1d6f72f34ae6ff120897384b0a34f9cfbd4236"
+  },
+  "schema": "kuuos-central-core-native-r64-r65-scoped-source-review-candidate-v1",
+  "scope": "SCOPED_NATIVE_RESEARCH_SOURCE_REVIEW_ONLY",
+  "source_evidence_head": "4a3b3c6f79f358c4f82e618a3d6af1c54e9504d6",
+  "source_members": {
+    "research/minimal_core/integration/r64_live_stale_request_rejection.py": {
+      "activation": false,
+      "git_blob": "5b0f3a3d7725a45ea3b67743595f1f2ca6c5edcc",
+      "mode": "100644",
+      "role": "certified_scoped_replay",
+      "sha256": "3b018e53a90f106a3a999dad579e0df796aaa829c2eb3b67e9cc9062791fb8f6",
+      "stage": 64,
+      "top_level_statements": 56
+    },
+    "research/minimal_core/integration/r64_live_stale_request_rejection_independent.py": {
+      "activation": false,
+      "git_blob": "fed17406b94d10b8f67648fc94f10431caa1e92d",
+      "mode": "100644",
+      "role": "certified_independent_verifier",
+      "sha256": "1fc094e29f9944fdb01f00006a539295dbf93ff3c2525238abb4eee2516e6a7d",
+      "stage": 64,
+      "top_level_statements": 49
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native.py": {
+      "activation": false,
+      "git_blob": "8634a9358594b67a0ada3282d3cb93190cf57bbc",
+      "mode": "100644",
+      "role": "retained_failed_historical_variant",
+      "sha256": "fe0a95e1a95feca05889eab0dc35b8c2024c08541b0b2ce75ac15220b2f2bbf1",
+      "stage": 65,
+      "top_level_statements": 61
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native_r2.py": {
+      "activation": false,
+      "git_blob": "cf7641f9a12b6aa7e7a417dff5f99b018c0f5717",
+      "mode": "100644",
+      "role": "retained_observer_and_final_verifier_from_failed_cycle",
+      "sha256": "690b1e47c5a7759c31c303a19fdd05436ab33fd24cc5d1f018904e6290d163bb",
+      "stage": 65,
+      "top_level_statements": 75
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native_r3.py": {
+      "activation": false,
+      "git_blob": "6d02f84899f46bc2704bc6fa41c02b0d3763b113",
+      "mode": "100644",
+      "role": "retained_fault_verifier_from_failed_cycle",
+      "sha256": "8fe12c90eb953384a5a5e2db0678e4baa11946cecde49c9d934bc33afc8f2b32",
+      "stage": 65,
+      "top_level_statements": 37
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native_r4.py": {
+      "activation": false,
+      "git_blob": "1d6276682d32aa52fcf377976f68bb2c56c17609",
+      "mode": "100644",
+      "role": "retained_failed_historical_variant",
+      "sha256": "016bdd332c00549d6696edd99343a12302389bffd63f20b592c44141a9b29fec",
+      "stage": 65,
+      "top_level_statements": 53
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native_r5.py": {
+      "activation": false,
+      "git_blob": "dbd61e02698245256a1735f442cd3665155c24a4",
+      "mode": "100644",
+      "role": "retained_failed_historical_variant",
+      "sha256": "e1188a66384db30b4c96a997180e4e29c0e16bb232a258289d83547bdfe4e5d9",
+      "stage": 65,
+      "top_level_statements": 70
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native_r6.py": {
+      "activation": false,
+      "git_blob": "bb303d47f3c80d37e4bef189d1d7df483e088b41",
+      "mode": "100644",
+      "role": "certified_bounded_cycle_replay",
+      "sha256": "60ff8ddbb2d5e3f17c56d5b97019eec131cf48e36c960980ac20dc511cf4cb70",
+      "stage": 65,
+      "top_level_statements": 89
+    },
+    "research/minimal_core/integration/r65_bounded_whole_cycle_native_r6_independent.py": {
+      "activation": false,
+      "git_blob": "5480fcb289a031fe3743b397355dc3eda96dcb85",
+      "mode": "100644",
+      "role": "certified_independent_verifier",
+      "sha256": "aaf39b183680391836c35127e3eb17c24a3b70a506764af826475821495ea66d",
+      "stage": 65,
+      "top_level_statements": 47
+    }
+  },
+  "whole_cycle_cpu_limit_usec": 180000000,
+  "whole_cycle_service_limit_usec": 10000000,
+  "whole_cycle_supervisor_limit_usec": 5000000,
+  "whole_cycle_wall_limit_ns": 240000000000
+}
