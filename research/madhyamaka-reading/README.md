@@ -520,3 +520,5 @@
 - 24.19：[普遍範囲、変化証人移送と有限prefixの限界、非循環的自己適用・最小不動点](readings/24-19.md)・[Lean実検査](verification/24-19-lean-cli-01.md)（57定理、標準公理のみ）。
 
 - 24.20：[不空から生滅否定への帰謬、有限経路・実行・観測範囲](readings/24-20.md)・[Lean実検査](verification/24-20-lean-cli-01.md)（63定理、標準公理のみ）。
+
+- 24.21：[苦諦・無常、介入と時間、生成・維持・消去・評価・観測](readings/24-21.md)・[Lean実検査](verification/24-21-lean-cli-01.md)（67定理、標準公理のみ）。
