@@ -180,7 +180,7 @@ def diag187 (δ ε : Γ₈) := interior {y | e₈ δ y = e₈ ε y}
 theorem selectedV7187Maximal (x : T₈) :
     x ∈ diag187 δ ε ↔ ∃ U : Set T₈, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U, e₈ δ y = e₈ ε y := by
   constructor
-  · exact fun h => ⟨diag187 δ ε,isOpen_interior,h,fun _ k => interior_subset k⟩
+  · exact fun h => ⟨diag187 δ ε,isOpen_interior,h,fun _ k => interior_subset (s := {y | e₈ δ y = e₈ ε y}) k⟩
   rintro ⟨U,o,m,h⟩
   exact interior_maximal (fun y k => h y k) o m
 
@@ -190,7 +190,7 @@ theorem selectedV7187Generate (δ ε : Γ₈) :
   obtain ⟨A,d⟩ := selectedV7182Bulk δ ε
   let S := diag187 δ ε
   have o : IsOpen S := isOpen_interior
-  obtain ⟨R,l,_,s,k⟩ := selectedV7185Collapse A S o (fun _ h => interior_subset h)
+  obtain ⟨R,l,_,s,k⟩ := selectedV7185Collapse A S o (fun _ h => interior_subset (s := {y | e₈ δ y = e₈ ε y}) h)
   have a : S ⊆ bulk182 R := interior_maximal (fun y m => s y m) o
   refine ⟨R,?_,a,l⟩
   have i : bulk182 A ∩ interior Sᶜ ⊆ bulk182 R := by
@@ -198,7 +198,7 @@ theorem selectedV7187Generate (δ ε : Γ₈) :
     intro y h
     apply k y (interior_subset h.1)
     intro f
-    exact False.elim ((show y ∉ closure S by rw [← interior_compl]; exact h.2) f.1)
+    exact False.elim ((show y ∈ (closure S)ᶜ by rw [← interior_compl]; exact h.2) f.1)
   intro x
   apply mem_closure_iff.mpr
   intro W w m
@@ -247,21 +247,57 @@ theorem selectedV7187Boundary (d : Dense (bulk182 P)) (S : Set T₈)
   obtain ⟨j,v,p⟩ := u
   change R₇ N₂ (P.cell j) (value181 P j b t v) = _
   rw [selectedV7181Limit P _ l s j v p b t a]
-  by_contra ne
-  obtain ⟨U,V,i,g,r,e,w⟩ := t2_separation ne
-  have n := ((selectedV7181Stable R x).mp s b t a).preimage_mem_nhds (i.mem_nhds r)
-  have ce : ContinuousAt (e₈ δ) x := (e₈ δ).continuous.continuousAt
-  have f := ce.preimage_mem_nhds (g.mem_nhds e)
-  obtain ⟨y,⟨j₁,j₂⟩,z,q⟩ := mem_closure_iff_nhds.mp (h x m b t a) _ (Filter.inter_mem n f)
-  have m₁ : obs181 R b t y ∈ U := j₁
-  rw [← l y z b t a,q] at m₁
-  exact Set.disjoint_left.mp w m₁ j₂
+  let D := {y | y ∈ trace182 P ∧ obs181 P b t y = e₈ δ y}
+  let F := ⋃ i, Prod.fst '' closure (raw181 P D i)
+  have cl : IsClosed F := isClosed_iUnion_of_finite fun i =>
+    ((isClosed_closure (s := raw181 P D i)).isCompact.image continuous_fst).isClosed
+  have sub : D ⊆ F := fun y e => Set.mem_iUnion.mpr
+    ⟨P.idx y,⟨y,data181 P (P.idx y) y⟩,subset_closure ⟨e,rfl,rfl⟩,rfl⟩
+  obtain ⟨j,⟨y,u⟩,hl,he⟩ := Set.mem_iUnion.mp (closure_minimal sub cl (h x m b t a))
+  change y = x at he
+  subst y
+  refine (selectedV7185Limit P D s j u hl b t a
+    (Filter.Eventually.of_forall fun y hy => l y hy.1 b t a)).symm.trans ?_
+  let f := e₈ δ
+  let g := value181 P j b t
+  have c : ContinuousAt f x := (e₈ δ).continuous.continuousAt
+  have m : (x,g u) ∈ closure ((fun z : T₈ × Triple j => (z.1,g z.2)) '' raw181 P D j) :=
+    image_closure_subset_closure_image
+      (continuous_fst.prodMk ((selectedV7181Value P j b t).comp continuous_snd)) ⟨(x,u),hl,rfl⟩
+  by_contra bad
+  have o : IsOpen ((R₇ N₂ (P.cell j)) ⁻¹' ({f x} : Set X₀)ᶜ) := by
+    obtain ⟨i,q,v,e⟩ := selectedV7143Present (K := N₂) (f x)
+    have z := selectedV7167Image (K := N₂) q {v} isClosed_singleton
+    rw [Set.image_singleton,e] at z
+    exact z.isOpen_compl.preimage (R₇ N₂ (P.cell j)).continuous
+  obtain ⟨S,k,w,z⟩ := local_compact_nhds (o.mem_nhds (show g u ∈ _ from bad))
+  have a₁ := selectedV7167Image (K := N₂) (P.cell j) S z.isClosed
+  have n : f x ∈ ((R₇ N₂ (P.cell j)) '' S)ᶜ := by
+    rintro ⟨v,hv,e⟩
+    exact w hv e
+  have y := c.preimage_mem_nhds (a₁.isOpen_compl.mem_nhds n)
+  have hd : ∀ᶠ y in 𝓝 x, y ∈ D → obs181 P b t y = e₈ δ y :=
+    Filter.Eventually.of_forall fun _ h₁ => h₁.2
+  have p : ((f ⁻¹' ((R₇ N₂ (P.cell j)) '' S)ᶜ) ∩
+      {v | v ∈ D → obs181 P b t v = e₈ δ v}) ×ˢ S ∈ 𝓝 (x,g u) := by
+    rw [nhds_prod_eq]
+    exact Filter.prod_mem_prod (Filter.inter_mem y hd) k
+  obtain ⟨_,⟨⟨hy,eq⟩,hs⟩,⟨v,r⟩,⟨d,e,hr⟩,rfl⟩ := mem_closure_iff_nhds.mp m _ p
+  change r = data181 P j v at hr
+  subst r
+  apply hy
+  refine ⟨_,hs,?_⟩
+  change R₇ N₂ (P.cell j) (value181 P j b t (data181 P j v)) = e₈ δ v
+  change P.idx v = j at e
+  subst j
+  exact eq d
+
 
 theorem selectedV7187Repair (d : Dense (bulk182 P)) (S : Set T₈)
     (o : IsOpen S) (a : S ⊆ diag187 δ ε)
     (c : ∀ x, fixed183 P x → x ∈ S) (h : contact187 P S) :
     ∃ R : Plan178 δ ε, good178 R ∧ ∀ y ∈ S, ∀ b t, obs181 R b t y = e₈ δ y := by
-  obtain ⟨R,l,_,k⟩ := selectedV7186Repair P d S o (fun _ m => interior_subset (a m))
+  obtain ⟨R,l,_,k⟩ := selectedV7186Repair P d S o (fun _ m => interior_subset (s := {y | e₈ δ y = e₈ ε y}) (a m))
     (selectedV7187Boundary P d S o c h)
   refine ⟨R,(selectedV7179Local R).mpr ?_,l⟩
   intro y
