@@ -719,3 +719,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 23.23（第338回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2842-L2849) L2842–43（32a26–27）根本、2844–47（32a28–32b01）青目・十二因縁還滅、2848–49次偈。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L972–973。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4469導入、4473–74根本、4476–79釈（身根と有色根）、4480次反論。前半奪格、後半処格絶対、時刻・更新規則未指定。
+
+### 23.24（第339回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2848-L2854) L2848–49 32b02–03根本、2850–52青目・次側導入、2853–54次偈。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L974–975。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4480–81先行反論、4483–84根本、4485釈、4486次。自性実有と断、kasyacit帰属・kaḥ行為主体。注釈の比喩を根本に帰属させない。
