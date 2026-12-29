@@ -1,0 +1,20 @@
+name: Cache pack diagnostic
+on:
+  push:
+    branches: [validation/cache-pack-diagnostic-162506002006]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read only canonical cache pack failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162506002006" | jq -e '.run_id==52524467508 and .head_branch=="main"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/162506002006/logs" > "$RUNNER_TEMP/log"
+          grep -E 'LEAN_CACHE_PLAN|Error:|Miss:|Traceback|ci_verified_lean_project_cache_v1.py", line|##.error.' "$RUNNER_TEMP/log" | tail -18 | cut -c1-330
