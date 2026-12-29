@@ -735,3 +735,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.2（第342回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2861-L2875) L2861–62根本32b15–16、2863–64次偈、2874–75青目32b28–29。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L983–984、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4553前段、4555導入、4556–57根本、4559釈、4561–63次。漢苦集滅道、梵苦集道滅、列挙順を時間順にしない。問者の反論。
+
+### 24.3（第343回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2863-L2878) L2863–64根本32b17–18、L2865–66次、L2875–77青目32b29–c01。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L985–986。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4561導入、4562–63根本、4565–66次、4569注釈四果、4571以降十五心等。漢得向・梵phalasthā/pratipannakāḥ、根本と注釈を分離。問者の反論。
