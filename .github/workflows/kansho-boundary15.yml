@@ -1,0 +1,111 @@
+
+name: KuuOS grounded recall
+run-name: Boundary15 r2
+on:
+  push:
+    branches:
+      - validation/kansho-boundary15-r2-20261230
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [primary, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 90
+          persist-credentials: false
+      - name: Materialize pinned canonical worktree from full omega
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor 34a6ef8dcbb37676d2621b356b1e73993d1ade96 HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+          test "$(git -C canonical rev-parse HEAD)" = 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-34a6ef8dcbb37676d2621b356b1e73993d1ade96
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+
+
+
+          out="$RUNNER_TEMP/kansho-ground"
+          mkdir -p "$out"
+          # Latest verified archive known to fit the 12 GiB extraction bound.
+          (
+            git merge-base --is-ancestor 85f50ba52bf7149f628b9a9dfd1c819b0740ec96 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+            git switch --detach 85f50ba52bf7149f628b9a9dfd1c819b0740ec96
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18209989303" > "$out/cache-artifact.json"
+            jq -e '.id == 18209989303 and .size_in_bytes == 891793563 and .digest == "sha256:0b5e54d882168ce14316a4e433205b545c001f3b4286006c0c8c94400c6798a8" and .workflow_run.id == 52677493540 and .workflow_run.head_sha == "85f50ba52bf7149f628b9a9dfd1c819b0740ec96" and .expired == false' "$out/cache-artifact.json"
+            GITHUB_SHA=85f50ba52bf7149f628b9a9dfd1c819b0740ec96 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 85f50ba52bf7149f628b9a9dfd1c819b0740ec96 2>&1 | tee "$out/cache-restore.log"
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 18209989303
+            git switch --detach 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+          )
+          test "$(git rev-parse HEAD)" = 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/kansho-ground"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"kansho-ground"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          cat /proc/sys/kernel/random/boot_id
+          cp ../proposal/Boundary15.lean .
+          lake env lean -DwarningAsError=true Boundary15.lean 2>&1 | tee "$out/checked"
+          test "$(grep -c axioms "$out/checked")" = 9
+          sha256sum Boundary15.lean
+          LC_ALL=C sort dcg-names.txt | sha256sum
