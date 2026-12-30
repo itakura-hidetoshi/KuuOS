@@ -570,3 +570,5 @@
 - 25.3：[六否定、縄蛇の譬え、実対象の消失と誤認訂正・観測被覆](readings/25-03.md)・[Lean実検査](verification/25-03-lean-cli-01.md)（62定理、標準公理のみ）。
 
 - 25.4：[有と老死相、停止原因と独立介入・第三条件の識別限界](readings/25-04.md)・[Lean実検査](verification/25-04-lean-cli-01.md)（52定理、標準公理のみ）。
+
+- 25.5：[有為と無為、生成・維持・不変性・来歴依存](readings/25-05.md)・[Lean実検査](verification/25-05-lean-cli-01.md)（57定理、標準公理のみ）。
