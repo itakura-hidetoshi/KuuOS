@@ -1,0 +1,38 @@
+name: KuuOS grounded recall
+run-name: Block17 r1
+on:
+  push:
+    branches:
+      - validation/kansho-block17-r1-20261230
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [primary, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          persist-credentials: false
+      - name: Install pinned Lean
+        working-directory: proposal
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Kernel verification
+        run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          out="$RUNNER_TEMP"
+          mkdir -p check/support
+          cd check
+          cp ../proposal/lean-toolchain .
+          lean --version | grep -F '4.30.0-rc2'
+          cp ../proposal/Block17.lean .
+          lean -DwarningAsError=true -o support/Block17.olean Block17.lean 2>&1 | tee "$out/checked"
+          test "$(grep -c axioms "$out/checked")" = 10
+          sha256sum Block17.lean
+          LC_ALL=C sort dcg-names.txt | sha256sum
