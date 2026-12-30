@@ -851,3 +851,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.31（第371回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3009-L3019) L3009後半–3011問、3012–13 34a20–21根本、3014–15青目、3016–17次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1062–63。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4839–49 Pp223、菩提一切智と無所依の帰結。自性仮定の帰謬、相互含意、因果識別・生成を区別。
+
+### 24.32（第372回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3016-L3021) L3016–17 34a24–25根本、3018–19青目、3020–21次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1065–66。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4851–55、成仏以前の非仏の自性が転じ得ないとの帰謬。現在非目標・指定遷移の不変性・努力・到達証人・新規手段・権限を区別。
