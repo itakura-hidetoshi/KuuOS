@@ -887,3 +887,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.40（第380回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3058-L3068) L3058–59 34c06–07根本、3060–64青目、3065–68次品冒頭。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1087–88。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4915–23、後続L4925以降引用。漢訳の見佛は根本梵文に明示なし。四諦の共同支持と独立橋。
+
+### 25.1（第381回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3065-L3076) L3065標題、3066問、3067–68 34c15–16根本、3069–72青目、3073–74次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1090–91。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4934–45 問者、有余依と無余依。比較の来歴、実行、欠測、安定の区別。
