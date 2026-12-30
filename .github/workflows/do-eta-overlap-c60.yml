@@ -1,0 +1,812 @@
+name: KuuOS DO eta validation
+run-name: DO eta PrimeOverlap R1
+on:
+  push:
+    branches:
+      - validation/do-eta-overlap-c60-r1-20261231
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Materialize exact first parent without a second network checkout
+        run: |
+          set -euo pipefail
+          test "$(git -C proposal rev-parse HEAD^)" = ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" ae44ec875eba1557c1bee2a09025a4d2fd63096b
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 87a129ce454a5222a624a8129c483c9d29f04f01
+          git -C canonical rev-parse HEAD^{tree} | tee "$out/base-tree.txt"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean)" = 2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV127.lean)" = f01b00b97a006bfc9de796489ff562ef2b42f909
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18236855038" > "$out/catalog.json"
+          jq -e '.id==18236855038 and .size_in_bytes==7382050 and .workflow_run.id==52739192583 and .workflow_run.head_sha=="951029245315161e9f0b01033dd4d84c707446d2" and .digest=="sha256:c866e56fd732cff7986a72d587ac27497889574b9412c8c3631ae30026998371" and .expired==false' "$out/catalog.json"
+          test "$(git -C canonical rev-parse HEAD:formal)" = "$(git -C proposal rev-parse ae44ec875eba1557c1bee2a09025a4d2fd63096b:formal)"
+          git -C canonical rev-parse HEAD:formal | tee "$out/formal-tree.txt"
+          test "$(git -C canonical rev-parse HEAD:lean)" = e96df2a7e90a22bdfbea790e46bef4bad4d3eede
+          cp "proposal/formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean" "$out/candidate.lean"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cand=(Path(os.environ["RUNNER_TEMP"])/"do-eta"/"candidate.lean").read_text()
+          import re
+          assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+          PY
+          test "$(git hash-object "$out/candidate.lean")" = 87a129ce454a5222a624a8129c483c9d29f04f01
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/DependentOriginationExactHigherAdmissibleV4_50.lean)" = caba209d1a9c42c617dd52635f5fc3d09dda2c21
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV66.lean)" = 78a1be3673f49d43e4d22b21a29609cc9f3c6585
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean)" = cbb1de63e881540ee16e144c20289ddeea7e4611
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV217.lean)" = fd87c54f03efb756ead41dc6037222d00b93e102
+          cp canonical/formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean "$out/parent.lean"
+          printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV66.lean":"78a1be3673f49d43e4d22b21a29609cc9f3c6585","formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean":"93233de22ceed82ffe639c65679d34298a96d25d","formal/KUOS/Architecture/DependentOriginationEtaV127.lean":"f01b00b97a006bfc9de796489ff562ef2b42f909"}' > "$out/parents.json"
+          test "$(git -C proposal rev-parse HEAD^)" = ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          test "$(git -C proposal rev-parse HEAD)" = "$GITHUB_SHA" 
+      - name: Restore verified current canonical cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gate="$(mktemp -d "$RUNNER_TEMP/eta-restore.XXXXXXXX")"
+          echo "ETA_RESTORE_GATE=$gate" >> "$GITHUB_ENV"
+          (
+            export GITHUB_OUTPUT="$gate/output"
+            trap 'echo "$?" > "$gate/status.tmp"; mv "$gate/status.tmp" "$gate/status"' EXIT
+            set -euo pipefail
+            out="$RUNNER_TEMP/do-eta"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/52705282365" > "$out/cache-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18221766882" > "$out/cache-artifact.json"
+            jq -e '.id == 52705282365 and .head_sha == "e7adebdec73f4acdcc651335659d102dc9e4f76f" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+            jq -e '.id == 18221766882 and .size_in_bytes == 900268771 and .digest == "sha256:3c6f5e03e2b2227113f94c0accde75055c99d2c6f428205ece9c55cfd2139fa3" and .workflow_run.id == 52705282365 and .workflow_run.head_sha == "e7adebdec73f4acdcc651335659d102dc9e4f76f" and .expired == false' "$out/cache-artifact.json"
+            git worktree add --detach "$GITHUB_WORKSPACE/prior" e7adebdec73f4acdcc651335659d102dc9e4f76f
+            git diff --name-only e7adebdec73f4acdcc651335659d102dc9e4f76f HEAD -- formal lean lakefile.lean lake-manifest.json lean-toolchain | tee "$out/parent-delta.txt"
+            printf '%s\n' formal/KUOS/Architecture/DependentOriginationEtaPrimeDescent.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeNorm.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeRelay.lean formal/KUOS/Architecture/QiC60KanV7_206.lean formal/KUOS/Architecture/QiC60KanV7_207.lean formal/KUOS/Architecture/QiC60KanV7_208.lean formal/KUOS/Architecture/QiC60KanV7_209.lean formal/KUOS/Architecture/QiC60KanV7_210.lean formal/KUOS/Architecture/QiC60KanV7_211.lean formal/KUOS/Architecture/QiC60KanV7_212.lean formal/KUOS/Architecture/QiC60KanV7_213.lean formal/KUOS/Architecture/QiC60KanV7_214.lean formal/KUOS/Architecture/QiC60KanV7_215.lean formal/KUOS/Architecture/QiC60KanV7_216.lean > "$out/expected-delta.txt"
+            cmp "$out/parent-delta.txt" "$out/expected-delta.txt"
+            git diff --exit-code --diff-filter=CDMRTUXB e7adebdec73f4acdcc651335659d102dc9e4f76f HEAD -- formal lean lakefile.lean lake-manifest.json lean-toolchain
+            git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f^{tree} > "$out/prior-tree.txt"
+            git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f:formal > "$out/prior-formal.txt"
+            git show e7adebdec73f4acdcc651335659d102dc9e4f76f:formal/KUOS/Architecture/DependentOriginationEtaPrimeSignal.lean > "$out/prior-lean.txt"
+            (cd "$GITHUB_WORKSPACE/prior" && GITHUB_SHA=e7adebdec73f4acdcc651335659d102dc9e4f76f python3 scripts/ci_verified_lean_project_cache_v1.py restore --base e7adebdec73f4acdcc651335659d102dc9e4f76f) 2>&1 | tee "$out/cache-restore.log"
+            mkdir -p .lake
+            mv "$GITHUB_WORKSPACE/prior/.lake/build" .lake/build
+            mkdir -p .lake
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 18221766882
+          ) </dev/null >"$gate/restore.log" 2>&1 &
+      - name: Restore dependency workspace
+        timeout-minutes: 14
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Reuse dependencies only from the workspace cache
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/.lake
+          if [[ -d .lake/packages && ! -L .lake/packages ]]; then
+            test ! -e canonical/.lake/packages
+            mv .lake/packages canonical/.lake/packages
+          fi
+          # The project build is supplied only by the verified main artifact.
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Require verified cache before parent build
+        id: cache
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          gate="$ETA_RESTORE_GATE"
+          until test -f "$gate/status"; do sleep 1; done
+          cat "$gate/restore.log"
+          test "$(cat "$gate/status")" = 0
+          grep -Fxq 'restored=true' "$gate/output"
+          echo 'restored=true' >> "$GITHUB_OUTPUT"
+      - name: Verify pins, materialize missing parent target, and check actual import
+        timeout-minutes: 55
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18222634347" > "$out/parent-artifact.json"
+          jq -e '.id==18222634347 and .workflow_run.id==52707233008 and .workflow_run.head_sha=="07ff634041dac0587c331e0a1417ace08419947f" and .digest=="sha256:68bbed521bb6e98dc07fac3fdededcf2f99295e5e4b8055fa17644eb52eb5d9b" and .expired==false' "$out/parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18222634347/zip" > "$RUNNER_TEMP/parent.zip"
+          echo "68bbed521bb6e98dc07fac3fdededcf2f99295e5e4b8055fa17644eb52eb5d9b  $RUNNER_TEMP/parent.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib, tarfile, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=root/"do-eta"
+          with zipfile.ZipFile(root/"parent.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              assert z.read("base.txt").decode().strip()=="e7adebdec73f4acdcc651335659d102dc9e4f76f"
+              for src,dst in [("base-tree.txt","prior-tree.txt"),("formal-tree.txt","prior-formal.txt"),("parent.lean","prior-lean.txt")]:
+                  assert z.read(src)==(out/dst).read_bytes(),src
+              for n in ["locked-dependencies.json","lean-version.log"]:
+                  assert z.read(n)==(out/n).read_bytes(),n
+              assert z.read("proposal.txt").decode().strip()=="07ff634041dac0587c331e0a1417ace08419947f"
+              (out/"pinned-parent-olean.sha256").write_bytes(z.read("parent-olean.sha256"))
+              z.extract("delta.tar.gz",root)
+          with tarfile.open(root/"delta.tar.gz","r:gz") as t:
+              for item in t.getmembers():
+                  p=pathlib.PurePosixPath(item.name)
+                  assert item.isfile() and p.parts[:2]==(".lake","build") and ".." not in p.parts
+              t.extractall(".",filter="data")
+          PY
+          sha256sum -c "$out/pinned-parent-olean.sha256"
+          # Use only the published R8 source and independently certified import.
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18234540290/zip" > "$RUNNER_TEMP/focus.zip"
+          echo "632ecb114ba55e3ade6774c74a1324fa9575d29c85ab0db563f8d39130764765  $RUNNER_TEMP/focus.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import json,hashlib,os,zipfile
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          out=root/"do-eta"
+          with zipfile.ZipFile(root/"focus.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              rec=json.loads(z.read("independent-receipt.json"))
+              assert rec.pop("receipt_digest")=="4eed11a4c34b8c05c2982bf97bc28ce62505cd36092e4c6d4989b25d549c3858"
+              assert hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="4eed11a4c34b8c05c2982bf97bc28ce62505cd36092e4c6d4989b25d549c3858"
+              assert rec["status"]=="DO_ETA_FOCUS_R8_INDEPENDENT_GREEN"
+              assert z.read("candidate.lean")==Path("formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean").read_bytes()
+              assert rec["candidate_blob"]=="2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31"
+              for n in ["locked-dependencies.json","lean-version.log"]:
+                  assert z.read(n)==(out/n).read_bytes()
+              data=z.read("lake.olean")
+              assert hashlib.sha256(data).hexdigest()=="2d72b2937338e2e84a1a1dca33f5fe5cf58ae13e857b0d41471798bc1c79da91"
+              Path(".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeFocus.olean").write_bytes(data)
+          PY
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Group/Basic.olean ]]; then
+            lake build Mathlib.Topology.Algebra.Group.Basic
+          fi
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaPrimeFocus' 'import Mathlib.Topology.Algebra.Group.Basic' 'import KUOS.Architecture.DependentOriginationEtaV127' 'import KUOS.DependentOriginationExactHigherAdmissibleV4_50' > "$out/ImportProbe.lean"
+          start=$SECONDS
+          if lake env lean "$out/ImportProbe.lean" > "$out/parent-check.log" 2>&1; then
+            echo verified_cache_import > "$out/parent-materialization-mode.txt"
+            cp "$out/parent-check.log" "$out/parent-build.log"
+          else
+            printf '%s\n' targeted_lake_materialization > "$out/parent-materialization-mode.txt"
+            timeout -k 15s 3000s lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build Mathlib.Topology.Compactness.Compact Mathlib.GroupTheory.FiniteAbelian.Basic KUOS.Architecture.DependentOriginationEtaMandalaV1 KUOS.Architecture.QiC60PhaseRecoveryV7_139 KUOS.Architecture.DependentOriginationEtaV148 KUOS.Architecture.DependentOriginationEtaV149 KUOS.Architecture.DependentOriginationEtaPrimeFocus KUOS.Architecture.DependentOriginationEtaV217 KUOS.Architecture.DependentOriginationEtaV66 KUOS.Architecture.DependentOriginationEtaV127 KUOS.DependentOriginationExactHigherAdmissibleV4_50 2>&1 | tee "$out/parent-build.log" | tail -n 6
+          fi
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          printf 'build_and_import_seconds=%s\n' "$((SECONDS-start))" | tee "$out/parent-timing.txt"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeNorm.lean)" = 0d53ed0c62b13d45b54f53d28b3939a0c869c53c
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeDescent.lean)" = 8ca74c0355aeb2f4846c6f9f783229c0cabc35a6
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeRelay.lean)" = a2b3a1f8161f87727b2acec8b398103041e0f2af
+
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,zipfile,hashlib,json,os,io
+          pins=[["Norm",18240430533,"sha256:52da40af9dbf57a02445132af9b5cefc4388e35019663fe16c4a7f8f2b4238ea","a0fb8e0a95fe28aed17de4cc7c1ea99a86f2df6af07ea9e4369fcbff7f1898e0","6b204f4a2809ed4127a20cefbad039329ef01e0746105df322241d3c4f22e997","0d53ed0c62b13d45b54f53d28b3939a0c869c53c"],["Descent",18244437342,"sha256:386329cbd362875157648a7b751c6ba78e3e2b4f4856d99e639b672209eae38b","01534c238ed10eb02b0967fa4def9247e46d65f8e94b5c2e9c16fe13217f9449","aebba2c45be4a2c2f5d5a7e3bd7bfba2ec34c3f25d9aabd5bb63461b6f26d5fc","8ca74c0355aeb2f4846c6f9f783229c0cabc35a6"],["Relay",18250050370,"sha256:e15da8a1b60c9fa7859956560b155372b0f82fcd649baa16ed7779f6ef49dddc","ab278eea4cfcf0e72c246e8e6c65acc4f7df18c38c808da1afbccd69a75a606b","dd663629241ac62ffcc83077d75e07e3e2cb7be5ac4989827a2b02c12a127e88","a2b3a1f8161f87727b2acec8b398103041e0f2af"],["Incidence",18255996693,"sha256:1caee942d773f90e8c799e8818a1c6919f166c93daee810ddbf48dc71f61da24","fa3db7188c6fa44a0aa588a0a8566f0cb8720ee7fefdfd7a4ef49b2d15403c26","b61fe951c393fb788dac4baee74ee2e51d68eaca8bd9c8a8b90cc7d44d853a05","93233de22ceed82ffe639c65679d34298a96d25d"]]
+          out=Path(os.environ['RUNNER_TEMP'])/'do-eta'
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          for name,ident,digest,receipt,olean,blob in pins:
+              data=subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(ident)+'/zip'])
+              assert 'sha256:'+sha(data)==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+                  rec=json.loads(z.read('independent-receipt.json'))
+                  assert rec.pop('receipt_digest')==receipt==sha(json.dumps(rec,sort_keys=True,separators=(',',':')).encode())
+                  assert rec['independent_ci'] and rec['actual_mcp_evaluation'] and rec['candidate_blob']==blob
+                  stem='KUOS/Architecture/DependentOriginationEtaPrime'+name
+                  src='formal/'+stem+'.lean'
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+src],text=True).strip()==blob
+                  assert z.read('candidate.lean')==Path(src).read_bytes()
+                  for item in ['lean-version.log','locked-dependencies.json']:
+                      assert z.read(item)==(out/item).read_bytes()
+                  raw=z.read('lake.olean')
+                  assert sha(raw)==olean
+                  Path('.lake/build/lib/lean/'+stem+'.olean').write_bytes(raw)
+                  print('CERTIFIED_PARENT',name,blob,olean)
+          PY
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.olean .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV127.olean > "$out/parent-olean.sha256"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean)" = 2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV127.lean)" = f01b00b97a006bfc9de796489ff562ef2b42f909
+          git diff --exit-code
+      - name: Check integer characters, prime tests and C60 norm descent
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          target="formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+
+          df -h .
+          (while sleep 60; do df -h .; ps -C lean -o pid,etime,%cpu,rss,stat || true; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          timeout -k 15s 1200s lake env stdbuf -oL -eL lean -DElab.async=false -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:PANIC|error:|warning:|error\(|warning\()",raw)
+          names = re.findall("(?m)^#print axioms ([\\w'.₀-₉]+)[ \\t]*$",src)
+          assert names==["nearPO","reflPO","symmPO","transPO","powerPO","driftPO","lapPO","kernelPO","powerMemPO","followPO","gluePO","samePO","uniquePO","stagePO","startPO","stepPO","closePO","fullPO","circuitPO","circuitIffPO","walkPO","tracePO","stopPO","stopIffPO","dichotomyPO","stageLabelPO","differentPO","escapePO","windowPO","insidePO","windowCoverPO","crossPO","oneWindowPO","sixPO","shortSinglePO","lengthPO","shortStopPO","primeAxisPO","noEarlyPO","coverPO","excludePO","planPO","pentPO","stepPOglobal","progressPO","allPO"]
+          assert len(names) == len(set(names)) == 46
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.DependentOriginationEtaPrimeOverlap."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"DO_ETA_OVERLAP_R1_DIRECT_LEAN_GREEN","base":"ae44ec875eba1557c1bee2a09025a4d2fd63096b","candidate_blob":"87a129ce454a5222a624a8129c483c9d29f04f01","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":46,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          mkdir -p .lake/build/lib/lean/KUOS/Architecture
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.DependentOriginationEtaPrimeOverlap
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.DependentOriginationEtaPrimeCompletion.limitC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compareC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.kernelC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.glueC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.ontoC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compactC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.oneFiberC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compactDetectC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.gapC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.exampleC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.unboundedC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.actualC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.orderC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.dvdC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.stopC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.torsionC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.cofinalC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.descendC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.escapeC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.physicalC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.streamC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.transferC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.trapC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.rootsC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.cycleRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.returnC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.vanishC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.detectC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.epiRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.epiClearC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.pullRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.seedRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.fullClearC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.obstructionC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.kernelTowerC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.retryC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.alternateC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compactKillC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.sufficientC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.boundsC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.exactC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.allC, `KUOS.Architecture.DependentOriginationEtaPrimeCone.coverN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.coneN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.rankN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.boundsN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.greedyN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.packN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.epiBlockN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.identityN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.sheetN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.valueN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.localN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.compactN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.restoreN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.infiniteRootN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.finiteFiberN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.escapeBlockN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.finiteScalarN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.realFiberN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.routeN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.clearN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.planN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.entireN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.pentN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.allN, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.lengthW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.incidenceW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.missingW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.stageW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.depthW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.rankW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.realRankW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.gcdW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.epiW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.testW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.quotientW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.liftW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.hiddenW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.topologyW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.closedW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.compactW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.simultaneousW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.boundedW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.routeW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.exactW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.witnessW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.finiteW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.criterionW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.allW, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.assignS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.dartsS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.partialS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.pairS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.unitOpenS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.singletonS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.translateS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.agreeS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.shiftS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.clashS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.necessaryS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.SitesS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.componentS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.internalS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.signalS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.isolateS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.primeS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.absentS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.exactS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.allS, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.imageF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.transportF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.scalarF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.focusF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.reseedF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.refocusF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.witnessF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.primeAtF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.localF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.pointF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.inaccessibleF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.missingF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.shiftKernelF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.labelsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.refinesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.axisF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.epiF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.splitF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.reachF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.ringF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.incidenceF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.cornersF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coveredF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coverF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.matchesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.carryF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.orbitsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.powerF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.returnsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.returnF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.productsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.residueF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.dividesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.clockF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.boundedF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.boundF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.newPeriodF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.localTorsionF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.freshF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.topologyF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.groupF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compactF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sheetF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.profileF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compareF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.kernelsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.reverseF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compactCriterionF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.externalF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.failsRootF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.noRootF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.obstructionF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.testF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.pentF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.exactF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.allF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.unitPeriodF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.uncoveredF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.noCoverF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.missedF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.unitF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.assembleF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.supportF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.SiteF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.diagramF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.shiftF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sampleF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.extF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sitesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.stepF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compositeF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coreF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.labelF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.discreteF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.rootF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.obsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coherentF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.indexF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sampleCoreF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.counterF, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.integerH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.modH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.zeroH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.largeH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.heightsH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.bezoutH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.cycleH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.cycleLawH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.normH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.liftH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.descendH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.gapH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.commH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.baseH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.ambientH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteImageH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.heightH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.infiniteH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.focusH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.binaryH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.nonzeroH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.primesH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.orderH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.upstreamH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.largeDivisorsH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.propagateH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.epiInfiniteH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.axesH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.divisionH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteBaseH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteValueH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.torsionH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.alternativesH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.requestH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.chooseH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.rootH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.blockedH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.rootsH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.testH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.exactH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.symmetryH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.localNormH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.noGoH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.transferH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.sufficientH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.allH, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.profileD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.closedD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.actionD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.readD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.uniqueD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.poleD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.turnD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.fiberD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.coordinateD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.packetD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.descendD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.fromLiftD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.productD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.factorsD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.pairD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.orbitBlockD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.twoPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.fivePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.cyclesPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.inversePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.stablePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.reversePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.saturationPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.correctedPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.correctPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.orbitPDChoice, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.strictPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.orbitPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.actualPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.correctedIffPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.oldPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.squarePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.factoredPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.primePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.factorIffPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.actualPolePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.inversionRootPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.obstructionPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.emptyPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.exactPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.planPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.completePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.absentPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.allPD, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.firstPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.lastPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.alternatePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.readingsPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.determinantsPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.assemblePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.solublePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.reducePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.unitPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.transportPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.elevenPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.squarePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.collapsePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.modelPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.exceptionPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.fourthPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.turnPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.movedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.preservedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.selectPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.stepPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.lowerPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.schemePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.descentPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.residuePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.counterPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.degreePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.degreePosPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.determinantPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.growthPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.exponentPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.spanPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.poweredPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.spanRootPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.spanPowerPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.nextPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.distinctPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.actualPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.seedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.vertexPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.localPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.obtainPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.noInfinitePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.generatedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.generatedIffPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.separatePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.boundaryPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.combinePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.witnessPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.rootPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.auxiliaryPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.correctionPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.actionPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.blockedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.singlePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.returnsPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.atomPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.propagatePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.planPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.sufficientPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.exactPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.absentPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.allPR, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.edgePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.nextPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.periodPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.arithmeticPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.separatePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.injectPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.holePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.boundaryPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.obstructionPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.chartPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.vanishPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.sqrtPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.growPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.peakPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.finitePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.highPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.parityPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.imagePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.labelPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.killedPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.memberPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.solvePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.invisiblePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.followPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.missingPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.linksPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.rejectPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.binaryPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.testPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.excludePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.checksPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.pentPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.foldPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.incidentPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.soundPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.coverPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.exposedPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.localPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.jointPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.actualMissingPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.progressPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.stepPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.planPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.completePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.exactPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.progressFromTestsPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.rootsFromTestsPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.relayPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.absentPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.allPI, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.nearPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.reflPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.symmPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.transPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.powerPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.driftPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.lapPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.kernelPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.powerMemPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.followPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.gluePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.samePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.uniquePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stagePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.startPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stepPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.closePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.fullPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.circuitPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.circuitIffPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.walkPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.tracePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stopPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stopIffPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.dichotomyPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stageLabelPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.differentPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.escapePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.windowPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.insidePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.windowCoverPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.crossPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.oneWindowPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.sixPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.shortSinglePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.lengthPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.shortStopPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.primeAxisPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.noEarlyPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.coverPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.excludePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.planPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.pentPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stepPOglobal, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.progressPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.allPO]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          timeout -k 15s 120s lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon|sorryAx|native_decide)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-overlap-c60-r1-20261231-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 128
+          persist-credentials: false
+      - name: Materialize exact first parent without a second network checkout
+        run: |
+          set -euo pipefail
+          test "$(git -C proposal rev-parse HEAD^)" = ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" ae44ec875eba1557c1bee2a09025a4d2fd63096b
+      - name: Bind exact candidate, catalog source scope and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          git -C canonical rev-parse HEAD | tee "$out/base.txt"
+          test "$(cat "$out/base.txt")" = ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          git -C proposal rev-parse HEAD | tee "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean | tee "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 87a129ce454a5222a624a8129c483c9d29f04f01
+          git -C canonical rev-parse HEAD^{tree} | tee "$out/base-tree.txt"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean)" = 2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV127.lean)" = f01b00b97a006bfc9de796489ff562ef2b42f909
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18236855038" > "$out/catalog.json"
+          jq -e '.id==18236855038 and .size_in_bytes==7382050 and .workflow_run.id==52739192583 and .workflow_run.head_sha=="951029245315161e9f0b01033dd4d84c707446d2" and .digest=="sha256:c866e56fd732cff7986a72d587ac27497889574b9412c8c3631ae30026998371" and .expired==false' "$out/catalog.json"
+          test "$(git -C canonical rev-parse HEAD:formal)" = "$(git -C proposal rev-parse ae44ec875eba1557c1bee2a09025a4d2fd63096b:formal)"
+          git -C canonical rev-parse HEAD:formal | tee "$out/formal-tree.txt"
+          test "$(git -C canonical rev-parse HEAD:lean)" = e96df2a7e90a22bdfbea790e46bef4bad4d3eede
+          cp "proposal/formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean" "$out/candidate.lean"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          cand=(Path(os.environ["RUNNER_TEMP"])/"do-eta"/"candidate.lean").read_text()
+          import re
+          assert not re.search(r"\b(sorry|admit|axiom|native_decide|sorryAx)\b",cand)
+          PY
+          test "$(git hash-object "$out/candidate.lean")" = 87a129ce454a5222a624a8129c483c9d29f04f01
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/DependentOriginationExactHigherAdmissibleV4_50.lean)" = caba209d1a9c42c617dd52635f5fc3d09dda2c21
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV66.lean)" = 78a1be3673f49d43e4d22b21a29609cc9f3c6585
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean)" = cbb1de63e881540ee16e144c20289ddeea7e4611
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV217.lean)" = fd87c54f03efb756ead41dc6037222d00b93e102
+          cp canonical/formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean "$out/parent.lean"
+          printf '%s\n' '{"formal/KUOS/Architecture/DependentOriginationEtaV66.lean":"78a1be3673f49d43e4d22b21a29609cc9f3c6585","formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean":"93233de22ceed82ffe639c65679d34298a96d25d","formal/KUOS/Architecture/DependentOriginationEtaV127.lean":"f01b00b97a006bfc9de796489ff562ef2b42f909"}' > "$out/parents.json"
+          test "$(git -C proposal rev-parse HEAD^)" = ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          test "$(git -C proposal rev-parse HEAD)" = "$GITHUB_SHA" 
+      - name: Restore verified current canonical cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gate="$(mktemp -d "$RUNNER_TEMP/eta-restore.XXXXXXXX")"
+          echo "ETA_RESTORE_GATE=$gate" >> "$GITHUB_ENV"
+          (
+            export GITHUB_OUTPUT="$gate/output"
+            trap 'echo "$?" > "$gate/status.tmp"; mv "$gate/status.tmp" "$gate/status"' EXIT
+            set -euo pipefail
+            out="$RUNNER_TEMP/do-eta"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/52705282365" > "$out/cache-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18221766882" > "$out/cache-artifact.json"
+            jq -e '.id == 52705282365 and .head_sha == "e7adebdec73f4acdcc651335659d102dc9e4f76f" and .status == "completed" and .conclusion == "success"' "$out/cache-run.json"
+            jq -e '.id == 18221766882 and .size_in_bytes == 900268771 and .digest == "sha256:3c6f5e03e2b2227113f94c0accde75055c99d2c6f428205ece9c55cfd2139fa3" and .workflow_run.id == 52705282365 and .workflow_run.head_sha == "e7adebdec73f4acdcc651335659d102dc9e4f76f" and .expired == false' "$out/cache-artifact.json"
+            git worktree add --detach "$GITHUB_WORKSPACE/prior" e7adebdec73f4acdcc651335659d102dc9e4f76f
+            git diff --name-only e7adebdec73f4acdcc651335659d102dc9e4f76f HEAD -- formal lean lakefile.lean lake-manifest.json lean-toolchain | tee "$out/parent-delta.txt"
+            printf '%s\n' formal/KUOS/Architecture/DependentOriginationEtaPrimeDescent.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeNorm.lean formal/KUOS/Architecture/DependentOriginationEtaPrimeRelay.lean formal/KUOS/Architecture/QiC60KanV7_206.lean formal/KUOS/Architecture/QiC60KanV7_207.lean formal/KUOS/Architecture/QiC60KanV7_208.lean formal/KUOS/Architecture/QiC60KanV7_209.lean formal/KUOS/Architecture/QiC60KanV7_210.lean formal/KUOS/Architecture/QiC60KanV7_211.lean formal/KUOS/Architecture/QiC60KanV7_212.lean formal/KUOS/Architecture/QiC60KanV7_213.lean formal/KUOS/Architecture/QiC60KanV7_214.lean formal/KUOS/Architecture/QiC60KanV7_215.lean formal/KUOS/Architecture/QiC60KanV7_216.lean > "$out/expected-delta.txt"
+            cmp "$out/parent-delta.txt" "$out/expected-delta.txt"
+            git diff --exit-code --diff-filter=CDMRTUXB e7adebdec73f4acdcc651335659d102dc9e4f76f HEAD -- formal lean lakefile.lean lake-manifest.json lean-toolchain
+            git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f^{tree} > "$out/prior-tree.txt"
+            git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f:formal > "$out/prior-formal.txt"
+            git show e7adebdec73f4acdcc651335659d102dc9e4f76f:formal/KUOS/Architecture/DependentOriginationEtaPrimeSignal.lean > "$out/prior-lean.txt"
+            (cd "$GITHUB_WORKSPACE/prior" && GITHUB_SHA=e7adebdec73f4acdcc651335659d102dc9e4f76f python3 scripts/ci_verified_lean_project_cache_v1.py restore --base e7adebdec73f4acdcc651335659d102dc9e4f76f) 2>&1 | tee "$out/cache-restore.log"
+            mkdir -p .lake
+            mv "$GITHUB_WORKSPACE/prior/.lake/build" .lake/build
+            mkdir -p .lake
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 18221766882
+          ) </dev/null >"$gate/restore.log" 2>&1 &
+      - name: Restore dependency workspace
+        timeout-minutes: 14
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-ae44ec875eba1557c1bee2a09025a4d2fd63096b
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Reuse dependencies only from the workspace cache
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/.lake
+          if [[ -d .lake/packages && ! -L .lake/packages ]]; then
+            test ! -e canonical/.lake/packages
+            mv .lake/packages canonical/.lake/packages
+          fi
+          # The project build is supplied only by the verified main artifact.
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Require verified cache before parent build
+        id: cache
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          gate="$ETA_RESTORE_GATE"
+          until test -f "$gate/status"; do sleep 1; done
+          cat "$gate/restore.log"
+          test "$(cat "$gate/status")" = 0
+          grep -Fxq 'restored=true' "$gate/output"
+          echo 'restored=true' >> "$GITHUB_OUTPUT"
+      - name: Verify pins, materialize missing parent target, and check actual import
+        timeout-minutes: 55
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          test "$RESTORED" = true
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"do-eta"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18222634347" > "$out/parent-artifact.json"
+          jq -e '.id==18222634347 and .workflow_run.id==52707233008 and .workflow_run.head_sha=="07ff634041dac0587c331e0a1417ace08419947f" and .digest=="sha256:68bbed521bb6e98dc07fac3fdededcf2f99295e5e4b8055fa17644eb52eb5d9b" and .expired==false' "$out/parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18222634347/zip" > "$RUNNER_TEMP/parent.zip"
+          echo "68bbed521bb6e98dc07fac3fdededcf2f99295e5e4b8055fa17644eb52eb5d9b  $RUNNER_TEMP/parent.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib, tarfile, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=root/"do-eta"
+          with zipfile.ZipFile(root/"parent.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              assert z.read("base.txt").decode().strip()=="e7adebdec73f4acdcc651335659d102dc9e4f76f"
+              for src,dst in [("base-tree.txt","prior-tree.txt"),("formal-tree.txt","prior-formal.txt"),("parent.lean","prior-lean.txt")]:
+                  assert z.read(src)==(out/dst).read_bytes(),src
+              for n in ["locked-dependencies.json","lean-version.log"]:
+                  assert z.read(n)==(out/n).read_bytes(),n
+              assert z.read("proposal.txt").decode().strip()=="07ff634041dac0587c331e0a1417ace08419947f"
+              (out/"pinned-parent-olean.sha256").write_bytes(z.read("parent-olean.sha256"))
+              z.extract("delta.tar.gz",root)
+          with tarfile.open(root/"delta.tar.gz","r:gz") as t:
+              for item in t.getmembers():
+                  p=pathlib.PurePosixPath(item.name)
+                  assert item.isfile() and p.parts[:2]==(".lake","build") and ".." not in p.parts
+              t.extractall(".",filter="data")
+          PY
+          sha256sum -c "$out/pinned-parent-olean.sha256"
+          # Use only the published R8 source and independently certified import.
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18234540290/zip" > "$RUNNER_TEMP/focus.zip"
+          echo "632ecb114ba55e3ade6774c74a1324fa9575d29c85ab0db563f8d39130764765  $RUNNER_TEMP/focus.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import json,hashlib,os,zipfile
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          out=root/"do-eta"
+          with zipfile.ZipFile(root/"focus.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              rec=json.loads(z.read("independent-receipt.json"))
+              assert rec.pop("receipt_digest")=="4eed11a4c34b8c05c2982bf97bc28ce62505cd36092e4c6d4989b25d549c3858"
+              assert hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(",",":")).encode()).hexdigest()=="4eed11a4c34b8c05c2982bf97bc28ce62505cd36092e4c6d4989b25d549c3858"
+              assert rec["status"]=="DO_ETA_FOCUS_R8_INDEPENDENT_GREEN"
+              assert z.read("candidate.lean")==Path("formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean").read_bytes()
+              assert rec["candidate_blob"]=="2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31"
+              for n in ["locked-dependencies.json","lean-version.log"]:
+                  assert z.read(n)==(out/n).read_bytes()
+              data=z.read("lake.olean")
+              assert hashlib.sha256(data).hexdigest()=="2d72b2937338e2e84a1a1dca33f5fe5cf58ae13e857b0d41471798bc1c79da91"
+              Path(".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeFocus.olean").write_bytes(data)
+          PY
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Group/Basic.olean ]]; then
+            lake build Mathlib.Topology.Algebra.Group.Basic
+          fi
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaPrimeFocus' 'import Mathlib.Topology.Algebra.Group.Basic' 'import KUOS.Architecture.DependentOriginationEtaV127' 'import KUOS.DependentOriginationExactHigherAdmissibleV4_50' > "$out/ImportProbe.lean"
+          start=$SECONDS
+          if lake env lean "$out/ImportProbe.lean" > "$out/parent-check.log" 2>&1; then
+            echo verified_cache_import > "$out/parent-materialization-mode.txt"
+            cp "$out/parent-check.log" "$out/parent-build.log"
+          else
+            printf '%s\n' targeted_lake_materialization > "$out/parent-materialization-mode.txt"
+            timeout -k 15s 3000s lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build Mathlib.Topology.Compactness.Compact Mathlib.GroupTheory.FiniteAbelian.Basic KUOS.Architecture.DependentOriginationEtaMandalaV1 KUOS.Architecture.QiC60PhaseRecoveryV7_139 KUOS.Architecture.DependentOriginationEtaV148 KUOS.Architecture.DependentOriginationEtaV149 KUOS.Architecture.DependentOriginationEtaPrimeFocus KUOS.Architecture.DependentOriginationEtaV217 KUOS.Architecture.DependentOriginationEtaV66 KUOS.Architecture.DependentOriginationEtaV127 KUOS.DependentOriginationExactHigherAdmissibleV4_50 2>&1 | tee "$out/parent-build.log" | tail -n 6
+          fi
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          printf 'build_and_import_seconds=%s\n' "$((SECONDS-start))" | tee "$out/parent-timing.txt"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeNorm.lean)" = 0d53ed0c62b13d45b54f53d28b3939a0c869c53c
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeDescent.lean)" = 8ca74c0355aeb2f4846c6f9f783229c0cabc35a6
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeRelay.lean)" = a2b3a1f8161f87727b2acec8b398103041e0f2af
+
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,zipfile,hashlib,json,os,io
+          pins=[["Norm",18240430533,"sha256:52da40af9dbf57a02445132af9b5cefc4388e35019663fe16c4a7f8f2b4238ea","a0fb8e0a95fe28aed17de4cc7c1ea99a86f2df6af07ea9e4369fcbff7f1898e0","6b204f4a2809ed4127a20cefbad039329ef01e0746105df322241d3c4f22e997","0d53ed0c62b13d45b54f53d28b3939a0c869c53c"],["Descent",18244437342,"sha256:386329cbd362875157648a7b751c6ba78e3e2b4f4856d99e639b672209eae38b","01534c238ed10eb02b0967fa4def9247e46d65f8e94b5c2e9c16fe13217f9449","aebba2c45be4a2c2f5d5a7e3bd7bfba2ec34c3f25d9aabd5bb63461b6f26d5fc","8ca74c0355aeb2f4846c6f9f783229c0cabc35a6"],["Relay",18250050370,"sha256:e15da8a1b60c9fa7859956560b155372b0f82fcd649baa16ed7779f6ef49dddc","ab278eea4cfcf0e72c246e8e6c65acc4f7df18c38c808da1afbccd69a75a606b","dd663629241ac62ffcc83077d75e07e3e2cb7be5ac4989827a2b02c12a127e88","a2b3a1f8161f87727b2acec8b398103041e0f2af"],["Incidence",18255996693,"sha256:1caee942d773f90e8c799e8818a1c6919f166c93daee810ddbf48dc71f61da24","fa3db7188c6fa44a0aa588a0a8566f0cb8720ee7fefdfd7a4ef49b2d15403c26","b61fe951c393fb788dac4baee74ee2e51d68eaca8bd9c8a8b90cc7d44d853a05","93233de22ceed82ffe639c65679d34298a96d25d"]]
+          out=Path(os.environ['RUNNER_TEMP'])/'do-eta'
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          for name,ident,digest,receipt,olean,blob in pins:
+              data=subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(ident)+'/zip'])
+              assert 'sha256:'+sha(data)==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+                  rec=json.loads(z.read('independent-receipt.json'))
+                  assert rec.pop('receipt_digest')==receipt==sha(json.dumps(rec,sort_keys=True,separators=(',',':')).encode())
+                  assert rec['independent_ci'] and rec['actual_mcp_evaluation'] and rec['candidate_blob']==blob
+                  stem='KUOS/Architecture/DependentOriginationEtaPrime'+name
+                  src='formal/'+stem+'.lean'
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+src],text=True).strip()==blob
+                  assert z.read('candidate.lean')==Path(src).read_bytes()
+                  for item in ['lean-version.log','locked-dependencies.json']:
+                      assert z.read(item)==(out/item).read_bytes()
+                  raw=z.read('lake.olean')
+                  assert sha(raw)==olean
+                  Path('.lake/build/lib/lean/'+stem+'.olean').write_bytes(raw)
+                  print('CERTIFIED_PARENT',name,blob,olean)
+          PY
+          sha256sum .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.olean .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV127.olean > "$out/parent-olean.sha256"
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaPrimeFocus.lean)" = 2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV127.lean)" = f01b00b97a006bfc9de796489ff562ef2b42f909
+          git diff --exit-code
+      - name: Check integer characters, prime tests and C60 norm descent
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          target="formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          df -h .
+          (while sleep 60; do df -h .; ps -C lean -o pid,etime,%cpu,rss,stat || true; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          timeout -k 15s 1200s lake env stdbuf -oL -eL lean -DElab.async=false -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:PANIC|error:|warning:|error\(|warning\()",raw)
+          names = re.findall("(?m)^#print axioms ([\\w'.₀-₉]+)[ \\t]*$",src)
+          assert names==["nearPO","reflPO","symmPO","transPO","powerPO","driftPO","lapPO","kernelPO","powerMemPO","followPO","gluePO","samePO","uniquePO","stagePO","startPO","stepPO","closePO","fullPO","circuitPO","circuitIffPO","walkPO","tracePO","stopPO","stopIffPO","dichotomyPO","stageLabelPO","differentPO","escapePO","windowPO","insidePO","windowCoverPO","crossPO","oneWindowPO","sixPO","shortSinglePO","lengthPO","shortStopPO","primeAxisPO","noEarlyPO","coverPO","excludePO","planPO","pentPO","stepPOglobal","progressPO","allPO"]
+          assert len(names) == len(set(names)) == 46
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.DependentOriginationEtaPrimeOverlap."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"DO_ETA_OVERLAP_R1_DIRECT_LEAN_GREEN","base":"ae44ec875eba1557c1bee2a09025a4d2fd63096b","candidate_blob":"87a129ce454a5222a624a8129c483c9d29f04f01","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":46,"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"assembly_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          mkdir -p .lake/build/lib/lean/KUOS/Architecture
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.DependentOriginationEtaPrimeOverlap
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.DependentOriginationEtaPrimeCompletion.limitC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compareC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.kernelC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.glueC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.ontoC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compactC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.oneFiberC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compactDetectC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.gapC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.exampleC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.unboundedC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.actualC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.orderC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.dvdC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.stopC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.torsionC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.cofinalC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.descendC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.escapeC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.physicalC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.streamC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.transferC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.trapC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.rootsC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.cycleRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.returnC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.vanishC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.detectC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.epiRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.epiClearC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.pullRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.seedRootC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.fullClearC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.obstructionC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.kernelTowerC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.retryC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.alternateC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.compactKillC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.sufficientC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.boundsC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.exactC, `KUOS.Architecture.DependentOriginationEtaPrimeCompletion.allC, `KUOS.Architecture.DependentOriginationEtaPrimeCone.coverN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.coneN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.rankN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.boundsN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.greedyN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.packN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.epiBlockN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.identityN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.sheetN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.valueN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.localN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.compactN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.restoreN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.infiniteRootN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.finiteFiberN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.escapeBlockN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.finiteScalarN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.realFiberN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.routeN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.clearN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.planN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.entireN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.pentN, `KUOS.Architecture.DependentOriginationEtaPrimeCone.allN, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.lengthW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.incidenceW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.missingW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.stageW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.depthW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.rankW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.realRankW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.gcdW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.epiW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.testW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.quotientW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.liftW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.hiddenW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.topologyW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.closedW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.compactW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.simultaneousW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.boundedW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.routeW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.exactW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.witnessW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.finiteW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.criterionW, `KUOS.Architecture.DependentOriginationEtaPrimeWindow.allW, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.assignS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.dartsS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.partialS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.pairS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.unitOpenS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.singletonS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.translateS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.agreeS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.shiftS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.clashS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.necessaryS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.SitesS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.componentS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.internalS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.signalS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.isolateS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.primeS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.absentS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.exactS, `KUOS.Architecture.DependentOriginationEtaPrimeSignal.allS, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.imageF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.transportF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.scalarF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.focusF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.reseedF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.refocusF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.witnessF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.primeAtF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.localF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.pointF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.inaccessibleF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.missingF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.shiftKernelF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.labelsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.refinesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.axisF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.epiF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.splitF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.reachF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.ringF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.incidenceF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.cornersF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coveredF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coverF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.matchesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.carryF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.orbitsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.powerF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.returnsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.returnF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.productsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.residueF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.dividesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.clockF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.boundedF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.boundF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.newPeriodF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.localTorsionF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.freshF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.topologyF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.groupF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compactF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sheetF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.profileF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compareF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.kernelsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.reverseF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compactCriterionF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.externalF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.failsRootF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.noRootF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.obstructionF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.testF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.pentF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.exactF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.allF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.unitPeriodF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.uncoveredF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.noCoverF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.missedF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.unitF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.assembleF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.supportF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.SiteF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.diagramF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.shiftF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sampleF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.extF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sitesF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.stepF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.compositeF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coreF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.labelF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.discreteF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.rootF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.obsF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.coherentF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.indexF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.sampleCoreF, `KUOS.Architecture.DependentOriginationEtaPrimeFocus.counterF, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.integerH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.modH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.zeroH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.largeH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.heightsH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.bezoutH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.cycleH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.cycleLawH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.normH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.liftH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.descendH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.gapH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.commH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.baseH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.ambientH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteImageH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.heightH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.infiniteH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.focusH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.binaryH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.nonzeroH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.primesH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.orderH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.upstreamH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.largeDivisorsH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.propagateH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.epiInfiniteH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.axesH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.divisionH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteBaseH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.finiteValueH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.torsionH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.alternativesH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.requestH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.chooseH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.rootH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.blockedH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.rootsH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.testH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.exactH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.symmetryH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.localNormH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.noGoH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.transferH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.sufficientH, `KUOS.Architecture.DependentOriginationEtaPrimeNorm.allH, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.profileD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.closedD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.actionD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.readD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.uniqueD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.poleD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.turnD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.fiberD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.coordinateD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.packetD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.descendD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.fromLiftD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.productD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.factorsD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.pairD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.orbitBlockD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.twoPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.fivePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.cyclesPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.inversePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.stablePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.reversePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.saturationPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.correctedPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.correctPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.orbitPDChoice, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.strictPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.orbitPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.actualPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.correctedIffPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.oldPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.squarePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.factoredPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.primePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.factorIffPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.actualPolePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.inversionRootPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.obstructionPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.emptyPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.exactPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.planPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.completePD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.absentPD, `KUOS.Architecture.DependentOriginationEtaPrimeDescent.allPD, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.firstPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.lastPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.alternatePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.readingsPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.determinantsPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.assemblePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.solublePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.reducePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.unitPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.transportPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.elevenPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.squarePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.collapsePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.modelPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.exceptionPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.fourthPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.turnPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.movedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.preservedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.selectPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.stepPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.lowerPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.schemePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.descentPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.residuePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.counterPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.degreePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.degreePosPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.determinantPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.growthPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.exponentPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.spanPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.poweredPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.spanRootPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.spanPowerPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.nextPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.distinctPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.actualPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.seedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.vertexPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.localPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.obtainPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.noInfinitePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.generatedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.generatedIffPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.separatePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.boundaryPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.combinePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.witnessPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.rootPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.auxiliaryPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.correctionPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.actionPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.blockedPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.singlePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.returnsPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.atomPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.propagatePR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.planPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.sufficientPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.exactPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.absentPR, `KUOS.Architecture.DependentOriginationEtaPrimeRelay.allPR, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.edgePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.nextPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.periodPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.arithmeticPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.separatePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.injectPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.holePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.boundaryPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.obstructionPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.chartPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.vanishPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.sqrtPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.growPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.peakPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.finitePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.highPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.parityPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.imagePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.labelPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.killedPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.memberPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.solvePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.invisiblePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.followPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.missingPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.linksPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.rejectPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.binaryPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.testPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.excludePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.checksPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.pentPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.foldPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.incidentPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.soundPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.coverPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.exposedPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.localPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.jointPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.actualMissingPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.progressPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.stepPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.planPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.completePI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.exactPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.progressFromTestsPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.rootsFromTestsPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.relayPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.absentPI, `KUOS.Architecture.DependentOriginationEtaPrimeIncidence.allPI, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.nearPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.reflPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.symmPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.transPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.powerPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.driftPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.lapPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.kernelPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.powerMemPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.followPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.gluePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.samePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.uniquePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stagePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.startPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stepPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.closePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.fullPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.circuitPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.circuitIffPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.walkPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.tracePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stopPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stopIffPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.dichotomyPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stageLabelPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.differentPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.escapePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.windowPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.insidePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.windowCoverPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.crossPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.oneWindowPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.sixPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.shortSinglePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.lengthPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.shortStopPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.primeAxisPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.noEarlyPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.coverPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.excludePO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.planPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.pentPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.stepPOglobal, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.progressPO, `KUOS.Architecture.DependentOriginationEtaPrimeOverlap.allPO]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          timeout -k 15s 120s lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon|sorryAx|native_decide)" "$out/dependencies.log"; then exit 1; fi
+          timeout -k 15s 2200s lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build KUOS.Architecture.DependentOriginationEtaPrimeOverlap > "$out/v44-lake.log" 2>&1 || { tail -100 "$out/v44-lake.log"; exit 1; }
+          # Exact historical replay inventory from R7, artifact 18232782581 (SHA256
+          # 380f4e95c36bf7f4889278d8ba71a5db3d21548c7b81ae8244cb80c007fb8e58).
+          python3 - <<'PY'
+          import collections,hashlib,json,re,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          lines=(out/"v44-lake.log").read_text().splitlines()
+          target="KUOS.Architecture.DependentOriginationEtaPrimeOverlap"
+          expected={"Kuu.F112.PolygonNativeF55P94DK5PentagonatorTwelveCellNecessity": 2, "Kuu.F112.PolygonNativeF55P94DK5TwelveCellNonabelianPasting": 2, "Kuu.F112.PolygonNativeF55P94DK5TypedThirteenCellSquareComparison": 1, "Kuu.F112.PolygonNativeF55P94DK5PentagonatorThirteenCellNecessity": 2, "Kuu.F112.PolygonNativeF55P94DK5ThirteenCellNonabelianPasting": 2, "Kuu.F112.PolygonNativeF55P94DK5TypedFourteenCellSquareComparison": 1, "Kuu.F112.PolygonNativeF55P94DK5PentagonatorFourteenCellNecessity": 2, "Kuu.F112.PolygonNativeF55P94DK5FourteenCellNonabelianPasting": 2, "Kuu.F112.PolygonNativeF55P94DK5FifteenCellPhysicalBridge": 2, "Kuu.F112.PolygonNativeF55P94DK5IndexedFifteenPresentationTransport": 2, "Kuu.F112.PolygonNativeC60FiniteRelativeKuuExtension": 2, "Kuu.F112.PolygonNativeC60FiniteObserverDescent": 2}
+          actual=collections.Counter()
+          fresh=0
+          state,mod="",""
+          for l in lines:
+              m=re.match(r'^.*?\[\d+/\d+\] (\S+) (\S+)',l)
+              if m:
+                  state,mod=m.groups()
+                  if (state,mod)==("Built",target):fresh+=1
+              if "PANIC" in l:
+                  assert state=="Replayed" and mod in expected, (state,mod,l)
+                  assert hashlib.sha256(l.encode()).hexdigest()=="e7aecd17ee7f2fe31591d0cb83a7d96af1edbed9c9857d8944ecd7ced9c50f9a",l
+                  actual[mod]+=1
+          assert dict(actual)==expected and fresh==1, (actual,fresh)
+          evidence=dict(prior_unchanged_replays=actual,fresh_target=fresh,new_panics=0)
+          (out/"lake-replay-scope.json").write_text(json.dumps(evidence,sort_keys=True))
+          print("LAKE_SCOPE",json.dumps(evidence,sort_keys=True))
+          PY
+          cp .lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.olean "$out/lake.olean"
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaPrimeOverlap' '#check KUOS.Architecture.DependentOriginationEtaPrimeOverlap.allPO' > formal/VerifyDOEtaPrimeOverlap.lean
+          lake env lean formal/VerifyDOEtaPrimeOverlap.lean
+          printf '%s\n' 'import KUOS.Architecture.DependentOriginationEtaPrimeOverlap' '#check KUOS.Architecture.DependentOriginationEtaPrimeOverlap.allPO' > "$out/Runtime.lean"
+          lake env lean "$out/Runtime.lean" | tee "$out/runtime.log"
+          grep -F allPO "$out/runtime.log"
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Verify 36 actual theorems with pinned Lean MCP
+        timeout-minutes: 46
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/do-eta-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/do-eta-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/do-eta-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/do-eta-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          target=root/"formal/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.lean"
+          parents = [root/q for q in ["formal/KUOS/Architecture/QiC60PhaseUniversalV7_136.lean",".lake/build/lib/lean/KUOS/Architecture/QiC60PhaseUniversalV7_136.olean","formal/KUOS/Architecture/DependentOriginationEtaV66.lean",".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV66.olean","formal/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.lean","formal/KUOS/Architecture/DependentOriginationEtaV127.lean",".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeIncidence.olean",".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaV127.olean"]]
+          probe=root/"formal/VerifyDOEtaPrimeOverlap.lean"
+          compiled=root/".lake/build/lib/lean/KUOS/Architecture/DependentOriginationEtaPrimeOverlap.olean"
+          assert compiled.read_bytes()==(out/"lake.olean").read_bytes()
+          parents.extend([probe,compiled])
+          save_probe=probe.read_bytes()
+          (out/"VerifyDOEtaPrimeOverlap.lean").write_bytes(save_probe)
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p):return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f:json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r=raw["result"];assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,*parents,root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          before=inputs();save("mcp-inputs-before.json",before)
+          expected=read(out/"direct-axioms.json")
+          names=[n for k,n in re.findall("(?m)^[ \\t]*(?:@\\[[^\\]\\n]*\\][ \\t]+)*(?:(?:noncomputable|protected|unsafe|partial)[ \\t]+)*(def|abbrev|theorem|lemma|structure|inductive|instance|class)[ \\t]+([\\w'.₀-₉]+)",re.sub(r"/\-.*?\-/|--[^\n]*","",target.read_text(),flags=re.S)) if k in ("theorem","lemma")]
+          assert names==["reflPO","symmPO","transPO","powerPO","driftPO","lapPO","powerMemPO","followPO","gluePO","samePO","uniquePO","startPO","stepPO","closePO","circuitIffPO","tracePO","stopIffPO","dichotomyPO","stageLabelPO","differentPO","escapePO","insidePO","windowCoverPO","crossPO","oneWindowPO","sixPO","shortSinglePO","lengthPO","shortStopPO","primeAxisPO","noEarlyPO","excludePO","pentPO","stepPOglobal","progressPO","allPO"]
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"do-eta-independent","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              available=c.request("tools/list");save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(available))
+              rel=str(target.relative_to(root))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              probe_result=call_tool(c,"lean_diagnostic_messages",{"file_path":str(probe.relative_to(root)),"timeout_s":2400})
+              save("probe-diagnostics.json",probe_result)
+              pk=structured(probe_result)
+              assert pk["success"] and not pk["failed_dependencies"] and not pk["timed_out"] and not pk["partial"] and any("allPO" in t['message'] for t in pk["items"]) and not any(t["severity"] in ("warning","error") for t in pk["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":str(probe.relative_to(root)),"theorem_name":"KUOS.Architecture.DependentOriginationEtaPrimeOverlap."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw);v=structured(raw)
+                  assert axes(v["axioms"])==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes(v["axioms"])
+          finally:c.close()
+          after=inputs();save("mcp-inputs-observed-after.json",after)
+          assert after==before, (before,after)
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean parents.json locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==36 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="DO_ETA_OVERLAP_R1_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["lake_replay_scope"]=json.loads((out/"lake-replay-scope.json").read_text())
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          lines=(out/"closure.txt").read_text().splitlines()
+          reuse="allPO crossPO lengthPO primeAxisPO dichotomyPO allPI coverPI obstructionPI highPI stepPI allPR correctionPR descentPR actionPR allPD exactPD descendD integerH gapH descendH primesH axesH chooseH localNormH noGoH sufficientH allH supportF counterF shift193 actualPent193 badFixed stopIff separateP seedTestP fullD rangeFinite216 retract177 axisF imageF orbitsF productsF exactF allF count192 greedyN incidenceW rankW transferC clockD localN primeS clashS exactS packN localN compactN hiddenR quotientW rankW simultaneousW witnessW allW coneN escapeBlockN compactN infiniteRootN clearN pentN allN epiClearC seedRootC fullClearC counterD fullD criterionD monotoneD include213 buildD inj208 powerT boundedD bankMemberR allRoots199 exactR propagateD allD".split()
+          for n in reuse:
+              assert any(line.endswith("."+n) for line in lines),n
+          print("DO_OVERLAP_RECEIPT",json.dumps(rec,sort_keys=True,separators=(",",":")))
+          print("DO_PRIME_METRICS",json.dumps(dict(reuse=reuse,closure=len(lines),lake=sha((out/"lake.olean").read_bytes()),direct=sha((out/"candidate.olean").read_bytes()),parent_olean=(out/"parent-olean.sha256").read_text().split()[0]),separators=(",",":")))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-overlap-c60-r1-20261231-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
+          retention-days: 30
+
+
