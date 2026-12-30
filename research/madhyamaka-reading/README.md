@@ -558,3 +558,5 @@
 - 24.37 復旧追記：[Lean実検査](verification/24-37-lean-cli-01.md) 44定理すべて公理依存なし。候補・正本とも実行成功。
 
 - 24.38：[決定性・実変異・観測分離性・生滅](readings/24-38.md)・[Lean実検査](verification/24-38-lean-cli-01.md)（40定理、標準公理のみ）。
+
+- 24.39：[未得・断滅・安定的消去・同時達成と保存条件](readings/24-39.md)・[Lean実検査](verification/24-39-lean-cli-01.md)（45定理、公理依存なし）。
