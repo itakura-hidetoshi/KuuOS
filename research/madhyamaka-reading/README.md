@@ -530,3 +530,5 @@
 - 24.24：[修道、条件生成・有限到達・前方不変障害と実行の区別](readings/24-24.md)・[Lean実検査](verification/24-24-lean-cli-01.md)（62定理、標準公理のみ）。
 
 - 24.25：[道の到達先、目標不存在・到達不能・新規達成・移送条件](readings/24-25.md)・[Lean実検査](verification/24-25-lean-cli-01.md)（59定理、標準公理のみ）。
+
+- 24.26：[不了知の固定性、候補世界の認識・包摂・適応観測No-Go](readings/24-26.md)・[Lean実検査](verification/24-26-lean-cli-01.md)（55定理、標準公理のみ）。
