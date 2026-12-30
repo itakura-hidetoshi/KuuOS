@@ -548,3 +548,5 @@
 - 24.33：[罪福を作ること、生成・維持・対照差と行為来歴](readings/24-33.md)・[Lean実検査](verification/24-33-lean-cli-01.md)（63定理、標準公理のみ）。
 
 - 24.34：[果報と代替条件、必要・十分・依存、四入力識別No-Go](readings/24-34.md)・[Lean実検査](verification/24-34-lean-cli-01.md)（76定理、標準公理のみ）。
+
+- 24.35：[条件依存・媒介差・総合差・介入識別No-Go](readings/24-35.md)・[Lean実検査](verification/24-35-lean-cli-01.md)（49定理、標準公理のみ）。
