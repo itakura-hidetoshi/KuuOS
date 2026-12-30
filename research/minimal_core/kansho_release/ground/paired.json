@@ -1,0 +1,14 @@
+{
+  "live_gpt": "NO_DATA",
+  "method": "-CCPC",
+  "paired": {
+    "after": 517,
+    "before": 363,
+    "gains": 184,
+    "guard_losses": 0,
+    "guarded": 504,
+    "losses": 30,
+    "pairs": 325
+  },
+  "withdrawal": 729
+}
