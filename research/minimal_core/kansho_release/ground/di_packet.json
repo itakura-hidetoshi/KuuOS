@@ -1,0 +1,74 @@
+{
+  "packet": {
+    "revision": "5b0636c1c2076fb00cbb30656047b89c11c39b3a",
+    "goal": "L",
+    "alternatives": {
+      "L": [
+        [
+          "escape.mpr",
+          [
+            "E"
+          ]
+        ],
+        [
+          "crossingIff.mpr",
+          [
+            "F",
+            "C"
+          ]
+        ],
+        [
+          "fromAccum",
+          [
+            "M",
+            "A"
+          ]
+        ]
+      ],
+      "A": [],
+      "M": [],
+      "C": [
+        [
+          "crossingIff.mp",
+          [
+            "F",
+            "L"
+          ]
+        ]
+      ],
+      "F": [],
+      "E": [
+        [
+          "escape.mp",
+          [
+            "L"
+          ]
+        ]
+      ]
+    },
+    "status": "open",
+    "missing": [
+      [
+        "A",
+        "M"
+      ],
+      [
+        "C",
+        "F"
+      ],
+      [
+        "E"
+      ]
+    ]
+  },
+  "statements": {
+    "escape": "theorem escape :\n    live f g o [] ↔ ∀ d : Nat, ∃ x y, Here f o x ∧ Here f o y ∧\n      (∀ v : Query, v.length ≤ d → obs f g x v = obs f g y v) ∧\n      ∃ w : Query, obs f g x w ≠ obs f g y w",
+    "accum": "def accum (x : State) :=\n  ∀ n : Nat, ∃ i ≥ n, ∃ y z, Here (step out) root y ∧ Here (step out) root z ∧\n    close i x y ∧ close i x z ∧ ∃ w : Query,\n      obs (step out) out y w ≠ obs (step out) out z w",
+    "fromAccum": "theorem fromAccum (x : State) (a : ∀ v : Query, margin out (v.foldl (step out) x))\n    (h : accum out x) : live (step out) out root []",
+    "arbitraryCross": "theorem arbitraryCross (n : Nat) :\n    ∃ x y, Here nextT origin x ∧ Here nextT origin y ∧\n      close n (embed x) (embed y) ∧ sign x ≠ sign y",
+    "notLive": "theorem notLive : ¬ live nextT sign origin []",
+    "R": "abbrev R := Here (step out) root",
+    "matched": "def matched (n : Nat) (qs : List Query) (x y : State) :=\n  close n x y ∧ ∀ q ∈ qs, obs (step out) out x q = obs (step out) out y q",
+    "crossingIff": "theorem crossingIff (force : ∀ x : State, x.k = 3 → out x = true) :\n    live (step out) out root [] ↔ ∀ n : Nat, ∀ qs : List Query,\n      ∃ x y, R out x ∧ R out y ∧ matched out n qs x y ∧\n        ∃ w : Query, close n (w.foldl (step out) x) (w.foldl (step out) y) ∧\n          out (w.foldl (step out) x) ≠ out (w.foldl (step out) y)"
+  }
+}
