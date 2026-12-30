@@ -554,3 +554,5 @@
 - 24.36：[世俗の行為・条件付き移送・観測限定No-Go](readings/24-36.md)・[Lean実検査](verification/24-36-lean-cli-01.md)（57定理、標準公理のみ）。
 
 - 24.37：[行為・作者役割・観測の非対称性](readings/24-37.md)・[未検査候補](lean/Ch24V37Candidate01.lean)・[障害記録](verification/24-37-blocked-01.md)（44 theorem候補、Lean未実行・繰越）。
+
+- 24.37 復旧追記：[Lean実検査](verification/24-37-lean-cli-01.md) 44定理すべて公理依存なし。候補・正本とも実行成功。
