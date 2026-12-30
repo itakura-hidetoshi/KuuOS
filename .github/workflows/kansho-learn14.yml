@@ -1,0 +1,37 @@
+name: KuuOS V14 residual acquisition r1
+on:
+  push:
+    branches: [validation/kansho-learn14-r1-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v6
+        with:
+          ref: 5b0636c1c2076fb00cbb30656047b89c11c39b3a
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: |
+            research/minimal_core/integration
+            research/minimal_core/design
+      - run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          d="$PWD/pinned/research/minimal_core"
+          cd research/minimal_core/kansho_release/ground/
+          base64 -d bank12.gz.b64 | gzip -dc > bank12.json
+          echo "448522dc8d78eda41c5931dbc00d2742a95dcd3d833d8f91dee8cbaaee17908b  bank12.json" | sha256sum -c -
+          python -B learn_v14.py ${{ matrix.arm }} "$d/integration" "$d/design/R85DI_SEEDS.csv"
+          sha256sum matrix14.json
