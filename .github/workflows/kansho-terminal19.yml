@@ -1,0 +1,263 @@
+
+
+name: KuuOS grounded recall
+run-name: Terminal19 r2
+on:
+  push:
+    branches:
+      - validation/kansho-terminal19-r2-20261230
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [primary, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 90
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 5b0636c1c2076fb00cbb30656047b89c11c39b3a
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: |
+            research/minimal_core/integration
+            formal/KUOS
+      - name: Materialize pinned canonical worktree from full omega
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor 34a6ef8dcbb37676d2621b356b1e73993d1ade96 HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+          test "$(git -C canonical rev-parse HEAD)" = 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-34a6ef8dcbb37676d2621b356b1e73993d1ade96
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified current canonical cache
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+
+
+
+          out="$RUNNER_TEMP/kansho-ground"
+          mkdir -p "$out"
+          # Latest verified archive known to fit the 12 GiB extraction bound.
+          (
+            git merge-base --is-ancestor 85f50ba52bf7149f628b9a9dfd1c819b0740ec96 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+            git switch --detach 85f50ba52bf7149f628b9a9dfd1c819b0740ec96
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18209989303" > "$out/cache-artifact.json"
+            jq -e '.id == 18209989303 and .size_in_bytes == 891793563 and .digest == "sha256:0b5e54d882168ce14316a4e433205b545c001f3b4286006c0c8c94400c6798a8" and .workflow_run.id == 52677493540 and .workflow_run.head_sha == "85f50ba52bf7149f628b9a9dfd1c819b0740ec96" and .expired == false' "$out/cache-artifact.json"
+            GITHUB_SHA=85f50ba52bf7149f628b9a9dfd1c819b0740ec96 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 85f50ba52bf7149f628b9a9dfd1c819b0740ec96 2>&1 | tee "$out/cache-restore.log"
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 18209989303
+            git switch --detach 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+          )
+          test "$(git rev-parse HEAD)" = 34a6ef8dcbb37676d2621b356b1e73993d1ade96
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/kansho-ground"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"kansho-ground"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          cat /proc/sys/kernel/random/boot_id
+          name="$(lean --print-prefix)"
+          cd ../pinned
+          test "$(git rev-parse HEAD)" = 5b0636c1c2076fb00cbb30656047b89c11c39b3a
+          p="$RUNNER_TEMP/kansho-di"
+          mkdir "$p"
+          d=research/minimal_core/integration
+          mkdir support
+          export LEAN_PATH="$PWD/support"
+          cp "$d/R85BC_r1.lean" support/R85BC.lean
+          python -c 'from pathlib import Path; s=Path("formal/KUOS/DependentOriginationAbstractPresentationDescentV4_49.lean").read_text(); Path("support/WCore.lean").write_text("import Init\nnamespace WCore\n"+s[s.index("universe u v"):s.index("/-- Invariant semantics have one unique")]+"end WCore\n")'
+          cp support/WCore.lean "$p/fragment.lean"
+          cp "$d/R85AX_r2.lean" support/R85AX.lean
+          cp "$d/R85BD_r1.lean" support/R85BD.lean
+          cp "$d/R85BE_r1.lean" support/R85BE.lean
+          cp "$d/R85BF_r2.lean" support/R85BF.lean
+          cp "$d/R85BG_r1.lean" support/R85BG.lean
+          cp "$d/R85BH_r2.lean" support/R85BH.lean
+          cp "$d/R85BI_r1.lean" support/R85BI.lean
+          cp "$d/R85BJ_r1.lean" support/R85BJ.lean
+          cp "$d/R85BK_r1.lean" support/R85BK.lean
+          cp "$d/R85BL_r2.lean" support/R85BL.lean
+          cp "$d/R85BM_r1.lean" support/R85BM.lean
+          cp "$d/R85BN_r1.lean" support/R85BN.lean
+          cp "$d/R85BO_r1.lean" support/R85BO.lean
+          cp "$d/R85BP_r1.lean" support/R85BP.lean
+          cp "$d/R85BQ_r2.lean" support/R85BQ.lean
+          cp "$d/R85BR_r1.lean" support/R85BR.lean
+          cp "$d/R85BS_r1.lean" support/R85BS.lean
+          cp "$d/R85BT_r1.lean" support/R85BT.lean
+          cp "$d/R85BU_r1.lean" support/R85BU.lean
+          cp "$d/R85BV_r2.lean" support/R85BV.lean
+          cp "$d/R85BW_r1.lean" support/R85BW.lean
+          cp "$d/R85BX_r1.lean" support/R85BX.lean
+          cp "$d/R85BY_r2.lean" support/R85BY.lean
+          cp "$d/R85BZ_r2.lean" support/R85BZ.lean
+          cp "$d/R85CA_r1.lean" support/R85CA.lean
+          cp "$d/R85CB_r1.lean" support/R85CB.lean
+          cp "$d/R85CC_r1.lean" support/R85CC.lean
+          cp "$d/R85CD_r1.lean" support/R85CD.lean
+          cp "$d/R85CE_r2.lean" support/R85CE.lean
+          for module in R85BC WCore R85AX R85BD R85BE R85BF R85BG R85BH R85BI R85BJ R85BK R85BL R85BM R85BN R85BO R85BP R85BQ R85BR R85BS R85BT R85BU R85BV R85BW R85BX R85BY R85BZ R85CA R85CB R85CC R85CD R85CE; do
+            "$name/bin/lean" -o "support/$module.olean" "support/$module.lean" 2>&1 | tee "$p/$module.log"
+          done
+          cp "$d/R85CF_r2.lean" support/R85CF.lean
+          "$name/bin/lean" -o support/R85CF.olean support/R85CF.lean | tee "$p/R85CF.log"
+          cp "$d/R85CG_r1.lean" support/R85CG.lean
+          "$name/bin/lean" -o support/R85CG.olean support/R85CG.lean | tee "$p/R85CG.log"
+          cp "$d/R85CH_r1.lean" support/R85CH.lean
+          "$name/bin/lean" -o support/R85CH.olean support/R85CH.lean | tee "$p/R85CH.log"
+          cp "$d/R85CI_r1.lean" support/R85CI.lean
+          "$name/bin/lean" -o support/R85CI.olean support/R85CI.lean | tee "$p/R85CI.log"
+          cp "$d/R85CJ_r1.lean" support/R85CJ.lean
+          "$name/bin/lean" -o support/R85CJ.olean support/R85CJ.lean | tee "$p/R85CJ.log"
+          cp "$d/R85CK_r3.lean" support/R85CK.lean
+          "$name/bin/lean" -o support/R85CK.olean support/R85CK.lean | tee "$p/R85CK.log"
+          cp "$d/R85CL_r1.lean" support/R85CL.lean
+          "$name/bin/lean" -o support/R85CL.olean support/R85CL.lean | tee "$p/R85CL.log"
+          cp "$d/R85CM_r2.lean" support/R85CM.lean
+          "$name/bin/lean" -o support/R85CM.olean support/R85CM.lean | tee "$p/R85CM.log"
+          cp "$d/R85CN_r2.lean" support/R85CN.lean
+          "$name/bin/lean" -o support/R85CN.olean support/R85CN.lean | tee "$p/R85CN.log"
+          cp "$d/R85CO_r2.lean" support/R85CO.lean
+          "$name/bin/lean" -o support/R85CO.olean support/R85CO.lean | tee "$p/R85CO.log"
+          cp "$d/R85CP_r1.lean" support/R85CP.lean
+          "$name/bin/lean" -o support/R85CP.olean support/R85CP.lean | tee "$p/R85CP.log"
+          cp "$d/R85CQ_r2.lean" support/R85CQ.lean
+          "$name/bin/lean" -o support/R85CQ.olean support/R85CQ.lean | tee "$p/R85CQ.log"
+          cp "$d/R85CR_r3.lean" support/R85CR.lean
+          "$name/bin/lean" -o support/R85CR.olean support/R85CR.lean
+          cp "$d/R85CR_phase_p1.lean" support/R85CRLocal.lean
+          "$name/bin/lean" -o support/R85CRLocal.olean support/R85CRLocal.lean
+          cp "$d/R85CS_r3.lean" support/R85CS.lean
+          "$name/bin/lean" -o support/R85CS.olean support/R85CS.lean
+          cp "$d/R85CT_r2.lean" support/R85CT.lean
+          "$name/bin/lean" -o support/R85CT.olean support/R85CT.lean
+          cp "$d/R85CT_a1.lean" support/R85CTActions.lean
+          "$name/bin/lean" -o support/R85CTActions.olean support/R85CTActions.lean
+          cp "$d/R85CU_r4.lean" support/R85CU.lean
+          "$name/bin/lean" -o support/R85CU.olean support/R85CU.lean
+          cp "$d/R85CU_g1.lean" support/R85CUGuards.lean
+          "$name/bin/lean" -o support/R85CUGuards.olean support/R85CUGuards.lean
+          cp "$d/R85CV_r6.lean" support/R85CV.lean
+          "$name/bin/lean" -o support/R85CV.olean support/R85CV.lean
+          cp "$d/R85CW_r4.lean" support/R85CW.lean
+          "$name/bin/lean" -o support/R85CW.olean support/R85CW.lean
+          f="$d/R85CX_r4.lean"
+          cp "$f" "$p/source.lean"
+          /usr/bin/time -f '%U %S %e %M' -o "$p/lean.cost" "$name/bin/lean" -o support/R85CX.olean "$f" 2>&1 | tee "$p/axioms"
+          test "$(grep -c 'axioms' "$p/axioms")" = 8
+          if grep -E 'sorry|error:|warning:' "$p/axioms"; then exit 1; fi
+          "$name/bin/lean" -o support/R85CYP.olean "$d/R85CY_p2.lean"
+          "$name/bin/lean" -o support/CZRaw.olean "$d/R85CZ_r1.lean"
+          "$name/bin/lean" -o support/DAReach.olean "$d/R85DA_r1.lean"
+          "$name/bin/lean" -o support/DAFinite.olean "$d/R85DA_i1.lean"
+          "$name/bin/lean" -o support/CYSensor.olean "$d/R85CY_s2.lean"
+          "$name/bin/lean" -o support/CZSensor.olean "$d/R85CZ_s1.lean"
+          "$name/bin/lean" -o support/DASensor.olean "$d/R85DA_s2.lean"
+          "$name/bin/lean" -o support/DABudget.olean "$d/R85DA_k1.lean"
+          "$name/bin/lean" -o support/DABridge.olean "$d/R85DB_r2.lean"
+          "$name/bin/lean" -o support/DBPre.olean "$d/R85DB_p2.lean"
+          "$name/bin/lean" -o support/DCResponse.olean "$d/R85DC_r3.lean"
+          "$name/bin/lean" -o support/DCStrip.olean "$d/R85DC_p3.lean"
+          "$name/bin/lean" -o support/DCGuard.olean "$d/R85DC_g1.lean"
+          "$name/bin/lean" -o support/DDSide.olean "$d/R85DD_s2.lean"
+          "$name/bin/lean" -o support/DDRoom.olean "$d/R85DD_r2.lean"
+          "$name/bin/lean" -o support/DDTree.olean "$d/R85DD_t1.lean"
+          "$name/bin/lean" -o support/DEKernel.olean "$d/R85DE_r2.lean"
+          "$name/bin/lean" -o support/DEGenerator.olean "$d/R85DE_g1.lean"
+          "$name/bin/lean" -o support/DEAlign.olean "$d/R85DE_e1.lean"
+          "$name/bin/lean" -o support/DFResponse.olean "$d/R85DF_r3.lean"
+          "$name/bin/lean" -o support/DGLive.olean "$d/R85DG_r1.lean"
+          "$name/bin/lean" -o support/DHBarrier.olean "$d/R85DH_b2.lean"
+          "$name/bin/lean" -o support/DHScale.olean "$d/R85DH_p2.lean"
+          "$name/bin/lean" -o support/DHGrow.olean "$d/R85DH_r1.lean"
+          "$name/bin/lean" -o support/DILocal.olean "$d/R85DI_l1.lean" | tee "$p/new"
+          test "$(grep -c 'axioms' "$p/new")" = 9
+          if grep -E 'sorry|error:|warning:' "$p/new"; then exit 1; fi
+          cp ../proposal/research/minimal_core/kansho_release/ground/Residue15.lean .
+          "$name/bin/lean" -o support/Residue15.olean Residue15.lean
+          unset LEAN_PATH
+          cd ../canonical
+          export LEAN_PATH="$GITHUB_WORKSPACE/pinned/support:$(lake env printenv LEAN_PATH)"
+          mkdir -p support
+          export LEAN_PATH="$PWD/support:$LEAN_PATH"
+          cp ../proposal/research/minimal_core/kansho_release/ground/Boundary15.lean .
+          lean -DwarningAsError=true -o support/Boundary15.olean Boundary15.lean
+          cp ../proposal/research/minimal_core/kansho_release/ground/Close16.lean .
+          lean -DwarningAsError=true -o support/Close16.olean Close16.lean
+          cp ../proposal/research/minimal_core/kansho_release/ground/Fork17.lean .
+          lean -DwarningAsError=true -o support/Fork17.olean Fork17.lean 2>&1 | tee "$out/fork"
+          test "$(grep -c axioms "$out/fork")" = 11
+          sha256sum Fork17.lean
+          LC_ALL=C sort dcg-names.txt | sha256sum
+          cp ../proposal/research/minimal_core/kansho_release/ground/Build17.lean .
+          lean -DwarningAsError=true -o support/Build17.olean Build17.lean 2>&1 | tee "$out/checked"
+          test "$(grep -c axioms "$out/checked")" = 9
+          sha256sum Build17.lean
+          LC_ALL=C sort dcg-names.txt | sha256sum
+
+          cp ../proposal/research/minimal_core/kansho_release/ground/Region18.lean .
+          lean -o support/Region18.olean Region18.lean 2>&1 | tee "$out/region"
+          test "$(grep -c axioms "$out/region")" = 39
+          sha256sum Region18.lean
+
+          cp ../proposal/research/minimal_core/kansho_release/ground/Terminal19.lean .
+          lean -o support/Terminal19.olean Terminal19.lean 2>&1 | tee "$out/term"
+          test "$(grep -c axioms "$out/term")" = 26
+          sha256sum Terminal19.lean

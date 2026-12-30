@@ -1,0 +1,386 @@
+import Region18
+
+/-! Homogeneous terminal comparison for the original gate. Copyright Hidetoshi Itakura. -/
+namespace Terminal19
+open Region18 Boundary15 DHScale Close16 R85DF
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8000
+
+def total (v : V) := v.a+v.b+v.c
+def numP (v : V) := (v.a+2*v.b+3*v.c)/4
+def cross (p q : ℝ) := q*Real.log (2*p)+(1-q)*Real.log (2*(1-p))
+def plane (p : ℝ) (v : V) :=
+  (numP v-3/5*total v+(v.a+v.c)*(1-entropy (1/4)))*Real.log 2 -
+    (numP v*Real.log (2*p)+(total v-numP v)*Real.log (2*(1-p)))
+def energy (v : V) := total v*((score (prob v) (Region18.ratio v)-3/5)*Real.log 2)
+
+theorem planeNorm (p : ℝ) (v : V) (m : 0 < total v) :
+    plane p v = total v*((prob v-3/5+Region18.ratio v*(1-entropy (1/4)))*Real.log 2 -
+      cross p (prob v)) := by
+  have a : total v * prob v = numP v := by
+    unfold prob numP
+    change total v * (_ / (4*total v)) = _
+    field_simp
+  have b : total v * Region18.ratio v = v.a+v.c := mul_div_cancel₀ _ m.ne'
+  unfold plane cross
+  linear_combination (Real.log 2 - Real.log (2*p) + Real.log (2*(1-p))) * (-1) * a -
+    (1-entropy (1/4))*Real.log 2*b
+
+theorem expandCross (p q : ℝ) (a : 0 < p) (b : p < 1) :
+    cross p q = Real.log 2 + q*Real.log p+(1-q)*Real.log (1-p) := by
+  unfold cross
+  rw [Real.log_mul (by norm_num) a.ne',Real.log_mul (by norm_num) (sub_pos.mpr b).ne']
+  ring
+
+theorem touch (v : V) (m : 0 < total v) (a : 0 < prob v) (b : prob v < 1) :
+    energy v = plane (prob v) v := by
+  rw [planeNorm _ _ m,expandCross _ _ a b]
+  unfold energy score
+  have e : entropy (prob v)*Real.log 2 =
+      -(prob v*Real.log (prob v)+(1-prob v)*Real.log (1-prob v)) :=
+    div_mul_cancel₀ _ (Real.log_pos (by norm_num : (1:ℝ) < 2)).ne'
+  linear_combination total v * e
+
+theorem support (p : ℝ) (v : V) (m : 0 < total v) (a : 0 < prob v) (b : prob v < 1)
+    (c : 0 < p) (d : p < 1) : energy v ≤ plane p v := by
+  by_cases h : prob v = p
+  · subst p
+    exact (touch v m a b).le
+  rw [planeNorm _ _ m,expandCross _ _ c d]
+  unfold energy score
+  apply mul_le_mul_of_nonneg_left _ m.le
+  linarith only [entropySupport (prob v) p a b c d h]
+
+theorem positiveCross (p q : ℝ) (a : 0 < p) (b : p < 1/2) (h : q < p) :
+    0 < cross p q := by
+  have l := logSupport (2*p) 1 (by linarith) (by norm_num) (by linarith)
+  have r := logSupport (2*(1-p)) 1 (by linarith) (by norm_num) (by linarith)
+  rw [Real.log_one] at l r
+  have t := Real.log_lt_log (by linarith : 0 < 2*p) (by linarith : 2*p < 2*(1-p))
+  unfold cross
+  linarith only [l,r,mul_pos (sub_pos.mpr h) (sub_pos.mpr t)]
+
+theorem upperCross (p q : ℝ) (a : 481/1000 < p) (b : p < 487/1000)
+    (c : 483/1000 < q) (d : q < 1/2) : cross p q < 13/10000 := by
+  have l := Real.log_le_sub_one_of_pos (by linarith : 0 < 2*p)
+  have r := Real.log_le_sub_one_of_pos (by linarith : 0 < 2*(1-p))
+  have e := mul_lt_mul_of_pos_right (show 1-2*q < 34/1000 by linarith)
+    (show 0 < 1-2*p by linarith)
+  unfold cross
+  linarith only [mul_le_mul_of_nonneg_left l (show 0 ≤ q by linarith),
+    mul_le_mul_of_nonneg_left r (show 0 ≤ 1-q by linarith),e,a]
+
+def X : V := run test ⟨1,0,0⟩
+def Z : V := run test ⟨10,0,3⟩
+
+theorem negativeX (p : ℝ) (a : 481/1000 < p) (b : p < 487/1000) : plane p X < 0 := by
+  have data : 0 < total X ∧ 0 < Region18.ratio X ∧ prob X < 481/1000 ∧
+      prob X-3/5+Region18.ratio X*(11/58) < 0 := by
+    norm_num [X,total,Region18.ratio,prob,run,test,List.foldl,move]
+  obtain ⟨m,r,q,t⟩ := data
+  rw [planeNorm _ _ m]
+  apply mul_neg_of_pos_of_neg m
+  have u : prob X-3/5+Region18.ratio X*(1-entropy (1/4)) < 0 := by
+    linarith [mul_lt_mul_of_pos_left upperQuarter r]
+  exact sub_neg.mpr ((mul_neg_of_neg_of_pos u (Real.log_pos (by norm_num))).trans
+    (positiveCross _ _ (by linarith) (by linarith) (q.trans a)))
+
+theorem positiveZ (p : ℝ) (a : 481/1000 < p) (b : p < 487/1000) : 0 < plane p Z := by
+  have data : 0 < total Z ∧ 0 < Region18.ratio Z ∧ 483/1000 < prob Z ∧ prob Z < 1/2 ∧
+      49/10000 < prob Z-3/5+Region18.ratio Z*(3/16) := by
+    norm_num [Z,total,Region18.ratio,prob,run,test,List.foldl,move]
+  obtain ⟨m,r,q,h,t⟩ := data
+  have u : 49/10000 < prob Z-3/5+Region18.ratio Z*(1-entropy (1/4)) := by
+    linarith [mul_lt_mul_of_pos_left gapQuarter r]
+  have c := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 1/2)
+  rw [Real.log_div (by norm_num) (by norm_num),Real.log_one] at c
+  rw [planeNorm _ _ m]
+  apply mul_pos m
+  linarith only [upperCross _ _ a b q h,
+    mul_lt_mul_of_pos_right u (Real.log_pos (by norm_num : (1:ℝ) < 2)),c]
+
+def W (x : ℝ × ℝ) := run test (liftP x)
+def ord (x y : ℝ × ℝ) := x.2 < y.2 ∧ 3*(y.1-x.1) < 10*(y.2-x.2)
+
+def joinV (r s : ℝ) (v w u : V) : V :=
+  ⟨r*v.a+w.a+s*u.a,r*v.b+w.b+s*u.b,r*v.c+w.c+s*u.c⟩
+
+theorem distribute (l : List Bool) (r s : ℝ) (v w u : V) :
+    run l (joinV r s v w u) = joinV r s (run l v) (run l w) (run l u) := by
+  induction l generalizing v w u with
+  | nil => rfl
+  | cons i l ih =>
+    have e : move i (joinV r s v w u) = joinV r s (move i v) (move i w) (move i u) := by
+      cases i <;> simp [move,joinV] <;> (repeat' apply And.intro) <;> ring
+    change run l (move i (joinV r s v w u)) = _
+    rw [e,ih]
+    rfl
+
+theorem formula (x : ℝ × ℝ) :
+    W x = ⟨x.1*131381970382708830+712202689186541478+x.2*1838690268332270517,
+      x.1*128974004010423027+1456332609134366532+x.2*1789221302633046033,
+      x.1*67288656258536679+377811235860030198+x.2*1622319984879562818⟩ := by
+  have e : liftP x = joinV x.1 x.2 ⟨1,0,0⟩ ⟨0,1,0⟩ ⟨0,0,1⟩ := by simp [liftP,joinV]
+  unfold W
+  rw [e,distribute]
+  norm_num [joinV,run,test,List.foldl,move]
+
+theorem bounds (x : ℝ × ℝ) (h : x ∈ box) :
+    0 < total (W x) ∧ 481/1000 < prob (W x) ∧ prob (W x) < 487/1000 := by
+  change (42/100 ≤ x.1 ∧ 99/100 ≤ x.2) ∧ (x.1 ≤ 85/100 ∧ x.2 ≤ 31/10) at h
+  obtain ⟨⟨a,b⟩,c,d⟩ := h
+  have m : 0 < total (W x) := by rw [formula]; unfold total; dsimp; linarith
+  have k : 0 < 4*((W x).a+(W x).b+(W x).c) := mul_pos (by norm_num) m
+  refine ⟨m,(lt_div_iff₀ k).2 ?_,(div_lt_iff₀ k).2 ?_⟩ <;>
+    rw [formula] <;> dsimp <;> linarith only [a,b,c,d]
+
+theorem diff (p : ℝ) (x y : ℝ × ℝ) :
+    plane p (W y) - plane p (W x) =
+      (10*(y.2-x.2)/3-(y.1-x.1))*(-plane p X) + (y.2-x.2)/3*plane p Z := by
+  have ex : X = ⟨131381970382708830,128974004010423027,67288656258536679⟩ := by
+    norm_num [X,run,test,List.foldl,move]
+  have ez : Z = ⟨6829890508823899851,6657403948003368369,5539846517224055244⟩ := by
+    norm_num [Z,run,test,List.foldl,move]
+  rw [formula,formula,ex,ez]
+  simp only [plane,numP,total]
+  ring
+
+theorem increasing (x y : ℝ × ℝ) (hx : x ∈ box) (hy : y ∈ box) (o : ord x y) :
+    energy (W x) < energy (W y) := by
+  obtain ⟨m,a,b⟩ := bounds x hx
+  obtain ⟨n,c,d⟩ := bounds y hy
+  have l := negativeX _ c d
+  have r := positiveZ _ c d
+  obtain ⟨u,v⟩ := o
+  rw [touch _ n (by linarith) (by linarith)]
+  apply lt_of_le_of_lt (support (prob (W y)) _ m (by linarith) (by linarith) (by linarith) (by linarith))
+  apply sub_pos.mp
+  rw [diff]
+  exact add_pos (mul_pos (by linarith) (neg_pos.mpr l)) (mul_pos (by linarith) r)
+
+abbrev P := ↥region
+def low : P := ⟨_,anchors.1⟩
+def high : P := ⟨_,anchors.2⟩
+def value (x : P) := energy (W x.val)
+def before (x y : P) := ord x.val y.val
+def rep (s : State) (x : P) := s.k = 0 ∧ 0 < s.b ∧ proj (Region18.raw s) = x.val
+
+theorem crosses : value low < 0 ∧ 0 < value high := by
+  have l := (bounds low.val low.property.1).1
+  have u := (bounds high.val high.property.1).1
+  have p := Real.log_pos (by norm_num : (1:ℝ) < 2)
+  exact ⟨mul_neg_of_pos_of_neg l (mul_neg_of_neg_of_pos (sub_neg.mpr lowEndpoint) p),
+    mul_pos u (mul_pos (sub_pos.mpr highEndpoint) p)⟩
+
+theorem regular : Continuous value := by
+  have ca : Continuous (fun x : P => (W x.val).a) := by simp only [formula]; fun_prop
+  have cb : Continuous (fun x : P => (W x.val).b) := by simp only [formula]; fun_prop
+  have cc : Continuous (fun x : P => (W x.val).c) := by simp only [formula]; fun_prop
+  have cm : Continuous (fun x : P => total (W x.val)) := (ca.add cb).add cc
+  have m (x : P) := (bounds x.val x.property.1).1
+  have cp : Continuous (fun x : P => prob (W x.val)) := by
+    unfold prob
+    exact ((ca.add (continuous_const.mul cb)).add (continuous_const.mul cc)).div
+      (continuous_const.mul cm) (fun x => (mul_pos (by norm_num : (0:ℝ) < 4) (m x)).ne')
+  have cr : Continuous (fun x : P => Region18.ratio (W x.val)) :=
+    (ca.add cc).div cm (fun x => (m x).ne')
+  have cl := cp.log (fun x => (show 0 < prob (W x.val) by
+    linarith [(bounds x.val x.property.1).2.1]).ne')
+  have cq := (continuous_const.sub cp : Continuous (fun x : P => 1-prob (W x.val))).log
+    (fun x => (show 0 < 1-prob (W x.val) by linarith [(bounds x.val x.property.1).2.2]).ne')
+  have ce : Continuous (fun x : P => entropy (prob (W x.val))) := by
+    unfold entropy
+    exact ((cp.mul cl).add ((continuous_const.sub cp).mul cq)).neg.div_const _
+  unfold value energy score
+  fun_prop
+
+theorem scaleProb (v : V) (r : ℝ) (hr : 0 < r) :
+    prob (scale r v) = prob v ∧ Region18.ratio (scale r v) = Region18.ratio v := by
+  simp only [prob,Region18.ratio,scale]
+  rw [show r*v.a+2*(r*v.b)+3*(r*v.c) = r*(v.a+2*v.b+3*v.c) by ring,
+    show r*v.a+r*v.b+r*v.c = r*(v.a+v.b+v.c) by ring,
+    show r*v.a+r*v.c = r*(v.a+v.c) by ring,mul_left_comm (4:ℝ) r,
+    mul_div_mul_left _ _ hr.ne',mul_div_mul_left _ _ hr.ne']
+  exact ⟨rfl,rfl⟩
+
+theorem recover (v : V) (h : 0 < v.b) : v = scale v.b (liftP (proj v)) := by
+  cases v with
+  | mk a b c =>
+    change 0 < b at h
+    simp only [scale,liftP,proj,mul_one,mul_div_cancel₀ _ h.ne']
+
+theorem observe (s : State) (x : P) (h : rep s x) :
+    0 ≤ value x ↔ obs (step gate) gate s test = true := by
+  obtain ⟨k,b,e⟩ := h
+  have hb : 0 < (Region18.raw s).b := by change (0:ℝ) < s.b; exact_mod_cast b
+  have loc : located s := ⟨k,b,by rw [e]; exact x.property.1⟩
+  let t := test.foldl (step gate) s
+  have eq : Region18.raw t = run test (Region18.raw s) := (simulate test s k (realTest s loc)).1
+  have kt : t.k = 0 := (simulate test s k (realTest s loc)).2
+  rw [recover _ hb,e,homogeneous] at eq
+  have p : pr t = prob (Region18.raw t) := by simp [pr,num,den,mass,prob,Region18.raw]
+  have q : mix t = Region18.ratio (Region18.raw t) := by simp [mix,side,mass,Region18.ratio,Region18.raw]
+  rw [eq,(scaleProb _ _ hb).1] at p
+  rw [eq,(scaleProb _ _ hb).2] at q
+  change 0 ≤ energy (W x.val) ↔ gate t = true
+  have m := (bounds x.val x.property.1).1
+  simp only [gate,kt,if_true,decide_eq_true_eq,p,q,energy,
+    mul_nonneg_iff_of_pos_left m,mul_nonneg_iff_of_pos_right (Real.log_pos (by norm_num : (1:ℝ) < 2)),
+    sub_nonneg]
+  <;> rfl
+
+abbrev Digit := {n : ℕ // 2 ≤ n ∧ n ≤ 7}
+abbrev Letter := Digit × Digit
+def single (i : Digit) := action i.val i.property.1 i.property.2
+def pair (i : Letter) (x : P) := single i.2 (single i.1 x)
+def bits (i : Letter) := word i.1.val ++ word i.2.val
+
+theorem oneStep (i : Digit) (s : State) (x : P) (h : rep s x) :
+    rep ((word i.val).foldl (step gate) s) (single i x) := by
+  obtain ⟨k,b,e⟩ := h
+  obtain ⟨k',b',g,_⟩ := actualBlock s k b (by rw [e]; exact x.property.1)
+    i.val i.property.1 i.property.2
+  rw [e] at g
+  exact ⟨k',b',g⟩
+
+theorem twoSteps (i : Letter) (s : State) (x : P) (h : rep s x) :
+    rep ((bits i).foldl (step gate) s) (pair i x) := by
+  rw [bits,List.foldl_append]
+  exact oneStep i.2 _ _ (oneStep i.1 _ _ h)
+
+theorem diameter (x y : P) : dist x y ≤ 4 := by
+  have a := x.property.1
+  have b := y.property.1
+  change (42/100 ≤ x.val.1 ∧ 99/100 ≤ x.val.2) ∧ (x.val.1 ≤ 85/100 ∧ x.val.2 ≤ 31/10) at a
+  change (42/100 ≤ y.val.1 ∧ 99/100 ≤ y.val.2) ∧ (y.val.1 ≤ 85/100 ∧ y.val.2 ≤ 31/10) at b
+  change max (dist x.val.1 y.val.1) (dist x.val.2 y.val.2) ≤ _
+  rw [max_le_iff,Real.dist_eq,Real.dist_eq,abs_le,abs_le]
+  constructor <;> constructor <;> linarith
+
+def seed (n : ℕ) := (word n).foldl (step gate) root
+
+theorem seedInfo (n : ℕ) : (seed n).k = 0 ∧ 0 < (seed n).b ∧
+    proj (Region18.raw (seed n)) = proj (block n (1,1)) := by
+  have h := simulate (word n) root rfl (initialWords n)
+  have b : ∀ w : List Bool, ∀ s : State, 0 < s.b → 0 < (w.foldl (step gate) s).b := by
+    intro w
+    induction w with
+    | nil => exact fun _ a => a
+    | cons i w ih =>
+      intro s hs
+      apply ih
+      cases i <;> cases g : gate s <;> simp [step,g,update] <;> omega
+  refine ⟨h.2,b _ _ (by decide),?_⟩
+  unfold seed
+  rw [h.1]
+  have e : Region18.raw root = liftP (1,1) := by norm_num [Region18.raw,root,liftP]
+  rw [e]
+  rfl
+
+open R85DA R85DB R85DC R85DD R85DE R85DG R85DH
+theorem access : ∃ x y s t, rep s x ∧ rep t y ∧ Here (step gate) root s ∧
+    Here (step gate) root t ∧ before x low ∧ before high y ∧ dist x y ≤ 4 := by
+  have a : proj (block 3 (1,1)) ∈ region := by
+    apply inside <;> norm_num [block,word,run,liftP,List.replicate_succ,List.foldl,move]
+  have b : proj (block 10 (1,1)) ∈ region := by
+    apply inside <;> norm_num [block,word,run,liftP,List.replicate_succ,List.foldl,move]
+  refine ⟨⟨_,a⟩,⟨_,b⟩,seed 3,seed 10,seedInfo 3,seedInfo 10,⟨word 3,rfl⟩,
+    ⟨word 10,rfl⟩,?_,?_,diameter _ _⟩ <;>
+    norm_num [before,ord,low,high,proj,block,word,run,liftP,List.replicate_succ,List.foldl,move]
+
+def slope (x y : P) := (y.val.2-x.val.2)/(y.val.1-x.val.1)
+
+theorem strictOrder (x y : P) (o : before x y) : value x < value y :=
+  increasing _ _ x.property.1 y.property.1 o
+
+theorem secant (x y : P) (e : value x = value y) (h : x.val.1 < y.val.1) :
+    Build17.band (slope x y) := by
+  have n : ¬before x y := fun t => (strictOrder x y t).ne e
+  have m : ¬before y x := fun t => (strictOrder y x t).ne e.symm
+  unfold before ord at n m
+  unfold Build17.band slope
+  have p := sub_pos.mpr h
+  constructor
+  · apply div_nonneg _ p.le
+    by_contra! d
+    exact m ⟨by linarith,by linarith⟩
+  · apply (div_le_iff₀ p).2
+    by_contra! d
+    exact n ⟨by linarith,by linarith⟩
+
+theorem base (x y : P) (_ne : x ≠ y) (a : value x = 0) (b : value y = 0) :
+    Build17.band (slope x y) := by
+  rcases lt_trichotomy x.val.1 y.val.1 with h|h|h
+  · exact secant x y (a.trans b.symm) h
+  · unfold slope Build17.band
+    rw [h,sub_self,div_zero]
+    norm_num
+  · have t := secant y x (b.trans a.symm) h
+    have s : slope x y = slope y x := by
+      unfold slope
+      rw [← neg_div_neg_eq (x.val.2-y.val.2) (x.val.1-y.val.1),neg_sub,neg_sub]
+    rw [s]
+    exact t
+
+end
+#print axioms planeNorm
+#print axioms expandCross
+#print axioms touch
+#print axioms support
+#print axioms positiveCross
+#print axioms upperCross
+#print axioms negativeX
+#print axioms positiveZ
+#print axioms distribute
+#print axioms formula
+#print axioms bounds
+#print axioms diff
+#print axioms increasing
+#print axioms crosses
+#print axioms regular
+#print axioms scaleProb
+#print axioms recover
+#print axioms observe
+#print axioms oneStep
+#print axioms twoSteps
+#print axioms diameter
+#print axioms seedInfo
+#print axioms access
+#print axioms strictOrder
+#print axioms secant
+#print axioms base
+end Terminal19
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut seen : Std.HashSet Name := {}
+  let mut todo : Array Name := #[``Terminal19.planeNorm, ``Terminal19.expandCross, ``Terminal19.touch, ``Terminal19.support, ``Terminal19.positiveCross, ``Terminal19.upperCross, ``Terminal19.negativeX, ``Terminal19.positiveZ, ``Terminal19.distribute, ``Terminal19.formula, ``Terminal19.bounds, ``Terminal19.diff, ``Terminal19.increasing, ``Terminal19.crosses, ``Terminal19.regular, ``Terminal19.scaleProb, ``Terminal19.recover, ``Terminal19.observe, ``Terminal19.oneStep, ``Terminal19.twoSteps, ``Terminal19.diameter, ``Terminal19.seedInfo, ``Terminal19.access, ``Terminal19.strictOrder, ``Terminal19.secant, ``Terminal19.base]
+  let mut hits : Array String := #[]
+  let mut rows : Array String := #[]
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some ci := env.find? n | throwError "missing constant {n}"
+    let m := match env.getModuleIdxFor? n with
+      | some idx => env.header.moduleNames[idx.toNat]!.toString
+      | none => "local"
+    let label := m ++ " " ++ n.toString
+    rows := rows.push label
+    if label.contains "GrayGrade" || label.contains "GradedThreeCell" ||
+        m.contains "DependentOriginationGray" || label.contains "sorryAx" then
+      hits := hits.push label
+    todo := todo ++ ci.type.getUsedConstants
+    if let some v := ci.value? (allowOpaque := true) then
+      todo := todo ++ v.getUsedConstants
+    match ci with
+    | .inductInfo i => todo := todo ++ i.ctors.toArray
+    | _ => pure ()
+  Lean.Elab.Command.liftIO do
+    IO.FS.writeFile "dcg-names.txt" (String.intercalate "\n" rows.toList)
+    IO.println s!"CX_DECLS {seen.size} HITS {hits.size}"
+    for h in hits.take 20 do IO.println h
+  unless hits.isEmpty do throwError "declaration dependency found"
