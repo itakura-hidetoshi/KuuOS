@@ -51,6 +51,6 @@ V9の2操作の片方を消すと単独で再現できる解は10又は6。元�
 
 ## 再現
 
-R85DI側は修正版検証SHAの .github/workflows/kansho-transfer10.yml を参照。現ディレクトリの Ladder10、Frontier10、Transfer10、synth_v10.py、derive_v9.py、retain10.json を検証ルートに配置し、指定した親モジュールをコンパイルする。synth_v10.py は作業ディレクトリに生成ファイルを書き出すため空の作業領域で再生する。数値側は107段の再生ワークフローのとおり R85DI の integration と design を固定する。
+R85DI側は修正版検証SHAの [kansho-transfer10.yml の実行記録](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52727613851) を参照。現ディレクトリの Ladder10、Frontier10、Transfer10、synth_v10.py、derive_v9.py、retain10.json を検証ルートに配置し、指定した親モジュールをコンパイルする。synth_v10.py は作業ディレクトリに生成ファイルを書き出すため空の作業領域で再生する。数値側は107段の再生ワークフローのとおり R85DI の integration と design を固定する。
 
 次の独立課題は任意の有限検査集合について到達状態上で分離が残ることを実ゲートから導くか、全到達状態で閉じた有限集合を構成すること。有限サンプルでの停止はどちらの証拠にもならない。
