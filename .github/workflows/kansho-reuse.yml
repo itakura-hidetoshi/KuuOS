@@ -1,0 +1,30 @@
+name: KuuOS reuse check
+on:
+  push:
+    branches: [validation/kansho-reuse-runtime-v4-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hash: [313, 709]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify changed edges and baseline deadlines
+        working-directory: research/minimal_core/kansho_release/ground
+        env:
+          PYTHONHASHSEED: ${{ matrix.hash }}
+        run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          p=../../integration/kansho_k2.py
+          python -B reuse_v4.py "$p" | tee result
+          head -1 result | cmp - reuse.json
