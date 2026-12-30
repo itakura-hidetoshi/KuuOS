@@ -542,3 +542,5 @@
 - 24.30：[三宝の条件、否定・選言・連言の橋、根付き支持と循環](readings/24-30.md)・[Lean実検査](verification/24-30-lean-cli-01.md)（59定理、標準公理のみ）。
 
 - 24.31：[仏と菩提、相互依存の帰謬、循環と介入識別No-Go](readings/24-31.md)・[Lean実検査](verification/24-31-lean-cli-01.md)（75定理、標準公理のみ）。
+
+- 24.32：[非仏の自性と修行、固定性・障害境界・新規手段と成功方策](readings/24-32.md)・[Lean実検査](verification/24-32-lean-cli-01.md)（35定理、標準公理のみ）。
