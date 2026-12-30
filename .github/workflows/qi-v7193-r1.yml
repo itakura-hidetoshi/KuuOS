@@ -1,6 +1,6 @@
 
 name: KuuOS Qi validation
-run-name: Qi v7.193 Kan R1 Support rays
+run-name: Qi v7.193 Kan R1 Nearest lifts and support rays
 on:
   push:
     branches:
