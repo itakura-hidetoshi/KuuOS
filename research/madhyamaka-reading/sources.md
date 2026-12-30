@@ -811,3 +811,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.21（第361回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2959-L2966) L2959–60 33b27–28根本、2961–64青目（33b29–33c02）、2965–66次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1035–36。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4770–78、空華の非存在と無常の区別、経とŚatakaの引文、4782–83次。根本の苦と無常の含意を無条件の数学同値にしない。
+
+### 24.22（第362回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2965-L2970) L2965–66 33c03–04根本、2967–68青目、2969–70次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1038–39。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4780–83、苦がそこから起こる因としての集、再生起・因の想定の不要、4785–89次。時間的先在と自性成立、集諦否定の帰属を区別。
