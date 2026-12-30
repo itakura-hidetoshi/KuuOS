@@ -1,0 +1,42 @@
+name: Grounded recall runtime
+on:
+  push:
+    branches: [validation/kansho-ground-runtime-20261230]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [31, 837]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: 5b0636c1c2076fb00cbb30656047b89c11c39b3a
+          path: di
+          persist-credentials: false
+          sparse-checkout: |
+            research/minimal_core/integration/R85DI_l1.lean
+            research/minimal_core/integration/R85DI_r1.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Differential checks and projection from bound Lean sources
+        working-directory: research/minimal_core/kansho_release/ground/
+        env:
+          PYTHONHASHSEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          d="$GITHUB_WORKSPACE/di/research/minimal_core/integration"
+          cat /proc/sys/kernel/random/boot_id
+          python -B trial_ground.py | tee /tmp/out | cmp - results.json
+          python -B recall_di.py "$d/R85DI_l1.lean" "$d/R85DI_r1.lean" | cmp - di_packet.json
+          python -B transfer_ground.py "$d/R85DI_l1.lean" "$d/R85DI_r1.lean" | tee /tmp/transfer | cmp - transfer.json
+          cat /tmp/out /tmp/transfer
+          sha256sum *.py *.json
