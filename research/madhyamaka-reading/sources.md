@@ -827,3 +827,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.25（第365回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2978-L2983) L2978–79 33c16–17根本、2980–81青目、2982–83次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1046–47。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4801–05、4807以降次。補足校訂：[MacDonald 2007](https://www.academia.edu/5724945/Revisting_the_M%C5%ABlamadhyamakak%C4%81rik%C4%81_Text_critical_Proposals_and_Problems) の24.25別写本報告、固定本文を変更しない。目標の成立、到達、観測を区別。
+
+### 24.26（第366回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2982-L2987) L2982–83 33c20–21根本、2984–85青目、2986–87次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1049–50。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4807–13、不了知の自性と火の熱の比喩、4815–22次。対象・認識主体・不了知関係の固定性を区別。
