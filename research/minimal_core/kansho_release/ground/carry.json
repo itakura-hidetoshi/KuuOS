@@ -1,0 +1,1 @@
+{"drift": {"False": {"cold": 252, "hits": 308, "protect_blocks": 5}, "True": {"cold": 201, "hits": 359, "protect_blocks": 5}}, "hot": {"False": {"cold": 44, "hits": 276, "protect_blocks": 0}, "True": {"cold": 16, "hits": 304, "protect_blocks": 0}}, "loop": {"False": {"cold": 264, "hits": 56, "protect_blocks": 7}, "True": {"cold": 208, "hits": 112, "protect_blocks": 7}}}

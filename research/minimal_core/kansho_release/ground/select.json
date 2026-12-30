@@ -1,0 +1,134 @@
+{
+  "c60": {
+    "online": {
+      "delay": 0,
+      "guard": 640,
+      "raw": 610,
+      "used_pair": 19,
+      "used_plain": 1
+    },
+    "pair": {
+      "delay": 0,
+      "guard": 640,
+      "raw": 640
+    },
+    "plain": {
+      "delay": 0,
+      "guard": 640,
+      "raw": 108
+    },
+    "ternary": {
+      "delay": 0,
+      "guard": 640,
+      "raw": 459
+    },
+    "unary": {
+      "delay": 0,
+      "guard": 640,
+      "raw": 406
+    }
+  },
+  "clocks": {
+    "drift": {
+      "adaptive": {
+        "build": 185,
+        "changes": 15,
+        "expired": 1,
+        "hit": 375,
+        "skip": 143
+      },
+      "lru": {
+        "build": 252,
+        "hit": 308
+      }
+    },
+    "hot": {
+      "adaptive": {
+        "build": 16,
+        "changes": 3,
+        "hit": 304
+      },
+      "lru": {
+        "build": 16,
+        "hit": 304
+      }
+    },
+    "loop": {
+      "adaptive": {
+        "build": 200,
+        "changes": 1,
+        "hit": 120,
+        "skip": 180
+      },
+      "lru": {
+        "build": 320
+      }
+    }
+  },
+  "joint": {
+    "detected": 1695,
+    "miss": 1105,
+    "separate_false": 132
+  },
+  "ledger": {
+    "activate": 20,
+    "inspect": 300,
+    "old": 170128,
+    "paid": 12720
+  },
+  "live_gpt": "NO_DATA",
+  "negative": {
+    "build": 40,
+    "changes": 1,
+    "reject": 39
+  },
+  "one_c60": {
+    "delay": 0,
+    "guard": 640,
+    "raw": 590,
+    "used_pair": 17,
+    "used_plain": 1,
+    "used_ternary": 1,
+    "used_unary": 1
+  },
+  "one_proof": {
+    "delay": 10,
+    "guard": 259,
+    "raw": 227,
+    "used_pair": 5,
+    "used_plain": 3,
+    "used_ternary": 7,
+    "used_unary": 51
+  },
+  "proof": {
+    "online": {
+      "delay": 9,
+      "guard": 259,
+      "raw": 224,
+      "used_pair": 4,
+      "used_plain": 3,
+      "used_ternary": 10,
+      "used_unary": 49
+    },
+    "pair": {
+      "delay": 16,
+      "guard": 259,
+      "raw": 198
+    },
+    "plain": {
+      "delay": 0,
+      "guard": 259,
+      "raw": 142
+    },
+    "ternary": {
+      "delay": 9,
+      "guard": 259,
+      "raw": 217
+    },
+    "unary": {
+      "delay": 7,
+      "guard": 259,
+      "raw": 234
+    }
+  }
+}
