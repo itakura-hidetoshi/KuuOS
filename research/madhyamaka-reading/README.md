@@ -534,3 +534,5 @@
 - 24.26：[不了知の固定性、候補世界の認識・包摂・適応観測No-Go](readings/24-26.md)・[Lean実検査](verification/24-26-lean-cli-01.md)（55定理、標準公理のみ）。
 
 - 24.27：[見断証修・四果、依存橋・履歴・方便の強到達](readings/24-27.md)・[Lean実検査](verification/24-27-lean-cli-01.md)（44定理、標準公理のみ）。
+
+- 24.28：[未得からの獲得、主体別保持・履歴・追跡と移送障害](readings/24-28.md)・[Lean実検査](verification/24-28-lean-cli-01.md)（56定理、標準公理のみ）。
