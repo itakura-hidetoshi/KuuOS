@@ -859,3 +859,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.33（第373回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3020-L3026) L3020–21 34a28–29根本、3023–24 34b01–02青目、3025–26次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1068–69。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4857–62、先に自性があることから作為不能の帰謬。生成・維持・反事実比較・観測・実行・許可を区別。
+
+### 24.34（第374回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3025-L3032) L3025–26 34b03–04根本、3027–29前半青目、3029後半–3030問、3031–32次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1071–72。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4864–70、自性として果があるなら行為に由来する果が成り立たないとの帰謬。代替支持、必要性、不変性、観測・許容対照を区別。
