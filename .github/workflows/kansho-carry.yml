@@ -1,0 +1,30 @@
+name: KuuOS V6 memory retention
+on:
+  push:
+    branches: [validation/kansho-carry-runtime-v6-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hash: [313, 709]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Paired replays with identical mode choices
+        working-directory: research/minimal_core/kansho_release/ground
+        env:
+          PYTHONHASHSEED: ${{ matrix.hash }}
+        run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          p=../../integration/kansho_k2.py
+          python -B carry_v6.py "$p" | cmp - carry.json
+          python -B carry_v6.py "$p" timing
