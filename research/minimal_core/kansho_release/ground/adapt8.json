@@ -1,0 +1,80 @@
+{
+  "c60": {
+    "joint": 720,
+    "new_accept": 194,
+    "omit_fee_false": 46,
+    "survivor_false": 6,
+    "total": 240,
+    "total_false": 6
+  },
+  "candidate": [
+    1,
+    1,
+    "peak"
+  ],
+  "failures": [
+    {
+      "candidate": [
+        0,
+        0,
+        "sum"
+      ],
+      "expected": false,
+      "fee": 2,
+      "rows": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "candidate": [
+        0,
+        1,
+        "peak"
+      ],
+      "expected": false,
+      "fee": 0,
+      "rows": [
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          null
+        ]
+      ]
+    }
+  ],
+  "live_gpt": "NO_DATA",
+  "plans": {
+    "banks": 4096,
+    "blocked": 1152,
+    "first_blocked": 2492,
+    "first_longer": 82,
+    "length_2": 2048,
+    "length_3": 896
+  },
+  "proofs": {
+    "joint": 2376,
+    "new_accept": 355,
+    "omit_fee_false": 389,
+    "survivor_false": 36,
+    "total": 792,
+    "total_false": 36
+  },
+  "stress": {
+    "joint": 55296,
+    "new_accept": 7666,
+    "omit_fee_false": 8438,
+    "survivor_false": 1002,
+    "total": 18432,
+    "total_false": 940
+  }
+}
