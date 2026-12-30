@@ -1,0 +1,38 @@
+name: KuuOS V7 planning and criterion
+on:
+  push:
+    branches: [validation/kansho-plan-r1-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hash: [313, 709]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Verify graph binding, inference and kernel proof
+        working-directory: research/minimal_core/kansho_release/ground
+        env:
+          PYTHONHASHSEED: ${{ matrix.hash }}
+        run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          p=../../integration/kansho_k2.py
+          base64 -d trace.txt.gz.b64 | gzip -dc > trace.tsv
+          echo "e86e44f55129b0fb421a5765938d286e1b2768c76947c63c6f535665e3a1b088  trace.tsv" | sha256sum -c -
+          test "$(git rev-parse HEAD:research/minimal_core/integration/kansho_k2.py)" = 3adffca3a9964a1601b4c8cff78b60eaf201679b
+          python -B plan_v7.py "$p" trace.tsv Source7.txt | cmp - plan7.json
+          python -B export_v7.py plan7.json | cmp - CriterionV7.lean
+          lean -DwarningAsError=true CriterionV7.lean | tee verify.log
+          ! grep -F 'sorryAx' verify.log
+          cat plan7.json
