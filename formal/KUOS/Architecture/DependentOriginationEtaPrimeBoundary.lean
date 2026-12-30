@@ -1,0 +1,413 @@
+import KUOS.Architecture.DependentOriginationEtaPrimeWeight
+
+/-! Five-block boundaries in the actual rotation diagram. The two external
+faces are discharged only on shorter intervals. No global pentagon premise.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.DependentOriginationEtaPrimeBoundary
+open KUOS.Architecture.DependentOriginationEtaPrimeWeight
+open KUOS.Architecture.DependentOriginationEtaV149Cells
+open KUOS.Architecture.DependentOriginationEtaV183 (frame183 chain183)
+open KUOS.Architecture.DependentOriginationEtaV189 (squares189)
+open KUOS.Architecture.DependentOriginationEtaPrimeOverlap
+open KUOS.Architecture.DependentOriginationEtaPrimeIncidence
+open KUOS.Architecture.DependentOriginationEtaPrimeRelay
+open KUOS.Architecture.DependentOriginationEtaPrimeDescent
+open KUOS.Architecture.DependentOriginationEtaPrimeNorm
+open CategoryTheory CategoryTheory.Bicategory
+open scoped CategoryTheory.Bicategory CategoryTheory.Pseudofunctor.StrongTrans
+open Kuu.F112.Physical
+open KUOS.Architecture.C60PoleExchange
+open KUOS.DependentOriginationForwardSwallowtailPredicateV5_65.Generic.IncoherentBiadjunctionDatum
+open KUOS.DependentOriginationReverseSwallowtailPredicateV5_66.Generic.IncoherentBiadjunctionDatum
+open KUOS.Architecture.DependentOriginationEtaV22 (LocalAndEssential)
+open KUOS.Architecture.DependentOriginationEtaV53 (admissible)
+open KUOS.Architecture.DependentOriginationEtaV118 (generators)
+open KUOS.Architecture.DependentOriginationEtaV125 (constructed)
+open KUOS.Architecture.DependentOriginationEtaV141 (Extensions restriction inverseRestriction)
+open KUOS.Architecture.DependentOriginationEtaV142
+open KUOS.Architecture.DependentOriginationEtaV143
+open KUOS.Architecture.DependentOriginationEtaV145
+open KUOS.Architecture.DependentOriginationEtaV146 (observe)
+open KUOS.Architecture.DependentOriginationEtaV158
+open KUOS.Architecture.DependentOriginationEtaV159
+open KUOS.Architecture.DependentOriginationEtaV160
+open KUOS.Architecture.DependentOriginationEtaV161
+open KUOS.Architecture.DependentOriginationEtaV165
+open KUOS.Architecture.DependentOriginationEtaV176
+open KUOS.Architecture.DependentOriginationEtaV177
+open KUOS.Architecture.DependentOriginationEtaV183 (face183)
+open KUOS.Architecture.DependentOriginationEtaV180
+open KUOS.Architecture.DependentOriginationEtaV186 (observeGroup186)
+open KUOS.Architecture.DependentOriginationEtaV188
+open KUOS.Architecture.DependentOriginationEtaV192
+open KUOS.Architecture.DependentOriginationEtaV199
+open KUOS.Architecture.DependentOriginationEtaV201
+open KUOS.Architecture.DependentOriginationEtaV208
+open KUOS.Architecture.DependentOriginationEtaV209
+open KUOS.Architecture.DependentOriginationEtaV212
+open KUOS.Architecture.DependentOriginationEtaV213
+open KUOS.Architecture.DependentOriginationEtaV214
+open KUOS.Architecture.DependentOriginationEtaV215
+open KUOS.Architecture.DependentOriginationEtaV216
+open KUOS.Architecture.DependentOriginationEtaV216Prime
+open KUOS.Architecture.DependentOriginationEtaMandalaV1
+open KUOS.Architecture.DependentOriginationEtaPrimeTransfer
+open KUOS.Architecture.DependentOriginationEtaPrimeResidual
+open KUOS.Architecture.DependentOriginationEtaPrimeLimit
+open KUOS.Architecture.DependentOriginationEtaPrimeCompletion
+open KUOS.Architecture.DependentOriginationEtaPrimeCone
+open KUOS.Architecture.DependentOriginationEtaPrimeWindow
+open KUOS.Architecture.DependentOriginationEtaPrimeSignal
+open KUOS.Architecture.DependentOriginationEtaPrimeFocus
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxRecDepth 32768
+set_option maxHeartbeats 16000000
+noncomputable section
+universe u w
+
+section Compare
+
+variable {K : ℕ → Type u} [∀ n, Category.{u} (K n)]
+  {J : ∀ n, GrothendieckTopology (K n)}
+  {E : Type w} [Bicategory.{u,u} E]
+  (hc : SmallCocomplete.{u} E) (f : ∀ n, Change (J n) (J (n+1)) E)
+variable {i j : ℕ}
+local notation "Br" => DependentOriginationEtaV158.Bracket
+set_option backward.isDefEq.respectTransparency true
+
+local notation "Obs" => Sample209 hc f i j
+
+
+theorem cancelPB {A : Type*} [Group A] (ab : ∀ a b : A, a*b = b*a)
+    {p q r s : A} {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : A}
+    (h0 : x1*x0*p = x4*x3*x2)
+    (h1 : x6*x5*q = x9*x8*x7)
+    (h2 : x10*x3*r = x13*x12*x11)
+    (h3 : x14*x1*s = x16*x6*x15)
+    (h4 : x11*x2 = x18*x7*x17)
+    (h5 : x16*x9 = x20*x13*x19)
+    (h6 : x15*x0 = x5*x17)
+    (h7 : x19*x8 = x12*x18)
+    (h8 : x20*x10 = x14*x4) :
+    p*r = q*s := by
+  letI : CommGroup A := { (inferInstance : Group A) with mul_comm := ab }
+  let z := x0*x1*x2*x3*x4*x5*x6*x7*x8*x9*x10*x11*x12*x13*x14*x15*x16*x17*x18*x19*x20
+  have e : p*r*z = q*s*z := by
+    calc
+      _ = (x1*x0*p) *
+        (x9*x8*x7) *
+        (x10*x3*r) *
+        (x16*x6*x15) *
+        (x11*x2) *
+        (x20*x13*x19) *
+        (x5*x17) *
+        (x12*x18) *
+        (x14*x4) := by unfold z; ac_rfl
+      _ = (x4*x3*x2) *
+        (x6*x5*q) *
+        (x13*x12*x11) *
+        (x14*x1*s) *
+        (x18*x7*x17) *
+        (x16*x9) *
+        (x15*x0) *
+        (x19*x8) *
+        (x20*x10) := by
+        rw [h0,← h1,h2,← h3,h4,← h5,← h6,← h7,← h8]
+      _ = _ := by unfold z; ac_rfl
+  exact mul_right_cancel e
+#print axioms cancelPB
+
+section Edges
+variable (le : i ≤ j) (r : Br i j)
+local notation "D" => defect165 hc f le r
+local notation "L" => spinLink161 hc f
+
+theorem squarePB {o p q t : Br i j} (a : Spin161 o p) (b : Spin161 p t)
+    (c : Spin161 o q) (d : Spin161 q t)
+    (h : linkChain (L a) (L b) = linkChain (L c) (L d)) :
+    D b * D a = D d * D c := by
+  have e {x y : Br i j} (u : Spin161 x y) :
+      spin161 hc f le u = frame183 (shift159 hc f x le) (shift159 hc f y le) (L u) := rfl
+  have z : spin161 hc f le a ≪≫ spin161 hc f le b =
+      spin161 hc f le c ≪≫ spin161 hc f le d := by
+    rw [e a,e b,e c,e d,chain183,chain183,h]
+  change D a ≪≫ D b = D c ≪≫ D d
+  apply Iso.ext
+  have g := congrArg Iso.hom z
+  simp only [Iso.trans_hom] at g
+  simp [defect165,reassoc_of% g]
+#print axioms squarePB
+
+theorem sidePB {o p q t u : Br i j} (a : Spin161 o p) (b : Spin161 p t)
+    (c : Spin161 o q) (d : Spin161 q u) (e : Spin161 u t)
+    (h : linkChain (L a) (L b) = linkChain (L c) (linkChain (L d) (L e))) :
+    D b * D a = D e * D d * D c := by
+  have f₁ {x y : Br i j} (s : Spin161 x y) :
+      spin161 hc f le s = frame183 (shift159 hc f x le) (shift159 hc f y le) (L s) := rfl
+  have z : spin161 hc f le a ≪≫ spin161 hc f le b =
+      spin161 hc f le c ≪≫ spin161 hc f le d ≪≫ spin161 hc f le e := by
+    rw [f₁ a,f₁ b,f₁ c,f₁ d,f₁ e,chain183,chain183,chain183,h]
+  change D a ≪≫ D b = D c ≪≫ D d ≪≫ D e
+  apply Iso.ext
+  have g := congrArg Iso.hom z
+  simp only [Iso.trans_hom] at g
+  simp [defect165,reassoc_of% g]
+#print axioms sidePB
+
+theorem facePB {k l m : ℕ} (a : Br i k) (b : Br k l) (c : Br l m) (d : Br m j) :
+    D (.top a b (.fork c d)) * D (.top (.fork a b) c d) * based199 hc f le r a b c d =
+    D (.right a (.top b c d)) * D (.top a (.fork b c) d) * D (.left (.top a b c) d) := by
+  change based199 hc f le r a b c d ≪≫ D (.top (.fork a b) c d) ≪≫ D (.top a b (.fork c d)) =
+    D (.left (.top a b c) d) ≪≫ D (.top a (.fork b c) d) ≪≫ D (.right a (.top b c d))
+  apply Iso.ext
+  simp [defect165,based199,move192,circuit192]
+#print axioms facePB
+
+def shorterPB (i₀ j₀ : ℕ) : Prop :=
+  ∀ {u v : ℕ}, i₀ ≤ u → v ≤ j₀ → v-u < j₀-i₀ → pent188 hc f u v
+#print axioms shorterPB
+
+theorem boundaryPB {k l m n : ℕ} (a : Br i k) (b : Br k l) (c : Br l m)
+    (d : Br m n) (z : Br n j) (low : shorterPB hc f i j) :
+    based199 hc f le r (.fork a b) c d z * based199 hc f le r a b (.fork c d) z =
+      based199 hc f le r a (.fork b c) d z * based199 hc f le r a b c (.fork d z) := by
+  have ha := span158 a
+  have hb := span158 b
+  have hc₁ := span158 c
+  have hd := span158 d
+  have hz := span158 z
+  have left : pent188 hc f i n := low le_rfl hz.le (by omega)
+  have right : pent188 hc f k j := low ha.le le_rfl (by omega)
+  have sq : squares188 hc f i j := squares189 hc f
+  have p := sidePB hc f le r
+      (.left (.top (.fork a b) c d) z)
+      (.left (.top a b (.fork c d)) z)
+      (.left (.left (.top a b c) d) z)
+      (.left (.top a (.fork b c) d) z)
+      (.left (.right a (.top b c d)) z) (by
+        simp only [show ∀ {x y : Br i n} (s : Spin161 x y),
+          L (.left s z) = left188 hc f z (x := x) (y := y) (L s) from fun _ => rfl,
+          leftChain188,left le_rfl le_rfl a b c d])
+  have q := sidePB hc f le r
+      (.right a (.top (.fork b c) d z))
+      (.right a (.top b c (.fork d z)))
+      (.right a (.left (.top b c d) z))
+      (.right a (.top b (.fork c d) z))
+      (.right a (.right b (.top c d z))) (by
+        simp only [show ∀ {x y : Br k j} (s : Spin161 x y),
+          L (.right a s) = right188 hc f a (x := x) (y := y) (L s) from fun _ => rfl,
+          rightChain188,right le_rfl le_rfl b c d z])
+  have u := squarePB hc f le r
+      (.top (.fork (.fork a b) c) d z)
+      (.left (.top a b c) (.fork d z))
+      (.left (.left (.top a b c) d) z)
+      (.top (.fork a (.fork b c)) d z)
+      ((sq le_rfl le_rfl (.fork (.fork a b) c) d z).1 (.top a b c))
+  have v := squarePB hc f le r
+      (.top a (.fork (.fork b c) d) z)
+      (.right a (.left (.top b c d) z))
+      (.left (.right a (.top b c d)) z)
+      (.top a (.fork b (.fork c d)) z)
+      ((sq le_rfl le_rfl a (.fork (.fork b c) d) z).2.1 (.top b c d))
+  have w := squarePB hc f le r
+      (.top a b (.fork (.fork c d) z))
+      (.right a (.right b (.top c d z)))
+      (.right (.fork a b) (.top c d z))
+      (.top a b (.fork c (.fork d z)))
+      ((sq le_rfl le_rfl a b (.fork (.fork c d) z)).2.2 (.top c d z))
+  exact cancelPB (fun x y => commute180 (path180 hc f le r) y x)
+    (facePB hc f le r (.fork a b) c d z) (facePB hc f le r a (.fork b c) d z)
+    (facePB hc f le r a b (.fork c d) z) (facePB hc f le r a b c (.fork d z))
+    p q u v w
+#print axioms boundaryPB
+
+theorem incidentPB (w : Fin 4 → CategoryTheory.Aut (path159 hc f r le))
+    (hw : incidentPI hc f le r w) (low : shorterPB hc f i j) :
+    w 0 * w 2 = w 1 * w 3 := by
+  obtain ⟨_,_,_,_,a,b,c,d,z,rfl⟩ := hw
+  exact boundaryPB hc f le r a b c d z low
+#print axioms incidentPB
+
+end Edges
+
+local notation "Joint" => joint199
+
+theorem windowPB (x : Obs) (low : shorterPB hc f x.s x.t)
+    (w : Fin 4 → Joint hc f x.le x.root) (hw : windowPO hc f x w) :
+    w 0 * w 2 = w 1 * w 3 :=
+  Subtype.ext (incidentPB hc f x.le x.root (fun k => (w k).val) hw low)
+#print axioms windowPB
+
+theorem overlapPB (x : Obs) (long : x.s+6 ≤ x.t) :
+    ∃ w v : Fin 4 → Joint hc f x.le x.root,
+      windowPO hc f x w ∧ windowPO hc f x v ∧ w 3 = v 0 := by
+  obtain ⟨z⟩ := (generated158 (x.s+5) x.t).mpr (by omega)
+  let a := DependentOriginationEtaV158.Bracket.tip x.s
+  let b := DependentOriginationEtaV158.Bracket.tip (x.s+1)
+  let c := DependentOriginationEtaV158.Bracket.tip (x.s+2)
+  let d := DependentOriginationEtaV158.Bracket.tip (x.s+3)
+  let e := DependentOriginationEtaV158.Bracket.tip (x.s+4)
+  let w := foldPI hc f x.le x.root (.fork a b) c d e z
+  let v := foldPI hc f x.le x.root a b c d (.fork e z)
+  have hw : incidentPI hc f x.le x.root w := ⟨_,_,_,_,.fork a b,c,d,e,z,rfl⟩
+  have hv : incidentPI hc f x.le x.root v := ⟨_,_,_,_,a,b,c,d,.fork e z,rfl⟩
+  exact ⟨fun k => ⟨w k,Subgroup.subset_closure (soundPI hc f x.le x.root w hw k)⟩,
+    fun k => ⟨v k,Subgroup.subset_closure (soundPI hc f x.le x.root v hv k)⟩,
+    hw,hv,Subtype.ext (show w 3 = v 0 from rfl)⟩
+#print axioms overlapPB
+
+theorem splicePB (x : Obs) (low : shorterPB hc f x.s x.t)
+    (w v : Fin 4 → Joint hc f x.le x.root)
+    (hw : windowPO hc f x w) (hv : windowPO hc f x v) (e : w 3 = v 0) :
+    w 0 * w 2 * v 2 = w 1 * v 1 * v 3 := by
+  rw [windowPB hc f x low w hw,e,mul_assoc,windowPB hc f x low v hv,mul_assoc]
+#print axioms splicePB
+
+def trackPB (x : Obs) (a : Joint hc f x.le x.root) (n : ℕ) : Prop :=
+  nearPO (kernelPO hc f x) ((seed216 hc f x)^n) a
+#print axioms trackPB
+
+theorem joinPB (x : Obs) {a b : Joint hc f x.le x.root} {n m : ℕ}
+    (h : trackPB hc f x a n) (g : trackPB hc f x b m) : trackPB hc f x (a*b) (n+m) := by
+  unfold trackPB
+  rw [pow_add]
+  exact combinePO (commH hc f x) h g
+#print axioms joinPB
+
+theorem extractPB (x : Obs) {a b : Joint hc f x.le x.root} {n m : ℕ}
+    (h : trackPB hc f x a n) (g : trackPB hc f x b m)
+    (eq : baseH hc f x a = baseH hc f x b) (nz : ¬ 11 ∣ n + 10*m) : rootH hc f x 11 := by
+  have e := transPO (transPO h (samePO hc f x a b eq)) (symmPO g)
+  have z := combinePO (commH hc f x) e (reflPO (kernelPO hc f x) ((seed216 hc f x)^(10*m)))
+  rw [← pow_add,← pow_add] at z
+  have d : 11 ∣ m + 10*m := ⟨m,by omega⟩
+  have t := (passPW z).mpr ((powerPW hc f x _).mpr (Or.inl d))
+  exact ((powerPW hc f x _).mp t).resolve_left nz
+#print axioms extractPB
+
+def phasePB (k : Fin 5) : ℕ := 4^k.val
+#print axioms phasePB
+
+theorem sidonPB : ∀ a b c d : Fin 5, a ≠ c → b ≠ d →
+    (a ≠ b ∨ c ≠ d) → (a ≠ d ∨ c ≠ b) →
+    ¬ 11 ∣ phasePB a + phasePB c + 10*(phasePB b + phasePB d) := by decide
+#print axioms sidonPB
+
+def spreadPB (x : Obs) (w : Fin 4 → Joint hc f x.le x.root) : Prop :=
+  ∃ a b c d : Fin 5, stagePO hc f x a.val (w 0) ∧ stagePO hc f x b.val (w 1) ∧
+    stagePO hc f x c.val (w 2) ∧ stagePO hc f x d.val (w 3) ∧
+    a ≠ c ∧ b ≠ d ∧ (a ≠ b ∨ c ≠ d) ∧ (a ≠ d ∨ c ≠ b)
+#print axioms spreadPB
+
+theorem spreadRootPB (x : Obs) (low : shorterPB hc f x.s x.t)
+    (w : Fin 4 → Joint hc f x.le x.root)
+    (hw : windowPO hc f x w) (s : spreadPB hc f x w) : rootH hc f x 11 := by
+  obtain ⟨a,b,c,d,u,v,y,z,h,k,l,m⟩ := s
+  exact extractPB hc f x
+    (joinPB hc f x (n := phasePB a) (m := phasePB c) u.2 y.2)
+    (joinPB hc f x (n := phasePB b) (m := phasePB d) v.2 z.2)
+    (congrArg (baseH hc f x) (windowPB hc f x low w hw)) (sidonPB a b c d h k l m)
+#print axioms spreadRootPB
+
+def mixedPB (x : Obs) (w v : Fin 4 → Joint hc f x.le x.root) : Prop :=
+  ∃ a b c d e g : Fin 5,
+    stagePO hc f x a.val (w 0) ∧ stagePO hc f x b.val (w 2) ∧ stagePO hc f x c.val (v 2) ∧
+    stagePO hc f x d.val (w 1) ∧ stagePO hc f x e.val (v 1) ∧ stagePO hc f x g.val (v 3) ∧
+    ¬ 11 ∣ phasePB a + phasePB b + phasePB c + 10*(phasePB d + phasePB e + phasePB g)
+#print axioms mixedPB
+
+theorem mixedRootPB (x : Obs) (low : shorterPB hc f x.s x.t)
+    (w v : Fin 4 → Joint hc f x.le x.root)
+    (hw : windowPO hc f x w) (hv : windowPO hc f x v) (e : w 3 = v 0)
+    (s : mixedPB hc f x w v) : rootH hc f x 11 := by
+  obtain ⟨a,b,c,d,l,g,pa,pb,pc,pd,pl,pg,nz⟩ := s
+  exact extractPB hc f x
+    (joinPB hc f x (m := phasePB c)
+      (joinPB hc f x (n := phasePB a) (m := phasePB b) pa.2 pb.2) pc.2)
+    (joinPB hc f x (m := phasePB g)
+      (joinPB hc f x (n := phasePB d) (m := phasePB l) pd.2 pl.2) pg.2)
+    (congrArg (baseH hc f x) (splicePB hc f x low w v hw hv e)) nz
+#print axioms mixedRootPB
+
+def testPB (x : Obs) : Prop :=
+  (∃ w, windowPO hc f x w ∧ spreadPB hc f x w) ∨
+  (∃ w v, windowPO hc f x w ∧ windowPO hc f x v ∧ w 3 = v 0 ∧ mixedPB hc f x w v)
+#print axioms testPB
+
+theorem rootPB (x : Obs) (low : shorterPB hc f x.s x.t)
+    (t : testPB hc f x) : rootH hc f x 11 := by
+  rcases t with ⟨w,hw,s⟩|⟨w,v,hw,hv,e,s⟩
+  · exact spreadRootPB hc f x low w hw s
+  exact mixedRootPB hc f x low w v hw hv e s
+#print axioms rootPB
+
+theorem excludePB (x : Obs) (low : shorterPB hc f x.s x.t)
+    (c : charsR (Joint hc f x.le x.root) 11) (h : focusF hc f x 11 c) :
+    ¬ testPB hc f x := fun t => blockedH hc f x 11 c h (rootPB hc f x low t)
+#print axioms excludePB
+
+theorem partialPB (x : Obs) (low : shorterPB hc f x.s x.t) (t : testPB hc f x)
+    (v : Fin 5 → Joint hc f x.le x.root) (s : framePW hc f x v) (m : Fin 5 → ℕ) :
+    solublePR (baseH hc f x) 11 (wordPW v m) :=
+  solvePI hc f x 11 _ ((classifyPW hc f x v s m).mpr (Or.inr (rootPB hc f x low t)))
+#print axioms partialPB
+
+def rulePB (i₀ j₀ : ℕ) : Prop :=
+  ∀ {a b : ℕ}, i₀ ≤ a → b ≤ j₀ → ∀ x : Sample209 hc f a b, scan hc f x = x →
+    ∀ p, requestH hc f x p →
+      testPI hc f x p ∨ (p = 11 ∧ (coverPO hc f x ∨ relationPW hc f x ∨ testPB hc f x))
+#print axioms rulePB
+
+theorem pentPB (rule : rulePB hc f i j) : pent188 hc f i j := by
+  suffices main : ∀ n : ℕ, ∀ {a b : ℕ}, i ≤ a → b ≤ j → b-a ≤ n → pent188 hc f a b from
+    main (j-i) le_rfl le_rfl le_rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro a b lo hi len
+    by_contra bad
+    obtain ⟨x,p,c,h,t⟩ := chooseH hc f bad
+    rcases rule lo hi x h.1 p t with old|⟨rfl,cov|rel|test⟩
+    · exact excludePI hc f x p c h old
+    · exact excludePO hc f x c h cov
+    · exact blockedH hc f x 11 c h (rootPW hc f x rel)
+    have low : shorterPB hc f x.s x.t := by
+      intro u v l r k
+      have ls := x.lo
+      have rt := x.hi
+      exact ih (v-u) (by omega) (lo.trans (ls.trans l)) ((r.trans rt).trans hi) le_rfl
+    exact excludePB hc f x low c h test
+#print axioms pentPB
+
+theorem exactPB : planPW (i := i) (j := j) hc f ↔ pent188 hc f i j := by
+  refine ⟨pentPW hc f,?_⟩
+  intro ok x _ p t
+  exact (emptyPD hc f ok x p t).elim
+#print axioms exactPB
+
+theorem planPB (rule : rulePB hc f i j) : planPW (i := i) (j := j) hc f :=
+  (exactPB hc f).mpr (pentPB hc f rule)
+#print axioms planPB
+
+variable (h : i ≤ j) (r : Br i j)
+include r in
+theorem allPB (d : rulePB hc f i j)
+    (F : Pseudofunctor (Index (K i)) E) :
+    LocalAndEssential (restriction (J i) E) ∧
+    LocalAndEssential (inverseRestriction (J i) E (supply (J i) E hc)) ∧
+    ForwardSwallowtailPredicate (completeComparison (J i) E hc).datum
+      (completeComparison (J i) E hc).forwardInterchanger ∧
+    ReverseSwallowtailPredicate (completeComparison (J i) E hc).datum
+      (completeComparison (J i) E hc).reverseInterchanger ∧
+    (admissible F (J i) ↔ ∃ A : Extensions (J i) E, Nonempty (Bicategory.Equivalence
+      ((generators (J i) (constructed (J i))).comp A.val) F)) ∧
+    (∀ x y : Br i j, ∃! p, Route160 (move161 hc f h) x y p) ∧
+    (∀ x y z : Br i j, route165 hc f h x y ≪≫ route165 hc f h y z = route165 hc f h x z) := by
+  exact allPW hc f h r (planPB hc f d) F
+#print axioms allPB
+
+end Compare
+end
+end KUOS.Architecture.DependentOriginationEtaPrimeBoundary
