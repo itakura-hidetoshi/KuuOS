@@ -1,0 +1,27 @@
+{
+  "C60": {
+    "before": 119,
+    "checked": 1320,
+    "graphs": 20,
+    "learned": 640,
+    "learned_completion_sum": 10560,
+    "learned_precompute": 8969,
+    "nodes": 640,
+    "plain": 640,
+    "plain_completion_sum": 10560,
+    "plain_precompute": 10684
+  },
+  "Lean": {
+    "before": 141,
+    "checked": 650,
+    "graphs": 66,
+    "learned": 259,
+    "learned_completion_sum": 790,
+    "learned_precompute": 805,
+    "nodes": 259,
+    "plain": 259,
+    "plain_completion_sum": 790,
+    "plain_precompute": 878
+  },
+  "method": "-CCPC"
+}
