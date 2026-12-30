@@ -1,0 +1,36 @@
+name: KuuOS V10 adaptive separation
+on:
+  push:
+    branches: [validation/kansho-refine-r1-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v6
+        with:
+          ref: 5b0636c1c2076fb00cbb30656047b89c11c39b3a
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: |
+            research/minimal_core/integration
+            research/minimal_core/design
+      - run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          d="$PWD/pinned/research/minimal_core"
+          cd research/minimal_core/kansho_release/ground/
+          python -B frontier_v10.py ${{ matrix.arm }} "$d/integration" "$d/design/R85DI_SEEDS.csv" | tee replay.log
+          head -n -1 replay.log | cmp - rows10.txt
+          tail -1 replay.log | cut -c7- | cmp - frontier10.json
