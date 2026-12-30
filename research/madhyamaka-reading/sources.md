@@ -867,3 +867,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.35（第375回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3031-L3037) L3031–32 34b09–10根本、3033–35青目、3036–37次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1073–74。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4872–76、縁起による成立と反映像の喩え。条件依存・媒介差・総合差・観測同値を区別。
+
+### 24.36（第376回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3036-L3041) L3036–37 34b14–15根本、3038–39青目、3040–41次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1076–77。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4878–82、世俗的命令・行為の縁起成立。事前条件・権限・結果・実行・移送を区別。
