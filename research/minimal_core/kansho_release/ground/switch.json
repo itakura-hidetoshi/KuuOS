@@ -1,0 +1,154 @@
+{
+  "grammar": [
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      7,
+      6
+    ],
+    [
+      2,
+      10,
+      9
+    ],
+    [
+      0,
+      13,
+      2
+    ]
+  ],
+  "ledger": {
+    "0": {
+      "always": {
+        "active": 86,
+        "balance": 1475,
+        "missed": 2,
+        "starts": 1,
+        "total": 10002
+      },
+      "guard": {
+        "balance": 0,
+        "held": 86,
+        "total": 11477
+      },
+      "never": {
+        "balance": 0,
+        "missed": 0,
+        "total": 11477
+      }
+    },
+    "32": {
+      "always": {
+        "active": 86,
+        "balance": 1507,
+        "missed": 1,
+        "starts": 1,
+        "total": 10002
+      },
+      "guard": {
+        "active": 12,
+        "balance": 883,
+        "missed": 0,
+        "starts": 1,
+        "suspensions": 1,
+        "total": 10626
+      },
+      "never": {
+        "balance": 32,
+        "missed": 0,
+        "total": 11477
+      }
+    },
+    "4": {
+      "always": {
+        "active": 86,
+        "balance": 1479,
+        "missed": 2,
+        "starts": 1,
+        "total": 10002
+      },
+      "guard": {
+        "balance": 0,
+        "held": 82,
+        "missed": 0,
+        "total": 11481
+      },
+      "never": {
+        "balance": 4,
+        "missed": 0,
+        "total": 11477
+      }
+    }
+  },
+  "live_gpt": "NO_DATA",
+  "matched": {
+    "base": 108,
+    "base_full": 640,
+    "base_late": 0,
+    "base_tests": 10633,
+    "graphs": 20,
+    "learned": 640,
+    "learned_full": 640,
+    "learned_late": 0,
+    "learned_tests": 8976
+  },
+  "primitive": {
+    "base": 108,
+    "base_full": 640,
+    "base_late": 0,
+    "base_tests": 10633,
+    "graphs": 20,
+    "learned": 347,
+    "learned_full": 640,
+    "learned_late": 5,
+    "learned_tests": 10116
+  },
+  "progress": [
+    {
+      "remaining": 360,
+      "wrong": 0
+    },
+    {
+      "remaining": 240,
+      "wrong": 0
+    },
+    {
+      "remaining": 120,
+      "wrong": 0
+    },
+    {
+      "remaining": 0,
+      "wrong": 0
+    }
+  ],
+  "proof": {
+    "base": 142,
+    "base_full": 259,
+    "base_late": 0,
+    "base_tests": 844,
+    "graphs": 66,
+    "learned": 198,
+    "learned_full": 259,
+    "learned_late": 16,
+    "learned_tests": 809
+  },
+  "repeat": {
+    "active": 24,
+    "balance": 1734,
+    "missed": 0,
+    "starts": 2,
+    "suspensions": 2,
+    "total": 21252
+  },
+  "switch": {
+    "reobserve": 6,
+    "reuse": 2,
+    "trials": 8,
+    "unconditional_errors": 4
+  },
+  "training_pairs": 720
+}
