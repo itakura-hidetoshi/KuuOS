@@ -855,3 +855,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.32（第372回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3016-L3021) L3016–17 34a24–25根本、3018–19青目、3020–21次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1065–66。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4851–55、成仏以前の非仏の自性が転じ得ないとの帰謬。現在非目標・指定遷移の不変性・努力・到達証人・新規手段・権限を区別。
+
+### 24.33（第373回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3020-L3026) L3020–21 34a28–29根本、3023–24 34b01–02青目、3025–26次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1068–69。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4857–62、先に自性があることから作為不能の帰謬。生成・維持・反事実比較・観測・実行・許可を区別。
