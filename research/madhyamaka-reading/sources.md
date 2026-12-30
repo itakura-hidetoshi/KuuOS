@@ -823,3 +823,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 24.24（第364回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2973-L2979) L2973–74 33c11–12根本、2975–77青目、2978–79次。校異0033008 有定／定有。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1043–44。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4791–99、道の自性と修習、4801–05次。漢訳の苦／道の主語と梵文の道を分離。
+
+### 24.25（第365回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L2978-L2983) L2978–79 33c16–17根本、2980–81青目、2982–83次。[独立梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1046–47。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4801–05、4807以降次。補足校訂：[MacDonald 2007](https://www.academia.edu/5724945/Revisting_the_M%C5%ABlamadhyamakak%C4%81rik%C4%81_Text_critical_Proposals_and_Problems) の24.25別写本報告、固定本文を変更しない。目標の成立、到達、観測を区別。
