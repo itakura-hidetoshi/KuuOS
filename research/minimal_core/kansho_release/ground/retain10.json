@@ -1,0 +1,142 @@
+{
+  "cache": {
+    "choices": 11,
+    "drop": [
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        3,
+        65
+      ],
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        5,
+        65
+      ],
+      [
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        5,
+        64
+      ],
+      [
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        7,
+        63
+      ],
+      [
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover",
+        6,
+        63
+      ]
+    ],
+    "first": [
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.counter.eq_2"
+      ],
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.DependentOriginationEtaV139.firstContact"
+      ],
+      [
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ],
+      [
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed"
+      ],
+      [
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed"
+      ],
+      [
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff"
+      ],
+      [
+        "KUOS.Architecture.KanshoGroundV1.blockExcludes",
+        "KUOS.Architecture.KanshoGroundV1.seed"
+      ],
+      [
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff"
+      ],
+      [
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ],
+      [
+        "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    "minimum": 5,
+    "passed": [
+      56,
+      60,
+      63,
+      64,
+      65,
+      66
+    ],
+    "solutions": 12
+  },
+  "gpt": "NO_DATA",
+  "recovery": [
+    {
+      "counts": [
+        100,
+        100,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "single": 10,
+      "unique": 10
+    },
+    {
+      "counts": [
+        72,
+        72,
+        4,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "single": 6,
+      "unique": 4
+    }
+  ]
+}
