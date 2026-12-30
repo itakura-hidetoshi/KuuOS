@@ -895,3 +895,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 25.2（第382回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3072-L3079) L3072答、3073–74 34c21–22根本、3075–77青目、3078–79次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1093–94。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4947–53 自性論への反転と涅槃を消失のみで規定することの否定。不変量、因子化、局所範囲。
+
+### 25.3（第383回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3077-L3090) L3078–79 34c26–27根本、3080–88青目跨頁、3089–90次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1095–96。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L4955–76、縄蛇L4965、次L4977–80。六否定の再実体化を避け、対象消失と誤認訂正・実感を分離。
