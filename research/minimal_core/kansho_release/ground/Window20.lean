@@ -24,7 +24,7 @@ theorem exactWindow (i d : ℕ) :
   exact ⟨u,v,c,fun q h => a q (by omega),w,e,b⟩
 
 theorem trees (n : ℕ) :
-    ∃ t : Tree State, Certified (obs (step gate) gate) (Here (step gate) root) t ∧
+    ∃ t : R85DD.Tree State, Certified (obs (step gate) gate) (Here (step gate) root) t ∧
       leaves t = n+1 :=
   buildTree (step gate) gate _ Terminal19.original.2 n
 
@@ -32,7 +32,7 @@ def Breaks (hs qs : List Query) (n : ℕ) : Prop :=
   ∀ (A : Type) (xs : List A) (decode : A → Query → Bool), xs.length ≤ n →
     ∃ u ∈ hs, ∀ a ∈ xs, ∃ q ∈ qs, decode a q ≠ answer u q
 
-theorem extractTests (t : Tree State) (P : State → Prop)
+theorem extractTests (t : R85DD.Tree State) (P : State → Prop)
     (ok : Certified (obs (step gate) gate) P t)
     (reach : ∀ x, P x → Here (step gate) root x) :
     ∃ hs qs : List Query, hs.length = leaves t ∧ qs.length + 1 = leaves t ∧
@@ -137,6 +137,28 @@ theorem forget {A : Type} (encode : Hist → A) (decode : A → Query → Bool)
   · exact Or.inr (fun k => diff (h.symm.trans ((congrArg (fun a => decode a q) same).trans k)))
   · exact Or.inl h
 
+def Compatible (localRow : List Query → Query → Bool) : Prop :=
+  ∀ S T : List Query, (∀ q ∈ S, q ∈ T) → ∀ q ∈ S, localRow S q = localRow T q
+
+theorem glue (localRow : List Query → Query → Bool) (h : Compatible localRow) :
+    ∃! f : Query → Bool, ∀ S : List Query, ∀ q ∈ S, f q = localRow S q := by
+  refine ⟨fun q => localRow [q] q,?_,?_⟩
+  · intro S q m
+    exact h [q] S (fun w hw => (List.mem_singleton.mp hw).symm ▸ m) q (by simp)
+  · intro f hf
+    exact funext (fun q => hf [q] q (by simp))
+
+theorem realize (localRow : List Query → Query → Bool) (h : Compatible localRow) :
+    (∃ u, ∀ S : List Query, ∀ q ∈ S, answer u q = localRow S q) ↔
+    ∃ u, ∀ q, answer u q = localRow [q] q := by
+  constructor
+  · rintro ⟨u,hu⟩
+    exact ⟨u,fun q => hu [q] q (by simp)⟩
+  · rintro ⟨u,hu⟩
+    refine ⟨u,?_⟩
+    intro S q m
+    exact (hu q).trans (h [q] S (fun w hw => (List.mem_singleton.mp hw).symm ▸ m) q (by simp))
+
 end
 #print axioms simultaneous
 #print axioms exactWindow
@@ -147,13 +169,15 @@ end
 #print axioms bounded
 #print axioms escape
 #print axioms forget
+#print axioms glue
+#print axioms realize
 end Window20
 
 open Lean in
 run_cmd do
   let env ← getEnv
   let mut seen : Std.HashSet Name := {}
-  let mut todo : Array Name := #[``Window20.simultaneous, ``Window20.exactWindow, ``Window20.trees, ``Window20.extractTests, ``Window20.universal, ``Window20.bits, ``Window20.bounded, ``Window20.escape, ``Window20.forget]
+  let mut todo : Array Name := #[``Window20.simultaneous, ``Window20.exactWindow, ``Window20.trees, ``Window20.extractTests, ``Window20.universal, ``Window20.bits, ``Window20.bounded, ``Window20.escape, ``Window20.forget, ``Window20.glue, ``Window20.realize]
   let mut hits : Array String := #[]
   let mut rows : Array String := #[]
   while !todo.isEmpty do
