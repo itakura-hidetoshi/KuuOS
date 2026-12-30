@@ -556,3 +556,5 @@
 - 24.37：[行為・作者役割・観測の非対称性](readings/24-37.md)・[未検査候補](lean/Ch24V37Candidate01.lean)・[障害記録](verification/24-37-blocked-01.md)（44 theorem候補、Lean未実行・繰越）。
 
 - 24.37 復旧追記：[Lean実検査](verification/24-37-lean-cli-01.md) 44定理すべて公理依存なし。候補・正本とも実行成功。
+
+- 24.38：[決定性・実変異・観測分離性・生滅](readings/24-38.md)・[Lean実検査](verification/24-38-lean-cli-01.md)（40定理、標準公理のみ）。
