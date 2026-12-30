@@ -1,0 +1,26 @@
+{
+  "di": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "transfer": {
+    "extra_input_tests": 320,
+    "forward_order": 240,
+    "guarded": 162,
+    "guarded_scans": 7411,
+    "old": 83,
+    "old_scans": 8437,
+    "order_regressions": 0,
+    "positive": 240,
+    "regression": 0,
+    "replayed": 240,
+    "replayed_scans": 8494,
+    "tasks": 640,
+    "unsound": 0
+  }
+}

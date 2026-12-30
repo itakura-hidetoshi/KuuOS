@@ -1,0 +1,77 @@
+{
+  "C60": {
+    "adaptive_fill": 640,
+    "adaptive_fill_tests": 8763,
+    "after": 640,
+    "before": 93,
+    "cases": 20,
+    "fixed": 623,
+    "fixed_fill": 640,
+    "fixed_fill_tests": 8675,
+    "full_checks": 660,
+    "late": 0,
+    "plain": 640,
+    "plain_tests": 10645,
+    "size": 640
+  },
+  "grammar": [
+    {
+      "gain": 600,
+      "meaning": "-CC",
+      "name": "R0",
+      "residual": 120,
+      "rhs": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "gain": 120,
+      "meaning": "+PP",
+      "name": "R1",
+      "residual": 0,
+      "rhs": [
+        "P",
+        "P"
+      ]
+    }
+  ],
+  "proof": {
+    "adaptive_fill": 259,
+    "adaptive_fill_tests": 809,
+    "after": 199,
+    "before": 142,
+    "cases": 66,
+    "fixed": 175,
+    "fixed_fill": 259,
+    "fixed_fill_tests": 798,
+    "full_checks": 325,
+    "late": 7,
+    "plain": 259,
+    "plain_tests": 844,
+    "size": 259
+  },
+  "protection": {
+    "joint": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pair_checks": 4096,
+    "scope": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  }
+}

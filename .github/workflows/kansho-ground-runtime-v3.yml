@@ -1,0 +1,50 @@
+name: KuuOS synthesis replay
+on:
+  push:
+    branches: [validation/kansho-ground-runtime-v3-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hash: [313, 709]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check independent projections, masks, withdrawal, scheduling and paired input
+        working-directory: research/minimal_core/kansho_release/ground
+        env:
+          PYTHONHASHSEED: ${{ matrix.hash }}
+        run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          p=../../integration/kansho_k2.py
+          base64 -d trace.txt.gz.b64 | gzip -dc > trace.tsv
+          echo "e86e44f55129b0fb421a5765938d286e1b2768c76947c63c6f535665e3a1b088  trace.tsv" | sha256sum -c -
+          python -B replay_v2.py "$p" trace.tsv | cmp - replay.json
+          python -B paired_v2.py "$p" trace.tsv | cmp - paired.json
+          python -B domains_v2.py "$p" | cmp - phases.json
+          python -B pair_contract.py "$p" > /tmp/pairs
+          test "$(wc -l < /tmp/pairs)" = 40
+          python -B - "$p" <<'PY'
+          from pair_contract import *
+          path=sys.argv[1]
+          rows=list(tasks(path))
+          assert len({x['task'] for x in rows})==20 and compare_records(path,[])['status']=='NO_DATA'
+          for t in rows:
+              assert score(t,'[true]')==score(t,'[]')==0
+              assert 0<score(t,canonical(list(range(32))))<=32
+          PY
+          python -B contract_checks.py "$p"
+          python -B splice_v2.py "$p" trace.tsv | cmp - splice.json
+          python -B adaptive_v3.py "$p" trace.tsv | cmp - adapt.json
+          python -B controls_v3.py "$p" | cmp - controls.json
+          python -B controls_v3.py "$p" time
+          cat adapt.json controls.json
