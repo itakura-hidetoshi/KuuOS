@@ -1,0 +1,124 @@
+{
+  "c60": {
+    "both": {
+      "adaptive": {
+        "depths": {
+          "3": 3360,
+          "4": 5760
+        },
+        "solved": 9120,
+        "trials": 9120
+      },
+      "known": {
+        "depths": {
+          "10": 1536,
+          "11": 96,
+          "12": 96,
+          "13": 48,
+          "14": 48,
+          "4": 2304,
+          "5": 3888,
+          "6": 528,
+          "8": 96,
+          "9": 480
+        },
+        "solved": 9120,
+        "trials": 9120
+      },
+      "patterns": 9120
+    },
+    "extra": 21,
+    "recovered": 0,
+    "singles": [
+      {
+        "adaptive": {
+          "depths": {
+            "2": 100
+          },
+          "solved": 100,
+          "trials": 100
+        },
+        "known": {
+          "depths": {
+            "10": 28,
+            "3": 64,
+            "9": 8
+          },
+          "solved": 100,
+          "trials": 100
+        },
+        "patterns": 100
+      },
+      {
+        "adaptive": {
+          "depths": {
+            "2": 72
+          },
+          "solved": 72,
+          "trials": 72
+        },
+        "known": {
+          "depths": {
+            "12": 4,
+            "3": 40,
+            "4": 28
+          },
+          "solved": 72,
+          "trials": 72
+        },
+        "patterns": 72
+      }
+    ]
+  },
+  "live_gpt": "NO_DATA",
+  "protect": {
+    "affected": 19,
+    "baseline": 63,
+    "baseline_affected": 23,
+    "choice": [
+      "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+      "KUOS.Architecture.DependentOriginationEtaV139.firstContact",
+      "KUOS.Architecture.KanshoGroundV1.seed",
+      "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+      "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+    ],
+    "front": [
+      [
+        5,
+        63,
+        19
+      ],
+      [
+        6,
+        64,
+        20
+      ],
+      [
+        7,
+        65,
+        22
+      ],
+      [
+        8,
+        65,
+        23
+      ],
+      [
+        9,
+        65,
+        24
+      ],
+      [
+        10,
+        65,
+        28
+      ],
+      [
+        11,
+        66,
+        36
+      ]
+    ],
+    "one_loss": 63
+  }
+}
