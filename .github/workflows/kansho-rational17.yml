@@ -1,0 +1,27 @@
+name: KuuOS V17 rational r1
+on:
+  push:
+    branches: [validation/kansho-rational17-r1-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [candidate, reference]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          cat /proc/sys/kernel/random/boot_id
+          cd research/minimal_core/kansho_release/ground/
+          if [ "${{ matrix.arm }}" = candidate ]; then python -B fork_v17.py; else python -B check_v17.py; fi
+          git diff --exit-code -- fork17.json
+          sha256sum fork_v17.py check_v17.py fork17.json
