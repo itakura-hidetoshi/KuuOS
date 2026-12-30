@@ -1,0 +1,33 @@
+name: KuuOS V8 method transfer
+on:
+  push:
+    branches: [validation/kansho-words-r1-20261230]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        hash: [313, 709]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Search proof scripts in fresh processes
+        working-directory: research/minimal_core/kansho_release/ground
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/proof-results"
+          python -B derive_v8.py "$RUNNER_TEMP/proof-results" | tee "$RUNNER_TEMP/proof-results/probes.log"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: method-${{ matrix.hash }}
+          path: ${{ runner.temp }}/proof-results
