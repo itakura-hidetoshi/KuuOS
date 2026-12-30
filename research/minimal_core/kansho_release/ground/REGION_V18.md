@@ -89,6 +89,6 @@ live [] と無限性の無条件 Lean 証明は未完了。
 ## 検証記録
 
 - 親 dcf70bee9abd132a23e21920eb9ad6268930533d。V17 Governance [成功](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52753954237)。
-- [R4 検証](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52758999585) d111f83795491abcc200032fa30960bcc3eef7ad。検証枝の .github/workflows/kansho-region18.yml を参照。V17 と同じ固定環境で Build17 の後に Region18 を直接 Lean で検証。
+- [R4 検証](https://github.com/itakura-hidetoshi/KuuOS/actions/runs/52758999585) d111f83795491abcc200032fa30960bcc3eef7ad。検証手順は上記実行のワークフローを参照。V17 と同じ固定環境で Build17 の後に Region18 を直接 Lean で検証。
 - primary 163294632792、independent 163294633596。両者とも39定理、propext・Classical.choice・Quot.sound、推移依存17,520件、禁止対象0件。Region18.lean SHA-256 7b68e474497b42395271d829f2a85aa6af439af6e5d5acc2b4346917b89c82e0。
 - R1 は17定理成功。R2 の弦の符号をR3で修正。R2・R3 の分母消去をR4で修正。R4では186行の予備の ring が不要という警告あり。検証したソースを保持した。Lean MCP 全件検査と研究PRのGovernanceはこの個別検証に含まない。
