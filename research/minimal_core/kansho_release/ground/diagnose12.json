@@ -1,0 +1,361 @@
+{
+  "augment": {
+    "adaptive": {
+      "depths": {
+        "5": 7,
+        "6": 41,
+        "7": 18
+      },
+      "solved": 66,
+      "trials": 66
+    },
+    "chosen": [
+      "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+      "KUOS.Architecture.DependentOriginationEtaV139.firstContact",
+      "KUOS.Architecture.KanshoBlindV1.blindRank",
+      "KUOS.Architecture.KanshoGroundV1.blockExcludes",
+      "KUOS.Architecture.KanshoGroundV1.closed",
+      "KUOS.Architecture.KanshoGroundV1.seed",
+      "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+      "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+    ],
+    "clauses": [
+      [
+        0
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        8,
+        9,
+        10
+      ],
+      [
+        4,
+        8,
+        10
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10
+      ]
+    ],
+    "fixed": {
+      "depths": {
+        "13": 1,
+        "17": 2,
+        "24": 1,
+        "3": 1,
+        "33": 6,
+        "39": 11,
+        "41": 12,
+        "67": 2,
+        "68": 2,
+        "71": 19,
+        "72": 2,
+        "73": 3,
+        "74": 4
+      },
+      "solved": 66,
+      "trials": 66
+    },
+    "initial": 47,
+    "minimum": 8,
+    "pool": [
+      "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+      "KUOS.Architecture.DependentOriginationEtaV139.counter.eq_2",
+      "KUOS.Architecture.DependentOriginationEtaV139.difference",
+      "KUOS.Architecture.DependentOriginationEtaV139.firstContact",
+      "KUOS.Architecture.KanshoBlindV1.blindRank",
+      "KUOS.Architecture.KanshoGroundV1.blockExcludes",
+      "KUOS.Architecture.KanshoGroundV1.closed",
+      "KUOS.Architecture.KanshoGroundV1.seed",
+      "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+      "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+      "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+    ],
+    "solutions": 1
+  },
+  "double": {
+    "adaptive": {
+      "depths": {
+        "4": 1,
+        "5": 11,
+        "6": 18,
+        "7": 2,
+        "None": 23
+      },
+      "solved": 32,
+      "trials": 55
+    },
+    "cases": 55,
+    "classes": 42,
+    "effects_active": {
+      "depths": {
+        "4": 2,
+        "5": 17,
+        "6": 21,
+        "7": 2
+      },
+      "solved": 42,
+      "trials": 42
+    },
+    "effects_fixed": {
+      "depths": {
+        "13": 1,
+        "17": 2,
+        "22": 1,
+        "24": 6,
+        "3": 1,
+        "33": 5,
+        "39": 12,
+        "41": 14
+      },
+      "solved": 42,
+      "trials": 42
+    },
+    "fixed": {
+      "depths": {
+        "13": 1,
+        "17": 2,
+        "24": 2,
+        "3": 1,
+        "33": 5,
+        "39": 10,
+        "41": 11,
+        "None": 23
+      },
+      "solved": 32,
+      "trials": 55
+    }
+  },
+  "risk": [
+    [
+      5,
+      5,
+      82,
+      2,
+      11,
+      50,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    [
+      6,
+      4,
+      64,
+      1,
+      6,
+      60,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    [
+      7,
+      3,
+      46,
+      1,
+      6,
+      70,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    [
+      8,
+      3,
+      36,
+      1,
+      3,
+      80,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    [
+      9,
+      2,
+      27,
+      1,
+      1,
+      90,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.KanshoGroundV1.blockExcludes",
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    [
+      10,
+      2,
+      18,
+      0,
+      0,
+      100,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.counter.eq_2",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.KanshoGroundV1.blockExcludes",
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ],
+    [
+      11,
+      2,
+      9,
+      0,
+      0,
+      110,
+      [
+        "KUOS.Architecture.DependentOriginationEtaV139.claims.eq_1",
+        "KUOS.Architecture.DependentOriginationEtaV139.counter.eq_2",
+        "KUOS.Architecture.DependentOriginationEtaV139.difference",
+        "KUOS.Architecture.DependentOriginationEtaV139.firstContact",
+        "KUOS.Architecture.KanshoBlindV1.blindRank",
+        "KUOS.Architecture.KanshoGroundV1.blockExcludes",
+        "KUOS.Architecture.KanshoGroundV1.closed",
+        "KUOS.Architecture.KanshoGroundV1.seed",
+        "KUOS.Architecture.MandalaInclusionV1.boundedHit",
+        "KUOS.Architecture.MandalaInclusionV1.noTrapIff",
+        "KUOS.Architecture.MandalaInclusionV1.rankOfCover"
+      ]
+    ]
+  ],
+  "single": {
+    "adaptive": {
+      "depths": {
+        "3": 5,
+        "4": 4,
+        "None": 2
+      },
+      "solved": 9,
+      "trials": 11
+    },
+    "cases": 11,
+    "classes": 10,
+    "effects_active": {
+      "depths": {
+        "3": 6,
+        "4": 4
+      },
+      "solved": 10,
+      "trials": 10
+    },
+    "effects_fixed": {
+      "depths": {
+        "13": 1,
+        "17": 1,
+        "2": 1,
+        "24": 2,
+        "3": 1,
+        "39": 2,
+        "41": 2
+      },
+      "solved": 10,
+      "trials": 10
+    },
+    "fixed": {
+      "depths": {
+        "13": 1,
+        "17": 1,
+        "2": 1,
+        "24": 1,
+        "3": 1,
+        "39": 2,
+        "41": 2,
+        "None": 2
+      },
+      "solved": 9,
+      "trials": 11
+    }
+  }
+}
