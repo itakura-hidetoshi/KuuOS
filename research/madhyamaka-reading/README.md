@@ -584,3 +584,5 @@
 - 25.9 復旧追記：[直接Lean検査](verification/25-09-lean-cli-01.md) 49定理全件成功、標準公理のみ。
 
 - 25.10：[有非有への渇愛を捨てることと判断・行為](readings/25-10.md)・[Lean実検査](verification/25-10-lean-cli-01.md)（52定理、標準公理のみ）。
+
+- 25.11：[有無の合・共同成立・報告衝突と目標](readings/25-11.md)・[Lean実検査](verification/25-11-lean-cli-01.md)（50定理、標準公理のみ）。
