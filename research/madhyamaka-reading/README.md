@@ -576,3 +576,5 @@
 - 25.6：[無受と依拠、代替支持・遮断・被覆](readings/25-06.md)・[Lean実検査](verification/25-06-lean-cli-01.md)（57定理、標準公理のみ）。
 
 - 25.7：[有と無、現在否定・消失・適用条件](readings/25-07.md)・[Lean実検査](verification/25-07-lean-cli-01.md)（58定理、標準公理のみ）。
+
+- 25.8：[無の依拠、参照と否定・根付き導出](readings/25-08.md)・[Lean実検査](verification/25-08-lean-cli-01.md)（69定理、標準公理のみ）。
