@@ -1,0 +1,88 @@
+name: Qi proof-only codegen regression
+on:
+  pull_request:
+    paths:
+      - 'formal/KUOS/Architecture/QiC60KanV7_209.lean'
+      - 'formal/KUOS/Architecture/QiC60KanV7_210.lean'
+      - 'tests/test_ci_qi_proof_only_codegen.py'
+      - '.github/workflows/qi-proof-only-codegen-regression.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: qi-proof-only-codegen-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+jobs:
+  frontier:
+    name: Strict Qi frontier and codegen regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      # Match the existing Governance cache policy: restore-only, pinned inputs,
+      # and Lake revalidates dependency traces. Never reuse the focused targets.
+      - name: Restore trusted dependency workspace (read only)
+        id: workspace-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.event.pull_request.base.sha }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Restore shared lean-action workspace on main cache miss
+        if: steps.workspace-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v5
+        with:
+          path: ./.lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.event.pull_request.base.sha }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Install exact pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Run regression with pinned Lean
+        run: python3 -m unittest -v tests.test_ci_qi_proof_only_codegen
+      - name: Resolve exact pinned dependencies
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Strictly build affected maps and current Qi frontier
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/qi-frontiers"
+          import re, subprocess
+          targets = {}
+          for path in subprocess.check_output(["git", "ls-files", "-z", "formal/KUOS/Architecture/"]).decode().split("\0"):
+              m = re.fullmatch(r"formal/KUOS/Architecture/(QiC60[A-Za-z0-9_]*V(\d+)_(\d+))\.lean", path)
+              if m:
+                  targets.setdefault(tuple(map(int, m.groups()[1:])), []).append("KUOS.Architecture." + m[1])
+          if not targets:
+              raise SystemExit("No tracked Qi frontier")
+          for target in sorted(set(targets[max(targets)]) | {"KUOS.Architecture.QiC60KanV7_209", "KUOS.Architecture.QiC60KanV7_210"}):
+              print(target)
+          PY
+          while IFS= read -r target; do
+            stem=".lake/build/lib/lean/${target//./\/}"
+            # Require actual compilation of the target, not a cache replay.
+            rm -f "$stem.olean" "$stem.olean.private" "$stem.olean.server" "$stem.ilean" "$stem.trace"
+            target_log="$RUNNER_TEMP/qi-target.log"
+            bash scripts/build_lean4.sh --no-update --no-cache --target "$target" 2>&1 | tee "$target_log" | tee -a qi-codegen-regression.log
+            grep -F "Built $target " "$target_log" >/dev/null
+            test -s "$stem.olean"
+            test -s "$stem.trace"
+          done < "$RUNNER_TEMP/qi-frontiers"
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
+      - name: Preserve diagnostic log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qi-codegen-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qi-codegen-regression.log
+          if-no-files-found: warn
+          retention-days: 14
