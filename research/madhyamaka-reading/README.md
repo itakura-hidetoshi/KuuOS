@@ -590,3 +590,5 @@
 - 25.12：[相因して有ることと独立根拠・撤回時の再計算](readings/25-12.md)・[Lean実検査](verification/25-12-lean-cli-01.md)（66定理、標準公理のみ）。
 
 - 25.13：[有為の合成と観測不変性・来歴](readings/25-13.md)・[Lean実検査](verification/25-13-lean-cli-01.md)（55定理、標準公理のみ）。
+
+- 25.14：[同処の排反・範囲・重複窓・観測のNo-Go](readings/25-14.md)・[Lean実検査](verification/25-14-lean-cli-01.md)（56定理、標準公理のみ）。
