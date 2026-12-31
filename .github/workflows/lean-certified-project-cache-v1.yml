@@ -149,17 +149,25 @@ jobs:
               targets+=("KUOS.Architecture.DependentOriginationEtaV${BASH_REMATCH[1]}")
             fi
           done < <(git ls-files 'formal/KUOS/Architecture/DependentOriginationEtaV*.lean' | sort -V)
+          # The named Prime branches do not all import one another. Include
+          # every tracked leaf in this same Lake DAG, including V216Prime.
+          while IFS= read -r path; do
+            [[ "$path" =~ ^formal/KUOS/Architecture/(DependentOriginationEta(Prime[A-Za-z0-9_]+|V216Prime))\.lean$ ]] || exit 1
+            targets+=("KUOS.Architecture.${BASH_REMATCH[1]}")
+          done < <(git ls-files 'formal/KUOS/Architecture/DependentOriginationEtaPrime*.lean' 'formal/KUOS/Architecture/DependentOriginationEtaV216Prime.lean' | sort -V)
           (( ${#targets[@]} > 0 )) || { echo 'No DO eta cache targets found' >&2; exit 1; }
           start=$SECONDS
           lake -KleanArgs=-DwarningAsError=true -KleanArgs=-DsorryAsError=true build "${targets[@]}" 2>&1 | tee -a certified-strict.log
           for target in "${targets[@]}"; do
             test -s ".lake/build/lib/lean/${target//.//}.olean"
+            test -s ".lake/build/lib/lean/${target//.//}.trace"
           done
           printf 'DO_ETA_CACHE targets=%s last=%s seconds=%s\n' "${#targets[@]}" "${targets[-1]}" "$((SECONDS-start))" | tee -a certified-strict.log
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
       # Keep the public root and DO eta checks intact. Include the latest
       # internal Qi build graph for downstream strict incremental builds.
       - name: Warm strict Qi dependencies for downstream builds
+        id: qi-warm
         if: success() && steps.strict.outcome == 'success'
         run: |
           set -euo pipefail
@@ -195,6 +203,7 @@ jobs:
       # These additive leaves are outside KuuOSFormal. Cache only main products;
       # consumers still run Lake against their own source and strict flags.
       - name: Warm strict C60 phase observation dependencies
+        id: phase-warm
         if: success() && steps.strict.outcome == 'success'
         run: |
           set -euo pipefail
@@ -216,7 +225,7 @@ jobs:
           printf 'C60_PHASE_CACHE targets=%s last=%s seconds=%s\n' "${#targets[@]}" "${targets[-1]}" "$((SECONDS-start))" | tee -a certified-strict.log "$GITHUB_STEP_SUMMARY"
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml formal lean
       - name: Preserve main-only resumable checkpoint
-        if: always() && !cancelled() && steps.strict.outcome == 'failure' && github.ref == 'refs/heads/main'
+        if: always() && !cancelled() && (steps.strict.outcome == 'failure' || steps.qi-warm.outcome == 'failure' || steps.phase-warm.outcome == 'failure') && github.ref == 'refs/heads/main'
         uses: actions/cache/save@v5
         with:
           path: .lake/build

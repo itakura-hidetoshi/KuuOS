@@ -22,7 +22,7 @@ echo tree > tree
 GITHUB_REPOSITORY=owner/repo
 git() { echo bbb; }
 python3() { [[ "$scenario" != nonadditive ]]; }
-sleep() { SECONDS=$((SECONDS+400)); }
+sleep() { SECONDS=$((SECONDS+70)); }
 timeout() {
   shift
   if [[ "$1" == gh ]]; then

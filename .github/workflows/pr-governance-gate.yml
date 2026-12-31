@@ -26,6 +26,7 @@ jobs:
       lean_f112_heavy: ${{ steps.fastpath.outputs.lean_f112_heavy }}
       lean_aggregate_heavy: ${{ steps.fastpath.outputs.lean_aggregate_heavy }}
       lean_qi_kan_heavy: ${{ steps.fastpath.outputs.lean_qi_kan_heavy }}
+      lean_do_heavy: ${{ steps.fastpath.outputs.lean_do_heavy }}
       comparison_mode: ${{ steps.refs.outputs.mode }}
     steps:
       - name: Check out repository with history
@@ -213,7 +214,12 @@ jobs:
               and p.endswith(".lean")
               for p in changed
           )
+          do_heavy = any(t.startswith("KUOS.Architecture.DependentOriginationEta") for t in lean_targets) or any(
+              p.startswith("formal/KUOS/Architecture/DependentOriginationEta") and p.endswith(".lean")
+              for p in changed
+          )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"lean_do_heavy={str(do_heavy).lower()}\n")
               f.write(f"enabled={str(fast).lower()}\n")
               f.write(f"lean_f47_heavy={str(heavy_f47).lower()}\n")
               f.write(f"lean_f112_heavy={str(f112_heavy).lower()}\n")
@@ -339,7 +345,7 @@ jobs:
     # Import-only changes to KuuOSStrict also select the entire KuuOSFormal
     # closure; they must not silently inherit a 30-minute cold-cache limit.
     # This changes only the job wall-time ceiling, not its strict targets.
-    timeout-minutes: ${{ (needs.select.outputs.lean_f47_heavy == 'true' || needs.select.outputs.lean_f112_heavy == 'true' || needs.select.outputs.full_audit_required == 'true' || needs.select.outputs.lean_aggregate_heavy == 'true' || needs.select.outputs.lean_qi_kan_heavy == 'true') && 100 || (needs.select.outputs.lean_fastpath == 'true' && 50 || 30) }}
+    timeout-minutes: ${{ (needs.select.outputs.lean_f47_heavy == 'true' || needs.select.outputs.lean_f112_heavy == 'true' || needs.select.outputs.full_audit_required == 'true' || needs.select.outputs.lean_aggregate_heavy == 'true' || needs.select.outputs.lean_qi_kan_heavy == 'true' || needs.select.outputs.lean_do_heavy == 'true') && 100 || (needs.select.outputs.lean_fastpath == 'true' && 50 || 30) }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -489,7 +495,7 @@ jobs:
       # overlay. A refusal retains the ordinary Lake/Strict Lean fallback.
       - name: Restore verified base overlay for additive Lean PR
         id: additive-pr-base
-        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository) && steps.reuse.outputs.verified != 'true'
+        if: (github.event_name == 'pull_request' && github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.repo.full_name == github.repository && steps.canonical-project-artifact.outputs.restored != 'true') && steps.reuse.outputs.verified != 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -610,7 +616,7 @@ jobs:
           # compiled dependency prefix.  An uncompleted Lean subprocess
           # exits nonzero (124): the audit stays RED and may be retried.
           # This avoids GitHub job cancellation losing all valid oleans.
-          if [[ "${{ needs.select.outputs.lean_f112_heavy }}" == "true" || "${{ needs.select.outputs.lean_f47_heavy }}" == "true" || "${{ needs.select.outputs.lean_aggregate_heavy }}" == "true" || "${{ needs.select.outputs.lean_qi_kan_heavy }}" == "true" || "${{ needs.select.outputs.full_audit_required }}" == "true" ]]; then
+          if [[ "${{ needs.select.outputs.lean_f112_heavy }}" == "true" || "${{ needs.select.outputs.lean_f47_heavy }}" == "true" || "${{ needs.select.outputs.lean_aggregate_heavy }}" == "true" || "${{ needs.select.outputs.lean_qi_kan_heavy }}" == "true" || "${{ needs.select.outputs.lean_do_heavy }}" == "true" || "${{ needs.select.outputs.full_audit_required }}" == "true" ]]; then
             LEAN_COMMAND="timeout --signal=TERM --kill-after=30s 75m ${LEAN_COMMAND}"
           fi
           fi
