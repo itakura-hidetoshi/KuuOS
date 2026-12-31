@@ -592,3 +592,5 @@
 - 25.13：[有為の合成と観測不変性・来歴](readings/25-13.md)・[Lean実検査](verification/25-13-lean-cli-01.md)（55定理、標準公理のみ）。
 
 - 25.14：[同処の排反・範囲・重複窓・観測のNo-Go](readings/25-14.md)・[Lean実検査](verification/25-14-lean-cli-01.md)（56定理、標準公理のみ）。
+
+- 漢訳25.15（梵25.16）：[非有非無の識別根拠・因子化・最大限のHOLD](readings/25-15.md)・[Lean実検査](verification/25-15-lean-cli-01.md)（57定理、標準公理のみ）。漢梵の第15・16偈の順序差を保持。
