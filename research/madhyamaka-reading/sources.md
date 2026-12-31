@@ -927,3 +927,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 25.10（第390回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3126-L3132) L3126–27 35b14–15根本、3128–3129前青目、3129後–3130問、3131–32次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1115–16。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5033–39 両渇愛、5040–45次。選好・観測・判断・行為の区別。
+
+### 25.11（第391回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3131-L3137) L3131–32 35b19–20根本、3133–35青目、3136–37次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1117–18。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5040–45 有無の合と有為の獲得消失の帰謬、5047–51次。共同証人・衝突・目標。
