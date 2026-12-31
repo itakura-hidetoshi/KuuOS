@@ -1,0 +1,717 @@
+
+name: KuuOS Qi validation
+run-name: Qi v7.226 Kan R2 Lifted prism cycles
+on:
+  push:
+    branches:
+      - validation/qi-v7226-kan-r2-20261231
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sandbox:
+    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 200
+          persist-credentials: false
+      - name: Materialize pinned canonical worktree from full omega
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor d790d6216d5339492edcda9f771756be388c876a HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" d790d6216d5339492edcda9f771756be388c876a
+          test "$(git -C canonical rev-parse HEAD)" = d790d6216d5339492edcda9f771756be388c876a
+      - name: Bind candidate and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          mkdir -p "$out"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV139.lean)" = 8395ccb8815189bd3cc8501b9bf6fdb995da8f76
+          git -C canonical rev-parse HEAD > "$out/base.txt"
+          git -C proposal rev-parse HEAD > "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60KanV7_226.lean > "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 0250d62dceb8c880e36a99013ae3091b9a3b4f0b
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$(git -C proposal rev-parse d790d6216d5339492edcda9f771756be388c876a^{tree})"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60KanV7_225.lean)" = 107ed18747a8ba5636656544ad647574a4254915
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean)" = 1636b5d72c638560f81bde6aeab3a621a60b0a63
+          cp "proposal/formal/KUOS/Architecture/QiC60KanV7_226.lean" "$out/candidate.lean"
+          cp "canonical/formal/KUOS/Architecture/QiC60KanV7_225.lean" "$out/parent.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230121301" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="7b0e10c54c2ae3cce2a30019d4ce036af0eee974" and .digest=="sha256:f2fe10e11124d9d059245ca6cc1b9e51078ad1b16381096d52fdc688af40e766" and .expired==false' "$out/catalog.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52906583977" > "$out/parent-run.json"
+          jq -e '.head_sha=="45cd7ed5bf677ce3fa31c865489b86deeff1547e" and .status=="completed" and .conclusion=="success"' "$out/parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18306134018" > "$out/parent-artifact.json"
+          jq -e '.workflow_run.id==52906583977 and .digest=="sha256:46254a8c30da0680cc5e05477249a3992262a0c24bf5ba481a0c6041eca9b00b" and .expired==false' "$out/parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18306134018/zip" > "$RUNNER_TEMP/v7225-independent.zip"
+          echo "46254a8c30da0680cc5e05477249a3992262a0c24bf5ba481a0c6041eca9b00b  $RUNNER_TEMP/v7225-independent.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v7225-independent.zip"
+          unzip -p "$RUNNER_TEMP/v7225-independent.zip" candidate.lean | cmp - "$out/parent.lean"
+          unzip -p "$RUNNER_TEMP/v7225-independent.zip" independent-receipt.json > "$out/v7225-receipt.json"
+          unzip -p "$RUNNER_TEMP/v7225-independent.zip" locked-dependencies.json > "$out/v7225-pins.json"
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7226"
+          rec=json.loads((out/"v7225-receipt.json").read_bytes())
+          assert rec["status"]=="QI_V7225_INDEPENDENT_GREEN" and rec["actual_mcp_evaluation"] and rec["independent_ci"]
+          assert rec["candidate_blob"]=="107ed18747a8ba5636656544ad647574a4254915"
+          assert rec["source_sha256"]==hashlib.sha256((out/"parent.lean").read_bytes()).hexdigest()
+          d=rec.pop("receipt_digest")
+          assert d=="16694c16b4b98777702a882b9a8b193842ed7147b6e504b9d735ab73d74b7333"
+          assert hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(",",":")).encode()).hexdigest()==d
+          PY
+
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-d790d6216d5339492edcda9f771756be388c876a
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified immediate ancestor and rebuild the new parent
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+
+
+
+          out="$RUNNER_TEMP/qi-v7226"
+          # Latest verified archive known to fit the 12 GiB extraction bound.
+          (
+            git merge-base --is-ancestor 7b0e10c54c2ae3cce2a30019d4ce036af0eee974 d790d6216d5339492edcda9f771756be388c876a
+            git switch --detach 7b0e10c54c2ae3cce2a30019d4ce036af0eee974
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230121301" > "$out/cache-artifact.json"
+            jq -e '.id == 18230121301 and .size_in_bytes == 905481879 and .digest == "sha256:f2fe10e11124d9d059245ca6cc1b9e51078ad1b16381096d52fdc688af40e766" and .workflow_run.id == 52724378274 and .workflow_run.head_sha == "7b0e10c54c2ae3cce2a30019d4ce036af0eee974" and .expired == false' "$out/cache-artifact.json"
+            GITHUB_SHA=7b0e10c54c2ae3cce2a30019d4ce036af0eee974 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 7b0e10c54c2ae3cce2a30019d4ce036af0eee974 2>&1 | tee "$out/cache-restore.log"
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 18230121301
+            git switch --detach d790d6216d5339492edcda9f771756be388c876a
+          )
+          test "$(git rev-parse HEAD)" = d790d6216d5339492edcda9f771756be388c876a
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v7226"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          cmp "$out/v7225-pins.json" "$out/locked-dependencies.json"
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.MandalaInclusionV1' 'import KUOS.Architecture.QiC60KanV7_225' 'import KUOS.Architecture.DependentOriginationEtaV139' > "$out/ImportProbe.lean"
+          lake build Mathlib.Topology.TietzeExtension Mathlib.Tactic.Abel KUOS.Architecture.QiC60KanV7_223 2>&1 | tee "$out/parent-lake.log" | tail -n 25
+          git merge-base --is-ancestor e7adebdec73f4acdcc651335659d102dc9e4f76f HEAD
+          git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f^{tree} > "$out/prior-tree.txt"
+          git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f:formal > "$out/prior-formal.txt"
+          git show e7adebdec73f4acdcc651335659d102dc9e4f76f:formal/KUOS/Architecture/DependentOriginationEtaPrimeSignal.lean > "$out/prior-lean.txt"
+          cmp "$out/prior-lean.txt" formal/KUOS/Architecture/DependentOriginationEtaPrimeSignal.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18222634347/zip" > "$RUNNER_TEMP/parent.zip"
+          echo "68bbed521bb6e98dc07fac3fdededcf2f99295e5e4b8055fa17644eb52eb5d9b  $RUNNER_TEMP/parent.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib, tarfile, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=root/"qi-v7226"
+          with zipfile.ZipFile(root/"parent.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              assert z.read("base.txt").decode().strip()=="e7adebdec73f4acdcc651335659d102dc9e4f76f"
+              for src,dst in [("base-tree.txt","prior-tree.txt"),("formal-tree.txt","prior-formal.txt"),("parent.lean","prior-lean.txt")]:
+                  assert z.read(src)==(out/dst).read_bytes(),src
+              for n in ["locked-dependencies.json","lean-version.log"]:
+                  assert z.read(n)==(out/n).read_bytes(),n
+              assert z.read("proposal.txt").decode().strip()=="07ff634041dac0587c331e0a1417ace08419947f"
+              (out/"pinned-parent-olean.sha256").write_bytes(z.read("parent-olean.sha256"))
+              z.extract("delta.tar.gz",root)
+          with tarfile.open(root/"delta.tar.gz","r:gz") as t:
+              for item in t.getmembers():
+                  p=pathlib.PurePosixPath(item.name)
+                  assert item.isfile() and p.parts[:2]==(".lake","build") and ".." not in p.parts
+              t.extractall(".",filter="data")
+          PY
+          sha256sum -c "$out/pinned-parent-olean.sha256"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,zipfile,hashlib,json,os,io
+          pins=[["Focus",18234540290,"sha256:632ecb114ba55e3ade6774c74a1324fa9575d29c85ab0db563f8d39130764765","4eed11a4c34b8c05c2982bf97bc28ce62505cd36092e4c6d4989b25d549c3858","2d72b2937338e2e84a1a1dca33f5fe5cf58ae13e857b0d41471798bc1c79da91","2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31"],["Norm",18240430533,"sha256:52da40af9dbf57a02445132af9b5cefc4388e35019663fe16c4a7f8f2b4238ea","a0fb8e0a95fe28aed17de4cc7c1ea99a86f2df6af07ea9e4369fcbff7f1898e0","6b204f4a2809ed4127a20cefbad039329ef01e0746105df322241d3c4f22e997","0d53ed0c62b13d45b54f53d28b3939a0c869c53c"],["Descent",18244437342,"sha256:386329cbd362875157648a7b751c6ba78e3e2b4f4856d99e639b672209eae38b","01534c238ed10eb02b0967fa4def9247e46d65f8e94b5c2e9c16fe13217f9449","aebba2c45be4a2c2f5d5a7e3bd7bfba2ec34c3f25d9aabd5bb63461b6f26d5fc","8ca74c0355aeb2f4846c6f9f783229c0cabc35a6"],["Relay",18250050370,"sha256:e15da8a1b60c9fa7859956560b155372b0f82fcd649baa16ed7779f6ef49dddc","ab278eea4cfcf0e72c246e8e6c65acc4f7df18c38c808da1afbccd69a75a606b","dd663629241ac62ffcc83077d75e07e3e2cb7be5ac4989827a2b02c12a127e88","a2b3a1f8161f87727b2acec8b398103041e0f2af"],["Incidence",18255996693,"sha256:1caee942d773f90e8c799e8818a1c6919f166c93daee810ddbf48dc71f61da24","fa3db7188c6fa44a0aa588a0a8566f0cb8720ee7fefdfd7a4ef49b2d15403c26","b61fe951c393fb788dac4baee74ee2e51d68eaca8bd9c8a8b90cc7d44d853a05","93233de22ceed82ffe639c65679d34298a96d25d"],["Overlap",18278461019,"sha256:31dad6838b79ede6fecd06aa858d8c7bb3eef3ad100d5cb3d6db339b14db54e5","b1f94e5a09da08abebf7409cfedbed75eab570ae65ef6e7d3f6ddd89ffc87f34","3453af14253aa6e71d59e417f5c12f11f3cf8d2d7c9d50fb90499665cb5376fa","d8f09e395950b041fb9704dd9c28ef7077e07caa"],["Weight",18282623849,"sha256:01877843b2f1a49b59598a059c19226d9cbb4d960ede3a4a68f4604742654d67","cef9fc98e4777c9e823d8b7500e8e844e20106a831d26cfa8c041e928b2f91e5","7886f903c5ae124fa7ed0b04f5db26564d7a5e49e3cd7c3e3e9c37839b25ef1a","eb05da39e5a79d3efdc49856a9efb8ecbe4d001d"]]
+          out=Path(os.environ['RUNNER_TEMP'])/'qi-v7226'
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          for name,ident,digest,receipt,olean,blob in pins:
+              data=subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(ident)+'/zip'])
+              assert 'sha256:'+sha(data)==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+                  rec=json.loads(z.read('independent-receipt.json'))
+                  assert rec.pop('receipt_digest')==receipt==sha(json.dumps(rec,sort_keys=True,separators=(',',':')).encode())
+                  assert rec['independent_ci'] and rec['actual_mcp_evaluation'] and rec['candidate_blob']==blob
+                  stem='KUOS/Architecture/DependentOriginationEtaPrime'+name
+                  src='formal/'+stem+'.lean'
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+src],text=True).strip()==blob
+                  assert z.read('candidate.lean')==Path(src).read_bytes()
+                  for item in ['lean-version.log','locked-dependencies.json']:
+                      assert z.read(item)==(out/item).read_bytes()
+                  raw=z.read('lake.olean')
+                  assert sha(raw)==olean
+                  Path('.lake/build/lib/lean/'+stem+'.olean').write_bytes(raw)
+                  print('CERTIFIED_PARENT',name,blob,olean)
+          PY
+          stem=KUOS/Architecture/DependentOriginationEtaPrimeBoundary
+          test "$(git rev-parse HEAD:formal/$stem.lean)" = 2dffc7c40fe8c6ed13b85afdf0f557b0f5e61efd
+          lake env lean -o ".lake/build/lib/lean/$stem.olean" "formal/$stem.lean" > "$out/prime-parent.log" || { tail -n 25 "$out/prime-parent.log"; exit 1; }
+          for name in DependentOriginationEtaPrimePrism DependentOriginationEtaPrimeTorsion QiC60KanV7_224 QiC60KanV7_225; do
+            stem=KUOS/Architecture/$name
+            lake env lean -o ".lake/build/lib/lean/$stem.olean" "formal/$stem.lean" > "$out/$name.log" || { tail -n 30 "$out/$name.log"; exit 1; }
+          done
+          lake build KUOS.Architecture.QiC60KanV7_225 KUOS.Architecture.DependentOriginationEtaPrimePrism KUOS.Architecture.DependentOriginationEtaPrimeTorsion 2>&1 | tee "$out/stable-lake-parents.log" | tail -n 20
+          if ! lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.MandalaInclusionV1 KUOS.Architecture.QiC60KanV7_225 KUOS.Architecture.DependentOriginationEtaV139 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_225.olean
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          git diff --exit-code
+      - name: Evaluate omega in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          target="formal/KUOS/Architecture/QiC60KanV7_226.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v7226"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms ([\w.]+)$",src)
+          assert len(names) == len(set(names)) == 56
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60KanV7226."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V7226_R2_DIRECT_LEAN_GREEN","base":"d790d6216d5339492edcda9f771756be388c876a","candidate_blob":"0250d62dceb8c880e36a99013ae3091b9a3b4f0b","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":len(axes),"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"evaluation_omega_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_226.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.QiC60KanV7_226
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.QiC60KanV7226.selectedV7226Edges, `KUOS.Architecture.QiC60KanV7226.selectedV7226Panel, `KUOS.Architecture.QiC60KanV7226.selectedV7226Ends, `KUOS.Architecture.QiC60KanV7226.selectedV7226Rim, `KUOS.Architecture.QiC60KanV7226.selectedV7226Corner, `KUOS.Architecture.QiC60KanV7226.selectedV7226Cycle, `KUOS.Architecture.QiC60KanV7226.selectedV7226Boundary, `KUOS.Architecture.QiC60KanV7226.selectedV7226Thin, `KUOS.Architecture.QiC60KanV7226.selectedV7226Sum, `KUOS.Architecture.QiC60KanV7226.selectedV7226Difference, `KUOS.Architecture.QiC60KanV7226.selectedV7226Evaluate, `KUOS.Architecture.QiC60KanV7226.selectedV7226Inject, `KUOS.Architecture.QiC60KanV7226.selectedV7226Add, `KUOS.Architecture.QiC60KanV7226.selectedV7226Faithful, `KUOS.Architecture.QiC60KanV7226.selectedV7226Transport, `KUOS.Architecture.QiC60KanV7226.selectedV7226Constant, `KUOS.Architecture.QiC60KanV7226.selectedV7226Sweep, `KUOS.Architecture.QiC60KanV7226.selectedV7226Formula, `KUOS.Architecture.QiC60KanV7226.selectedV7226Low, `KUOS.Architecture.QiC60KanV7226.selectedV7226Mid, `KUOS.Architecture.QiC60KanV7226.selectedV7226High, `KUOS.Architecture.QiC60KanV7226.selectedV7226Side0, `KUOS.Architecture.QiC60KanV7226.selectedV7226Side1, `KUOS.Architecture.QiC60KanV7226.selectedV7226Side2, `KUOS.Architecture.QiC60KanV7226.selectedV7226Stokes, `KUOS.Architecture.QiC60KanV7226.selectedV7226Film, `KUOS.Architecture.QiC60KanV7226.selectedV7226Necessary, `KUOS.Architecture.QiC60KanV7226.selectedV7226Anchored, `KUOS.Architecture.QiC60KanV7226.selectedV7226Squared, `KUOS.Architecture.QiC60KanV7226.selectedV7226Complex, `KUOS.Architecture.QiC60KanV7226.selectedV7226Representative, `KUOS.Architecture.QiC60KanV7226.selectedV7226Tail, `KUOS.Architecture.QiC60KanV7226.selectedV7226Periods, `KUOS.Architecture.QiC60KanV7226.selectedV7226Faces, `KUOS.Architecture.QiC60KanV7226.selectedV7226Right, `KUOS.Architecture.QiC60KanV7226.selectedV7226Classification, `KUOS.Architecture.QiC60KanV7226.selectedV7226Cut, `KUOS.Architecture.QiC60KanV7226.selectedV7226Stem, `KUOS.Architecture.QiC60KanV7226.selectedV7226LowEdge, `KUOS.Architecture.QiC60KanV7226.selectedV7226HighEdge, `KUOS.Architecture.QiC60KanV7226.selectedV7226Obs, `KUOS.Architecture.QiC60KanV7226.selectedV7226Start, `KUOS.Architecture.QiC60KanV7226.selectedV7226Stop, `KUOS.Architecture.QiC60KanV7226.selectedV7226Track, `KUOS.Architecture.QiC60KanV7226.selectedV7226Propagate, `KUOS.Architecture.QiC60KanV7226.selectedV7226Motion, `KUOS.Architecture.QiC60KanV7226.selectedV7226Fixed, `KUOS.Architecture.QiC60KanV7226.selectedV7226TraceLow, `KUOS.Architecture.QiC60KanV7226.selectedV7226TraceHigh, `KUOS.Architecture.QiC60KanV7226.selectedV7226TraceWall, `KUOS.Architecture.QiC60KanV7226.selectedV7226Run, `KUOS.Architecture.QiC60KanV7226.selectedV7226Flank, `KUOS.Architecture.QiC60KanV7226.selectedV7226SweepShell, `KUOS.Architecture.QiC60KanV7226.selectedV7226WindInjective, `KUOS.Architecture.QiC60KanV7226.selectedV7226NoFold, `KUOS.Architecture.QiC60KanV7226.selectedV7226Bound]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_226.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Preserve actual success or failure evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v7226-r2-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v7226/
+          if-no-files-found: error
+          retention-days: 30
+  independent:
+    outputs:
+      digest: ${{ steps.proof.outputs.artifact-digest }}
+      artifact: ${{ steps.proof.outputs.artifact-id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: proposal
+          fetch-depth: 200
+          persist-credentials: false
+      - name: Materialize pinned canonical worktree from full omega
+        run: |
+          set -euo pipefail
+          git -C proposal merge-base --is-ancestor d790d6216d5339492edcda9f771756be388c876a HEAD
+          git -C proposal worktree add --detach "$GITHUB_WORKSPACE/canonical" d790d6216d5339492edcda9f771756be388c876a
+          test "$(git -C canonical rev-parse HEAD)" = d790d6216d5339492edcda9f771756be388c876a
+      - name: Bind candidate and certified parent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          mkdir -p "$out"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/DependentOriginationEtaV139.lean)" = 8395ccb8815189bd3cc8501b9bf6fdb995da8f76
+          git -C canonical rev-parse HEAD > "$out/base.txt"
+          git -C proposal rev-parse HEAD > "$out/proposal.txt"
+          git -C proposal rev-parse HEAD:formal/KUOS/Architecture/QiC60KanV7_226.lean > "$out/candidate-blob.txt"
+          test "$(cat "$out/candidate-blob.txt")" = 0250d62dceb8c880e36a99013ae3091b9a3b4f0b
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$(git -C proposal rev-parse d790d6216d5339492edcda9f771756be388c876a^{tree})"
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60KanV7_225.lean)" = 107ed18747a8ba5636656544ad647574a4254915
+          test "$(git -C canonical rev-parse HEAD:formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean)" = 1636b5d72c638560f81bde6aeab3a621a60b0a63
+          cp "proposal/formal/KUOS/Architecture/QiC60KanV7_226.lean" "$out/candidate.lean"
+          cp "canonical/formal/KUOS/Architecture/QiC60KanV7_225.lean" "$out/parent.lean"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230121301" > "$out/catalog.json"
+          jq -e '.workflow_run.head_sha=="7b0e10c54c2ae3cce2a30019d4ce036af0eee974" and .digest=="sha256:f2fe10e11124d9d059245ca6cc1b9e51078ad1b16381096d52fdc688af40e766" and .expired==false' "$out/catalog.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52906583977" > "$out/parent-run.json"
+          jq -e '.head_sha=="45cd7ed5bf677ce3fa31c865489b86deeff1547e" and .status=="completed" and .conclusion=="success"' "$out/parent-run.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18306134018" > "$out/parent-artifact.json"
+          jq -e '.workflow_run.id==52906583977 and .digest=="sha256:46254a8c30da0680cc5e05477249a3992262a0c24bf5ba481a0c6041eca9b00b" and .expired==false' "$out/parent-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18306134018/zip" > "$RUNNER_TEMP/v7225-independent.zip"
+          echo "46254a8c30da0680cc5e05477249a3992262a0c24bf5ba481a0c6041eca9b00b  $RUNNER_TEMP/v7225-independent.zip" | sha256sum -c -
+          unzip -tq "$RUNNER_TEMP/v7225-independent.zip"
+          unzip -p "$RUNNER_TEMP/v7225-independent.zip" candidate.lean | cmp - "$out/parent.lean"
+          unzip -p "$RUNNER_TEMP/v7225-independent.zip" independent-receipt.json > "$out/v7225-receipt.json"
+          unzip -p "$RUNNER_TEMP/v7225-independent.zip" locked-dependencies.json > "$out/v7225-pins.json"
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7226"
+          rec=json.loads((out/"v7225-receipt.json").read_bytes())
+          assert rec["status"]=="QI_V7225_INDEPENDENT_GREEN" and rec["actual_mcp_evaluation"] and rec["independent_ci"]
+          assert rec["candidate_blob"]=="107ed18747a8ba5636656544ad647574a4254915"
+          assert rec["source_sha256"]==hashlib.sha256((out/"parent.lean").read_bytes()).hexdigest()
+          d=rec.pop("receipt_digest")
+          assert d=="16694c16b4b98777702a882b9a8b193842ed7147b6e504b9d735ab73d74b7333"
+          assert hashlib.sha256(json.dumps(rec,sort_keys=True,separators=(",",":")).encode()).hexdigest()==d
+          PY
+
+      - name: Restore dependency workspace
+        uses: actions/cache/restore@v5
+        with:
+          path: canonical/.lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-d790d6216d5339492edcda9f771756be388c876a
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('canonical/lean-toolchain') }}-${{ hashFiles('canonical/lake-manifest.json') }}-
+      - name: Install exact Lean
+        working-directory: canonical
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Restore verified immediate ancestor and rebuild the new parent
+        id: cache
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+
+
+
+          out="$RUNNER_TEMP/qi-v7226"
+          # Latest verified archive known to fit the 12 GiB extraction bound.
+          (
+            git merge-base --is-ancestor 7b0e10c54c2ae3cce2a30019d4ce036af0eee974 d790d6216d5339492edcda9f771756be388c876a
+            git switch --detach 7b0e10c54c2ae3cce2a30019d4ce036af0eee974
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230121301" > "$out/cache-artifact.json"
+            jq -e '.id == 18230121301 and .size_in_bytes == 905481879 and .digest == "sha256:f2fe10e11124d9d059245ca6cc1b9e51078ad1b16381096d52fdc688af40e766" and .workflow_run.id == 52724378274 and .workflow_run.head_sha == "7b0e10c54c2ae3cce2a30019d4ce036af0eee974" and .expired == false' "$out/cache-artifact.json"
+            GITHUB_SHA=7b0e10c54c2ae3cce2a30019d4ce036af0eee974 python3 scripts/ci_verified_lean_project_cache_v1.py restore --base 7b0e10c54c2ae3cce2a30019d4ce036af0eee974 2>&1 | tee "$out/cache-restore.log"
+            grep -F KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/cache-restore.log" | grep -F 18230121301
+            git switch --detach d790d6216d5339492edcda9f771756be388c876a
+          )
+          test "$(git rev-parse HEAD)" = d790d6216d5339492edcda9f771756be388c876a
+      - name: Verify pins, materialize missing parent target, and check actual import
+        working-directory: canonical
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RESTORED: ${{ steps.cache.outputs.restored }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          test "$RESTORED" = true
+          dep=.lake/packages/batteries
+          rev=5c57f3857ba81924a88b2cdf4f062e34ec04ff11
+          url=https://github.com/leanprover-community/batteries
+          jq -e --arg rev "$rev" --arg url "$url" '.packages[] | select(.name=="batteries" and .rev==$rev and .url==$url)' lake-manifest.json
+          if [[ ! -e "$dep" ]]; then
+            git init -q "$dep"
+            git -C "$dep" remote add origin "$url"
+            for endpoint in "$url.git" "$url" "$url.git"; do
+              if timeout 90 git -C "$dep" -c http.version=HTTP/1.1 fetch --depth=1 --no-tags "$endpoint" "$rev"; then break; fi
+              sleep 5
+            done
+            git -C "$dep" checkout --detach "$rev"
+          fi
+          test "$(git -C "$dep" rev-parse HEAD)" = "$rev"
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          m = json.loads(Path("lake-manifest.json").read_bytes())
+          seen = {}
+          for p in m["packages"]:
+              if p.get("type") == "git":
+                  h = subprocess.check_output(["git", "-C", str(Path(m["packagesDir"])/p["name"]), "rev-parse", "HEAD"], text=True).strip()
+                  assert h == p["rev"], p["name"]
+                  seen[p["name"]] = h
+          assert seen["mathlib"] == "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+          (Path(os.environ["RUNNER_TEMP"])/"qi-v7226"/"locked-dependencies.json").write_text(json.dumps(seen, sort_keys=True))
+          PY
+          cmp "$out/v7225-pins.json" "$out/locked-dependencies.json"
+          lake env lean --version | tee "$out/lean-version.log"
+          grep -F '4.30.0-rc2' "$out/lean-version.log"
+          bash scripts/run_kuuos_lean_mcp_stdio_v1.sh --check-pins "$PWD"
+          printf '%s\n' 'import KUOS.Architecture.MandalaInclusionV1' 'import KUOS.Architecture.QiC60KanV7_225' 'import KUOS.Architecture.DependentOriginationEtaV139' > "$out/ImportProbe.lean"
+          lake build Mathlib.Topology.TietzeExtension Mathlib.Tactic.Abel KUOS.Architecture.QiC60KanV7_223 2>&1 | tee "$out/parent-lake.log" | tail -n 25
+          git merge-base --is-ancestor e7adebdec73f4acdcc651335659d102dc9e4f76f HEAD
+          git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f^{tree} > "$out/prior-tree.txt"
+          git rev-parse e7adebdec73f4acdcc651335659d102dc9e4f76f:formal > "$out/prior-formal.txt"
+          git show e7adebdec73f4acdcc651335659d102dc9e4f76f:formal/KUOS/Architecture/DependentOriginationEtaPrimeSignal.lean > "$out/prior-lean.txt"
+          cmp "$out/prior-lean.txt" formal/KUOS/Architecture/DependentOriginationEtaPrimeSignal.lean
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18222634347/zip" > "$RUNNER_TEMP/parent.zip"
+          echo "68bbed521bb6e98dc07fac3fdededcf2f99295e5e4b8055fa17644eb52eb5d9b  $RUNNER_TEMP/parent.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import os, pathlib, tarfile, zipfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          out=root/"qi-v7226"
+          with zipfile.ZipFile(root/"parent.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              assert z.read("base.txt").decode().strip()=="e7adebdec73f4acdcc651335659d102dc9e4f76f"
+              for src,dst in [("base-tree.txt","prior-tree.txt"),("formal-tree.txt","prior-formal.txt"),("parent.lean","prior-lean.txt")]:
+                  assert z.read(src)==(out/dst).read_bytes(),src
+              for n in ["locked-dependencies.json","lean-version.log"]:
+                  assert z.read(n)==(out/n).read_bytes(),n
+              assert z.read("proposal.txt").decode().strip()=="07ff634041dac0587c331e0a1417ace08419947f"
+              (out/"pinned-parent-olean.sha256").write_bytes(z.read("parent-olean.sha256"))
+              z.extract("delta.tar.gz",root)
+          with tarfile.open(root/"delta.tar.gz","r:gz") as t:
+              for item in t.getmembers():
+                  p=pathlib.PurePosixPath(item.name)
+                  assert item.isfile() and p.parts[:2]==(".lake","build") and ".." not in p.parts
+              t.extractall(".",filter="data")
+          PY
+          sha256sum -c "$out/pinned-parent-olean.sha256"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,zipfile,hashlib,json,os,io
+          pins=[["Focus",18234540290,"sha256:632ecb114ba55e3ade6774c74a1324fa9575d29c85ab0db563f8d39130764765","4eed11a4c34b8c05c2982bf97bc28ce62505cd36092e4c6d4989b25d549c3858","2d72b2937338e2e84a1a1dca33f5fe5cf58ae13e857b0d41471798bc1c79da91","2bb1753f1c08aadd71f4cd4b9ac479ffa9578d31"],["Norm",18240430533,"sha256:52da40af9dbf57a02445132af9b5cefc4388e35019663fe16c4a7f8f2b4238ea","a0fb8e0a95fe28aed17de4cc7c1ea99a86f2df6af07ea9e4369fcbff7f1898e0","6b204f4a2809ed4127a20cefbad039329ef01e0746105df322241d3c4f22e997","0d53ed0c62b13d45b54f53d28b3939a0c869c53c"],["Descent",18244437342,"sha256:386329cbd362875157648a7b751c6ba78e3e2b4f4856d99e639b672209eae38b","01534c238ed10eb02b0967fa4def9247e46d65f8e94b5c2e9c16fe13217f9449","aebba2c45be4a2c2f5d5a7e3bd7bfba2ec34c3f25d9aabd5bb63461b6f26d5fc","8ca74c0355aeb2f4846c6f9f783229c0cabc35a6"],["Relay",18250050370,"sha256:e15da8a1b60c9fa7859956560b155372b0f82fcd649baa16ed7779f6ef49dddc","ab278eea4cfcf0e72c246e8e6c65acc4f7df18c38c808da1afbccd69a75a606b","dd663629241ac62ffcc83077d75e07e3e2cb7be5ac4989827a2b02c12a127e88","a2b3a1f8161f87727b2acec8b398103041e0f2af"],["Incidence",18255996693,"sha256:1caee942d773f90e8c799e8818a1c6919f166c93daee810ddbf48dc71f61da24","fa3db7188c6fa44a0aa588a0a8566f0cb8720ee7fefdfd7a4ef49b2d15403c26","b61fe951c393fb788dac4baee74ee2e51d68eaca8bd9c8a8b90cc7d44d853a05","93233de22ceed82ffe639c65679d34298a96d25d"],["Overlap",18278461019,"sha256:31dad6838b79ede6fecd06aa858d8c7bb3eef3ad100d5cb3d6db339b14db54e5","b1f94e5a09da08abebf7409cfedbed75eab570ae65ef6e7d3f6ddd89ffc87f34","3453af14253aa6e71d59e417f5c12f11f3cf8d2d7c9d50fb90499665cb5376fa","d8f09e395950b041fb9704dd9c28ef7077e07caa"],["Weight",18282623849,"sha256:01877843b2f1a49b59598a059c19226d9cbb4d960ede3a4a68f4604742654d67","cef9fc98e4777c9e823d8b7500e8e844e20106a831d26cfa8c041e928b2f91e5","7886f903c5ae124fa7ed0b04f5db26564d7a5e49e3cd7c3e3e9c37839b25ef1a","eb05da39e5a79d3efdc49856a9efb8ecbe4d001d"]]
+          out=Path(os.environ['RUNNER_TEMP'])/'qi-v7226'
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          for name,ident,digest,receipt,olean,blob in pins:
+              data=subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(ident)+'/zip'])
+              assert 'sha256:'+sha(data)==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+                  rec=json.loads(z.read('independent-receipt.json'))
+                  assert rec.pop('receipt_digest')==receipt==sha(json.dumps(rec,sort_keys=True,separators=(',',':')).encode())
+                  assert rec['independent_ci'] and rec['actual_mcp_evaluation'] and rec['candidate_blob']==blob
+                  stem='KUOS/Architecture/DependentOriginationEtaPrime'+name
+                  src='formal/'+stem+'.lean'
+                  assert subprocess.check_output(['git','rev-parse','HEAD:'+src],text=True).strip()==blob
+                  assert z.read('candidate.lean')==Path(src).read_bytes()
+                  for item in ['lean-version.log','locked-dependencies.json']:
+                      assert z.read(item)==(out/item).read_bytes()
+                  raw=z.read('lake.olean')
+                  assert sha(raw)==olean
+                  Path('.lake/build/lib/lean/'+stem+'.olean').write_bytes(raw)
+                  print('CERTIFIED_PARENT',name,blob,olean)
+          PY
+          stem=KUOS/Architecture/DependentOriginationEtaPrimeBoundary
+          test "$(git rev-parse HEAD:formal/$stem.lean)" = 2dffc7c40fe8c6ed13b85afdf0f557b0f5e61efd
+          lake env lean -o ".lake/build/lib/lean/$stem.olean" "formal/$stem.lean" > "$out/prime-parent.log" || { tail -n 25 "$out/prime-parent.log"; exit 1; }
+          for name in DependentOriginationEtaPrimePrism DependentOriginationEtaPrimeTorsion QiC60KanV7_224 QiC60KanV7_225; do
+            stem=KUOS/Architecture/$name
+            lake env lean -o ".lake/build/lib/lean/$stem.olean" "formal/$stem.lean" > "$out/$name.log" || { tail -n 30 "$out/$name.log"; exit 1; }
+          done
+          lake build KUOS.Architecture.QiC60KanV7_225 KUOS.Architecture.DependentOriginationEtaPrimePrism KUOS.Architecture.DependentOriginationEtaPrimeTorsion 2>&1 | tee "$out/stable-lake-parents.log" | tail -n 20
+          if ! lake env lean "$out/ImportProbe.lean" > "$out/import-before.log" 2>&1; then
+            lake -KLeanArgs=-DwarningAsError=true -KLeanArgs=-DsorryAsError=true build KUOS.Architecture.MandalaInclusionV1 KUOS.Architecture.QiC60KanV7_225 KUOS.Architecture.DependentOriginationEtaV139 2>&1 | tee "$out/parent-build.log"
+          fi
+          test -f .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_225.olean
+          lake env lean "$out/ImportProbe.lean" 2>&1 | tee "$out/import.log"
+          git diff --exit-code
+      - name: Evaluate omega in actual Lean
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          target="formal/KUOS/Architecture/QiC60KanV7_226.lean"
+          test ! -e "$target"
+          cp "$out/candidate.lean" "$target"
+          lake env lean -DwarningAsError=true -o "$out/candidate.olean" "$target" 2>&1 | tee "$out/direct-lean.log"
+          python3 - <<'PY'
+          import re,json,hashlib,os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"])/"qi-v7226"
+          src = (out/"candidate.lean").read_text()
+          raw = (out/"direct-lean.log").read_text()
+          assert not re.search(r"(?m)^.*(?:error:|warning:|error\(|warning\()",raw)
+          names = re.findall(r"(?m)^#print axioms ([\w.]+)$",src)
+          assert len(names) == len(set(names)) == 56
+          axes = {}
+          for n in names:
+              q = "KUOS.Architecture.QiC60KanV7226."+n
+              a = re.findall(r"'"+re.escape(q)+r"' depends on axioms: \[([^\]]*)\]",raw)
+              no = re.findall(r"'"+re.escape(q)+r"' does not depend on any axioms",raw)
+              assert len(a)+len(no)==1,n
+              v = [] if no else sorted(x.strip() for x in a[0].split(",") if x.strip())
+              assert set(v) <= {"propext","Classical.choice","Quot.sound"},(n,v)
+              axes[n]=v
+          (out/"direct-axioms.json").write_text(json.dumps(axes,sort_keys=True,indent=2))
+          rec={"status":"QI_V7226_R2_DIRECT_LEAN_GREEN","base":"d790d6216d5339492edcda9f771756be388c876a","candidate_blob":"0250d62dceb8c880e36a99013ae3091b9a3b4f0b","candidate_head":(out/"proposal.txt").read_text().strip(),"source_sha256":hashlib.sha256((out/"candidate.lean").read_bytes()).hexdigest(),"all_declarations":len(axes),"axioms":axes,"actual_mcp_evaluation":False,"independent_ci":False,"evaluation_omega_direct_lean":True,"global_strict_three_category_constructed":False,"canonical_publication":False}
+          (out/"direct-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+          cp "$out/candidate.olean" .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_226.olean
+          cat > "$out/Probe.lean" <<'LEAN'
+          import KUOS.Architecture.QiC60KanV7_226
+          import Lean
+          open Lean
+          set_option maxHeartbeats 0
+          run_cmd do
+            let env ← getEnv
+            let mut seen : Std.HashSet Name := {}
+            let mut pending : List Name := [`KUOS.Architecture.QiC60KanV7226.selectedV7226Edges, `KUOS.Architecture.QiC60KanV7226.selectedV7226Panel, `KUOS.Architecture.QiC60KanV7226.selectedV7226Ends, `KUOS.Architecture.QiC60KanV7226.selectedV7226Rim, `KUOS.Architecture.QiC60KanV7226.selectedV7226Corner, `KUOS.Architecture.QiC60KanV7226.selectedV7226Cycle, `KUOS.Architecture.QiC60KanV7226.selectedV7226Boundary, `KUOS.Architecture.QiC60KanV7226.selectedV7226Thin, `KUOS.Architecture.QiC60KanV7226.selectedV7226Sum, `KUOS.Architecture.QiC60KanV7226.selectedV7226Difference, `KUOS.Architecture.QiC60KanV7226.selectedV7226Evaluate, `KUOS.Architecture.QiC60KanV7226.selectedV7226Inject, `KUOS.Architecture.QiC60KanV7226.selectedV7226Add, `KUOS.Architecture.QiC60KanV7226.selectedV7226Faithful, `KUOS.Architecture.QiC60KanV7226.selectedV7226Transport, `KUOS.Architecture.QiC60KanV7226.selectedV7226Constant, `KUOS.Architecture.QiC60KanV7226.selectedV7226Sweep, `KUOS.Architecture.QiC60KanV7226.selectedV7226Formula, `KUOS.Architecture.QiC60KanV7226.selectedV7226Low, `KUOS.Architecture.QiC60KanV7226.selectedV7226Mid, `KUOS.Architecture.QiC60KanV7226.selectedV7226High, `KUOS.Architecture.QiC60KanV7226.selectedV7226Side0, `KUOS.Architecture.QiC60KanV7226.selectedV7226Side1, `KUOS.Architecture.QiC60KanV7226.selectedV7226Side2, `KUOS.Architecture.QiC60KanV7226.selectedV7226Stokes, `KUOS.Architecture.QiC60KanV7226.selectedV7226Film, `KUOS.Architecture.QiC60KanV7226.selectedV7226Necessary, `KUOS.Architecture.QiC60KanV7226.selectedV7226Anchored, `KUOS.Architecture.QiC60KanV7226.selectedV7226Squared, `KUOS.Architecture.QiC60KanV7226.selectedV7226Complex, `KUOS.Architecture.QiC60KanV7226.selectedV7226Representative, `KUOS.Architecture.QiC60KanV7226.selectedV7226Tail, `KUOS.Architecture.QiC60KanV7226.selectedV7226Periods, `KUOS.Architecture.QiC60KanV7226.selectedV7226Faces, `KUOS.Architecture.QiC60KanV7226.selectedV7226Right, `KUOS.Architecture.QiC60KanV7226.selectedV7226Classification, `KUOS.Architecture.QiC60KanV7226.selectedV7226Cut, `KUOS.Architecture.QiC60KanV7226.selectedV7226Stem, `KUOS.Architecture.QiC60KanV7226.selectedV7226LowEdge, `KUOS.Architecture.QiC60KanV7226.selectedV7226HighEdge, `KUOS.Architecture.QiC60KanV7226.selectedV7226Obs, `KUOS.Architecture.QiC60KanV7226.selectedV7226Start, `KUOS.Architecture.QiC60KanV7226.selectedV7226Stop, `KUOS.Architecture.QiC60KanV7226.selectedV7226Track, `KUOS.Architecture.QiC60KanV7226.selectedV7226Propagate, `KUOS.Architecture.QiC60KanV7226.selectedV7226Motion, `KUOS.Architecture.QiC60KanV7226.selectedV7226Fixed, `KUOS.Architecture.QiC60KanV7226.selectedV7226TraceLow, `KUOS.Architecture.QiC60KanV7226.selectedV7226TraceHigh, `KUOS.Architecture.QiC60KanV7226.selectedV7226TraceWall, `KUOS.Architecture.QiC60KanV7226.selectedV7226Run, `KUOS.Architecture.QiC60KanV7226.selectedV7226Flank, `KUOS.Architecture.QiC60KanV7226.selectedV7226SweepShell, `KUOS.Architecture.QiC60KanV7226.selectedV7226WindInjective, `KUOS.Architecture.QiC60KanV7226.selectedV7226NoFold, `KUOS.Architecture.QiC60KanV7226.selectedV7226Bound]
+            while !pending.isEmpty do
+              let n := pending.head!
+              pending := pending.tail!
+              if seen.contains n then continue
+              seen := seen.insert n
+              let some c := env.find? n | throwError "unknown declaration {n}"
+              let modName := match env.getModuleIdxFor? n with
+                | some i => env.header.moduleNames[i.toNat]!
+                | none => Name.anonymous
+              IO.println s!"DEP {modName} {n}"
+              let mut ds := c.type.getUsedConstants
+              if let some val := c.value? true then
+                ds := ds ++ val.getUsedConstants
+              match c with
+              | .inductInfo info => ds := ds ++ info.ctors.toArray ++ info.all.toArray
+              | .recInfo info =>
+                for rule in info.rules do
+                  ds := ds ++ rule.rhs.getUsedConstants
+              | _ => pure ()
+              for d in ds do
+                if !seen.contains d then pending := d :: pending
+            IO.println s!"CLOSURE {seen.size}"
+          LEAN
+          lake env lean "$out/Probe.lean" > "$out/dependencies.log"
+          grep "^CLOSURE " "$out/dependencies.log"
+          if grep -Ei "^DEP .*(Gray|GradedThreeCell|F51|F77|PhaseRecon)" "$out/dependencies.log"; then exit 1; fi
+          rm .lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_226.olean
+          grep "^DEP " "$out/dependencies.log" | LC_ALL=C sort > "$out/closure.txt"
+          git diff --exit-code
+      - name: Verify 56 actual theorems with pinned Lean MCP
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check uv==0.13.10
+          test "$(uname -m)" = x86_64
+          rg_archive="$RUNNER_TEMP/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 120 --silent --show-error "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz" -o "$rg_archive"
+          test "$(wc -c < "$rg_archive")" = 2263077
+          echo "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599  $rg_archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/qi-v7226-pinned-bin"
+          tar -xOzf "$rg_archive" ripgrep-15.1.0-x86_64-unknown-linux-musl/rg > "$RUNNER_TEMP/qi-v7226-pinned-bin/rg"
+          chmod 755 "$RUNNER_TEMP/qi-v7226-pinned-bin/rg"
+          export PATH="$RUNNER_TEMP/qi-v7226-pinned-bin:$PATH"
+          python3 - <<'PY'
+          import hashlib,json,os,re,sys,subprocess
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7226"
+          target=root/"formal/KUOS/Architecture/QiC60KanV7_226.lean"
+          parent=root/"formal/KUOS/Architecture/QiC60KanV7_225.lean"
+          olean=root/".lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_225.olean"
+          helper="scripts/check_kuuos_lean_lsp_mcp_compatibility_v7_17.py"
+          assert subprocess.check_output(["git","rev-parse","HEAD:"+helper],text=True).strip()=="1d3d48269db2bc055c1d75677786c12b69ef8967"
+          sys.path.insert(0,str(root))
+          from scripts.check_kuuos_lean_lsp_mcp_compatibility_v7_17 import MCPClient,PROTOCOL_VERSION,DISABLED_DURING_PROBE,call_tool,tool_map
+          def read(p):return json.loads(p.read_bytes())
+          def save(n,x):
+              with (out/n).open("x",encoding="utf-8") as f:json.dump(x,f,ensure_ascii=False,sort_keys=True,indent=2);f.write("\n")
+          def structured(raw):
+              r=raw["result"];assert r["isError"] is False
+              x=r["structuredContent"]
+              if set(x)=={"result"}:x=x["result"]
+              assert [json.loads(q["text"]) for q in r["content"] if q["type"]=="text"]==[x]
+              return x
+          def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
+          def inputs():
+              return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (target,parent,olean,root/"formal/KUOS/Architecture/QiC60AtomicEntrancesV7_43.lean",root/".lake/build/lib/lean/KUOS/Architecture/QiC60AtomicEntrancesV7_43.olean",root/"lean-toolchain",root/"lake-manifest.json")}
+          assert target.read_bytes()==(out/"candidate.lean").read_bytes()
+          before=inputs();save("mcp-inputs-before.json",before)
+          expected=read(out/"direct-axioms.json")
+          names=re.findall(r"(?m)^#print axioms ([\w.]+)$",target.read_text())
+          assert names==["selectedV7226Edges","selectedV7226Panel","selectedV7226Ends","selectedV7226Rim","selectedV7226Corner","selectedV7226Cycle","selectedV7226Boundary","selectedV7226Thin","selectedV7226Sum","selectedV7226Difference","selectedV7226Evaluate","selectedV7226Inject","selectedV7226Add","selectedV7226Faithful","selectedV7226Transport","selectedV7226Constant","selectedV7226Sweep","selectedV7226Formula","selectedV7226Low","selectedV7226Mid","selectedV7226High","selectedV7226Side0","selectedV7226Side1","selectedV7226Side2","selectedV7226Stokes","selectedV7226Film","selectedV7226Necessary","selectedV7226Anchored","selectedV7226Squared","selectedV7226Complex","selectedV7226Representative","selectedV7226Tail","selectedV7226Periods","selectedV7226Faces","selectedV7226Right","selectedV7226Classification","selectedV7226Cut","selectedV7226Stem","selectedV7226LowEdge","selectedV7226HighEdge","selectedV7226Obs","selectedV7226Start","selectedV7226Stop","selectedV7226Track","selectedV7226Propagate","selectedV7226Motion","selectedV7226Fixed","selectedV7226TraceLow","selectedV7226TraceHigh","selectedV7226TraceWall","selectedV7226Run","selectedV7226Flank","selectedV7226SweepShell","selectedV7226WindInjective","selectedV7226NoFold","selectedV7226Bound"]
+          assert [n.split(".")[-1] for n in names]==re.findall(r"(?m)^theorem (\w+)",target.read_text())
+          c=MCPClient(["uvx","--from","lean-lsp-mcp==0.30.0","lean-lsp-mcp","--transport","stdio"],cwd=root,env={"LEAN_PROJECT_PATH":str(root),"LEAN_LOG_LEVEL":"NONE","LEAN_MCP_DISABLED_TOOLS":DISABLED_DURING_PROBE,"LEAN_MCP_SCRATCH_SLOTS":"1"},timeout_seconds=2550)
+          checked={}
+          try:
+              init=c.request("initialize",{"protocolVersion":PROTOCOL_VERSION,"capabilities":{},"clientInfo":{"name":"Qi-v7226-independent","version":"1"}})
+              save("mcp-init.json",init);assert init["result"]["serverInfo"]["version"]=="0.30.0"
+              c.notify("notifications/initialized")
+              available=c.request("tools/list");save("mcp-tools.json",available)
+              assert {"lean_diagnostic_messages","lean_verify"}<=set(tool_map(available))
+              rel=str(target.relative_to(root))
+              raw=call_tool(c,"lean_diagnostic_messages",{"file_path":rel,"timeout_s":2400})
+              save("mcp-diagnostics.json",raw);d=structured(raw)
+              assert d["success"] is True and d["partial"] is False and d["timed_out"] is False and d["failed_dependencies"]==[] and all(i["severity"] not in ("error","warning") for i in d["items"])
+              for n in names:
+                  raw=call_tool(c,"lean_verify",{"file_path":rel,"theorem_name":"KUOS.Architecture.QiC60KanV7226."+n,"scan_source":False})
+                  save("mcp-verify-"+n+".json",raw);v=structured(raw)
+                  assert axes(v["axioms"])==expected[n] and v["warnings"]==[],n
+                  checked[n]=axes(v["axioms"])
+          finally:c.close()
+          after=inputs();save("mcp-current-inputs.json",after)
+          assert after==before, [s for s in before if before[s]!=after[s]]
+          assert not subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],text=True).strip()
+          save("mcp-inputs-after.json",inputs())
+          save("mcp-axioms.json",checked)
+          PY
+      - name: Preserve independent Lean and MCP evidence
+        id: proof
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v7226-r2-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v7226/
+          if-no-files-found: error
+          retention-days: 7
+  certify:
+    needs: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read exact independent output
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_ID: ${{ needs.independent.outputs.artifact }}
+          PROBE_DIGEST: ${{ needs.independent.outputs.digest }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$PROBE_ID/zip" > independent.zip
+          echo "${PROBE_DIGEST#sha256:}  independent.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,pathlib
+          out=pathlib.Path("qi-v7226")
+          out.mkdir()
+          with zipfile.ZipFile("independent.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              for n in z.namelist():
+                  assert not pathlib.Path(n).is_absolute() and ".." not in pathlib.Path(n).parts
+                  z.extract(n,out)
+          PY
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qi-v7226"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"qi-v7226"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]==b["conclusion"]=="success" and a["head_sha"]==b["head_sha"]==os.environ["GITHUB_SHA"]
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean locked-dependencies.json lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert len(m)==56 and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="QI_V7226_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          print(json.dumps({k:v for k,v in rec.items() if k in ["status","source_sha256","receipt_digest","candidate_blob","candidate_head","sandbox_runner","independent_runner","all_declarations"]},sort_keys=True))
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qi-v7226-r2-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qi-v7226/
+          if-no-files-found: error
+          retention-days: 30
