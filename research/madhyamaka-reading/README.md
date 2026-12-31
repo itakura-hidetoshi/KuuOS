@@ -616,3 +616,5 @@
 - 26.1：[無明・形成作用・観測と政策及び習慣の区別](readings/26-01.md)・[Lean実検査](verification/26-01-lean-cli-01.md)（51定理、標準公理のみ）。
 
 - 26.2：[行・識・名色、WORLDを介した認識と来歴](readings/26-02.md)・[未実行記録](verification/26-02-blocked-01.md)（30候補、環境接続手段利用不能、実Leanはblocked）。
+
+- #406 26.2 復旧追記：Lean CLI 30定理成功、公理依存なし。[検証](verification/26-02-lean-cli-01.md)。
