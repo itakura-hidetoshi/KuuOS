@@ -578,3 +578,5 @@
 - 25.7：[有と無、現在否定・消失・適用条件](readings/25-07.md)・[Lean実検査](verification/25-07-lean-cli-01.md)（58定理、標準公理のみ）。
 
 - 25.8：[無の依拠、参照と否定・根付き導出](readings/25-08.md)・[Lean実検査](verification/25-08-lean-cli-01.md)（69定理、標準公理のみ）。
+
+- 25.9：[依拠する相続と不継続](readings/25-09.md)・[未検査候補](lean/Ch25V09Candidate01.lean)・[障害記録](verification/25-09-blocked-01.md)（49 theorem候補、Lean未実行・繰越）。
