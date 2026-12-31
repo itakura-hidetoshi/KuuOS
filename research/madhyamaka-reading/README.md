@@ -614,3 +614,5 @@
 - 25.24：[戲論止息・教説の適応性・観測繊維の共通成功条件・撤回](readings/25-24.md)・[Lean実検査](verification/25-24-lean-cli-01.md)（52定理、標準公理のみ）。観涅槃品完了。次は観十二因緣品（漢訳九偈・梵文十二偈）。
 
 - 26.1：[無明・形成作用・観測と政策及び習慣の区別](readings/26-01.md)・[Lean実検査](verification/26-01-lean-cli-01.md)（51定理、標準公理のみ）。
+
+- 26.2：[行・識・名色、WORLDを介した認識と来歴](readings/26-02.md)・[未実行記録](verification/26-02-blocked-01.md)（30候補、環境接続手段利用不能、実Leanはblocked）。
