@@ -1,0 +1,25 @@
+name: Kansho phase tests
+on:
+  push:
+    branches: [validation/kansho-phases-r1-20261231]
+permissions:
+  contents: read
+jobs:
+  shadow:
+    strategy:
+      matrix:
+        python: ['3.12.10', '3.13']
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: |
+          set -eu
+          git rev-parse HEAD:research/minimal_core/kansho_release/phase_axes.py
+          git rev-parse HEAD:research/minimal_core/kansho_release/test_phase_axes.py
+          python -B -m unittest discover -s tests -p 'test_observation_belief_state_v0_21.py'
+          python -B -m unittest -v research.minimal_core.kansho_release.test_phase_axes
