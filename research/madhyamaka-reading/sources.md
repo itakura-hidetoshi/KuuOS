@@ -935,3 +935,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 25.12（第392回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3136-L3143) L3136–37 35b24–25根本、3138–40青目、3141–43次（改頁）。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1120–21。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5048–51 有無相互の依拠・因縁総体、5055–59次。意味参照・応答差・根付き導出。
+
+### 25.13（第393回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3141-L3147) L3141,3143 35b29/35c01根本、3144–45青目、3146–47次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1123–24。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5055–59 有無の有為性と無為規定の帰謬、5060–69次。成分と要約・独立介入・来歴。
