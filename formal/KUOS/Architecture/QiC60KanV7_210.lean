@@ -728,7 +728,7 @@ def minus210 : K208 ⟶ K208 where
   app i := TypeCat.ofHom (opp210 (n := i.unop.len))
   naturality _ _ _ := rfl
 
-def sign210 : C(Z₉,Z₉) := ⟨SSet.toTop.map minus210,(SSet.toTop.map minus210).hom.continuous⟩
+noncomputable def sign210 : C(Z₉,Z₉) := ⟨SSet.toTop.map minus210,(SSet.toTop.map minus210).hom.continuous⟩
 
 theorem selectedV7210Sign (q : Z208 n) (x : S₆ n) :
     sign210 (R₉ K208 q x) = R₉ K208 (opp210 q) x := by
@@ -1704,7 +1704,7 @@ theorem selectedV7210Straighten [CompactlyGeneratedSpace P] (u : C(P,Y₉)) :
   rintro ⟨s,rfl⟩
   exact ⟨s,ContinuousMap.Homotopic.refl _⟩
 
-def realized210 (f : A ⟶ bar207) : C(SSet.toTop.obj A,Y₉) :=
+noncomputable def realized210 (f : A ⟶ bar207) : C(SSet.toTop.obj A,Y₉) :=
   ⟨SSet.toTop.map f,(SSet.toTop.map f).hom.continuous⟩
 
 theorem selectedV7210BaseChange (f : A ⟶ bar207) :
