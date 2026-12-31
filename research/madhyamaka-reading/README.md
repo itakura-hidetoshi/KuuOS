@@ -588,3 +588,5 @@
 - 25.11：[有無の合・共同成立・報告衝突と目標](readings/25-11.md)・[Lean実検査](verification/25-11-lean-cli-01.md)（50定理、標準公理のみ）。
 
 - 25.12：[相因して有ることと独立根拠・撤回時の再計算](readings/25-12.md)・[Lean実検査](verification/25-12-lean-cli-01.md)（66定理、標準公理のみ）。
+
+- 25.13：[有為の合成と観測不変性・来歴](readings/25-13.md)・[Lean実検査](verification/25-13-lean-cli-01.md)（55定理、標準公理のみ）。
