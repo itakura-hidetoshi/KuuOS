@@ -602,3 +602,5 @@
 - 25.18：[現在観測、商への更新降下と新規合成観測・全作用語の応答](readings/25-18.md)・[Lean実検査](verification/25-18-lean-cli-01.md)（67定理、標準公理のみ）。
 
 - 25.19：[世間と涅槃・観測像一致と繊維・操作・権限の差](readings/25-19.md)・[Lean実検査](verification/25-19-lean-cli-01.md)（42定理、標準公理のみ）。
+
+- 25.20：[際・共同証人と型付き履歴の非同一性](readings/25-20.md)・[Lean実検査](verification/25-20-lean-cli-01.md)（44定理、標準公理のみ）。
