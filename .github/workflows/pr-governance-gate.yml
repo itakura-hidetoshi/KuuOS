@@ -25,6 +25,7 @@ jobs:
       lean_f47_heavy: ${{ steps.fastpath.outputs.lean_f47_heavy }}
       lean_f112_heavy: ${{ steps.fastpath.outputs.lean_f112_heavy }}
       lean_aggregate_heavy: ${{ steps.fastpath.outputs.lean_aggregate_heavy }}
+      lean_qi_kan_heavy: ${{ steps.fastpath.outputs.lean_qi_kan_heavy }}
       comparison_mode: ${{ steps.refs.outputs.mode }}
     steps:
       - name: Check out repository with history
@@ -191,6 +192,12 @@ jobs:
           if not isinstance(lean_targets, list) or not all(isinstance(t, str) for t in lean_targets):
               raise SystemExit("invalid lean_targets for aggregate-workload classification")
           aggregate_heavy = "KuuOSFormal" in lean_targets
+          # Qi Kan imports a deep, evolving dependent-origination spine.
+          # Run 52923497660 was cancelled at the 30m cap while rebuilding
+          # that spine (no type errors). Retain strict targets and adopt
+          # the existing 100m job / 75m command budget, saving a partial
+          # exact-head cache on timeout rather than losing valid oleans.
+          qi_kan_heavy = any(t.startswith("KUOS.Architecture.QiC60KanV") for t in lean_targets)
           # Deep Qi GK5CHP77 old18D witnesses import the genuine F112
           # physical source spine. Their single .olean compilation can
           # exceed the 30m cold-cache cap without any new Lean type error.
@@ -211,7 +218,8 @@ jobs:
               f.write(f"lean_f47_heavy={str(heavy_f47).lower()}\n")
               f.write(f"lean_f112_heavy={str(f112_heavy).lower()}\n")
               f.write(f"lean_aggregate_heavy={str(aggregate_heavy).lower()}\n")
-          print(f"Focused Lean single-source path: {fast}; original F47: {heavy_f47}; F112 dependent source: {f112_heavy}; full aggregate: {aggregate_heavy}")
+              f.write(f"lean_qi_kan_heavy={str(qi_kan_heavy).lower()}\n")
+          print(f"Focused Lean single-source path: {fast}; original F47: {heavy_f47}; F112 dependent source: {f112_heavy}; full aggregate: {aggregate_heavy}; Qi Kan: {qi_kan_heavy}")
           PY
 
       - name: Upload selection receipt
@@ -331,7 +339,7 @@ jobs:
     # Import-only changes to KuuOSStrict also select the entire KuuOSFormal
     # closure; they must not silently inherit a 30-minute cold-cache limit.
     # This changes only the job wall-time ceiling, not its strict targets.
-    timeout-minutes: ${{ (needs.select.outputs.lean_f47_heavy == 'true' || needs.select.outputs.lean_f112_heavy == 'true' || needs.select.outputs.full_audit_required == 'true' || needs.select.outputs.lean_aggregate_heavy == 'true') && 100 || (needs.select.outputs.lean_fastpath == 'true' && 50 || 30) }}
+    timeout-minutes: ${{ (needs.select.outputs.lean_f47_heavy == 'true' || needs.select.outputs.lean_f112_heavy == 'true' || needs.select.outputs.full_audit_required == 'true' || needs.select.outputs.lean_aggregate_heavy == 'true' || needs.select.outputs.lean_qi_kan_heavy == 'true') && 100 || (needs.select.outputs.lean_fastpath == 'true' && 50 || 30) }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -602,7 +610,7 @@ jobs:
           # compiled dependency prefix.  An uncompleted Lean subprocess
           # exits nonzero (124): the audit stays RED and may be retried.
           # This avoids GitHub job cancellation losing all valid oleans.
-          if [[ "${{ needs.select.outputs.lean_f112_heavy }}" == "true" || "${{ needs.select.outputs.lean_f47_heavy }}" == "true" || "${{ needs.select.outputs.lean_aggregate_heavy }}" == "true" || "${{ needs.select.outputs.full_audit_required }}" == "true" ]]; then
+          if [[ "${{ needs.select.outputs.lean_f112_heavy }}" == "true" || "${{ needs.select.outputs.lean_f47_heavy }}" == "true" || "${{ needs.select.outputs.lean_aggregate_heavy }}" == "true" || "${{ needs.select.outputs.lean_qi_kan_heavy }}" == "true" || "${{ needs.select.outputs.full_audit_required }}" == "true" ]]; then
             LEAN_COMMAND="timeout --signal=TERM --kill-after=30s 75m ${LEAN_COMMAND}"
           fi
           fi
