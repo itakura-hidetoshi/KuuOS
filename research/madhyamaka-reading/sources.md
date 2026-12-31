@@ -987,3 +987,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 26.1（第405回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3219-L3255) L3219章題、L3220–21問、L3222–23 36b20–21根本、L3224–25次26.2、L3241–3255 36c09–23青目共有釈（再照合済）。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1156–57、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5149–64。漢訳九偈・梵文十二偈、第一偈対応、三行の分類軸を区別。
+
+### 26.2（第406回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3224-L3255) L3224–25 36b22–23根本、L3226–27次26.3、L3241–55共有釈特にL3242–44。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1159–60、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5167–76とL5179–5192。識著・増長と梵文語義、相続・同時性・実体転送を区別。
