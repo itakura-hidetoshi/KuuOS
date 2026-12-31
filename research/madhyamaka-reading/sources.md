@@ -947,3 +947,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 漢訳25.15（第395回、梵25.16）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3150-L3164) L3150後–3152問、3153–54 35c11–12根本、3155–57青目、3158–59次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1131–32 25.16、L1128–29 25.15は漢訳の次偈。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5077–80 25.16 把握者・識・智、5071–75 25.15 否定の成立条件。配列差を保持。
+
+### 漢訳25.16（第396回、梵25.15）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3158-L3168) L3158–59 35c16–17根本、L3160–64青目、L3165–68次二偈。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1128–29 25.15。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5071–75 否定の成立条件。順序差を保持。
