@@ -608,3 +608,5 @@
 - 25.21：[三群十二見・時間的判断と有限観測、不可逆遷移による終端](readings/25-21.md)・[Lean実検査](verification/25-21-lean-cli-01.md)（63定理、標準公理のみ）。
 
 - 25.22：[有辺無辺・周囲の順序構造と共終埋め込み](readings/25-22.md)・[Lean実検査](verification/25-22-lean-cli-01.md)（64定理、標準公理のみ）。
+
+- 25.23：[同異・常無常、文脈依存の再同定と貼り合わせ](readings/25-23.md)・[Lean実検査](verification/25-23-lean-cli-01.md)（51定理、標準公理のみ）。
