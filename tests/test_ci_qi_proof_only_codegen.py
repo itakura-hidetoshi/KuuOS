@@ -99,5 +99,48 @@ fi
                 self.assertNotIn("rm -rf .lake/build", workflow)
                 self.assertNotIn("actions/cache/save", workflow)
 
+    def test_qi_kan_governance_has_bounded_heavy_deadline(self):
+        # Reproduce the exact workload shape of cancelled Governance run
+        # 52923497660, not its wall-clock delay. Exercise the actual
+        # workflow classifier with a selection receipt in a scratch root.
+        import json
+        import sys
+        workflow = (ROOT / ".github/workflows/pr-governance-gate.yml").read_text()
+        step = workflow.split("      - name: Classify certified one-file historical Lean fast path\n", 1)[1]
+        body = textwrap.dedent(step.split("          python3 - <<'PY'\n", 1)[1].split("\n          PY", 1)[0])
+        targets = [f"KUOS.Architecture.QiC60KanV7_{n}" for n in range(209, 226)]
+        targets.insert(9, "KUOS.Architecture.QiC60KanV7_217Skeletal")
+        for name, selected_targets, expected in (
+            ("historical Qi fanout", targets, "true"),
+            ("single Qi frontier", ["KUOS.Architecture.QiC60KanV7_226"], "true"),
+            ("unrelated small Lean target", ["KUOS.Example"], "false"),
+        ):
+            with self.subTest(workload=name), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                receipt = root / "artifacts/selection/selection.json"
+                receipt.parent.mkdir(parents=True)
+                selection = {"changed_paths": [], "lean_required": True,
+                             "full_audit_required": False, "lean_targets": selected_targets,
+                             "lean_execution_targets": selected_targets}
+                receipt.write_text(json.dumps(selection))
+                output = root / "outputs"
+                result = subprocess.run([sys.executable, "-c", body], cwd=root,
+                                        env=dict(os.environ, GITHUB_OUTPUT=str(output)),
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                values = dict(line.split("=", 1) for line in output.read_text().splitlines())
+                self.assertEqual(values.get("lean_qi_kan_heavy"), expected)
+                self.assertEqual(json.loads(receipt.read_text()), selection)
+        self.assertIn("lean_qi_kan_heavy: ${{ steps.fastpath.outputs.lean_qi_kan_heavy }}", workflow)
+        deadline = next(line for line in workflow.splitlines() if "timeout-minutes:" in line and "needs.select" in line)
+        self.assertIn("needs.select.outputs.lean_qi_kan_heavy == 'true'", deadline)
+        self.assertIn("&& 100 ||", deadline)
+        step_guard = next(line for line in workflow.splitlines() if 'if [[' in line and 'needs.select.outputs.lean_f112_heavy' in line)
+        self.assertIn('needs.select.outputs.lean_qi_kan_heavy', step_guard)
+        self.assertIn("timeout --signal=TERM --kill-after=30s 75m", workflow)
+        self.assertIn("-KleanArgs=-DwarningAsError=true", workflow)
+        self.assertIn("-KleanArgs=-DsorryAsError=true", workflow)
+        self.assertIn("if: always() && !cancelled()", workflow)
+
 if __name__ == "__main__":
     unittest.main()
