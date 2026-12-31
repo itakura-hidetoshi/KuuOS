@@ -993,3 +993,5 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3224-L3255) L3224–25 36b22–23根本、L3226–27次26.3、L3241–55共有釈特にL3242–44。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1159–60、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5167–76とL5179–5192。識著・増長と梵文語義、相続・同時性・実体転送を区別。
 
 - #407 CBETA T1564 36b24–25 L3226–27・36c11–13 L3242–44 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.3–5 L1161–68; Prasannapadā L5263–76 PP242–243; S26.5後半は次の漢訳偈。直接取得済み。
+
+- #408 CBETA T1564 36b26–27 L3228–29・36c12–14 L3244–46 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.5b/26.6a L1168,1170; Prasannapadā L5275–85 PP243；26.6bは次の漢訳偈。直接取得済み。
