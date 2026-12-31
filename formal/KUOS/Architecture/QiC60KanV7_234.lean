@@ -1,0 +1,520 @@
+import KUOS.Architecture.QiC60KanV7_233
+
+/-! Signed coordinates, geometric transport and integral transfer.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.QiC60KanV7234
+open KUOS.Architecture.QiC60KanV7233 KUOS.Architecture.QiC60KanV7232
+open KUOS.Architecture.QiC60KanV7231 KUOS.Architecture.QiC60KanV7230
+open KUOS.Architecture.QiC60KanV7228 KUOS.Architecture.QiC60KanV7223
+open CategoryTheory Topology unitInterval
+set_option autoImplicit false
+set_option maxRecDepth 16384
+set_option maxHeartbeats 720000
+noncomputable section
+variable {X : TopCat.{0}} {o p : X}
+
+def turn234 (t : I) (x y : ℝ) :=
+  ((1-t.val)*y + t.val*x) / ((1-t.val)^2+t.val^2)
+
+theorem selectedV7234Positive (t : I) : 0 < (1-t.val)^2+t.val^2 := by
+  nlinarith [sq_nonneg (t.val-1/2)]
+
+theorem selectedV7234Inverse (t : I) (x y : ℝ) :
+    x = (1-t.val)*turn234 t (-y) x + t.val*turn234 t x y ∧
+    y = (1-t.val)*turn234 t x y - t.val*turn234 t (-y) x := by
+  have h := selectedV7234Positive t
+  unfold turn234
+  constructor <;> field_simp <;> ring
+
+def clamp234 (x : ℝ) := clip232 ((x+1)/2)
+def axis234 (x : I) : ℝ := 2*x.val-1
+def rotate234 (t : I) (z : Box232) : Box232 :=
+  box232 (clamp234 (turn234 t (axis234 (z 0)) (axis234 (z 1))))
+    (clamp234 (turn234 t (-axis234 (z 1)) (axis234 (z 0))))
+
+theorem selectedV7234Interior (x : ℝ) (a : clamp234 x ≠ 0) (b : clamp234 x ≠ 1) :
+    -1 < x ∧ x < 1 := by
+  constructor
+  · by_contra! e
+    apply a
+    apply Subtype.ext
+    change max 0 (min 1 ((x+1)/2)) = (0:ℝ)
+    exact max_eq_left ((min_le_right _ _).trans (by linarith))
+  by_contra! e
+  apply b
+  apply Subtype.ext
+  change max 0 (min 1 ((x+1)/2)) = (1:ℝ)
+  rw [min_eq_left (by linarith),max_eq_right (by norm_num)]
+
+theorem selectedV7234Convex (t : I) (u v : ℝ) (a : -1 < u ∧ u < 1)
+    (b : -1 < v ∧ v < 1) :
+    -1 < (1-t.val)*u+t.val*v ∧ (1-t.val)*u+t.val*v < 1 := by
+  have h := t.property
+  rcases eq_or_lt_of_le h.1 with e|e
+  · rw [← e]
+    simpa using a
+  constructor
+  · nlinarith [mul_nonneg (sub_nonneg.mpr h.2) (sub_nonneg.mpr a.1.le),
+      mul_pos e (sub_pos.mpr b.1)]
+  nlinarith [mul_nonneg (sub_nonneg.mpr h.2) (sub_nonneg.mpr a.2.le),
+    mul_pos e (sub_pos.mpr b.2)]
+
+theorem selectedV7234Boundary (t : I) (z : Box232) (h : z ∈ Cube.boundary (Fin 2)) :
+    rotate234 t z ∈ Cube.boundary (Fin 2) := by
+  by_contra e
+  let x := axis234 (z 0)
+  let y := axis234 (z 1)
+  have a : -1 < turn234 t x y ∧ turn234 t x y < 1 :=
+    selectedV7234Interior _ (fun r => e ⟨0,Or.inl r⟩) (fun r => e ⟨0,Or.inr r⟩)
+  have b : -1 < turn234 t (-y) x ∧ turn234 t (-y) x < 1 :=
+    selectedV7234Interior _ (fun r => e ⟨1,Or.inl r⟩) (fun r => e ⟨1,Or.inr r⟩)
+  obtain ⟨l,r⟩ := selectedV7234Inverse t x y
+  have c := selectedV7234Convex t _ _ b a
+  have d := selectedV7234Convex t _ (-turn234 t (-y) x) a (by constructor <;> linarith)
+  have k (i : Fin 2) : -1 < axis234 (z i) ∧ axis234 (z i) < 1 := by
+    fin_cases i
+    · change -1 < x ∧ x < 1
+      rw [l]
+      exact c
+    change -1 < y ∧ y < 1
+    rw [r,sub_eq_add_neg,← mul_neg]
+    exact d
+  obtain ⟨i,hi⟩ := h
+  specialize k i
+  rcases hi with hi|hi <;> rw [hi] at k <;> norm_num [axis234] at k
+
+theorem selectedV7234Continuous : Continuous (fun a : I × Box232 => rotate234 a.1 a.2) := by
+  apply continuous_pi
+  intro i
+  have h (u v : I × Box232 → ℝ) (a : Continuous u) (b : Continuous v) :
+      Continuous (fun z : I × Box232 => clamp234 (turn234 z.1 (u z) (v z))) := by
+    apply selectedV7232Clip.comp
+    unfold turn234
+    fun_prop (disch := exact fun z => (selectedV7234Positive z.1).ne')
+  fin_cases i
+  · exact h (fun z => axis234 (z.2 0)) (fun z => axis234 (z.2 1))
+      (by unfold axis234; fun_prop) (by unfold axis234; fun_prop)
+  exact h (fun z => -axis234 (z.2 1)) (fun z => axis234 (z.2 0))
+    (by unfold axis234; fun_prop) (by unfold axis234; fun_prop)
+
+theorem selectedV7234Clamp (x : I) : clamp234 (axis234 x) = x ∧ clamp234 (-axis234 x) = σ x := by
+  unfold clamp234 axis234
+  rw [show (2*x.val-1+1)/2 = x.val by ring,
+    show (-(2*x.val-1)+1)/2 = (σ x).val by change _ = 1-x.val; ring]
+  exact ⟨Set.projIcc_val _ _,Set.projIcc_val _ _⟩
+
+theorem selectedV7234Ends (z : Box232) :
+    rotate234 0 z = box232 (z 1) (z 0) ∧ rotate234 1 z = box232 (z 0) (σ (z 1)) := by
+  simp [rotate234,turn234,(selectedV7234Clamp _).1,(selectedV7234Clamp _).2]
+
+def transpose234 (q : GenLoop (Fin 2) X o) : GenLoop (Fin 2) X o :=
+  let ins : C(Box232,I × Box232) := ⟨fun z => (0,z),continuous_const.prodMk continuous_id⟩
+  let R : C(I × Box232,Box232) := ⟨fun a => rotate234 a.1 a.2,selectedV7234Continuous⟩
+  ⟨q.val.comp (R.comp ins),
+    fun z hz => q.property _ (selectedV7234Boundary 0 z hz)⟩
+
+theorem selectedV7234Swap (q : GenLoop (Fin 2) X o) :
+    cls232 (transpose234 q) = -cls232 q := by
+  let R : C(I × Box232,Box232) := ⟨fun a => rotate234 a.1 a.2,selectedV7234Continuous⟩
+  have a : GenLoop.Homotopic (transpose234 q) (GenLoop.symmAt 1 q) := by
+    refine ⟨{ toFun := fun z => q (rotate234 z.1 z.2)
+              continuous_toFun := (q.val.comp R).continuous
+              map_zero_left := fun _ => rfl
+              map_one_left := ?_
+              prop' := ?_ }⟩
+    · intro z
+      unfold GenLoop.symmAt
+      rw [GenLoop.coe_copy]
+      change q (rotate234 1 z) = q _
+      rw [(selectedV7234Ends z).2]
+      congr 1
+      funext i
+      fin_cases i <;> simp [box232]
+    intro t z hz
+    exact (q.property _ (selectedV7234Boundary t z hz)).trans ((transpose234 q).property z hz).symm
+  apply Additive.toMul.injective
+  change raw232 (transpose234 q) = (raw232 q)⁻¹
+  have e : (raw232 q)⁻¹ = raw232 (GenLoop.symmAt 1 q) := HomotopyGroup.inv_spec
+  rw [e]
+  exact Quotient.sound a
+
+def Motion234 (γ : Path o p) (s : Red231 o) (t : Red231 p) : Prop :=
+  ∃ F : C(Cylinder231 2,X), (∀ y, F (0,y) = s.val y) ∧ (∀ y, F (1,y) = t.val y) ∧
+    ∀ i u y, F (u,face228 i y) = γ u
+
+theorem selectedV7234Exists (γ : Path o p) (s : Red231 o) :
+    ∃ t : Red231 p, Motion234 γ s t := by
+  let E : C(Cylinder231 1,X) := ⟨fun z => γ z.1,γ.continuous.comp continuous_fst⟩
+  obtain ⟨F,a,b⟩ := selectedV7231Extend (n := 0) s.val (fun _ => E)
+    (fun i y => γ.source.trans (DFunLike.congr_fun (s.property i) y).symm)
+    (fun _ _ _ _ _ => rfl)
+  refine ⟨⟨⟨fun y => F (1,y),F.continuous.comp (continuous_const.prodMk continuous_id)⟩,
+    fun i => ContinuousMap.ext fun y => (b i 1 y).trans γ.target⟩,F,a,fun _ => rfl,b⟩
+
+theorem selectedV7234Prism (γ : Path o p) (s : Red231 o) (t : Red231 p)
+    (h : Motion234 γ s t) : sphere231 o s = sphere231 p t := by
+  obtain ⟨F,a,b,c⟩ := h
+  let G : C(Cylinder231 2,X) := ⟨fun z => γ z.1,γ.continuous.comp continuous_fst⟩
+  obtain ⟨l,r⟩ := selectedV7231Ends F s.val t.val a b
+  obtain ⟨j,k⟩ := selectedV7231Ends G (zeroRed231 o).val (zeroRed231 p).val
+    (fun _ => γ.source) (fun _ => γ.target)
+  have e (i : Fin 3) : wall231 F i = wall231 G i :=
+    ContinuousMap.ext fun z => c i z.1 z.2
+  unfold sphere231
+  rw [← sub_eq_zero,← QuotientAddGroup.mk_sub,QuotientAddGroup.eq_zero_iff]
+  refine ⟨prism231 G - prism231 F,?_⟩
+  change dThree231 X _ = (cell231 o s).val - (cell231 p t).val
+  rw [map_sub,selectedV7231Prism,selectedV7231Prism,l,r,j,k,e,e,e]
+  dsimp only [cell231]
+  abel
+
+section Simply
+variable [SimplyConnectedSpace X]
+
+theorem selectedV7234Move (γ : Path o p) (s : Red231 o) (t : Red231 p)
+    (h : Motion234 γ s t) : move233 o p (degree232 s) = degree232 t := by
+  apply (hurewicz232 p).injective
+  rw [selectedV7233Move,selectedV7233Cell,selectedV7233Cell,selectedV7234Prism γ s t h]
+
+def Along234 (γ : Path o p) (u : Pi232 o) (v : Pi232 p) : Prop :=
+  ∃ s t, degree232 s = u ∧ degree232 t = v ∧ Motion234 γ s t
+
+theorem selectedV7234Along (γ : Path o p) (u : Pi232 o) (v : Pi232 p) :
+    Along234 γ u v ↔ move233 o p u = v := by
+  constructor
+  · rintro ⟨s,t,rfl,rfl,h⟩
+    exact selectedV7234Move γ s t h
+  intro h
+  obtain ⟨s,rfl⟩ := selectedV7232OntoDegree o u
+  obtain ⟨t,a⟩ := selectedV7234Exists γ s
+  exact ⟨s,t,rfl,(selectedV7234Move γ s t a).symm.trans h,a⟩
+
+theorem selectedV7234Independent (γ δ : Path o p) (u : Pi232 o) (v : Pi232 p) :
+    Along234 γ u v ↔ Along234 δ u v := by
+  rw [selectedV7234Along,selectedV7234Along]
+
+theorem selectedV7234Deck (f : X ⟶ X) (γ : Path (f o) o) (u : Pi232 o) (v : Pi232 o) :
+    Along234 γ (onPi232 f o u) v ↔ act233 f o u = v :=
+  selectedV7234Along γ _ _
+
+end Simply
+
+local instance : SimplyConnectedSpace target231 := selectedV7230Simply
+
+theorem selectedV7234Return (γ : Path (deck233 base230) base230) (u v : P233) :
+    Along234 (X := target231) γ (onPi232 deck233 base230 u) v ↔ -u = v := by
+  rw [selectedV7234Deck,selectedV7233Monodromy,selectedV7233Parity]
+  rfl
+
+open KUOS.Architecture.QiC60KanV7220 KUOS.Architecture.QiC60KanV7221
+open KUOS.Architecture.QiC60KanV7226 KUOS.Architecture.QiC60KanV7207
+open KUOS.Architecture.QiC60KanV7128 Homeomorph
+
+abbrev Red234 := Red231 (X := target231) base230
+
+def patch234 (s : Red234) : C(Panels220,Cover230) :=
+  ⟨Sum.elim s.val (fun _ => base230),continuous_sum_dom.mpr ⟨s.val.continuous,continuous_const⟩⟩
+
+theorem selectedV7234Paste (s : Red234) (a b : Panels220) (e : cover220 a = cover220 b) :
+    patch234 s a = patch234 s b := by
+  have h : enter220 a = enter220 b := congrArg Subtype.val e
+  have ne : (_root_.stdSimplex.vertex 0 : _root_.stdSimplex ℝ (Fin 2)) ≠
+      _root_.stdSimplex.vertex 1 := by
+    intro k
+    have w := congrArg (⇑stdSimplexHomeomorphUnitInterval) k
+    rw [stdSimplexHomeomorphUnitInterval_zero,stdSimplexHomeomorphUnitInterval_one] at w
+    exact zero_ne_one w
+  rcases a with y|y|⟨i,y,t⟩ <;> rcases b with w|w|⟨j,w,u⟩ <;>
+    simp only [enter220,Sum.elim_inl,Sum.elim_inr,Prod.mk.injEq] at h
+  · exact congrArg s.val h.1
+  · exact (ne h.2).elim
+  · obtain ⟨rfl,rfl⟩ := h
+    exact DFunLike.congr_fun (s.property j) w
+  · exact (ne h.2.symm).elim
+  · rfl
+  · rfl
+  · obtain ⟨rfl,rfl⟩ := h
+    exact (DFunLike.congr_fun (s.property i) y).symm
+  · rfl
+  rfl
+
+theorem selectedV7234Surface (s : Red234) :
+    ∃ f : C(Shell220,Cover230), f pole220 = base230 ∧ f.comp low226 = s.val ∧
+      surface230 f = (cell231 (X := target231) base230 s).val := by
+  obtain ⟨f,e⟩ := selectedV7231Descend (X := target231) cover220 selectedV7220CoverOnto
+    (patch234 s) (selectedV7234Paste s)
+  have a : f.comp low226 = s.val := ContinuousMap.ext fun y => e (.inl y)
+  have b : f.comp high226 = (zeroRed231 (X := target231) base230).val :=
+    ContinuousMap.ext fun y => e (.inr (.inl y))
+  have k (i : Fin 3) : panel230 f i = 0 := by
+    unfold panel230
+    apply sub_eq_zero.mpr
+    apply congrArg basis230
+    apply ContinuousMap.ext
+    intro y
+    exact (e (.inr (.inr (i,_,_)))).trans (e (.inr (.inr (i,_,_)))).symm
+  refine ⟨f,(e (.inl _)).trans (selectedV7232Tip s),a,?_⟩
+  rw [surface230,a,b,k,k,k,sub_zero,sub_zero,add_zero]
+  rfl
+
+theorem selectedV7234Compare (s : Red234) :
+    ∃ (u : P233) (f : C(Shell220,Cover230)) (q : Loop207 selectedV7128Base),
+      f pole220 = base230 ∧ f.comp low226 = s.val ∧
+      (down230.comp f).comp chart221 = eval207 q ∧ class207 q = liftIso230 u ∧
+      hurewicz231 u = new233 (degree232 s) := by
+  obtain ⟨f,a,b,c⟩ := selectedV7234Surface s
+  obtain ⟨q,d⟩ := selectedV7207Represent (y := selectedV7128Base)
+    ((down230.comp f).comp chart221) (by
+      intro z hz
+      rw [ContinuousMap.comp_apply,selectedV7221Pole hz,ContinuousMap.comp_apply,a]
+      exact selectedV7230Point)
+  let u := liftIso230.symm (class207 q)
+  have h : class207 q = liftIso230 u := (liftIso230.apply_symm_apply _).symm
+  obtain ⟨z,r,k⟩ := selectedV7230Push u f a q h d.symm
+  have j : z = cell231 (X := target231) base230 s := Subtype.ext (r.trans c)
+  refine ⟨u,f,q,a,b,d.symm,h,?_⟩
+  change categorical231 (singularHurewicz230 u) = hurewicz232 (X := target231) base230 _
+  rw [k,j,selectedV7233Cell]
+  rfl
+
+theorem selectedV7234Family {T : Type} [TopologicalSpace T] [CompactSpace T] [T2Space T]
+    (b : T → X) (g : C(T × Box232,X)) (h : ∀ t z, z ∈ Cube.boundary (Fin 2) → g (t,z) = b t) :
+    ∃ F : C(T × _root_.stdSimplex ℝ (Fin 3),X), (∀ t z, F (t,disk232 z) = g (t,z)) ∧
+      ∀ t (i : Fin 3) p, F (t,selectedV7128Face i p) = b t := by
+  let f : C(T × Box232,T × _root_.stdSimplex ℝ (Fin 3)) :=
+    ⟨fun a => (a.1,disk232 a.2),continuous_fst.prodMk (disk232.continuous.comp continuous_snd)⟩
+  have a : Function.Surjective f := by
+    rintro ⟨t,p⟩
+    obtain ⟨z,rfl⟩ := selectedV7232DiskOnto p
+    exact ⟨(t,z),rfl⟩
+  obtain ⟨F,e⟩ := selectedV7231Descend f a g (by
+    rintro ⟨t,z⟩ ⟨u,w⟩ k
+    have b : t = u := congrArg Prod.fst k
+    subst u
+    obtain ⟨c,d⟩ := selectedV7232Fibres ((stdSimplexHomeomorphUnitInterval).symm (z 0)) ((stdSimplexHomeomorphUnitInterval).symm (w 0)) (z 1) (w 1)
+      (congrArg Prod.snd k)
+    rcases d with d|d
+    · exact (h t z ⟨1,Or.inl d⟩).trans (h t w ⟨1,Or.inl (c.symm.trans d)⟩).symm
+    have l : z = w := by
+      funext i
+      fin_cases i
+      · exact (stdSimplexHomeomorphUnitInterval).symm.injective d
+      exact c
+    rw [l])
+  refine ⟨F,fun t z => e (t,z),?_⟩
+  intro t i p
+  obtain ⟨z,hz,r⟩ := selectedV7232Edge i p
+  rw [← r]
+  exact (e (t,z)).trans (h _ _ hz)
+
+theorem selectedV7234SquarePath [SimplyConnectedSpace X] (γ : Path o p)
+    (a : GenLoop (Fin 2) X o) (b : GenLoop (Fin 2) X p) (H : C(I × Box232,X))
+    (l : ∀ z, H (0,z) = a z) (r : ∀ z, H (1,z) = b z)
+    (h : ∀ u z, z ∈ Cube.boundary (Fin 2) → H (u,z) = γ u) :
+    move233 o p (cls232 a) = cls232 b := by
+  obtain ⟨F,e,k⟩ := selectedV7234Family (X := X) γ H h
+  obtain ⟨s,rfl⟩ := selectedV7232Represent a
+  obtain ⟨t,rfl⟩ := selectedV7232Represent b
+  apply selectedV7234Move γ s t
+  refine ⟨F,?_,?_,k⟩
+  · intro y
+    obtain ⟨z,rfl⟩ := selectedV7232DiskOnto y
+    exact (e 0 z).trans (l z)
+  intro y
+  obtain ⟨z,rfl⟩ := selectedV7232DiskOnto y
+  exact (e 1 z).trans (r z)
+
+def transfer234 (n : ℕ) : Tw233 n →+ C233 n :=
+  QuotientAddGroup.lift (rel233 n) (AddMonoidHom.id (C233 n) - swap233 n) (by
+    have h : (swap233 n).comp (swap233 n) = AddMonoidHom.id (C233 n) := by
+      apply selectedV7231Ext
+      intro s
+      simp only [AddMonoidHom.comp_apply,swap233,selectedV7231Basis,AddMonoidHom.id_apply]
+      apply congrArg basis231
+      apply ContinuousMap.ext
+      intro y
+      exact ConcreteCategory.congr_hom selectedV7233Deck (s y)
+    rintro _ ⟨c,rfl⟩
+    have e : swap233 n (swap233 n c) = c := DFunLike.congr_fun h c
+    change (c + swap233 n c) - swap233 n (c + swap233 n c) = 0
+    rw [map_add,e,add_comm c,sub_self])
+
+theorem selectedV7234Transfer (n : ℕ) (x : Tw233 n) :
+    proj233 n (transfer234 n x) = x + x := by
+  obtain ⟨c,rfl⟩ := QuotientAddGroup.mk'_surjective (rel233 n) x
+  change proj233 n (c - swap233 n c) = proj233 n c + proj233 n c
+  rw [map_sub,selectedV7233Relation,sub_neg_eq_add]
+
+theorem selectedV7234Chain {m n : ℕ} (d : C233 m →+ C233 n)
+    (h : d.comp (swap233 m) = (swap233 n).comp d) (x : Tw233 m) :
+    d (transfer234 m x) = transfer234 n (descend233 d h x) := by
+  obtain ⟨c,rfl⟩ := QuotientAddGroup.mk'_surjective (rel233 m) x
+  change d (c - swap233 m c) = d c - swap233 n (d c)
+  rw [map_sub,show d (swap233 m c) = swap233 n (d c) from DFunLike.congr_fun h c]
+
+def back234 : d2tw233.ker →+ Z231 target231 :=
+  ((transfer234 2).comp d2tw233.ker.subtype).codRestrict _ (by
+    intro c
+    change dTwo231 target231 (transfer234 2 c.val) = 0
+    rw [selectedV7234Chain _ selectedV7233Two,show descend233 _ selectedV7233Two c.val = 0
+      from c.property,map_zero])
+
+def tr234 : TwH233 →+ H231 target231 :=
+  QuotientAddGroup.lift (d3tw233.range.comap d2tw233.ker.subtype)
+    ((QuotientAddGroup.mk' (B231 target231)).comp back234) (by
+      intro c hc
+      obtain ⟨u,hu⟩ := hc
+      change d3tw233 u = c.val at hu
+      change QuotientAddGroup.mk (back234 c) = (0 : H231 target231)
+      apply (QuotientAddGroup.eq_zero_iff _).mpr
+      refine ⟨transfer234 3 u,?_⟩
+      change dThree231 target231 (transfer234 3 u) = transfer234 2 c.val
+      rw [← hu]
+      exact selectedV7234Chain _ selectedV7233Three _)
+
+theorem selectedV7234Double (x : TwH233) : local233 (tr234 x) = x + x := by
+  obtain ⟨c,rfl⟩ := QuotientAddGroup.mk'_surjective (d3tw233.range.comap d2tw233.ker.subtype) x
+  have h : pushCycle233 (back234 c) = c + c := Subtype.ext (selectedV7234Transfer 2 c.val)
+  change QuotientAddGroup.mk (pushCycle233 (back234 c)) =
+    (QuotientAddGroup.mk c + QuotientAddGroup.mk c : TwH233)
+  rw [h,QuotientAddGroup.mk_add]
+
+theorem selectedV7234Trace (x : H231 target231) : tr234 (local233 x) = x + x := by
+  obtain ⟨u,rfl⟩ := (iso232 (X := target231) base230).surjective x
+  obtain ⟨s,rfl⟩ := selectedV7232OntoDegree (X := target231) base230 u
+  let z := cell231 (X := target231) base230 s
+  let w := cell231 (deck233 base230) (push232 deck233 s)
+  have h : back234 (pushCycle233 z) = z - w := by
+    apply Subtype.ext
+    change z.val - swap233 2 z.val = z.val - w.val
+    congr 1
+    change swap233 2 (basis231 s.val - basis231 (zeroRed231 (X := target231) base230).val) = _
+    rw [map_sub,swap233,selectedV7231Basis,selectedV7231Basis]
+    rfl
+  have e : (QuotientAddGroup.mk w : H231 target231) = -QuotientAddGroup.mk z := by
+    apply (comparison231 target231).injective
+    change comparison231 _ (sphere231 (deck233 base230) (push232 deck233 s)) =
+      comparison231 _ (-sphere231 (X := target231) base230 s)
+    rw [map_neg,← selectedV7232NaturalCell,selectedV7233Anti]
+  change tr234 (local233 (forward232 (X := target231) base230 (degree232 s))) =
+    forward232 (X := target231) base230 (degree232 s) + forward232 (X := target231) base230 (degree232 s)
+  rw [selectedV7232Forward]
+  change QuotientAddGroup.mk (back234 (pushCycle233 z)) =
+    (QuotientAddGroup.mk z + QuotientAddGroup.mk z : H231 target231)
+  rw [h,QuotientAddGroup.mk_sub,e,sub_neg_eq_add]
+
+def number234 : H231 target231 ≃+ ℤ := compare230.trans degree230
+
+theorem selectedV7234Injective : Function.Injective local233 := by
+  intro x y h
+  have e := congrArg tr234 h
+  rw [selectedV7234Trace,selectedV7234Trace] at e
+  have a := congrArg number234 e
+  rw [map_add,map_add] at a
+  exact number234.injective (by omega)
+
+theorem selectedV7234Kernel (x : TwH233) : tr234 x = 0 ↔ x + x = 0 := by
+  constructor
+  · intro h
+    rw [← selectedV7234Double,h,map_zero]
+  intro h
+  have a := congrArg (fun u => number234 (tr234 u)) h
+  simp only [map_add,map_zero] at a
+  apply number234.injective
+  rw [map_zero]
+  omega
+
+section Higher
+variable (o : X) [Subsingleton (Pi232 o)]
+
+theorem selectedV7234Shrink (s : Red231 o) :
+    ∃ H : C(Cylinder231 2,X), (∀ y, H (0,y) = s.val y) ∧
+      (∀ y, H (1,y) = o) ∧ ∀ i t y, H (t,face228 i y) = o := by
+  have a : degree232 s = degree232 (zeroRed231 o) := Subsingleton.elim _ _
+  have b : GenLoop.Homotopic (loop232 s) (loop232 (zeroRed231 o)) :=
+    Quotient.exact (show (⟦loop232 s⟧ : HomotopyGroup.Pi 2 X o) = ⟦loop232 (zeroRed231 o)⟧ from
+      congrArg Additive.toMul a)
+  obtain ⟨H⟩ := b
+  obtain ⟨F,e,h⟩ := selectedV7232Family (o := o) H.toContinuousMap (fun u z hz =>
+    (H.eq_fst u hz).trans ((loop232 s).property z hz))
+  refine ⟨F,?_,?_,h⟩
+  · intro y
+    obtain ⟨z,rfl⟩ := selectedV7232DiskOnto y
+    exact (e 0 z).trans (H.apply_zero z)
+  intro y
+  obtain ⟨z,rfl⟩ := selectedV7232DiskOnto y
+  exact (e 1 z).trans (H.apply_one z)
+
+def Reduced234 (q : Sim231 X 3) := ∀ i, face231 q i = ContinuousMap.const _ o
+def walls234 (q : Sim231 X 3) := ∀ i, reduced231 o (face231 q i)
+
+theorem selectedV7234Fill (q : Sim231 X 3) (a : walls234 o q) :
+    ∃ F : C(Cylinder231 3,X), (∀ y, F (0,y) = q y) ∧
+      ∀ i t y, F (t,face228 i y) = (selectedV7234Shrink o ⟨face231 q i,a i⟩).choose (t,y) := by
+  apply selectedV7231Extend q
+  · exact fun i => (selectedV7234Shrink o _).choose_spec.1
+  intro i j _ t y
+  exact ((selectedV7234Shrink o _).choose_spec.2.2 i t y).trans
+    ((selectedV7234Shrink o _).choose_spec.2.2 j t y).symm
+
+def cap234 (q : Sim231 X 3) (a : walls234 o q) := (selectedV7234Fill o q a).choose
+def normalized234 (q : Sim231 X 3) (a : walls234 o q) : Sim231 X 3 :=
+  ⟨fun y => cap234 o q a (1,y),(cap234 o q a).continuous.comp (continuous_const.prodMk continuous_id)⟩
+
+theorem selectedV7234Reduced (q : Sim231 X 3) (a : walls234 o q) :
+    Reduced234 o (normalized234 o q a) := by
+  intro i
+  apply ContinuousMap.ext
+  intro y
+  exact ((selectedV7234Fill o q a).choose_spec.2 i 1 y).trans
+    ((selectedV7234Shrink o _).choose_spec.2.1 y)
+
+theorem selectedV7234Four (s : Sim231 X 4) (a : ∀ i, walls234 o (face231 s i)) :
+    ∃ F : C(Cylinder231 4,X), (∀ y, F (0,y) = s y) ∧
+      ∀ i t y, F (t,face228 i y) = cap234 o (face231 s i) (a i) (t,y) := by
+  apply selectedV7231Extend s
+  · exact fun i => (selectedV7234Fill o _ _).choose_spec.1
+  intro i j h t y
+  have e : face231 (face231 s j.succ) i = face231 (face231 s i.castSucc) j :=
+    ContinuousMap.ext (fun p => congrArg s (selectedV7228Square i j h p))
+  unfold cap234
+  rw [(selectedV7234Fill o _ _).choose_spec.2,(selectedV7234Fill o _ _).choose_spec.2]
+  have k : (⟨face231 (face231 s j.succ) i,a _ _⟩ : Red231 o) =
+      ⟨face231 (face231 s i.castSucc) j,a _ _⟩ := Subtype.ext e
+  rw [k]
+
+end Higher
+
+#print axioms selectedV7234Positive
+#print axioms selectedV7234Inverse
+#print axioms selectedV7234Interior
+#print axioms selectedV7234Convex
+#print axioms selectedV7234Boundary
+#print axioms selectedV7234Continuous
+#print axioms selectedV7234Clamp
+#print axioms selectedV7234Ends
+#print axioms selectedV7234Swap
+#print axioms selectedV7234Exists
+#print axioms selectedV7234Prism
+#print axioms selectedV7234Move
+#print axioms selectedV7234Along
+#print axioms selectedV7234Independent
+#print axioms selectedV7234Deck
+#print axioms selectedV7234Return
+#print axioms selectedV7234Paste
+#print axioms selectedV7234Surface
+#print axioms selectedV7234Compare
+#print axioms selectedV7234Family
+#print axioms selectedV7234SquarePath
+#print axioms selectedV7234Transfer
+#print axioms selectedV7234Chain
+#print axioms selectedV7234Double
+#print axioms selectedV7234Trace
+#print axioms selectedV7234Injective
+#print axioms selectedV7234Kernel
+#print axioms selectedV7234Shrink
+#print axioms selectedV7234Fill
+#print axioms selectedV7234Reduced
+#print axioms selectedV7234Four
+end
+end KUOS.Architecture.QiC60KanV7234
