@@ -1,0 +1,52 @@
+name: Cache frontier strict sandbox
+on:
+  push:
+    branches: [validation/cache-lanes-20261231-r1]
+permissions:
+  contents: read
+jobs:
+  strict:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [Qi, DO]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Install exact pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - name: Resolve exact pinned dependencies
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+      - name: Verify strict targets and traces
+        run: |
+          set -euo pipefail
+          if [[ "${{ matrix.lane }}" == Qi ]]; then
+            target=KUOS.Architecture.QiC60KanV7_225
+          else
+            target=KUOS.Architecture.DependentOriginationEtaPrimeLift
+          fi
+          bash scripts/build_lean4.sh --no-update --no-cache --target "$target" > "$RUNNER_TEMP/strict.log" 2>&1 || {
+            grep -E 'PANIC at |error:|^error' "$RUNNER_TEMP/strict.log" | tail -35
+            exit 1
+          }
+          tail -3 "$RUNNER_TEMP/strict.log"
+          test -s ".lake/build/lib/lean/${target//.//}.trace"
+          echo cold=$SECONDS
+          SECONDS=0
+          bash scripts/build_lean4.sh --no-update --no-cache --target "$target" > "$RUNNER_TEMP/warm.log" 2>&1
+          tail -3 "$RUNNER_TEMP/warm.log"
+          if grep -E '] Built KUOS\.' "$RUNNER_TEMP/warm.log"; then exit 1; fi
+          echo "Warm replay succeeded in $SECONDS seconds total"
