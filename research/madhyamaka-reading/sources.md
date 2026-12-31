@@ -951,3 +951,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 漢訳25.16（第396回、梵25.15）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3158-L3168) L3158–59 35c16–17根本、L3160–64青目、L3165–68次二偈。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1128–29 25.15。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5071–75 否定の成立条件。順序差を保持。
+
+### 25.17（第397回、漢梵25.17）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3165-L3176) L3165–66 35c23–24根本、L3167–68次25.18、L3169–3175両偈共通青目、L3176–77次25.19。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1134–35、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5081–89 如来滅後の四句、5091–96現在。非主張・参照・同一性。
