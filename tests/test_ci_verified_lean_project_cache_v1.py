@@ -359,6 +359,28 @@ class FrontierTransportTests(unittest.TestCase):
         for ext in ("olean", "trace"):
             self.assertIn(f'test -s "$stem.{ext}"', section)
 
+    def test_do_named_leaves_and_numeric_spine_share_one_build(self):
+        import subprocess
+        import textwrap
+
+        pub = (ROOT / c.PUBLISHER).read_text()
+        warm = pub.split("          targets=()\n", 1)[1].split("          start=$SECONDS", 1)[0]
+        code = 'set -euo pipefail\ntargets=()\n' + textwrap.dedent(warm)
+        code += 'printf "%s\\n" "${targets[@]}"\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "formal/KUOS/Architecture"
+            base.mkdir(parents=True)
+            subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
+            for name in ("V1", "V2", "V3", "V216Prime", "PrimeLift", "PrimeTorsion"):
+                (base / f"DependentOriginationEta{name}.lean").touch()
+            subprocess.run(["git", "add", "formal"], cwd=tmp, check=True)
+            (base / "DependentOriginationEtaPrimeDraft.lean").touch()
+            result = subprocess.run(["bash", "-c", code], cwd=tmp, check=True,
+                                    capture_output=True, text=True)
+        self.assertCountEqual(result.stdout.splitlines(),
+                              ["KUOS.Architecture.DependentOriginationEta" + name
+                               for name in ("V3", "V216Prime", "PrimeLift", "PrimeTorsion")])
+
     def test_tracked_numeric_frontiers_with_ties_and_missing_family(self):
         import subprocess
         import textwrap

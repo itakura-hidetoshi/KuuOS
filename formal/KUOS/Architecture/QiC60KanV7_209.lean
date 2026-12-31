@@ -505,7 +505,7 @@ theorem selectedV7209Opposite (u v : C(I,E₆)) (a : v 0 = neg209 (u 0))
 def related209 (e : Bar207 n) (x y : S₆ n) : Prop :=
   R₉ bar207 e x = R₉ bar207 e y ∧ vec209 e y = neg209 (vec209 e x)
 
-def proj209 : C(X₀,Y₉) := ⟨p₉,(p₉).hom.continuous⟩
+noncomputable def proj209 : C(X₀,Y₉) := ⟨p₉,(p₉).hom.continuous⟩
 
 theorem selectedV7209Transport (e : Bar207 n) (s : C(Y₉,X₀))
     (H : ContinuousMap.Homotopy (ContinuousMap.id Y₉) (proj209.comp s)) :

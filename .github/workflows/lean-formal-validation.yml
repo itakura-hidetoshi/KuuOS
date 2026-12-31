@@ -82,13 +82,15 @@ jobs:
           lint: false
           use-mathlib-cache: false
           use-github-cache: false
+      # Reuse a single main workspace for identical pinned dependencies.
+      # A main run still discards project products before verified restore.
       - name: Restore Lake workspace cache
         if: steps.reuse.outputs.verified != 'true'
         id: lake-workspace
         uses: actions/cache/restore@v5
         with:
           path: .lake
-          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.ref == 'refs/heads/main' && 'workspace-v2' || github.sha }}
           restore-keys: |
             kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
       # The large Mathlib/package workspace is shared from main. F112
@@ -147,7 +149,9 @@ jobs:
             # retry. Neither a run conclusion nor a prefix cache admits files.
             cp "$out/exact.log" "$out/initial-exact.log"
             if test -f "$out/parent.log"; then cp "$out/parent.log" "$out/initial-parent.log"; fi
-            deadline=$((SECONDS+720))
+            # Wait briefly for a nearly finished producer. A cold publisher
+            # takes much longer; start our strict build rather than idle.
+            deadline=$((SECONDS+120))
             watch_parent=false
             if test -n "$parent" && python3 -c 'import sys; from pathlib import Path; from scripts.ci_verified_additive_lineage_overlay_v1 import lineage; lineage(Path.cwd(),sys.argv[1],sys.argv[2],1)' "$parent" "$tip" 2>"$out/lineage.log"; then
               watch_parent=true
