@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import textwrap
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +47,57 @@ example : proofOnly = ⟨inferInstance⟩ := rfl
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertNotIn("PANIC at ", run.stdout + run.stderr)
         self.assertIn("does not depend on any axioms", run.stdout)
+
+    def test_focused_build_recompiles_targets_without_destroying_dependency_cache(self):
+        workflow = (ROOT / ".github/workflows/qi-proof-only-codegen-regression.yml").read_text()
+        step = workflow.split("      - name: Strictly build affected maps and current Qi frontier\n", 1)[1]
+        body = textwrap.dedent(step.split("        run: |\n", 1)[1].split("      - name:", 1)[0])
+        targets = ("QiC60KanV7_209", "QiC60KanV7_210", "QiC60KanV7_223")
+        for replay in (False, True):
+            with self.subTest(replay=replay), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                formal = root / "formal/KUOS/Architecture"
+                formal.mkdir(parents=True)
+                lib = root / ".lake/build/lib/lean/KUOS/Architecture"
+                lib.mkdir(parents=True)
+                marker = lib / "UntouchedDependency.olean"
+                marker.write_text("trusted dependency")
+                for target in targets:
+                    (formal / (target + ".lean")).write_text("-- fixture")
+                    for ext in (".olean",".olean.private",".olean.server",".ilean",".trace"):
+                        (lib / (target + ext)).write_text("stale")
+                subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+                subprocess.run(["git", "add", "formal"], cwd=root, check=True)
+                (root / "scripts").mkdir()
+                (root / "scripts/build_lean4.sh").write_text("""#!/usr/bin/env bash
+set -euo pipefail
+target="${@: -1}"
+stem=".lake/build/lib/lean/${target//./\\/}"
+test -s ".lake/build/lib/lean/KUOS/Architecture/UntouchedDependency.olean"
+for ext in .olean .olean.private .olean.server .ilean .trace; do
+  test ! -e "$stem$ext"
+done
+printf result > "$stem.olean"
+printf result > "$stem.trace"
+if [[ "${REPLAY}" == yes ]]; then
+  printf 'Replayed %s (1s)\\n' "$target"
+else
+  printf 'Built %s (1s)\\n' "$target"
+fi
+""")
+                env = dict(os.environ, RUNNER_TEMP=d, REPLAY="yes" if replay else "no")
+                r = subprocess.run(["bash", "-c", body], cwd=root, env=env,
+                                   capture_output=True, text=True, timeout=60)
+                if replay:
+                    self.assertNotEqual(r.returncode, 0, r.stdout + r.stderr)
+                    self.assertIn("Replayed", r.stdout)
+                else:
+                    self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                    for target in targets:
+                        self.assertIn("Built KUOS.Architecture." + target, r.stdout)
+                self.assertEqual(marker.read_text(), "trusted dependency")
+                self.assertNotIn("rm -rf .lake/build", workflow)
+                self.assertNotIn("actions/cache/save", workflow)
 
 if __name__ == "__main__":
     unittest.main()
