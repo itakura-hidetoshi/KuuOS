@@ -939,3 +939,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 25.13（第393回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3141-L3147) L3141,3143 35b29/35c01根本、3144–45青目、3146–47次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1123–24。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5055–59 有無の有為性と無為規定の帰謬、5060–69次。成分と要約・独立介入・来歴。
+
+### 25.14（第394回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3146-L3154) L3146–47 35c04–05根本、3148–3150前青目、3150後–3152問、3153–54次。[梵TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1126–27。[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5060–69 同処不成立、5071–75次。排反・網羅性と別点存在。
