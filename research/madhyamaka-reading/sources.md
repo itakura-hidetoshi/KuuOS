@@ -983,3 +983,7 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 ### 25.24（第404回）
 
 [固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3204-L3219) L3204–05 36b02–03根本、L3206–3218青目共有釈、L3219次品。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1153–54、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5125–43、教説の無益性への反論と経典引用、夢の比喩を偈本文と区別。
+
+### 26.1（第405回）
+
+[固定CBETA](https://github.com/cbeta-org/xml-p5/blob/1f673e067a67d5fb6e43c7295a76566258dfe65f/T/T30/T30n1564.xml#L3219-L3255) L3219章題、L3220–21問、L3222–23 36b20–21根本、L3224–25次26.2、L3241–3255 36c09–23青目共有釈（再照合済）。[梵文GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_nAgArjuna-mUlamadhyamakakArikA.htm) L1156–57、[月称TEI](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_candrakIrti-prasannapada.htm) L5149–64。漢訳九偈・梵文十二偈、第一偈対応、三行の分類軸を区別。
