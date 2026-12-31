@@ -582,3 +582,5 @@
 - 25.9：[依拠する相続と不継続](readings/25-09.md)・[未検査候補](lean/Ch25V09Candidate01.lean)・[障害記録](verification/25-09-blocked-01.md)（49 theorem候補、Lean未実行・繰越）。
 
 - 25.9 復旧追記：[直接Lean検査](verification/25-09-lean-cli-01.md) 49定理全件成功、標準公理のみ。
+
+- 25.10：[有非有への渇愛を捨てることと判断・行為](readings/25-10.md)・[Lean実検査](verification/25-10-lean-cli-01.md)（52定理、標準公理のみ）。
