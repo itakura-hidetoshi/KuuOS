@@ -160,6 +160,11 @@ theorem zeroPM (m n : B ≅ C) :
   exact m.hom_inv_id
 #print axioms zeroPM
 
+theorem reflectPM (u : A ≅ B) (g : CategoryTheory.Aut B) :
+    move192 u g = 1 ↔ g = 1 :=
+  ⟨fun h => mono192 u (h.trans (map_one (move192 u)).symm),fun h => by rw [h,map_one]⟩
+#print axioms reflectPM
+
 end Paths
 
 open KUOS.Architecture.DependentOriginationEtaV147
@@ -296,11 +301,7 @@ theorem equalPM (r : Br i m) :
       middlePM hc f a b c d le = requiredPM hc f a b c d le := by
   unfold based199
   rw [centralPM]
-  have reflectOne {U : Type*} [Category U] {p q : U} (u : p ≅ q) (g : CategoryTheory.Aut q) :
-      move192 u g = 1 ↔ g = 1 :=
-    ⟨fun h => mono192 u (h.trans (map_one (move192 u)).symm),fun h => by rw [h,map_one]⟩
-  rw [reflectOne,reflectOne]
-  exact zeroPM _ _
+  exact (reflectPM _ _).trans ((reflectPM _ _).trans (zeroPM _ _))
 #print axioms equalPM
 
 def localPM : Prop :=
@@ -327,31 +328,41 @@ theorem readPM (r : Br i m) :
 open KUOS.Architecture.DependentOriginationEtaV183 (cell183)
 open KUOS.Architecture.DependentOriginationEtaV194 (detect194 kill194)
 
+set_option maxHeartbeats 400000 in
+theorem observeMovePM (A : Extensions (J m) E) (o : Index (K i)) (r s : Br i m)
+    (u : path159 hc f r le ≅ path159 hc f s le) (g : CategoryTheory.Aut (path159 hc f s le)) :
+    observeGroup186 hc f le A o r (move192 u g) = 1 ↔
+      observeGroup186 hc f le A o s g = 1 := by
+  let v := cell183 hc f le A o (x := r) (y := s) u
+  let w := observeGroup186 hc f le A o s g
+  have eq : observeGroup186 hc f le A o r (move192 u g) = move192 v w := Iso.ext rfl
+  exact (iff_of_eq (congrArg (fun z => z = 1) eq)).trans (reflectPM v w)
+#print axioms observeMovePM
+
+set_option maxHeartbeats 400000 in
+theorem observeDiffPM (A : Extensions (J m) E) (o : Index (K i)) (r s : Br i m)
+    (g h : path159 hc f r le ≅ path159 hc f s le) :
+    observeGroup186 hc f le A o r (g ≪≫ h.symm) = 1 ↔
+      cell183 hc f le A o (x := r) (y := s) g = cell183 hc f le A o (x := r) (y := s) h := by
+  let a := cell183 hc f le A o (x := r) (y := s) g
+  let b := cell183 hc f le A o (x := r) (y := s) h
+  have eq : observeGroup186 hc f le A o r (g ≪≫ h.symm) = (a ≪≫ b.symm) := Iso.ext rfl
+  exact (iff_of_eq (congrArg (fun z => z = (1 : CategoryTheory.Aut (face183 hc f le A o r))) eq)).trans
+    (zeroPM a b)
+#print axioms observeDiffPM
+
+set_option maxHeartbeats 600000 in
 /-- Transport is faithful even after evaluation at just this object and point. -/
 theorem seenPM (r : Br i m) (A : Extensions (J m) E) (o : Index (K i)) :
     observeGroup186 hc f le A o r (based199 hc f le r a b c d) = 1 ↔
       cell183 hc f le A o (x := Y) (y := Z) (middlePM hc f a b c d le) =
       cell183 hc f le A o (x := Y) (y := Z) (requiredPM hc f a b c d le) := by
   let start := DependentOriginationEtaV158.Bracket.fork (.fork (.fork a b) c) d
-  let u := cell183 hc f le A o (x := r) (y := start) (route165 hc f le start r).symm
-  let v := cell183 hc f le A o (x := start) (y := Y) (spin161 hc f le (.left (.top a b c) d))
-  let g := cell183 hc f le A o (x := Y) (y := Z) (middlePM hc f a b c d le)
-  let h := cell183 hc f le A o (x := Y) (y := Z) (requiredPM hc f a b c d le)
   unfold based199
   rw [centralPM]
-  have eq : observeGroup186 hc f le A o r
-      (move192 (route165 hc f le start r).symm
-        (move192 (spin161 hc f le (.left (.top a b c) d))
-          (middlePM hc f a b c d le ≪≫ (requiredPM hc f a b c d le).symm))) =
-      move192 u (move192 v (g ≪≫ h.symm)) := by
-    apply Iso.ext
-    rfl
-  rw [eq]
-  have one {U : Type*} [Category U] {p q : U} (t : p ≅ q) (z : CategoryTheory.Aut q) :
-      move192 t z = 1 ↔ z = 1 :=
-    ⟨fun hh => mono192 t (hh.trans (map_one (move192 t)).symm),fun hh => by rw [hh,map_one]⟩
-  rw [one,one]
-  exact zeroPM _ _
+  exact (observeMovePM hc f le A o r start (route165 hc f le start r).symm _).trans
+    ((observeMovePM hc f le A o start Y (spin161 hc f le (.left (.top a b c) d)) _).trans
+      (observeDiffPM hc f le A o Y Z (middlePM hc f a b c d le) (requiredPM hc f a b c d le)))
 #print axioms seenPM
 
 theorem sitePM
@@ -409,14 +420,38 @@ def pointPM (x : Obs) : Prop :=
       (requiredPM hc f u v s t x.le)
 #print axioms pointPM
 
+set_option maxHeartbeats 400000 in
+theorem kernelPM (x : Obs) (g : Joint hc f x.le x.root) :
+    g ∈ (baseH hc f x).ker ↔
+      observeGroup186 hc f x.le x.extensionObj x.pointObj x.root g.val = 1 := Iff.rfl
+#print axioms kernelPM
+
+set_option maxHeartbeats 500000 in
+theorem atMarkPM (x : Obs) {n : ℕ} (s : Br (x.s+2) n) (t : Br n x.t) :
+    markSX hc f x (.tip x.s) (.tip (x.s+1)) s t ∈ (baseH hc f x).ker ↔
+    let u := DependentOriginationEtaV158.Bracket.tip x.s
+    let v := DependentOriginationEtaV158.Bracket.tip (x.s+1)
+    let y := DependentOriginationEtaV158.Bracket.fork (.fork u (.fork v s)) t
+    let z := DependentOriginationEtaV158.Bracket.fork u (.fork (.fork v s) t)
+    cell183 hc f x.le x.extensionObj x.pointObj (x := y) (y := z)
+      (middlePM hc f u v s t x.le) =
+    cell183 hc f x.le x.extensionObj x.pointObj (x := y) (y := z)
+      (requiredPM hc f u v s t x.le) := by
+  refine (kernelPM hc f x _).trans ?_
+  unfold markSX
+  dsimp only
+  exact seenPM hc f (.tip x.s) (.tip (x.s+1)) s t x.le x.root x.extensionObj x.pointObj
+#print axioms atMarkPM
+
+set_option maxHeartbeats 500000 in
 theorem fixedPM (x : Obs) :
     pointPM hc f x ↔ pivotPA hc f x ⊆ (baseH hc f x).ker := by
   constructor
   · rintro pass _ ⟨n,s,t,last,rfl⟩
-    exact (seenPM hc f (.tip x.s) (.tip (x.s+1)) s t x.le x.root x.extensionObj x.pointObj).mpr
+    exact (atMarkPM hc f x s t).mpr
       (pass s t last)
   intro sub n s t last
-  exact (seenPM hc f (.tip x.s) (.tip (x.s+1)) s t x.le x.root x.extensionObj x.pointObj).mp
+  exact (atMarkPM hc f x s t).mp
     (sub (show markSX hc f x (.tip x.s) (.tip (x.s+1)) s t ∈ pivotPA hc f x from
       ⟨n,s,t,last,rfl⟩))
 #print axioms fixedPM
@@ -438,6 +473,7 @@ def planPM (x : Obs) (H : Subgroup (Joint hc f x.le x.root)) : Prop :=
     markSX hc f x (.fork (.tip x.s) b) c z w ∈ H
 #print axioms planPM
 
+set_option maxHeartbeats 500000 in
 theorem selectPM (x : Obs) (H : Subgroup (Joint hc f x.le x.root))
     (sub : (baseH hc f x).ker ≤ H) (plan : planPM hc f x H) : selectPA hc f x H := by
   refine ⟨⟨?_,plan.2.1⟩,plan.2.2⟩
@@ -445,6 +481,7 @@ theorem selectPM (x : Obs) (H : Subgroup (Joint hc f x.le x.root))
   exact sub ((fixedPM hc f x).mp plan.1 hg)
 #print axioms selectPM
 
+set_option maxHeartbeats 600000 in
 theorem rulePM
     (run : ∀ {a b : ℕ}, i ≤ a → b ≤ j → ∀ x : Sample209 hc f a b, scan hc f x = x →
       shorterPB hc f x.s x.t → ∀ p, requestH hc f x p → obstructionPL hc f x p →
