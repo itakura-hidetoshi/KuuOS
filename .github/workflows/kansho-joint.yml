@@ -1,0 +1,29 @@
+name: Check joint Kansho and PrimeReturn scope
+on:
+  push:
+    branches: [validation/kansho-deadline-joint-4412]
+permissions:
+  contents: read
+jobs:
+  joint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 80
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git diff --exit-code HEAD^1 HEAD -- . ':!research/minimal_core/kansho_release/' ':!formal/KUOS/Architecture/KanshoDeadlineV2.lean' ':!.github/workflows/kansho-joint.yml'
+          git diff --exit-code 312e9287c1a5eaa522357386691a0697ac662952 HEAD -- . ':!formal/KUOS/Architecture/DependentOriginationEtaPrimeReturn.lean' ':!.github/workflows/kansho-joint.yml'
+          test "$(git diff --name-only 312e9287c1a5eaa522357386691a0697ac662952 HEAD -- formal)" = formal/KUOS/Architecture/DependentOriginationEtaPrimeReturn.lean
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/deadline.py)" = 4b1136e480f06440f1f2aaf6bafa5eb3e9519ff3
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/test_deadline.py)" = 9e5f77655ccca5d2fce0a3556f3959042a0d9a84
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/deadline_trial.py)" = 964d1cd1a47da2404173833ce3d53396937a1532
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/KanshoDeadlineV2.lean)" = f4c547b65182c61e557c77bb4dc2f5e3e2a18606
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/DEADLINE_V2.md)" = a8abbc827e15060ef9390beca83d7d9f46fb6004
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/deadline_v2.json)" = 3d252f3c4ba1166fc5b69b2021ff4f89c60dcfbc
+          if git grep -E '^import .*KanshoDeadlineV2|^import .*DependentOriginationEtaPrimeReturn' -- formal; then exit 1; fi
+          python3 scripts/check_public_proof_roots.py
+          python3 -m unittest research.minimal_core.kansho_release.{test_blind,test_blind_session,test_language,test_deadline}
+          python3 -m research.minimal_core.kansho_release.deadline_trial | cmp - research/minimal_core/kansho_release/deadline_v2.json
