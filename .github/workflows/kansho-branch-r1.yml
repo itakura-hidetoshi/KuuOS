@@ -1,5 +1,5 @@
 
-name: KuuOS Qi validation
+name: KuuOS Kansho validation
 run-name: Kansho observable branching r1
 on:
   push:
