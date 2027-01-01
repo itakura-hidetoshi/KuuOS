@@ -1,0 +1,25 @@
+name: Kansho cofinal replay
+on:
+  push:
+    branches: [validation/kansho-runtime-cofinal-v4-r1]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [17, 83]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          export PYTHONHASHSEED=${{ matrix.seed }}
+          python3 -m unittest research.minimal_core.kansho_release.{test_blind,test_blind_session,test_language,test_deadline,test_induction,test_cofinal}
+          python3 -m research.minimal_core.kansho_release.cofinal_trial > /tmp/results.json
+          sha256sum /tmp/results.json
+          cat /tmp/results.json
