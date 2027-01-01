@@ -1,0 +1,50 @@
+name: Kansho V5 paired three bits
+on:
+  push:
+    branches: [validation/kansho-v5-frozen-3bit]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          PYTHONHASHSEED=17 python3 - <<'PY'
+          from research.minimal_core.kansho_release.induction import Induction
+          from research.minimal_core.kansho_release.induction_trial import sample, independent
+          from research.minimal_core.kansho_release.deadline import risk
+          from research.minimal_core.kansho_release.direct import ProtectedBook, Book
+          from collections import Counter
+          from dataclasses import replace
+          out=Counter()
+          for seed in range(701,709):
+              bags=sample(seed,'C60',0,False)
+              ref=sample(seed,'C60',0,True)
+              assert bags==ref
+              s=Induction().learn(f'direct-{seed}-0',bags,lambda i,req:ref[i],budget=2)
+              # Paired capacity variation on the frozen source; keep training and rows identical.
+              v=replace(s,budget=3,key=s.key+'-3bit')
+              model=ProtectedBook.learn(v)
+              full=Book.learn(v,3)
+              order=tuple(reversed(range(len(v.dictionary))))
+              tags=[]
+              for row in v.rows:
+                  code=model.issue(row.words,order)
+                  assert code is not None and 0<=code[2]<8
+                  assert model.goal(code,row.successor,observed=True)==row.goal
+                  exact=full.capture(row.words,order)
+                  assert exact is not None and full.restore(exact)==independent(v.dictionary,row.words)
+                  tags.append(code)
+                  out['exact']+=1
+              for i,j in risk(v.rows):
+                  assert tags[i]!=tags[j]
+                  out['separated']+=1
+              out['tables']+=len(full.charts)
+              out['requireThreeForFull']+=sum(len(c.profiles)>4 for c in full.charts)
+          print('CAPACITY',dict(out))
+          PY
