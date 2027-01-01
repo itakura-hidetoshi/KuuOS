@@ -141,3 +141,100 @@ class Book:
                       if r.view == token[1] and r.successor == successor and
                       encode(self.snapshot.dictionary,r.words) == profile}
         return next(iter(candidates)) if len(candidates)==1 else None
+
+
+def assign(size, limit, edges, old, nodes=50000):
+    """Keep every previously separated protected pair. Bounded search, safe incumbent."""
+    if size <= limit:
+        return tuple(range(size))
+    if len(old)!=size or any(not 0 <= x < limit for x in old):
+        raise ValueError("bad incumbent")
+    must = [(i,j) for i,j in edges if old[i]!=old[j]]
+    best = tuple(old)
+    score = len(must)
+    order = sorted(range(size),key=lambda i:-sum(i in e for e in edges))
+    labels = [-1]*size
+
+    def visit(depth, used):
+        nonlocal nodes, best, score
+        if nodes<=0 or score==len(edges):
+            return
+        nodes -= 1
+        if any(labels[i]>=0 and labels[i]==labels[j] for i,j in must):
+            return
+        possible = sum(labels[i]<0 or labels[i]!=labels[j] for i,j in edges)
+        if possible <= score:
+            return
+        if depth==size:
+            best,score=tuple(labels),possible
+            return
+        if depth >= 128:
+            return
+        i=order[depth]
+        for label in range(min(limit,used+1)):
+            labels[i]=label
+            visit(depth+1,max(used,label+1))
+            labels[i]=-1
+            if nodes<=0 or score==len(edges):
+                break
+    visit(0,0)
+    return best
+
+
+@dataclass(frozen=True)
+class ProtectedBook:
+    """A goal may be decoded even if the complete profile exceeds the budget."""
+    book: Book
+    labels: tuple
+
+    @classmethod
+    def learn(cls, snapshot):
+        from .deadline import risk
+        book = Book.learn(snapshot,snapshot.budget)
+        labels = []
+        for c in book.charts:
+            rows = [r for r in snapshot.rows if r.view==c.view]
+            idx = [c.locate(encode(snapshot.dictionary,r.words)) for r in rows]
+            old = [0]*len(c.profiles)
+            for k,r in zip(idx,rows):
+                bits = snapshot.packed(r.words)[2]
+                old[k] = sum(int(b)<<j for j,b in enumerate(bits))
+            edges = [(idx[i],idx[j]) for i,j in risk(rows)]
+            choice = assign(len(c.profiles),1<<book.bits,edges,old)
+            if any(old[i]!=old[j] and choice[i]==choice[j] for i,j in edges):
+                raise RuntimeError("lost protected distinction")
+            labels.append(choice)
+        return cls(book,tuple(labels))
+
+    def issue(self, words, order):
+        snap = self.book.snapshot
+        if not words:
+            return None
+        words = frozenset(words)
+        row = next((r for r in snap.rows if r.words==words),None)
+        if row is None:
+            return None
+        c = self.book.chart(row.view)
+        t = Transport(snap)
+        merged = t.assemble({0:0,1:0},{0:t.issue(words,order),1:t.issue(words,order[::-1])})
+        if merged is None:
+            return None
+        i = c.locate(merged[0])
+        if i is None:
+            return None
+        return (snap.key,"protected-v5",self.book.bits),row.view,self.labels[self.book.charts.index(c)][i]
+
+    def goal(self, token, successor, *, observed=False):
+        if not observed or token is None:
+            return None
+        snap = self.book.snapshot
+        key,view,label = token
+        if key!=(snap.key,"protected-v5",self.book.bits):
+            raise ValueError("stale scope")
+        c = self.book.chart(view)
+        if c is None or type(label) is not int or not 0<=label<1<<self.book.bits:
+            return None
+        tags = self.labels[self.book.charts.index(c)]
+        answers = {r.goal for r in snap.rows if r.view==view and r.successor==successor
+                   and tags[c.locate(encode(snap.dictionary,r.words))]==label}
+        return next(iter(answers)) if len(answers)==1 else None
