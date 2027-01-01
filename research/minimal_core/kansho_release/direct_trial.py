@@ -5,7 +5,7 @@ from random import Random
 from .induction import Induction
 from .induction_trial import sample, independent
 from .deadline import risk
-from .direct import Book, components, rebuild, project, ticket, join
+from .direct import ProtectedBook, Book, components, rebuild, project, ticket, join
 
 
 def replay(seed):
@@ -18,6 +18,8 @@ def replay(seed):
         snap = engine.learn(f"direct-{seed}-{j}",bags,lambda i,req:ref[i],budget=2 if not j else 4)
         assert snap is not None
         book = Book.learn(snap,snap.budget)
+        protected = ProtectedBook.learn(snap)
+        codes = []
         width = len(snap.dictionary)
         order = tuple(Random(100*seed+j).sample(range(width),width))
         out = Counter()
@@ -43,6 +45,14 @@ def replay(seed):
         for r in snap.rows:
             expect = independent(snap.dictionary,r.words)
             token = book.capture(r.words,order)
+            code = protected.issue(r.words,order)
+            assert code is not None and 0 <= code[2] < 1<<snap.budget
+            codes.append(code)
+            g = protected.goal(code,r.successor,observed=True)
+            if g is not None:
+                assert g==r.goal
+                out["safe_goals"] += 1
+            assert protected.goal(code,r.successor) is None
             raw.append(expect)
             stored.append(token)
             reduced.append(independent(snap.tests,r.words))
@@ -60,6 +70,8 @@ def replay(seed):
                 out["goals"] += 1
             assert book.goal(token,r.successor) is None
         for i,k in risk(snap.rows):
+            assert legacy[i]==legacy[k] or codes[i]!=codes[k]
+            out["protected"] += codes[i]!=codes[k]
             out["risk"] += 1
             out["full"] += raw[i] != raw[k]
             out["fixed_axes"] += reduced[i] != reduced[k]
@@ -73,6 +85,7 @@ def replay(seed):
             if w in seen:
                 continue
             assert book.capture(w,order) is None
+            assert protected.issue(w,order) is None
             out["unregistered_held"] += 1
             c = book.chart(next(iter(w))[0])
             if c and c.locate(independent(snap.dictionary,w)) is not None:
