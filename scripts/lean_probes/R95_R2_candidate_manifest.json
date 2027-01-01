@@ -1,0 +1,196 @@
+{
+  "status": "R95_R2_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46230643903,
+    "head": "f7ea9d408eceeac7e2bcae04d0734f4e6c97512f",
+    "tree": "4178211d2e52157c01283f6e03c903cb915a7a10",
+    "module": "artifacts.«olean-r94».UnifiedObligationsR94",
+    "olean_sha256": "ceef4eaee0a4e8f456b3ad288d0def2d1ccda5e31032b71cfa299cc83d0fd2ea",
+    "olean_bytes": 376360,
+    "artifact_local_id": 15298155964,
+    "artifact_local_name": "codeai-olean-r94-r3-local-46230643903-1",
+    "artifact_local_sha256": "a0125f638d6f778d2e20f507312c51c199d016223c1038f67da1d880a76481e1",
+    "artifact_independent_id": 15298706683,
+    "artifact_independent_name": "codeai-olean-r94-r3-independent-46230643903-1",
+    "artifact_independent_sha256": "33a32b77d84f6a995e19c0ef05abd5c7df13108795c7052a70ba7f1867777003",
+    "direct_digest": "1f2ce73e125c20aabd895ada4a5035d2351944f1fd35cc5509200738764ae22b",
+    "mcp_digest": "b9496d630b78d91c89b53d523fa78862659688a59046812fa0ff65f98f06b6b8",
+    "key": "dbd6c8b035fec6c906f85d47c2b63ee816dec0925aa32b557f6fa49e5e38a299",
+    "diagnostics_digest": "630314d6a8b4cd4bab4637d69021a4de674e5e62e4b7fe2f4a883fbdfe1763de",
+    "manifest_digest": "36cf83e6455b22b0972f2abc8434adc84c2675795997c766456d37dc87aebb37",
+    "replay_digest": "9ed1407a3098f2cf3b9fb7bcd8ec7927d6e3db6d162ad561952992a95fc118c6",
+    "sandbox_job_id": 141245433678,
+    "independent_job_id": 141247514940,
+    "certified_audits": 593,
+    "complete_proofs": 494,
+    "r82_r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "r91_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r91_r2_failure_evidence_digest": "50e801f7c53d403b45916e8497363d89152234e86970b989b62a0e269b3f9095",
+    "r92_r1_failure_evidence_digest": "4acd732ef83b16e4411e05b90c009b4945397197010226bc8913b1048508aa8a",
+    "r94_r1_failure_evidence_digest": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "r94_r2_failure_evidence_digest": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2"
+  },
+  "new_theorem_candidates": [
+    "KuuOSR95.history_violation_cons",
+    "KuuOSR95.row_failure_violation",
+    "KuuOSR95.row_need_for_violated",
+    "KuuOSR95.derived_row_need_violated",
+    "KuuOSR95.derived_terminal_need_violated",
+    "KuuOSR95.derived_unified_need_violated",
+    "KuuOSR95.derived_unified_check_false",
+    "KuuOSR95.satisfied_need_not_repeated",
+    "KuuOSR95.satisfied_recheck_residual_iff",
+    "KuuOSR95.actual_recheck_residual_iff"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "missing_row_violated",
+    "wrong_row_violated",
+    "extra_rows_violated",
+    "pending_mismatch_violated",
+    "endpoint_violated",
+    "cache_ids_violated",
+    "cache_values_violated",
+    "valid_has_no_obligation",
+    "unchanged_still_same_obligation",
+    "history_repair_distinct_residual",
+    "terminal_repair_can_regress_to_history",
+    "canonical_satisfies_both",
+    "recheck_canonical_accepts",
+    "blocked_is_not_corruption",
+    "actual_obligation_violated",
+    "actual_repaired_has_no_need"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_residual_recheck_v1_r2.lean",
+      "sha256": "e0b0c706f1cea62e5660669d1516dca1f8ff4f7dacc0f1d552837888d49c8702",
+      "bytes": 10925
+    },
+    {
+      "name": "codeai_registry_residual_recheck_v1_tests.lean",
+      "sha256": "a835cd173c2485a25ec93d1bf5d605dfbfa1d946deb7ef3d4d735d5f6e280f55",
+      "bytes": 4108
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 603,
+    "complete_proofs": 504,
+    "new_mcp": 10,
+    "reused_mcp": 593
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure",
+    "r92-r1-failure",
+    "r94-r1-failure",
+    "r94-r2-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false,
+    "first_obligation_sufficient": false,
+    "globally_minimal_edit_set_proved": false,
+    "global_termination_proved": false,
+    "monotone_progress_proved": false
+  },
+  "required_direct_references": {
+    "KuuOSR95.row_failure_violation": [
+      "KuuOSR95.history_violation_cons",
+      "KuuOSR92.stopped_trace_eq",
+      "KuuOSR92.successful_trace_step"
+    ],
+    "KuuOSR95.derived_row_need_violated": [
+      "KuuOSR92.derived_need_sound",
+      "KuuOSR91.diagnose_rows_failure_sound",
+      "KuuOSR95.row_failure_violation",
+      "KuuOSR95.row_need_for_violated"
+    ],
+    "KuuOSR95.derived_terminal_need_violated": [
+      "KuuOSR93.terminal_need_projection",
+      "KuuOSR93.derived_terminal_need_sound",
+      "KuuOSR93.terminal_endpoint_iff",
+      "KuuOSR93.terminal_ids_iff",
+      "KuuOSR93.terminal_values_iff"
+    ],
+    "KuuOSR95.derived_unified_need_violated": [
+      "KuuOSR92.derive_need_at_failure",
+      "KuuOSR94.unified_history_priority",
+      "KuuOSR95.derived_row_need_violated",
+      "KuuOSR95.derived_terminal_need_violated"
+    ],
+    "KuuOSR95.derived_unified_check_false": [
+      "KuuOSR95.derived_unified_need_violated",
+      "KuuOSR94.unified_need_check_iff"
+    ],
+    "KuuOSR95.satisfied_need_not_repeated": [
+      "KuuOSR95.derived_unified_need_violated"
+    ],
+    "KuuOSR95.satisfied_recheck_residual_iff": [
+      "KuuOSR94.unified_need_some_iff_rejected",
+      "KuuOSR95.satisfied_need_not_repeated"
+    ],
+    "KuuOSR95.actual_recheck_residual_iff": [
+      "KuuOSR95.satisfied_recheck_residual_iff"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/lean_probes/codeai_registry_unified_obligations_v1_r3.lean": "9225efc11a83b27389bbfeca75c9fb362564151b8edcd83d8457a54f31dbf48c",
+    "scripts/lean_probes/codeai_registry_unified_obligations_v1_tests.lean": "3ea74d36c90cc9fd20b5962d64b080d53c8b1735b609ae2fe07a4f398107d593",
+    "scripts/lean_probes/R94_R3_candidate_manifest.json": "45f83f8afba392bc73da44222df5cf428ddab8c4c4041bf9a46eebcebe8111ed",
+    "scripts/check_codeai_olean_registry_unified_obligations_v1_r94_r3.py": "3b67d173ad099b564eb16abd794c75b97523560491b571d2cffb11cc65550828",
+    ".github/workflows/codeai-olean-registry-unified-obligations-v1-r94-r3.yml": "621c139e278c1a38d825b6166820548a1093015219eec2b6ac85122c29181242",
+    "scripts/lean_probes/R94_R1_failure_evidence.json": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "scripts/lean_probes/R94_R2_failure_evidence.json": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2",
+    "scripts/lean_probes/codeai_registry_residual_recheck_v1.lean": "c811810e83e0b28788d68ae716a5aed52a12e6d1ffa429cb614e864d55bb3269",
+    "scripts/lean_probes/codeai_registry_residual_recheck_v1_tests.lean": "a835cd173c2485a25ec93d1bf5d605dfbfa1d946deb7ef3d4d735d5f6e280f55",
+    "scripts/lean_probes/R95_candidate_manifest.json": "e9105eb583c34745b74499888c4be315cf75ec2df0814d6482fd0cb826bc6220",
+    "scripts/check_codeai_olean_registry_residual_recheck_v1_r95.py": "a0438d1beb225d29701a5f55492060c4418d70f8dcc77dfdfe3f7a363e48a705",
+    ".github/workflows/codeai-olean-registry-residual-recheck-v1-r95.yml": "22c38732b8044b235cf67461eb5fd75721679a7aff6a9d68c384473f40490feb"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP workflow/run, both jobs and decoded logs, artifacts and exact Git tree",
+    "workflow_completed_at": "2026-11-29T06:08:54Z",
+    "independent_marker": "R94_INDEPENDENT_UNIFIED_OBLIGATIONS_GREEN",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false
+  },
+  "scope_note": "The exact R94 R3 pair is the only certified parent. R95 proves first obligation violation and distinct residual on recheck after satisfaction; regression remains possible. No termination, global minimality, automatic edits or authority. Historical false flags and qualified R93/R94 scope retained. R2 retains the exact R1 failure evidence, unchanged theorem signatures and comparison controls; R1 is not a certified parent.",
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT",
+  "r95_r1_failure": {
+    "path": "scripts/lean_probes/R95_R1_failure_evidence.json",
+    "sha256": "06c0a226933ec1a15cb09c3ac7cf9e18034366c923b9d82621eb94262cd8ffc4",
+    "run_id": 46233516127,
+    "artifact_id": 15298908941
+  }
+}

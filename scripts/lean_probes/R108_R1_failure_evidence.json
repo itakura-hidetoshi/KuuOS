@@ -1,0 +1,103 @@
+{
+  "schema": "kuuos.codeai.r108.r1.failure-evidence.v1",
+  "head": "601097172860df35cf9793d25b7bbe92a36fba6a",
+  "tree": "32cb0f7cb1c8a055166178e3699d24e45bab9e8a",
+  "run_id": 46321760539,
+  "attempt": 1,
+  "sandbox_job_id": 141531254331,
+  "independent_job_id": 141536865863,
+  "workflow_conclusion": "failure",
+  "failed_step": 15,
+  "failed_step_name": "Actual Lean MCP R108 new declarations and exact prior receipt reuse",
+  "independent_conclusion": "skipped",
+  "artifact_id": 15335121864,
+  "artifact_name": "codeai-olean-r108-local-46321760539-1",
+  "artifact_sha256": "4ed928f701fb7d0931d8c337987a2d83cf181f658fb98c3038c87b367b0995e4",
+  "decoded_log_sha256": "623aa939c6483ca6002d58f1c2361422e71737fa33d50eda2ead9e5e327d409f",
+  "direct_observation": {
+    "audits": 799,
+    "comparisons": [
+      {
+        "actual_prefix_one": true,
+        "budget_success_matrix": true,
+        "left_first": true,
+        "outside_third": true,
+        "overlap_one_left_residual": true,
+        "overlap_two_accept": true,
+        "prefix_resume_equal": true,
+        "prefix_suffix_concat_matrix": true,
+        "residual_exact_observation": true,
+        "right_second": true,
+        "scope_partition_matrix": true,
+        "scope_prefix_count_matrix": true,
+        "seven_rejected_eight_accepted": true,
+        "worst_eight_count": true,
+        "worst_residual_counts": true,
+        "zero_prefix_identity": true
+      }
+    ],
+    "complete_proofs": 700,
+    "direct_digest": "ef37410f470cd99704b700fb6c0f434fe336acf96b62f9949a09d5d1bfe1801c",
+    "manifest": {
+      "action_authority": false,
+      "delta_compilation_count": 1,
+      "files": [
+        {
+          "bytes": 759952,
+          "name": "ContextPrefixR108.olean",
+          "sha256": "57352bed20f0557a9c4b920717b83e92f682c78d032d7dad4d97c1b68e2d8d09"
+        }
+      ],
+      "imported_audits": 799,
+      "imported_complete_proofs": 700,
+      "imported_replay_digest": "363c070b214e58fe8382a956b5dd1c542523ae3ddfb33a1ffc747cf57f981997",
+      "module": "artifacts.«olean-r108».ContextPrefixR108",
+      "module_path": "artifacts/olean-r108/ContextPrefixR108.olean",
+      "parent_imported_replay_digest": "0a36a771bfda14485ef0a0a46ddbc4a2dc35bcf6f471b8bf78e70423801d2d80",
+      "parent_independent_run": 46316590073,
+      "parent_module": "artifacts.«olean-r107».ContextScheduleR107",
+      "parent_olean_sha256": "d13789a0e864e6c9fe15ef913992290066a8aa9445119698c00e49d7be762a58",
+      "parent_source_recompiled": false,
+      "proof_authority": false,
+      "schema": "kuuos.codeai.r108.incremental-compiled-proof.v1",
+      "source_sha256": "9e2a8edd093ba5246409d9adccefee0380a4445f4d9a5d95757db0aa83592153",
+      "view_sha256": "ecfd177a49f26ce96e65a0ef00d4bc5552089815b306f72cf72b5a69a44fcab4"
+    }
+  },
+  "diagnostics": [
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "error"
+    },
+    {
+      "result": {
+        "failed_dependencies": [],
+        "items": [
+          {
+            "column": 84,
+            "lean_tags": null,
+            "line": 71,
+            "message": "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+            "severity": "warning"
+          }
+        ],
+        "partial": false,
+        "still_elaborating_lines": null,
+        "success": true,
+        "timed_out": false
+      },
+      "severity": "warning"
+    }
+  ],
+  "source_sha256": "e1c688dc7dd98a7a3cb4434a99f496977ca4f9f624d9718fe4e5d92c92c5d4e3",
+  "tests_sha256": "dd9b279a5599f9a3ae9d67678ef6bbe0b90ac3e5e8b53d768c16cd20c48efc98",
+  "scope": "GitHub MCP observed exact completed failed run, failed MCP step, skipped independent job, direct success marker, complete diagnostics, artifact metadata and decoded log. R1 is not a certified parent. Archive bytes were not rehashed locally.",
+  "repair": "Remove the unnecessary final <;> rfl after the successful rw at line 71 in split_budget_min. Preserve every declaration signature and all comparison source bytes. Keep the full warning gate enabled."
+}

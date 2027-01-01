@@ -1,0 +1,83 @@
+name: CodeAI registry context checkpoint v1 R109 R2 Recovery
+on:
+  push:
+    branches: [research/codeai-nogo-memory-v1-20261126]
+    paths:
+      - '.github/workflows/codeai-olean-registry-context-checkpoint-v1-r109-r2-recovery.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  CANONICAL_HEAD: a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
+concurrency:
+  group: codeai-olean-registry-context-checkpoint-v1-r109-r2-recovery
+  cancel-in-progress: false
+jobs:
+  recovery:
+    name: R109 R2 independent continuation (no delta compilation)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Reserve disk on disposable runner (unused SDKs only)
+        run: |
+          set -euo pipefail
+          df -h .
+          for d in /usr/share/dotnet /usr/local/lib/android /opt/ghc; do
+            if [[ -d "$d" ]]; then sudo rm -rf -- "$d"; fi
+          done
+          df -h .
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.CANONICAL_HEAD }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          path: pilot
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean
+        run: bash scripts/bootstrap_pinned_lean_ci.sh
+      - uses: actions/cache/restore@v5
+        with:
+          path: .lake
+          key: kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ env.CANONICAL_HEAD }}
+          restore-keys: |
+            kuuos-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Restore verified canonical project olean archive
+        id: cache
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: GITHUB_SHA="$CANONICAL_HEAD" python3 scripts/ci_verified_lean_project_cache_v1.py restore --base "$CANONICAL_HEAD"
+      - name: Require verified archive and fixed proof scope
+        env:
+          RESTORED: ${{ steps.cache.outputs.restored }}
+          SCOPE: ${{ steps.cache.outputs.scope_digest }}
+        run: |
+          set -euo pipefail
+          test "$RESTORED" = true
+          test "$SCOPE" = 2d9d0c313b6f7d8e4df0900fd0977324999a4200c1ed3c1adb178706370dbd6b
+          test -f .lake/build/lib/lean/KuuOSFormal.olean
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Require pinned mathlib for selected typed application
+        run: |
+          set -euo pipefail
+          if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
+          if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
+          test -f .lake/build/lib/lean/KUOS/WORLD/KuuOSRepositoryAlignmentNormalFormV0_80.olean
+          git diff --exit-code -- formal lean lakefile.toml lake-manifest.json lean-toolchain
+      - name: Verify exact R2 source and recovery origin pins
+        run: python3 pilot/scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2_recovery.py --phase preflight
+      - name: Recover independently compiled R109 checkpoint and replay imports only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pilot/scripts/check_codeai_olean_registry_context_checkpoint_v1_r109_r2_recovery.py --phase recover
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codeai-olean-r109-r2-recovered-independent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/olean-r109/
+          if-no-files-found: warn

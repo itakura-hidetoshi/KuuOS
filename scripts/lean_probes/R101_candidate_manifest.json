@@ -1,0 +1,183 @@
+{
+  "status": "R101_SOURCE_CANDIDATE_UNVERIFIED",
+  "parent": {
+    "run_id": 46252081382,
+    "head": "00eef841bf890db3d22a78a2a12deb677cd54e1d",
+    "tree": "f6cd1dc20af87f2a90cdabdd76b0c7734968102c",
+    "module": "artifacts.«olean-r100».ExactRepairCountR100",
+    "olean_sha256": "6c4c1c3e53e25bf34653e446a4c10f2dd8b36bd3ef9ff73986d8ec4da65515fb",
+    "olean_bytes": 835544,
+    "artifact_local_id": 15306882161,
+    "artifact_local_name": "codeai-olean-r100-local-46252081382-1",
+    "artifact_local_sha256": "aacca9a846127ee042cdb5698f4798fe15afad9800f14212d24238a34351eb7d",
+    "artifact_independent_id": 15307630910,
+    "artifact_independent_name": "codeai-olean-r100-independent-46252081382-1",
+    "artifact_independent_sha256": "6541142a3358f75eedf83371a9c10354ae0b41cc1b4713450f6f8e53db44cd71",
+    "direct_digest": "ec35e86f97f8eb7985f989638f7771fd924b8187da83358842cd468282efe9f0",
+    "mcp_digest": "1bc5937e557b526ed0d43b422e9b4da560a153de11d370286aca5dbd397409f7",
+    "key": "5dadc5206999c548a944ecc3d1fdca1dacd6383feb7efee3f62d995e31b0d15c",
+    "diagnostics_digest": "5cf26aeb777150f3a3705ef42a7d6ef4c3282d22abc39ed1841435bbf88dbefe",
+    "manifest_digest": "51a4499046168e0f9b373ba599b553f52225e8fa7e629a6090cec04c2748ed52",
+    "replay_digest": "7352854ea53decea2774d3eec4232687fdaadab04c5e82d0df6afc6aa2f835a0",
+    "sandbox_job_id": 141312349884,
+    "independent_job_id": 141315503541,
+    "certified_audits": 668,
+    "complete_proofs": 569,
+    "r82_r1_failure_evidence_digest": "8970f19f1d4bba9d81f840fdb31ee0a79e4213ce44aea38bab2e9c065b21e646",
+    "r87_r1_failure_evidence_digest": "da55a57f5bcfa74df6de2bed302df5d6cd03109fcd1605050e20a1160708c1e6",
+    "r88_r1_failure_evidence_digest": "f0620902bec238ab0cf32c521060f5bee70791e2d50b6b06a663e02f1676d88b",
+    "r89_r1_failure_evidence_digest": "2e0ae535eb0021561b42b6b726a3447106eef657af5064635b52774c4417a8ab",
+    "r89_r2_failure_evidence_digest": "3fb6e44bb88629445625631e3824537617e8bae92e4b0483981ae55a5a586176",
+    "r90_r1_failure_evidence_digest": "8dce5a342c06fc57ba32972cf8df0d5f980c3b0db9c545e70c5d0e13da92c485",
+    "r91_r1_failure_evidence_digest": "457656e0e2e1366383f8d284f673da9193a26e5bc4b6c59b130fca50e7d5e12d",
+    "r91_r2_failure_evidence_digest": "50e801f7c53d403b45916e8497363d89152234e86970b989b62a0e269b3f9095",
+    "r92_r1_failure_evidence_digest": "4acd732ef83b16e4411e05b90c009b4945397197010226bc8913b1048508aa8a",
+    "r94_r1_failure_evidence_digest": "6f63dfce1f7831169f1e3d85e9c60444e20277f1913f0ea310b4c753306fa2c0",
+    "r94_r2_failure_evidence_digest": "23577b593920554d3362356daa5518e25c2d35ff2c3d2adefc7dbb3676f61da2",
+    "r95_r1_failure_evidence_digest": "06c0a226933ec1a15cb09c3ac7cf9e18034366c923b9d82621eb94262cd8ffc4",
+    "r98_r1_failure_evidence_digest": "6a317e082111ddba6d160dc00d4b82a6f0b03b98e0bc693d989cfcf401dd1562",
+    "r99_r1_failure_evidence_digest": "4f447e2ca18475f9b4c1a0bab804efc13cde084e7e3ba48eabf51ba01f9b7d86"
+  },
+  "new_theorem_candidates": [
+    "KuuOSR101.replace_fields_commute",
+    "KuuOSR101.cache_replacement_alias",
+    "KuuOSR101.merge_coverage_commute",
+    "KuuOSR101.merge_cover_left",
+    "KuuOSR101.coverage_append",
+    "KuuOSR101.select_after_replace",
+    "KuuOSR101.apply_fields_exact",
+    "KuuOSR101.apply_fields_append",
+    "KuuOSR101.apply_fields_same_coverage",
+    "KuuOSR101.apply_batches_commute",
+    "KuuOSR101.full_coverage_reference",
+    "KuuOSR101.coverage_mask_complete_iff",
+    "KuuOSR101.packet_mask_select_coverage",
+    "KuuOSR101.schedule_accept_iff",
+    "KuuOSR101.actual_schedule_accept_iff"
+  ],
+  "expected_comparison_count": 16,
+  "expected_comparison_names": [
+    "empty_schedule_identity",
+    "pairwise_commutation_matrix",
+    "all_twenty_four_orders",
+    "coverage_normal_form_matrix",
+    "acceptance_coverage_matrix",
+    "cache_alias_same_endpoint",
+    "duplicates_same_coverage",
+    "batch_order_commutes",
+    "missing_unit_rejected",
+    "cover_only_defective_unit",
+    "same_coverage_full_reference",
+    "priority_not_implied_by_commutation",
+    "different_reference_noncommutation",
+    "valid_schedule_stable",
+    "blocked_schedule_stable",
+    "actual_schedule_repair"
+  ],
+  "files": [
+    {
+      "name": "codeai_registry_repair_coverage_v1.lean",
+      "sha256": "434a537351294685b405a2958607720bbc43dcc34959a84bda0db79f31322db5",
+      "bytes": 8461
+    },
+    {
+      "name": "codeai_registry_repair_coverage_v1_tests.lean",
+      "sha256": "8677547e9f4b5b17abc2761ef5661f720ddf3656f5596d58f31eaebeff5b81ca",
+      "bytes": 5748
+    }
+  ],
+  "fixed_scope": {
+    "canonical_head": "a316e66f8a3a3f8dca2ae5177e4f04e7cc1dd063",
+    "canonical_tree": "c6686a052dd0b26728e1d784520db5d07f965784",
+    "lean": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib": "5450b53e5ddc75d46418fabb605edbf36bd0beb6",
+    "standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "expected_after_all_gates_pass": {
+    "cumulative_audits": 683,
+    "complete_proofs": 584,
+    "new_mcp": 15,
+    "reused_mcp": 668
+  },
+  "retained_failure_directories": [
+    "r82-r1-failure",
+    "r87-r1-failure",
+    "r88-r1-failure",
+    "r89-r1-failure",
+    "r89-r2-failure",
+    "r90-r1-failure",
+    "r91-r1-failure",
+    "r91-r2-failure",
+    "r92-r1-failure",
+    "r94-r1-failure",
+    "r94-r2-failure",
+    "r95-r1-failure",
+    "r98-r1-failure",
+    "r99-r1-failure"
+  ],
+  "authority": {
+    "external_authentication": false,
+    "action_authority": false,
+    "runtime_complexity_proved": false,
+    "live_registry_writes": false,
+    "current_main_certification_transferred": false,
+    "proof_authority": false,
+    "automatic_recovery_authority": false,
+    "external_byte_codec_proved": false,
+    "all_faults_enumerated": false,
+    "repair_authority": false,
+    "first_obligation_sufficient": false,
+    "globally_minimal_edit_set_proved": false,
+    "global_termination_proved": false,
+    "monotone_progress_proved": false
+  },
+  "required_direct_references": {
+    "KuuOSR101.coverage_append": [
+      "KuuOSR101.merge_cover_left"
+    ],
+    "KuuOSR101.apply_fields_exact": [
+      "KuuOSR101.select_after_replace"
+    ],
+    "KuuOSR101.apply_fields_same_coverage": [
+      "KuuOSR101.apply_fields_exact"
+    ],
+    "KuuOSR101.apply_batches_commute": [
+      "KuuOSR101.coverage_append",
+      "KuuOSR101.merge_coverage_commute",
+      "KuuOSR101.apply_fields_append",
+      "KuuOSR101.apply_fields_same_coverage"
+    ],
+    "KuuOSR101.full_coverage_reference": [
+      "KuuOSR101.apply_fields_exact"
+    ],
+    "KuuOSR101.schedule_accept_iff": [
+      "KuuOSR96.mask_complete_iff_packet_check",
+      "KuuOSR101.apply_fields_exact",
+      "KuuOSR101.packet_mask_select_coverage",
+      "KuuOSR101.coverage_mask_complete_iff"
+    ],
+    "KuuOSR101.actual_schedule_accept_iff": [
+      "KuuOSR101.schedule_accept_iff"
+    ]
+  },
+  "parent_source_pins": {
+    "scripts/lean_probes/codeai_registry_exact_repair_count_v1.lean": "6c02718ccedbab08fbbf8423fc66ac634b2f3583e80417fff7c02ed41ed6a3ba",
+    "scripts/lean_probes/codeai_registry_exact_repair_count_v1_tests.lean": "67c175b7c26f7572fdefa6bde88da4ccbdf4d6e922ed835ef5085b7fcef05da3",
+    "scripts/lean_probes/R100_candidate_manifest.json": "154dd2caf52b815cab9bad1f9fed144d558fd9d7723e934d7c168f09e7d56078",
+    "scripts/check_codeai_olean_registry_exact_repair_count_v1_r100.py": "ab010b5b5a1b6863ff821650bd047cf79421cdfb5900a1172f2a8732d8c60886",
+    ".github/workflows/codeai-olean-registry-exact-repair-count-v1-r100.yml": "0b9bf03bc51405ba7dc47ded4f84fea27eff16595f5150ea4cd5fa3bd412ea15"
+  },
+  "parent_observation": {
+    "method": "GitHub MCP workflow/run, both jobs and decoded logs, artifacts and exact Git tree",
+    "workflow_completed_at": "2026-11-29T10:48:50Z",
+    "independent_marker": "R100_INDEPENDENT_EXACT_REPAIR_COUNT_GREEN",
+    "artifact_archive_bytes_rehashed_locally": false,
+    "parent_olean_executed_locally": false
+  },
+  "scope_note": "R101 same-reference replacement schedules normalize by four-block coverage, including cache aliases and duplicates. Equal coverage implies equal output; accepted iff coverage includes every originally mismatching block. Comparison controls retain distinct-reference noncommutation and failure to meet diagnostic priority. No arbitrary cross-context gluing, general execution history independence, global minimum edits, runtime complexity, live writes, or action authority is asserted.",
+  "direct_references_status": "SOURCE_CANDIDATES_REQUIRE_KERNEL_AUDIT"
+}
