@@ -1027,3 +1027,5 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 - #423 CBETA T1564 38a22–23 L3374–75、青目38a28–38b06 L3380–88（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.10 L1214–15、Prasannapadā PP252 L5428–31。直接照合済。cāmṛtaḥ / vāmṛtaḥ の異読を保持。
 
 - #424 CBETA T1564 38a24–25 L3376–77、青目38b02–04 L3383–85（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.11 L1216–17、Prasannapadā PP253 L5438–46。直接照合済。受果表現の pratisaṃvedayed / paribhogaḥ および残存・断絶分岐を区別。
+
+- #425 CBETA T1564 38a26–27 L3378–79、青目38b04–06 L3385–88（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.12 L1219–20、Prasannapadā PP253 L5447–54。直接照合済。漢訳亦と vā（vāśabdo vikalpe）の選言を区別。
