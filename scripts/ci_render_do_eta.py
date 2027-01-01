@@ -4,7 +4,9 @@
 After binding the new draft's inputs and declarations, run
 python3 scripts/ci_render_do_eta.py draft.yml > new.yml
 Review the diff before committing. No runtime dependency on this generator.
-The input must follow the DO eta v20 R3 workflow layout. This is a renderer,
+Use a v20 R3 draft or the pinned PrimeDiagonal R3 two-runner layout.
+For the latter, certify is the final gate. Require both proof jobs and certify.
+This is a renderer,
 not an authority for any digest, candidate, runner or proof.
 """
 from pathlib import Path
@@ -176,8 +178,88 @@ def bounded_jobs(text):
     return out
 
 
+def parallel_eta(text):
+    """Render the pinned two-runner DO eta layout. Only the receipt joins the jobs."""
+    header, jobs = text.split("jobs:\n", 1)
+    if re.findall(r"(?m)^  ([\w-]+):$", jobs) != ["sandbox", "independent"]:
+        raise ValueError("unexpected job graph")
+    first, second = jobs.split("  independent:\n    needs: sandbox\n")
+    upload = "      - name: Preserve actual success or failure evidence\n"
+    bind = "      - name: Bind distinct runner and compare independent records\n"
+    runner, receipt = second.split(bind)
+    compare, publish = receipt.split(upload)
+    outputs = first.split("  sandbox:\n", 1)[1].split("    runs-on:", 1)[0]
+    if outputs != ("    outputs:\n      digest: ${{ steps.evidence.outputs.artifact-digest }}\n"
+                   "      artifact: ${{ steps.evidence.outputs.artifact-id }}\n"):
+        raise ValueError("missing artifact outputs")
+    evidence = upload + "        id: evidence\n" + publish
+    if not first.endswith(evidence) or first != "  sandbox:\n" + outputs + runner + evidence:
+        raise ValueError("verification jobs differ")
+    for marker in ('a["conclusion"]=="success"', 'a["runner_id"]!=b["runner_id"]',
+                   'h==os.environ["ZIP_DIGEST"]', 'z.read(n)==(out/n).read_bytes()',
+                   'needs.sandbox.outputs.artifact', 'needs.sandbox.outputs.digest',
+                   'assert axes(v["axioms"])', 'lake -KleanArgs=-DwarningAsError=true',
+                   'grep -Fxq \'restored=true\'', 'uses: actions/upload-artifact@v7',
+                   'github.run_attempt', 'github.job'):
+        if marker not in text:
+            raise ValueError("missing guard: " + marker)
+    base, = re.findall(r'(?m)^          test "\$\(git -C proposal rev-parse HEAD\^\)" = ([a-f0-9]{40})$', runner)
+    # A verified exact-parent build supersedes a historical additive overlay.
+    # A miss must still execute the original pinned fallback, including its checks.
+    hook = '            gh api "repos/$GITHUB_REPOSITORY/actions/runs/'
+    if runner.count(hook) != 1 or 'export GITHUB_OUTPUT="$gate/output"' not in runner:
+        raise ValueError("unexpected restore layout")
+    exact = '''            if GITHUB_SHA=BASE GITHUB_OUTPUT="$gate/exact" \\
+              python3 scripts/ci_verified_lean_project_cache_v1.py restore --base BASE \\
+              >"$out/exact-parent.log" 2>&1 &&
+              grep -Fxq 'restored=true' "$gate/exact" &&
+              grep -Fq KUUOS_VERIFIED_LEAN_PROJECT_RESTORED "$out/exact-parent.log"; then
+              cat "$out/exact-parent.log"
+              cat "$gate/exact" > "$gate/output"
+              echo "DO_ETA_EXACT_PARENT BASE"
+              exit 0
+            fi
+            echo "DO_ETA_PINNED_FALLBACK"
+            test ! -e .lake/build
+'''.replace("BASE", base)
+    runner = runner.replace(hook, exact + hook)
+    # Compare in a fresh job after both successful uploads. Extract only the
+    # evidence read by the existing comparison; never execute artifact contents.
+    env = '''          INDEPENDENT_ID: ${{ needs.independent.outputs.artifact }}
+          INDEPENDENT_DIGEST: ${{ needs.independent.outputs.digest }}
+'''
+    compare = compare.replace("        run: |\n", env + "        run: |\n", 1)
+    jobs_api = '          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/'
+    if compare.count(jobs_api) != 1:
+        raise ValueError("unexpected receipt layout")
+    download = '''          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$INDEPENDENT_ID/zip" > "$RUNNER_TEMP/verification.zip"
+          python3 - <<'PY'
+          import hashlib, os, zipfile
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          path = root / "verification.zip"
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == os.environ["INDEPENDENT_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(path) as z:
+              assert z.testzip() is None and len(z.namelist()) == len(set(z.namelist()))
+              for name in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean lean-version.log direct-axioms.json direct-receipt.json closure.txt mcp-axioms.json lake-replay-scope.json lake.olean candidate.olean parent-olean.sha256".split():
+                  (root / "do-eta" / name).write_bytes(z.read(name))
+          PY
+'''
+    compare = compare.replace(jobs_api, download + jobs_api)
+    compare = compare.replace('a["conclusion"]=="success"', 'a["conclusion"]==b["conclusion"]=="success"')
+    join = ("  certify:\n    needs: [sandbox, independent]\n    runs-on: ubuntu-24.04\n"
+            "    permissions:\n      actions: read\n    timeout-minutes: 10\n    steps:\n")
+    return (header + "jobs:\n" + "".join("  " + name + ":\n" + outputs + runner + evidence
+                                         for name in ("sandbox", "independent"))
+            + join + bind + compare + upload + publish)
+
+
+
 def prepare(text):
     """Accept either the original draft or an already pinned two-checkout conversion."""
+    if "ETA_RESTORE_GATE" in text and "ZIP_DIGEST:" in text:
+        return parallel_eta(text)
     if "      - name: Materialize exact first parent" not in text:
         text = render(text)
     return bounded_jobs(text)

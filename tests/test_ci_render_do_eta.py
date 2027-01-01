@@ -145,3 +145,83 @@ class BoundedEtaTests(unittest.TestCase):
                 run = subprocess.run(["bash","-c",shell],env=env,cwd=root,timeout=8,capture_output=True)
                 self.assertEqual(run.returncode==0,ok,run.stderr)
                 self.assertEqual(Path(root,"out").exists(),ok)
+
+
+class ParallelEtaTests(unittest.TestCase):
+    def template(self):
+        outputs = """    outputs:
+      digest: ${{ steps.evidence.outputs.artifact-digest }}
+      artifact: ${{ steps.evidence.outputs.artifact-id }}
+"""
+        runner = """    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          test "$(git -C proposal rev-parse HEAD^)" = BASE
+          echo ETA_RESTORE_GATE
+            export GITHUB_OUTPUT="$gate/output"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/1"
+          grep -Fxq 'restored=true' "$gate/output"
+          lake -KleanArgs=-DwarningAsError=true build Module
+          assert axes(v["axioms"])
+""".replace("BASE", "a"*40)
+        bind = """      - name: Bind distinct runner and compare independent records
+        env:
+          ZIP_DIGEST: ${{ needs.sandbox.outputs.digest }}
+          ZIP_ID: ${{ needs.sandbox.outputs.artifact }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs"
+          assert a["conclusion"]=="success"
+          assert a["runner_id"]!=b["runner_id"]
+          assert h==os.environ["ZIP_DIGEST"]
+          assert z.read(n)==(out/n).read_bytes()
+"""
+        upload = """      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: proof-${{ github.job }}-${{ github.run_attempt }}
+"""
+        return ("jobs:\n  sandbox:\n" + outputs + runner +
+                upload.replace("        if:", "        id: evidence\n        if:") +
+                "  independent:\n    needs: sandbox\n" + runner + bind + upload)
+
+    def test_parallel_receipt(self):
+        result = ci.prepare(self.template())
+        proofs, compare = result.split("  certify:\n")
+        self.assertNotIn("needs:", proofs)
+        self.assertEqual(proofs.count("id: evidence"), 2)
+        self.assertEqual(proofs.count("DO_ETA_EXACT_PARENT"), 2)
+        self.assertIn("needs: [sandbox, independent]", compare)
+        self.assertIn('a["conclusion"]==b["conclusion"]=="success"', compare)
+        for job in ("independent", "sandbox"):
+            self.assertIn("needs."+job+".outputs.digest", compare)
+            self.assertIn("needs."+job+".outputs.artifact", compare)
+        self.assertIn('a["runner_id"]!=b["runner_id"]', compare)
+        self.assertIn('z.read(n)==(out/n).read_bytes()', compare)
+        self.assertIn('os.environ["INDEPENDENT_DIGEST"]', compare)
+
+    def test_reject_drift(self):
+        for old in ('a["runner_id"]!=b["runner_id"]', 'id: evidence', "build Module",
+                    'h==os.environ["ZIP_DIGEST"]', 'z.read(n)==(out/n).read_bytes()'):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                ci.prepare(self.template().replace(old,"unexpected",1))
+
+    def test_exact_cache_must_be_verified(self):
+        fast = ci.prepare(self.template())
+        part = fast.split('export GITHUB_OUTPUT="$gate/output"\n',1)[1].split('            gh api',1)[0]
+        for output, marker, status, hit in [
+                ("restored=true", True, 0, True), ("restored=false", True, 0, False),
+                ("restored=true", False, 0, False), ("restored=true", True, 1, False)]:
+            with tempfile.TemporaryDirectory() as root:
+                path = Path(root)/"scripts"
+                path.mkdir()
+                log = "KUUOS_VERIFIED_LEAN_PROJECT_RESTORED" if marker else "MISS"
+                (path/"ci_verified_lean_project_cache_v1.py").write_text(
+                    "import os,sys\nassert os.environ['GITHUB_SHA']==sys.argv[-1]=='"+"a"*40+"'\n"
+                    "open(os.environ['GITHUB_OUTPUT'],'w').write('"+output+"\\n')\n"
+                    "print('"+log+"')\nsys.exit("+str(status)+")\n")
+                result = subprocess.run(["bash","-ec",'gate=$PWD; out=$PWD\n'+part],
+                                        cwd=root, text=True, capture_output=True, check=True)
+                self.assertEqual("DO_ETA_EXACT_PARENT" in result.stdout,hit)
+                self.assertEqual("DO_ETA_PINNED_FALLBACK" in result.stdout,not hit)
+                self.assertEqual((Path(root)/"output").exists(),hit)
