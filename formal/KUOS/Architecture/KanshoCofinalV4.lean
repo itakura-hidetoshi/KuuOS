@@ -224,7 +224,7 @@ open KUOS.Architecture.QiC60KanV7128
 open KUOS.Architecture.QiC60SharedEdgeV7120
 local notation "SphereGroup" => Additive (HomotopyGroup.Pi 2 (SSet.toTop.obj selectedV7120Nerve) selectedV7128Base)
 
-def sphereCode (x : SphereGroup) : Fn248 Bool
+noncomputable def sphereCode (x : SphereGroup) : Fn248 Bool
   | [] => selectedV7138Winding x
   | _::_ => 0
 
@@ -314,18 +314,18 @@ variable {K : Type u} [Category.{u} K] (J : GrothendieckTopology K)
 
 
 variable (U W Y : ((constructed J).out F).val ⟶ Z.val)
-local notation "H₄" => (universalHom J F Z).functor
+
 
 /-- Tested modification fibres of the existing universal Hom equivalence. -/
-theorem etaFibre (test : ((H₄).obj U ⟶ (H₄).obj W) → Prop) :
-    (∃! a : U ⟶ W, test ((H₄).map a)) ↔ ∃! b : (H₄).obj U ⟶ (H₄).obj W, test b := by
+theorem etaFibre (test : ((universalHom J F Z).functor.obj U ⟶ (universalHom J F Z).functor.obj W) → Prop) :
+    (∃! a : U ⟶ W, test ((universalHom J F Z).functor.map a)) ↔ ∃! b : (universalHom J F Z).functor.obj U ⟶ (universalHom J F Z).functor.obj W, test b := by
   constructor
   · rintro ⟨a,ha,ua⟩
-    refine ⟨(H₄).map a,ha,?_⟩
+    refine ⟨(universalHom J F Z).functor.map a,ha,?_⟩
     intro b hb
     obtain ⟨c,hc,_⟩ := uniqueLift J F Z U W b
     have e := ua c (by rw [hc]; exact hb)
-    exact hc.symm.trans (congrArg (fun z : U ⟶ W => (H₄).map z) e)
+    exact hc.symm.trans (congrArg (fun z : U ⟶ W => (universalHom J F Z).functor.map z) e)
   · rintro ⟨b,hb,ub⟩
     obtain ⟨a,ha,ua⟩ := uniqueLift J F Z U W b
     exact ⟨a,by rw [ha]; exact hb,fun c t => ua c (ub _ t)⟩
@@ -334,11 +334,11 @@ theorem etaFibre (test : ((H₄).obj U ⟶ (H₄).obj W) → Prop) :
 alone leaves an independent image condition. -/
 theorem etaDescent (cover : Function.Surjective π)
     (bound : ∀ e, p e ∈ layer (V e) (n e))
-    (read : ((H₄).obj U ⟶ (H₄).obj W) → I → A) (sep : Function.Injective read) :
-    (∃! a : U ⟶ W, fits π V n p (read ((H₄).map a))) ↔
+    (read : ((universalHom J F Z).functor.obj U ⟶ (universalHom J F Z).functor.obj W) → I → A) (sep : Function.Injective read) :
+    (∃! a : U ⟶ W, fits π V n p (read ((universalHom J F Z).functor.map a))) ↔
       (∀ e f, π e = π f → localRead V n p e = localRead V n p f) ∧
       (∀ b, fits π V n p b → b ∈ Set.range read) := by
-  rw [etaFibre J F Z U W (fun m => fits π V n p (read m))]
+  refine (etaFibre J F Z U W (fun m => fits π V n p (read m))).trans ?_
   constructor
   · rintro ⟨m,hm,_⟩
     have r := (fitsIff π V n p bound _).mp hm
@@ -353,9 +353,9 @@ theorem etaDescent (cover : Function.Surjective π)
     exact ⟨m,by rw [hm]; exact hb,fun c hc => sep ((u _ hc).trans hm.symm)⟩
 
 theorem etaComposition (a : U ⟶ W) (b : W ⟶ Y) (c : U ⟶ Y) :
-    (H₄).map a ≫ (H₄).map b = (H₄).map c ↔ a ≫ b = c := by
-  rw [← (H₄).map_comp]
-  exact ⟨fun h => (H₄).map_injective h,fun h => by rw [h]⟩
+    (universalHom J F Z).functor.map a ≫ (universalHom J F Z).functor.map b = (universalHom J F Z).functor.map c ↔ a ≫ b = c := by
+  rw [← (universalHom J F Z).functor.map_comp]
+  exact ⟨fun h => (universalHom J F Z).functor.map_injective h,fun h => by rw [h]⟩
 
 end Eta
 end Site
