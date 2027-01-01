@@ -1,0 +1,87 @@
+name: Kansho V5 optimum
+on:
+  push:
+    branches: [validation/kansho-v5-optimum-2bit]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          PYTHONHASHSEED=17 python3 - <<'PY'
+          from research.minimal_core.kansho_release.induction import Induction
+          from research.minimal_core.kansho_release.induction_trial import sample, independent
+          from research.minimal_core.kansho_release.deadline import risk
+          from research.minimal_core.kansho_release.direct import ProtectedBook
+          from collections import Counter
+          
+          def optimal(vertices, edges, mandatory):
+              # All partitions into <=4 labels, modulo relabeling. Costs are weighted by row pairs.
+              best=sum(edges.values())+1
+              tags={}
+              def visit(k,used,cost):
+                  nonlocal best
+                  if cost>=best:
+                      return
+                  if k==len(vertices):
+                      best=cost
+                      return
+                  a=vertices[k]
+                  for c in range(min(4,used+1)):
+                      added=0
+                      for b,d in tags.items():
+                          if c==d:
+                              pair=tuple(sorted((a,b)))
+                              if pair in mandatory:
+                                  break
+                              added+=edges[pair]
+                      else:
+                          tags[a]=c
+                          visit(k+1,max(c+1,used),cost+added)
+                          del tags[a]
+              visit(0,0,0)
+              assert best<=sum(edges.values())
+              return best
+          
+          total=Counter()
+          for seed in range(701,709):
+              bags=sample(seed,'C60',0,False)
+              ref=sample(seed,'C60',0,True)
+              assert bags==ref
+              s=Induction().learn(f'direct-{seed}-0',bags,lambda i,req:ref[i],budget=2)
+              model=ProtectedBook.learn(s)
+              c=Counter()
+              for view in sorted({r.view for r in s.rows}):
+                  rows=[r for r in s.rows if r.view==view]
+                  words=[r.words for r in rows]
+                  p=[independent(s.dictionary,w) for w in words]
+                  old=[s.packed(w) for w in words]
+                  new=[model.issue(w,tuple(range(len(s.dictionary)))) for w in words]
+                  e=Counter()
+                  must=set()
+                  for i,j in risk(rows):
+                      assert p[i]!=p[j]
+                      pair=tuple(sorted((p[i],p[j])))
+                      e[pair]+=1
+                      if old[i]!=old[j]:
+                          must.add(pair)
+                          assert new[i]!=new[j]
+                      c['lost']+=new[i]==new[j]
+                  vertices=sorted(set(p))
+                  c['rows']+=len(rows)
+                  c['pairs']+=sum(e.values())
+                  c['freeMin']+=optimal(vertices,e,set())
+                  c['safeMin']+=optimal(vertices,e,must)
+                  c['overFourBits']+=len(vertices)>16
+                  c['overThreeBits']+=len(vertices)>8
+                  c['overTwoBits']+=len(vertices)>4
+              print('SEED',seed,dict(c))
+              total.update(c)
+          print('OPTIMUM',dict(total))
+          PY
