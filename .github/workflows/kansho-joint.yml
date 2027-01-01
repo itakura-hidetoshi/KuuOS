@@ -1,0 +1,29 @@
+name: Joint Kansho V3 and Kan v7.251
+on:
+  push:
+    branches: [validation/kansho-induction-joint-4414]
+permissions:
+  contents: read
+jobs:
+  joint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 80
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git diff --exit-code HEAD^1 HEAD -- . ':!research/minimal_core/kansho_release/' ':!formal/KUOS/Architecture/KanshoInductionV3.lean' ':!.github/workflows/kansho-joint.yml'
+          git diff --exit-code 71758ca061f8a661086288f5840824a367d47801 HEAD -- . ':!formal/KUOS/Architecture/QiC60KanV7_251.lean' ':!.github/workflows/kansho-joint.yml'
+          test "$(git diff --name-only 71758ca061f8a661086288f5840824a367d47801 HEAD -- formal)" = formal/KUOS/Architecture/QiC60KanV7_251.lean
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/induction.py)" = 1b57b64b6e75704244566e50ffc9442b9d07014c
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/test_induction.py)" = 2fd2bc74d3a7cb594e456bd99b7eca567ca5f85e
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/induction_trial.py)" = 5ce4980705a8f7da2cf3823fcc95aee8c000d818
+          test "$(git rev-parse HEAD:formal/KUOS/Architecture/KanshoInductionV3.lean)" = 6302339dad1b4594e35f42659c672222a0a110f3
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/INDUCTION_V3.md)" = 317c12eb4d4f0eb484b571d7efae7c2f9335467a
+          test "$(git rev-parse HEAD:research/minimal_core/kansho_release/induction_v3.json)" = 57d011101957416fa469a9c9f88defaf4ca35306
+          if git grep -E '^import .*KanshoInductionV3|^import .*QiC60KanV7_251' -- formal; then exit 1; fi
+          python3 scripts/check_public_proof_roots.py
+          python3 -m unittest research.minimal_core.kansho_release.{test_blind,test_blind_session,test_language,test_deadline,test_induction}
+          python3 -m research.minimal_core.kansho_release.induction_trial | cmp - research/minimal_core/kansho_release/induction_v3.json
