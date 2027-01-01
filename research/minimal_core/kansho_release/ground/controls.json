@@ -1,0 +1,108 @@
+{
+  "GPT": "NO_DATA",
+  "extended": {
+    "extended_unresolved": 7,
+    "flat_unresolved": 12,
+    "learned": [
+      {
+        "gain": 1,
+        "meaning": "+CC",
+        "name": "R0",
+        "residual": 15,
+        "rhs": [
+          "C",
+          "C"
+        ]
+      },
+      {
+        "gain": 2,
+        "meaning": "+PCC",
+        "name": "R1",
+        "residual": 13,
+        "rhs": [
+          "P",
+          "R0"
+        ]
+      },
+      {
+        "gain": 1,
+        "meaning": "+PP",
+        "name": "R2",
+        "residual": 12,
+        "rhs": [
+          "P",
+          "P"
+        ]
+      },
+      {
+        "gain": 1,
+        "meaning": "+CCC",
+        "name": "R3",
+        "residual": 11,
+        "rhs": [
+          "C",
+          "R0"
+        ]
+      },
+      {
+        "gain": 1,
+        "meaning": "+PPP",
+        "name": "R4",
+        "residual": 10,
+        "rhs": [
+          "P",
+          "R2"
+        ]
+      },
+      {
+        "gain": 1,
+        "meaning": "+CCCC",
+        "name": "R5",
+        "residual": 9,
+        "rhs": [
+          "C",
+          "R3"
+        ]
+      },
+      {
+        "gain": 1,
+        "meaning": "+PPPP",
+        "name": "R6",
+        "residual": 8,
+        "rhs": [
+          "P",
+          "R4"
+        ]
+      },
+      {
+        "gain": 1,
+        "meaning": "+CCCCC",
+        "name": "R7",
+        "residual": 7,
+        "rhs": [
+          "C",
+          "R5"
+        ]
+      }
+    ]
+  },
+  "frozen": {
+    "cases": 20,
+    "empty": 108,
+    "empty_compiled": 640,
+    "empty_late": 0,
+    "empty_planning": 10633,
+    "fixed": 623,
+    "fixed_compiled": 640,
+    "fixed_late": 0,
+    "fixed_planning": 8955,
+    "grown": 640,
+    "grown_compiled": 640,
+    "grown_late": 0,
+    "grown_planning": 9012
+  },
+  "revision": {
+    "stale": 127,
+    "total": 256
+  }
+}

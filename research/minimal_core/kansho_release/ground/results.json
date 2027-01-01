@@ -1,0 +1,40 @@
+{
+  "di": {
+    "deletions": 80,
+    "frontiers": 32,
+    "stale": 21,
+    "states": 32
+  },
+  "methods": {
+    "baseline": 0,
+    "false_positive": 0,
+    "guarded_errors": 0,
+    "guarded_hits": 256,
+    "guarded_regressions": 0,
+    "learned": 256,
+    "negative_regressions": 256,
+    "negative_scans_new": 2176,
+    "negative_scans_old": 2176,
+    "pairs": 256,
+    "scans_new": 256,
+    "scans_old": 2176
+  },
+  "observe": {
+    "held": 20,
+    "majority_hits": 15,
+    "new_hits": 20,
+    "old_hold": 20,
+    "tests": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "random": {
+    "deletions": 1200,
+    "frontiers": 3200,
+    "stale": 132,
+    "states": 800
+  }
+}

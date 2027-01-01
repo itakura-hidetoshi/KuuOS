@@ -1,0 +1,11 @@
+{
+  "base": 104640,
+  "checks": 3840,
+  "decline": 3840,
+  "learned": 120960,
+  "local_decline": 0,
+  "local_late": 22080,
+  "local_total": 120960,
+  "method": "-CCPC",
+  "protected": 104640
+}

@@ -1,0 +1,120 @@
+{
+  "c60": {
+    "base": 108,
+    "binary": 406,
+    "binary_delay": 0,
+    "binary_guard": 640,
+    "nodes": 640,
+    "unary": 406,
+    "unary_delay": 0,
+    "unary_guard": 640,
+    "variable": 459,
+    "variable_delay": 0,
+    "variable_guard": 640
+  },
+  "cache": {
+    "-8": {
+      "built": 215,
+      "evict": 207,
+      "freeze": 1,
+      "hits": 105
+    },
+    "0": {
+      "built": 320
+    },
+    "20": {
+      "built": 20,
+      "hits": 300
+    },
+    "8": {
+      "built": 320,
+      "evict": 312
+    }
+  },
+  "gpt": "NO_DATA",
+  "local": {
+    "covered": 64,
+    "singleton_misses": 34
+  },
+  "proof": {
+    "base": 142,
+    "binary": 234,
+    "binary_delay": 7,
+    "binary_guard": 259,
+    "nodes": 259,
+    "unary": 234,
+    "unary_delay": 7,
+    "unary_guard": 259,
+    "variable": 217,
+    "variable_delay": 9,
+    "variable_guard": 259
+  },
+  "protection": {
+    "changed": 46,
+    "examined": 193,
+    "stale": 170
+  },
+  "rules": [
+    [
+      0,
+      0,
+      [
+        2
+      ],
+      2
+    ],
+    [
+      0,
+      0,
+      [
+        0,
+        1,
+        2
+      ],
+      65
+    ],
+    [
+      0,
+      1,
+      [
+        2,
+        6,
+        8
+      ],
+      144
+    ],
+    [
+      0,
+      0,
+      [
+        10
+      ],
+      2
+    ]
+  ],
+  "shift": {
+    "built": 229,
+    "evict": 221,
+    "freeze": 2,
+    "hits": 91,
+    "thaw": 1
+  },
+  "trace": [
+    [
+      360,
+      0
+    ],
+    [
+      240,
+      0
+    ],
+    [
+      120,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ]
+}

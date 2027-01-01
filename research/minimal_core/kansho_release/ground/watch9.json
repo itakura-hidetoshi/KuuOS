@@ -1,0 +1,38 @@
+{
+  "c60": {
+    "accepted": 56,
+    "admissible": 20,
+    "largest_required_extra_slots": 0,
+    "lost_by_intersection": 169,
+    "overload": 0,
+    "protected": 189,
+    "tasks": 20,
+    "trials": 80,
+    "unsafe_after_erasure": 10
+  },
+  "cycle_orders": 576,
+  "live_gpt": "NO_DATA",
+  "proof": {
+    "accepted": 148,
+    "admissible": 56,
+    "largest_required_extra_slots": 1,
+    "lost_by_intersection": 80,
+    "overload": 10,
+    "protected": 177,
+    "tasks": 66,
+    "trials": 264,
+    "unsafe_after_erasure": 4
+  },
+  "recorded": {
+    "bank_nodes": 40259,
+    "events": 381,
+    "examined": 867,
+    "lost": 320,
+    "new": 447,
+    "reopened": 325
+  },
+  "signs": {
+    "directional": 480,
+    "stable": 32
+  }
+}
