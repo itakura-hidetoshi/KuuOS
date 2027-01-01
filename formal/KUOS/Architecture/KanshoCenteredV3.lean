@@ -252,6 +252,74 @@ theorem kanLog {X N R : Type} (log : X → Set (N × R)) (read : X → Fn248 D)
   protectLog (layer (boundary D)) (layer (boundary D)) (AddMonoidHom.id _ + boundary D)
     (bottomZero _) (layerReflect _) log read 2 (fun x => kanDepth (read x)) old
 
+/-- With a chosen local vertex the initial vector is unique modulo boundaries.
+The choice is local, and no invariant choice over all vertices is made. -/
+theorem kanUnique (a : D) (f : Fn248 D) :
+    ∃! p : Fn248 D, (∀ l, p l = faces248 p (a::l)) ∧
+      ∃ g, f = p + faces248 g := by
+  let p : Fn248 D := fun l => faces248 f (a::l)
+  have eq (z : Fn248 D) (h : ∃ g, f = z + faces248 g) : faces248 f = faces248 z := by
+    obtain ⟨g,hg⟩ := h
+    change boundary D f = boundary D z
+    rw [hg,map_add,show boundary D (faces248 g) = 0 from selectedV7248D2 g,add_zero]
+  have ep : ∃ g, f = p + faces248 g := ⟨fun l => f (a::l),kanSplit a f⟩
+  refine ⟨p,⟨fun l => congrFun (eq p ep) (a::l),ep⟩,?_⟩
+  intro z hz
+  funext l
+  exact (hz.1 l).trans (congrFun (eq z hz.2).symm (a::l))
+
+theorem kanInitial (a : D) (p : Fn248 D)
+    (fixed : ∀ l, p l = faces248 p (a::l)) (nz : p ≠ 0) :
+    primitive (boundary D) 1 p := by
+  apply (kanPrimitive p).mpr
+  intro h
+  apply nz
+  funext l
+  exact (fixed l).trans (congrFun h (a::l))
+
+theorem kanMiddle (a : D) (f : Fn248 D) :
+    f ∈ center (boundary D) 0 ↔ ∃ g, f = faces248 g := by
+  constructor
+  · intro hf
+    have closed : faces248 f = 0 := by
+      have q := lowerTwo (boundary D) 0 f hf
+      change boundary D f ∈ center (boundary D) (-(2 : ℤ)) at q
+      rw [(centerBounds (boundary D) 2 kanDepth).1] at q
+      exact AddSubgroup.mem_bot.mp q
+    refine ⟨fun l => f (a::l), ?_⟩
+    have e := kanSplit a f
+    rw [closed] at e
+    exact e.trans (zero_add (faces248 (fun l => f (a::l))))
+  · rintro ⟨g,rfl⟩
+    exact centerTerm (boundary D) 0 1 1 (by decide) g (kanDepth g)
+
+theorem kanMiddleLow (a : D) :
+    center (boundary D) 0 = center (boundary D) (-1) := by
+  refine le_antisymm ?_ (centerMono (boundary D) (by decide : (-1 : ℤ) ≤ 0))
+  intro f hf
+  obtain ⟨g,rfl⟩ := (kanMiddle a f).mp hf
+  exact centerTerm (boundary D) (-1) 1 1 (by decide) g (kanDepth g)
+
+theorem kanTransport {E : Type} (r : D → E) (f : Fn248 E) (l : List D) :
+    (f + faces248 f) (l.map r) =
+      ((fun t : List D => f (t.map r)) + faces248 (fun t => f (t.map r))) l := by
+  simp only [Pi.add_apply]
+  rw [selectedV7248Map r l f (fun t => f (t.map r)) (fun _ _ => rfl)]
+
+theorem kanActions (γ : Path selectedV7128Base selectedV7128Base) :
+    ∃ r : Bool → Bool, Function.Bijective r ∧
+      (∀ b, selectedV7131Sheet (r b) =
+        selectedV7131Cover.monodromy (Path.Homotopic.Quotient.mk γ) (selectedV7131Sheet b)) ∧
+      ∀ f : Fn248 Bool, ∀ l : List Bool, (f + faces248 f) (l.map r) =
+        ((fun t : List Bool => f (t.map r)) + faces248 (fun t => f (t.map r))) l := by
+  let e := Equiv.ofBijective selectedV7131Sheet selectedV7131Sheets
+  let u := selectedV7131Cover.monodromy (Path.Homotopic.Quotient.mk γ)
+  have b : Function.Bijective u := selectedV7131Cover.monodromy_bijective (Path.Homotopic.Quotient.mk γ)
+  refine ⟨fun x => e.symm (u (e x)), e.symm.bijective.comp (b.comp e.bijective), ?_, ?_⟩
+  · intro x
+    exact e.apply_symm_apply (u (e x))
+  · exact fun f l => kanTransport _ f l
+
 end Kan
 
 section Descent
@@ -346,6 +414,35 @@ theorem kanDescent (p : Panels (fun _ => Fn248 Bool)) :
   · rintro ⟨a,e,u⟩
     exact ⟨a,⟨h a,e⟩,fun b hb => u b hb.2⟩
 
+/-- Different encoders on neighboring panels need only agree after decoding.
+Finite scope of every sent value is checked locally. -/
+theorem panelChange (p : Panels (fun _ => A)) (V : Panels (fun _ => A →+ A))
+    (n : Panels (fun _ => ℕ)) (bound : ∀ f c h, p f c h ∈ layer (V f c h) (n f c h)) :
+    compatiblePanels (A := fun _ => A) (fun f c h => decode (V f c h) (n f c h) (p f c h)) ↔
+    ∃! a : Link → A, ∀ f c h, a c ∈ layer (V f c h) (n f c h) ∧
+      a c + V f c h (a c) = p f c h := by
+  let q : Panels (fun _ => A) := fun f c h => decode (V f c h) (n f c h) (p f c h)
+  have iffA (a : Link → A) : panelsOf a = q ↔
+      ∀ f c h, a c ∈ layer (V f c h) (n f c h) ∧ a c + V f c h (a c) = p f c h := by
+    constructor
+    · intro e f c h
+      have t : a c = q f c h := congrFun (congrFun (congrFun e f) c) h
+      rw [t]
+      exact recoverAt _ _ _ (bound f c h)
+    · intro e
+      funext f c h
+      have z := e f c h
+      change a c = decode (V f c h) (n f c h) (p f c h)
+      rw [← z.2]
+      exact ((decodeIff _ _ _).mpr z.1).symm
+  change compatiblePanels q ↔ _
+  rw [starDescent]
+  constructor
+  · rintro ⟨a,e,u⟩
+    exact ⟨a,(iffA a).mp e,fun b hb => u b ((iffA b).mpr hb)⟩
+  · rintro ⟨a,e,u⟩
+    exact ⟨a,(iffA a).mpr e,fun b hb => u b ((iffA b).mp hb)⟩
+
 end Descent
 
 #print axioms powerMove
@@ -370,10 +467,17 @@ end Descent
 #print axioms kanStrings
 #print axioms sheetRead
 #print axioms kanLog
+#print axioms kanUnique
+#print axioms kanInitial
+#print axioms kanMiddle
+#print axioms kanMiddleLow
+#print axioms kanTransport
+#print axioms kanActions
 #print axioms recoverAt
 #print axioms finiteFaithful
 #print axioms panelDescent
 #print axioms panelObstruction
 #print axioms panelQuestions
 #print axioms kanDescent
+#print axioms panelChange
 end KUOS.Architecture.KanshoCenteredV3
