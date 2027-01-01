@@ -1,0 +1,34 @@
+name: Kansho recovery DI
+on:
+  push:
+    branches: [research/kansho-r85di-recovery-20261230]
+    paths: [.github/workflows/kansho-di-3.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          name=lean-4.30.0-rc2-linux
+          curl --retry 3 -fsSL "https://github.com/leanprover/lean4/releases/download/v4.30.0-rc2/$name.tar.zst" -o lean.tar.zst
+          echo '5b51625f154f0a13b37bd892f1d95f79e9fd5b9f0d095b4126215ee2bc8dbe86  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          "$name/bin/lean" research/minimal_core/kansho_release/Recovery3.lean | tee proof.log
+          test "$(grep -c 'axioms' proof.log)" = 4
+          if grep -E 'sorry|error:|warning:' proof.log; then exit 1; fi
+          sha256sum dcg-names.txt
+          python -m research.minimal_core.kansho_release.recovery_di3 ${{ matrix.role }} | tee trial.json
+          sha256sum trial.json

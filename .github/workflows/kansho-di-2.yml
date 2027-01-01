@@ -1,0 +1,26 @@
+name: Kansho recovery DI
+on:
+  push:
+    branches: [research/kansho-r85di-recovery-20261230]
+    paths: [.github/workflows/kansho-di-2.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [sandbox, independent]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+      - run: |
+          set -euo pipefail
+          python -m research.minimal_core.kansho_release.recovery_di ${{ matrix.role }} | tee trial.json
+          sha256sum trial.json
