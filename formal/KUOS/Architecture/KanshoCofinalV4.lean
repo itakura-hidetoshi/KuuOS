@@ -355,7 +355,7 @@ theorem etaDescent (cover : Function.Surjective π)
 theorem etaComposition (a : U ⟶ W) (b : W ⟶ Y) (c : U ⟶ Y) :
     (universalHom J F Z).functor.map a ≫ (universalHom J F Z).functor.map b = (universalHom J F Z).functor.map c ↔ a ≫ b = c := by
   rw [← (universalHom J F Z).functor.map_comp]
-  exact ⟨fun h => (universalHom J F Z).functor.map_injective h,fun h => by rw [h]⟩
+  exact ⟨fun h => (universalHom J F Z).functor.map_injective h,fun h => congrArg (fun z : U ⟶ Y => (universalHom J F Z).functor.map z) h⟩
 
 end Eta
 end Site
