@@ -1001,3 +1001,5 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 - #410 CBETA T1564 36c01–02 L3233–34・36c15–17 L3247–49 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.8–9a L1175–79; Prasannapadā L5295–5309, 26.9後半は次の漢訳偈。直接取得済み。
 
 - #411 CBETA T1564 36c03–04 L3235–36・36c15–17 L3247–49 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.9 L1178–79; Prasannapadā L5304–09, kevala・evam・duḥkhaskandhaの注釈を根本偈から区別。直接取得済み。
+
+- #412 CBETA T1564 36c05–06 L3237–38・36c17–19 L3249–51 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.10 L1181–82; Prasannapadā L5311–18。根本偈と月称釈の語形差、輪廻を生じる諸行と普通の行為を区別。直接取得済み。
