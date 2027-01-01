@@ -128,6 +128,15 @@ theorem topTest (comm : ∀ i x, P i (T x) = T (P i x))
     rw [a,powerAdd,← commute,(kernelPower T m u).mp hu,map_zero,zero_add,powerMove]
     exact (kernelPower T (m+1) _).mp (height m v)
 
+/-- On Z/4 doubling has square zero. A primitive generator cannot be
+selected by an additive projector that kills the lower layer. -/
+theorem noHeadSection (q : ZMod 4 →+ ZMod 4)
+    (low : q (2 : ZMod 4) = 0) (lift : q 1 + q 1 = 2) : False := by
+  have e : (1 : ZMod 4) + 1 = 2 := by decide
+  have t := map_add q 1 1
+  rw [e,low,lift] at t
+  exact (by decide : (0 : ZMod 4) ≠ 2) t
+
 end Direct
 
 section Integral
@@ -206,6 +215,7 @@ section Image
 variable {A I E M : Type} [AddCommGroup A] (π : E → I) (V : E → A →+ A) (n : E → ℕ) (p : E → A)
   (read : M → I → A) (back : (I → A) → M)
 
+omit [AddCommGroup A] in
 theorem imageFixed (left : Function.LeftInverse back read) (b : I → A) :
     b ∈ Set.range read ↔ read (back b) = b := by
   constructor
@@ -213,6 +223,7 @@ theorem imageFixed (left : Function.LeftInverse back read) (b : I → A) :
     exact congrArg read (left x)
   · exact fun h => ⟨_,h⟩
 
+omit [AddCommGroup A] in
 /-- Binary signatures in a frozen finite catalogue. A split decoder is
 not needed: an empty catalogue simply has no accepting row. -/
 theorem imageCount [Fintype M] [DecidableEq A] [Fintype I]
@@ -325,12 +336,14 @@ theorem probeComp (m : U ⟶ W) (l : W ⟶ Y) (X : F ⟶ Z.val) (a : X ⟶ (univ
     probeOf J F Z U Y (m ≫ l) X a =
       probeOf J F Z W Y l X (probeOf J F Z U W m X a) := by
   unfold probeOf
-  rw [(universalHom J F Z).functor.map_comp,Category.assoc]
+  exact (congrArg (fun t : (universalHom J F Z).functor.obj U ⟶ (universalHom J F Z).functor.obj Y => a ≫ t)
+    ((universalHom J F Z).functor.map_comp m l)).trans (Category.assoc a _ _).symm
 
 theorem probeIdentity (X : F ⟶ Z.val) (a : X ⟶ (universalHom J F Z).functor.obj U) :
     probeOf J F Z U U (𝟙 U) X a = a := by
   unfold probeOf
-  rw [(universalHom J F Z).functor.map_id,Category.comp_id]
+  exact (congrArg (fun t : (universalHom J F Z).functor.obj U ⟶ (universalHom J F Z).functor.obj U => a ≫ t)
+    ((universalHom J F Z).functor.map_id U)).trans (Category.comp_id a)
 
 theorem probeSquare (B : ((constructed J).out F).val ⟶ Z.val)
     (f : U ⟶ W) (g : W ⟶ Y) (h : U ⟶ B) (k : B ⟶ Y) :
@@ -354,6 +367,7 @@ end Eta
 #print axioms directCriterion
 #print axioms unboundedDirect
 #print axioms topTest
+#print axioms noHeadSection
 #print axioms ticketLaw
 #print axioms ticketUnique
 #print axioms ticketAdd
