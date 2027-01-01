@@ -284,7 +284,8 @@ theorem kanMiddle (a : D) (f : Fn248 D) :
     have closed : faces248 f = 0 := by
       have q := lowerTwo (boundary D) 0 f hf
       change boundary D f ∈ center (boundary D) (-(2 : ℤ)) at q
-      rw [(centerBounds (boundary D) 2 kanDepth).1] at q
+      have low : center (boundary D) (-(2 : ℤ)) = ⊥ := (centerBounds (boundary D) 2 kanDepth).1
+      rw [low] at q
       exact AddSubgroup.mem_bot.mp q
     refine ⟨fun l => f (a::l), ?_⟩
     have e := kanSplit a f
