@@ -999,3 +999,5 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 - #409 CBETA T1564 36b28–29 L3230–31・36c14–15 L3246–47 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.6b/26.7 L1171–73; Prasannapadā L5287–97, 26.8前半の五蘊の説明を参照。直接取得済み。
 
 - #410 CBETA T1564 36c01–02 L3233–34・36c15–17 L3247–49 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.8–9a L1175–79; Prasannapadā L5295–5309, 26.9後半は次の漢訳偈。直接取得済み。
+
+- #411 CBETA T1564 36c03–04 L3235–36・36c15–17 L3247–49 (fixed 1f673e067a67d5fb6e43c7295a76566258dfe65f); GRETIL MMK 26.9 L1178–79; Prasannapadā L5304–09, kevala・evam・duḥkhaskandhaの注釈を根本偈から区別。直接取得済み。
