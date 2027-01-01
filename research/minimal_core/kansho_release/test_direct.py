@@ -42,3 +42,11 @@ class DirectTests(unittest.TestCase):
             book.restore((("b",1),1,0))
         with self.assertRaises(ValueError):
             Book.learn(snap,2)
+
+    def test_incumbent(self):
+        from .direct import assign
+        edges=[(0,1),(1,2)]
+        self.assertEqual(assign(3,2,edges,(0,1,1),0),(0,1,1))
+        c=assign(3,2,edges,(0,1,1))
+        self.assertNotEqual(c[0],c[1])
+        self.assertNotEqual(c[1],c[2])
