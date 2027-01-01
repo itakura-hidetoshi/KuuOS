@@ -324,11 +324,11 @@ theorem etaFibre (test : ((universalHom J F Z).functor.obj U ⟶ (universalHom J
     refine ⟨(universalHom J F Z).functor.map a,ha,?_⟩
     intro b hb
     obtain ⟨c,hc,_⟩ := uniqueLift J F Z U W b
-    have e := ua c (by rw [hc]; exact hb)
+    have e := ua c (Eq.mpr (congrArg test hc) hb)
     exact hc.symm.trans (congrArg (fun z : U ⟶ W => (universalHom J F Z).functor.map z) e)
   · rintro ⟨b,hb,ub⟩
     obtain ⟨a,ha,ua⟩ := uniqueLift J F Z U W b
-    exact ⟨a,by rw [ha]; exact hb,fun c t => ua c (ub _ t)⟩
+    exact ⟨a,Eq.mpr (congrArg test ha) hb,fun c t => ua c (ub _ t)⟩
 
 /-- Surjectivity of the observation family is not presumed. Compatibility
 alone leaves an independent image condition. -/
@@ -350,7 +350,7 @@ theorem etaDescent (cover : Function.Surjective π)
   · rintro ⟨ok,image⟩
     obtain ⟨b,hb,u⟩ := (coverDescent π V n p cover bound).mp ok
     obtain ⟨m,hm⟩ := image b hb
-    exact ⟨m,by rw [hm]; exact hb,fun c hc => sep ((u _ hc).trans hm.symm)⟩
+    exact ⟨m,Eq.mpr (congrArg (fits π V n p) hm) hb,fun c hc => sep ((u _ hc).trans hm.symm)⟩
 
 theorem etaComposition (a : U ⟶ W) (b : W ⟶ Y) (c : U ⟶ Y) :
     (universalHom J F Z).functor.map a ≫ (universalHom J F Z).functor.map b = (universalHom J F Z).functor.map c ↔ a ≫ b = c := by
