@@ -700,3 +700,5 @@
 - #445 [帰敬偈02](readings/pass2-dedication-02.md)：青目の八事の論証から有限観測の範囲を検討。旧4軸＋正確な長さで剰余復元、N≤10、一次モーメント追加 N≤21を16定理Leanで検査。第二モーメント N≤32は通常数学＋435,897ヒストグラムの隔離比較。前回の理由付き観照候補も追記検証。
 
 - #446 [帰敬偈03](readings/pass2-dedication-03.md)：穀物の依存相続と数的同一性、同じ保留理由と変化する対象。32定理Lean、実PhaseBankの225合成遷移で対象ヒント再提案・旧根拠保留。次2a20–26。
+
+- [#447 第二巡 帰敬偈04 不一不異と面観測](readings/pass2-dedication-04.md)・[Lean](lean/Pass2Dedication04.lean)・[隔離候補](verification/pass2-dedication-04-face-monitor.py)・[検査記録](verification/pass2-dedication-04-lean-cli-01.md)。
