@@ -20,7 +20,8 @@ from scripts import ci_verified_lean_project_cache_v1 as cache
 from scripts import ci_verified_pr_base_overlay_v1 as base_overlay
 
 need,git,rev=lineage.need,lineage.git,lineage.rev
-MAX_HOPS=4
+# Include the synthetic merge. The gate fetches two extra generations.
+MAX_HOPS=12
 
 def scope_at(root,commit):
     need(rev(root,commit+"^{commit}")==commit,"commit identity")
@@ -82,10 +83,13 @@ def choose(root,base,head,merge):
     need(scope_at(root,merge)==receiving_scope,"receiving proof scope drift")
     # The anchor is always on the observed PR BASE first-parent lineage.
     # Never seek a cache produced by the PR head or test merge.
+    # Reuse immutable tree reads only within discovery. restore() revalidates independently.
+    from functools import lru_cache
+    cached_scope=lru_cache(maxsize=MAX_HOPS+1)(scope_at)
     current=base;misses=[]
     for _ in range(MAX_HOPS):
-        chain=chain_between(root,current,merge)
-        scope=scope_at(root,current)
+        chain=chain_between(root,current,merge,cached_scope)
+        scope=cached_scope(root,current)
         try:
             evidence=cache.find_artifact(cache.api,scope,current)
         except (cache.Miss,OSError,ValueError,KeyError) as exc:
