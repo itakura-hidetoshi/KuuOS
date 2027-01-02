@@ -1,0 +1,604 @@
+import KUOS.Architecture.QiC60KanV7_268
+
+/-! Alternating charts, open radial extensions and relative comparison.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.QiC60KanV7269
+open KUOS.Architecture.QiC60KanV7268
+open KUOS.Architecture.QiC60KanV7267
+open KUOS.Architecture.QiC60KanV7266
+open KUOS.Architecture.QiC60KanV7265
+open KUOS.Architecture.QiC60KanV7264
+open KUOS.Architecture.QiC60KanV7263
+open KUOS.Architecture.QiC60KanV7262
+open KUOS.Architecture.QiC60KanV7261
+open KUOS.Architecture.QiC60KanV7260
+open KUOS.Architecture.QiC60KanV7259
+open KUOS.Architecture.QiC60KanV7258
+open KUOS.Architecture.QiC60KanV7257
+open KUOS.Architecture.QiC60KanV7256
+open KUOS.Architecture.QiC60KanV7255
+open KUOS.Architecture.QiC60KanV7254
+open KUOS.Architecture.QiC60KanV7253
+open KUOS.Architecture.QiC60KanV7252
+open KUOS.Architecture.QiC60KanV7251
+open KUOS.Architecture.QiC60KanV7250
+open KUOS.Architecture.QiC60KanV7249
+open KUOS.Architecture.QiC60KanV7248
+open KUOS.Architecture.QiC60KanV7247
+open KUOS.Architecture.QiC60KanV7246
+open KUOS.Architecture.QiC60KanV7245
+open KUOS.Architecture.QiC60KanV7244
+open KUOS.Architecture.QiC60KanV7242
+open KUOS.Architecture.QiC60KanV7236
+open KUOS.Architecture.QiC60KanV7231
+open KUOS.Architecture.QiC60KanV7227
+open CategoryTheory
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+noncomputable section
+
+open KUOS.Architecture.QiC60KanV7243 KUOS.Architecture.QiC60KanV7233
+open KUOS.Architecture.QiC60KanV7238 KUOS.Architecture.QiC60KanV7230
+local notation "U" => target231
+local notation "D" => (fun n : ℕ => _root_.stdSimplex ℝ (Fin (n+1)))
+variable {n : ℕ}
+
+
+variable {m p q : ℕ} {k : ℤ}
+
+open unitInterval
+
+section Charts
+def alt269 : Labels252 := path252 (fun _ => true)
+
+theorem selectedV7269Alt : alternating268 alt269 := by
+  intro i
+  unfold alt269
+  rw [path252]
+  simp
+
+def wt269 (x : D n) (i : ℕ) := x.val (ix242 n i)
+def total269 (j : ℕ) (v : ℕ → ℝ) := ∑ i : Fin j, v i.val
+def tail269 {X : Type} (v : ℕ → X) (i : ℕ) := v (i+1)
+def fuse269 (i : ℕ) (v : ℕ → ℝ) (j : ℕ) :=
+  if j < i then v j else if j = i then v j + v (j+1) else v (j+1)
+
+theorem selectedV7269Sum (j : ℕ) (v : ℕ → ℝ) :
+    total269 (j+1) v = v 0 + total269 j (tail269 v) := by
+  simp [total269,Fin.sum_univ_succ,tail269]
+
+theorem selectedV7269Weight (x : D n) : total269 (n+1) (wt269 x) = 1 := by
+  have e (i : Fin (n+1)) : wt269 x i.val = x.val i :=
+    congrArg x.val (Fin.ext (min_eq_left (Nat.le_of_lt_succ i.isLt)))
+  unfold total269
+  exact (Finset.sum_congr rfl (fun i _ => e i)).trans x.property.2
+
+theorem selectedV7269FuseSum (i j : ℕ) (v : ℕ → ℝ) (h : i < j) :
+    total269 j (fuse269 i v) = total269 (j+1) v := by
+  induction j generalizing i v with
+  | zero => omega
+  | succ j ih =>
+    rw [selectedV7269Sum,selectedV7269Sum (j+1)]
+    cases i with
+    | zero =>
+      have e : tail269 (fuse269 0 v) = tail269 (tail269 v) := by
+        funext k
+        simp [tail269,fuse269]
+      rw [e,selectedV7269Sum]
+      simp [fuse269,tail269,add_assoc]
+    | succ i =>
+      have e : tail269 (fuse269 (i+1) v) = fuse269 i (tail269 v) := by
+        funext k
+        simp [tail269,fuse269]
+      rw [e,ih i _ (by omega)]
+      simp [fuse269]
+
+def pack269 (j : ℕ) (v : ℕ → ℝ) (a : ∀ i, 0 ≤ v i) (e : total269 (j+1) v = 1) : D j :=
+  ⟨fun i => v i.val,fun i => a i.val,e⟩
+
+theorem selectedV7269Pack (j : ℕ) (b : Labels252) (v : ℕ → ℝ) (a : ∀ i, 0 ≤ v i)
+    (e : total269 (j+1) v = 1) :
+    baseMap251 j b (pack269 j v a e) = point251 (weighted251 (trace249 (j+1) b) v) := by
+  apply congrArg point251
+  apply selectedV7263Weights
+  intro i h
+  exact congrArg v (min_eq_left (by omega : i ≤ j))
+
+def merge269 (i : ℕ) (h : i < n+1) (x : D (n+1)) : D n :=
+  pack269 n (fuse269 i (wt269 x)) (by
+    intro j
+    unfold fuse269
+    split
+    · exact x.property.1 _
+    split
+    · exact add_nonneg (x.property.1 _) (x.property.1 _)
+    exact x.property.1 _) ((selectedV7269FuseSum i _ _ h).trans (selectedV7269Weight x))
+
+theorem selectedV7269Continuous (i : ℕ) (h : i < n+1) :
+    Continuous (merge269 i h) := by
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro j
+  have a (k : ℕ) : Continuous (fun x : D (n+1) => wt269 x k) :=
+    (continuous_apply _).comp continuous_subtype_val
+  change Continuous (fun x : D (n+1) => fuse269 i (wt269 x) j.val)
+  unfold fuse269
+  split_ifs <;> first | exact a _ | exact (a _).add (a _)
+
+def head269 (b : Labels252) (v : ℕ → ℝ) : Word251 :=
+  if 0 < v 0 then [(b 0,v 0)] else []
+
+theorem selectedV7269Cons (j : ℕ) (b : Labels252) (v : ℕ → ℝ) :
+    weighted251 (trace249 (j+1) b) v = head269 b v ++ weighted251 (trace249 j (tail269 b)) (tail269 v) := by
+  rw [trace249,weighted251]
+  unfold head269
+  split <;> rfl
+
+theorem selectedV7269MergeWord (i j : ℕ) (b : Labels252) (v : ℕ → ℝ)
+    (h : i < j) (e : b i = b (i+1)) (a : ∀ k, 0 ≤ v k) (u : Word251) :
+    point251 (u ++ weighted251 (trace249 (j+1) b) v) =
+    point251 (u ++ weighted251 (trace249 j (b ∘ skip242 i)) (fuse269 i v)) := by
+  induction j generalizing i b v u with
+  | zero => omega
+  | succ j ih =>
+    cases i with
+    | zero =>
+      rw [selectedV7269Cons,selectedV7269Cons j (tail269 b),selectedV7269Cons j]
+      have w : tail269 (fuse269 0 v) = tail269 (tail269 v) := by
+        funext k; simp [tail269,fuse269]
+      have c : b ∘ skip242 0 = tail269 b := by funext k; simp [skip242,tail269]
+      rw [c,w]
+      simp only [head269,tail269,fuse269,Nat.not_lt_zero,if_false,if_true,Nat.zero_add,e]
+      by_cases l : 0 < v 0
+      · by_cases r : 0 < v 1
+        · rw [if_pos l,if_pos r,if_pos (add_pos l r)]
+          exact Quot.sound (Move251.join u (b 1) (v 0) (v 1) _)
+        have z := le_antisymm (not_lt.mp r) (a 1)
+        simp [z,l]
+      have z := le_antisymm (not_lt.mp l) (a 0)
+      simp [z]
+    | succ i =>
+      rw [selectedV7269Cons,selectedV7269Cons j (b ∘ skip242 (i+1))]
+      have w : tail269 (fuse269 (i+1) v) = fuse269 i (tail269 v) := by
+        funext k; simp [tail269,fuse269]
+      have c : tail269 (b ∘ skip242 (i+1)) = tail269 b ∘ skip242 i := by
+        funext k; simp [tail269,skip242]; split <;> rfl
+      have f : head269 (b ∘ skip242 (i+1)) (fuse269 (i+1) v) = head269 b v := by
+        simp [head269,skip242,fuse269]
+      rw [w,c,f,← List.append_assoc,← List.append_assoc]
+      exact ih i (tail269 b) (tail269 v) (by omega) e (fun k => a (k+1)) _
+
+theorem selectedV7269Merge (b : Labels252) (i : ℕ) (h : i < n+1) (e : b i = b (i+1)) :
+    chart252 (n+1) b = chart252 n (b ∘ skip242 i) ∘ merge269 i h := by
+  funext x
+  apply Subtype.ext
+  change baseMap251 (n+1) b x = baseMap251 n (b ∘ skip242 i) (merge269 i h x)
+  unfold merge269
+  rw [selectedV7269Pack]
+  exact selectedV7269MergeWord i (n+1) b (wt269 x) h e (fun _ => x.property.1 _) []
+
+theorem selectedV7269Cases (b : Labels252) (n : ℕ) :
+    chart252 n b = chart252 n alt269 ∨ ∃ i, i < n ∧ b i = b (i+1) := by
+  by_cases a : ∃ i, i < n ∧ b i = b (i+1)
+  · exact Or.inr a
+  left
+  suffices e : orbit265 n b alt269 from
+    congrArg (fun f : C(D n,Real252) => (fun t => f t)) (selectedV7265Same b alt269 e)
+  apply (selectedV7265Detect b alt269).mpr
+  intro i
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    intro d
+    have g := ih (by omega)
+    have h : b i ≠ b (i+1) := fun z => a ⟨i,d,z⟩
+    have r := selectedV7269Alt i
+    have flip (x y : Bool) (u : x ≠ y) : y = !x := by
+      cases x <;> cases y <;> first | rfl | contradiction
+    rw [flip _ _ h,flip _ _ r]
+    have aux (x y : Bool) : x = (!y) ↔ ¬ x = y := by cases x <;> cases y <;> decide
+    rw [aux,aux,g]
+
+theorem selectedV7269SkipSum (i j : ℕ) (v : ℕ → ℝ) (h : i ≤ j) (e : v i = 0) :
+    total269 j (v ∘ skip242 i) = total269 (j+1) v := by
+  induction i generalizing j v with
+  | zero =>
+    rw [selectedV7269Sum,e,zero_add]
+    have a : v ∘ skip242 0 = tail269 v := by funext k; simp [skip242,tail269]
+    rw [a]
+  | succ i ih =>
+    cases j with
+    | zero => omega
+    | succ j =>
+      have a : tail269 (v ∘ skip242 (i+1)) = tail269 v ∘ skip242 i := by
+        funext k; simp [skip242,tail269]; split <;> rfl
+      rw [selectedV7269Sum,selectedV7269Sum (j+1),a,ih j (tail269 v) (by omega) e]
+      simp [skip242]
+
+theorem selectedV7269Face (x : D (n+1)) (i : Fin (n+2)) (e : x.val i = 0) :
+    ∃ y : D n, face262 n i.val y = x := by
+  have u : ix242 (n+1) i.val = i := Fin.ext (min_eq_left (by omega))
+  have z : wt269 x i.val = 0 := by unfold wt269; rw [u,e]
+  let y := pack269 n (wt269 x ∘ skip242 i.val) (fun _ => x.property.1 _)
+    ((selectedV7269SkipSum i.val (n+1) (wt269 x) (by omega) z).trans (selectedV7269Weight x))
+  refine ⟨y,Subtype.ext ?_⟩
+  funext k
+  by_cases d : k = i
+  · subst k
+    rw [e]
+    have a := selectedV7263Zero i.val i.isLt y
+    rwa [u] at a
+  have t : k.val ≠ i.val := fun a => d (Fin.ext a)
+  obtain ⟨j,rfl⟩ : ∃ j : Fin (n+1), skip263 n i.val j = k := by
+    by_cases a : k.val < i.val
+    · refine ⟨⟨k.val,by omega⟩,Fin.ext ?_⟩
+      rw [selectedV7263Skip]
+      exact if_pos a
+    refine ⟨⟨k.val-1,by omega⟩,Fin.ext ?_⟩
+    rw [selectedV7263Skip]
+    simp only [skip242]
+    split <;> omega
+  rw [selectedV7263Coordinate]
+  rfl
+
+theorem selectedV7269Normal (m : ℕ) (b : Labels252) (x : D m) :
+    ∃ j, ∃ y : D j, (∀ i, 0 < y.val i) ∧ chart252 j alt269 y = chart252 m b x := by
+  induction m generalizing b with
+  | zero =>
+    have eq := (selectedV7269Cases b 0).resolve_right (by rintro ⟨i,h,_⟩; omega)
+    refine ⟨0,x,?_,by rw [eq]⟩
+    intro i
+    have h := x.property.2
+    rw [Fin.sum_univ_one] at h
+    have e : i = 0 := Fin.ext (by simp; omega)
+    rw [e,h]
+    exact zero_lt_one
+  | succ m ih =>
+    rcases selectedV7269Cases b (m+1) with e|⟨i,h,a⟩
+    · rw [e]
+      by_cases d : ∃ i, x.val i = 0
+      · obtain ⟨i,r⟩ := d
+        obtain ⟨y,rfl⟩ := selectedV7269Face x i r
+        have w : chart252 (m+1) alt269 (face262 m i.val y) =
+            chart252 m (alt269 ∘ skip242 i.val) y :=
+          DFunLike.congr_fun (selectedV7263Face alt269 i.val i.isLt) y
+        rw [w]
+        exact ih _ _
+      exact ⟨m+1,x,fun i => lt_of_le_of_ne (x.property.1 i) (fun t => d ⟨i,t.symm⟩),rfl⟩
+    rw [selectedV7269Merge b i h a]
+    exact ih _ _
+
+theorem selectedV7269Unique (x y : D n) (u : ∀ i, 0 < x.val i) (v : ∀ i, 0 < y.val i)
+    (e : chart252 n alt269 x = chart252 n alt269 y) : x = y := by
+  have w : baseMap251 n alt269 x = baseMap251 n alt269 y := congrArg (fun z : Real252 => z.val) e
+  apply Subtype.ext
+  funext i
+  rw [← selectedV7268Read selectedV7269Alt x u i,← selectedV7268Read selectedV7269Alt y v i,w]
+end Charts
+
+section Extensions
+variable {S : Set Real252} {z : Real252}
+
+def weak269 (S : Set Real252) (n : ℕ) :=
+  ∀ m, m ≤ n → ∀ b, IsOpen (chart252 m b ⁻¹' S)
+
+def step269 (S : Set Real252) (n : ℕ) :=
+  S ∪ Set.range (cell268 (S := S) (b := alt269) (n := n))
+
+theorem selectedV7269Lower (h : z ∈ step269 S n) (e : z ∈ layer252 n) : z ∈ S := by
+  rcases h with a|⟨x,rfl⟩
+  · exact a
+  have d := (selectedV7268Boundary (selectedV7268Top selectedV7269Alt) _).mp e
+  have r : radial262 x.val = x.val.val := by
+    have k := selectedV7262Fixed x.val d 1
+    unfold deform262 at k
+    rwa [selectedV7252End] at k
+  have a : chart252 (n+1) alt269 (radial262 x.val) ∈ S := x.property
+  rw [r] at a
+  exact a
+
+theorem selectedV7269Radial (x : D (n+1)) (e : chart252 (n+1) alt269 x ∈ S)
+    (a : chart252 (n+1) alt269 x ∈ layer252 n) :
+    x ∈ (Subtype.val '' tube264 (chart252 (n+1) alt269 ⁻¹' S) : Set (D (n+1))) := by
+  have d := (selectedV7268Boundary (selectedV7268Top selectedV7269Alt) x).mp a
+  let y : Collar262 (n+1) := ⟨x,by rw [(selectedV7262Boundary x d).2]; exact zero_lt_one⟩
+  have r : radial262 y = x := by
+    have k := selectedV7262Fixed y d 1
+    unfold deform262 at k
+    rw [selectedV7252End] at k
+    exact k
+  refine ⟨y,?_,rfl⟩
+  change chart252 (n+1) alt269 (radial262 y) ∈ S
+  rwa [r]
+
+theorem selectedV7269Preimage (a : S ⊆ layer252 n) :
+    chart252 (n+1) alt269 ⁻¹' step269 S n =
+      (Subtype.val '' tube264 (chart252 (n+1) alt269 ⁻¹' S) : Set (D (n+1))) := by
+  ext x
+  constructor
+  · intro h
+    by_cases e : chart252 (n+1) alt269 x ∈ layer252 n
+    · exact selectedV7269Radial x (selectedV7269Lower h e) e
+    rcases h with d|⟨y,r⟩
+    · exact False.elim (e (a d))
+    have pos (v : D (n+1)) (k : chart252 (n+1) alt269 v ∉ layer252 n) (i : Fin (n+2)) :
+        0 < v.val i := lt_of_le_of_ne (v.property.1 i) (fun w => k (selectedV7262Face _ _ ⟨i,w.symm⟩))
+    have t : cell268 y ∉ layer252 n := by rw [r]; exact e
+    exact ⟨y.val,y.property,selectedV7269Unique _ _ (pos _ t) (pos _ e) r⟩
+  rintro ⟨y,e,rfl⟩
+  exact Or.inr ⟨⟨y,e⟩,rfl⟩
+
+theorem selectedV7269Bad (h : weak269 S n) :
+    IsClosed {x : D (n+1) | (∃ i, x.val i = 0) ∧ chart252 (n+1) alt269 x ∉ S} := by
+  let B (i : Fin (n+2)) := (chart252 n (alt269 ∘ skip242 i.val) ⁻¹' S)ᶜ
+  have e (i : Fin (n+2)) (y : D n) : chart252 (n+1) alt269 (face262 n i.val y) =
+      chart252 n (alt269 ∘ skip242 i.val) y :=
+    DFunLike.congr_fun (selectedV7263Face alt269 i.val i.isLt) y
+  have eq : {x : D (n+1) | (∃ i, x.val i = 0) ∧ chart252 (n+1) alt269 x ∉ S} =
+      ⋃ i : Fin (n+2), face262 n i.val '' B i := by
+    ext x
+    constructor
+    · rintro ⟨⟨i,a⟩,d⟩
+      obtain ⟨y,rfl⟩ := selectedV7269Face x i a
+      rw [e] at d
+      exact Set.mem_iUnion.mpr ⟨i,y,d,rfl⟩
+    intro t
+    obtain ⟨i,y,v,rfl⟩ := Set.mem_iUnion.mp t
+    exact ⟨⟨_,selectedV7263Zero i.val i.isLt y⟩,by rw [e]; exact v⟩
+  rw [eq]
+  apply isClosed_iUnion_of_finite
+  intro i
+  have k : IsClosed (B i) := (h n le_rfl _).isClosed_compl
+  exact (k.isCompact.image (face262 n i.val).continuous).isClosed
+
+theorem selectedV7269OpenTube (h : weak269 S n) :
+    IsOpen (Subtype.val '' tube264 (chart252 (n+1) alt269 ⁻¹' S) : Set (D (n+1))) := by
+  have eq : tube264 (chart252 (n+1) alt269 ⁻¹' S) =
+      tube264 {x : D (n+1) | (∃ i, x.val i = 0) ∧ chart252 (n+1) alt269 x ∉ S}ᶜ := by
+    ext x
+    change chart252 (n+1) alt269 (radial262 x) ∈ S ↔
+      ¬ ((∃ i, (radial262 x).val i = 0) ∧ chart252 (n+1) alt269 (radial262 x) ∉ S)
+    simp only [selectedV7262Hit x,true_and,not_not]
+  rw [eq]
+  exact selectedV7264Open (selectedV7269Bad h).isOpen_compl
+
+theorem selectedV7269Weak (h : weak269 S n) (a : S ⊆ layer252 n) :
+    weak269 (step269 S n) (n+1) := by
+  have small (j : ℕ) (d : j ≤ n) (b : Labels252) : IsOpen (chart252 j b ⁻¹' step269 S n) := by
+    have e : chart252 j b ⁻¹' step269 S n = chart252 j b ⁻¹' S := by
+      ext x
+      exact ⟨fun t => selectedV7269Lower t (selectedV7261Mono d (selectedV7261Bound _ _ x)),
+        fun t => Or.inl t⟩
+    rw [e]
+    exact h j d b
+  intro m k b
+  rcases Nat.eq_or_lt_of_le k with rfl|d
+  · rcases selectedV7269Cases b (n+1) with e|⟨i,r,t⟩
+    · rw [e,selectedV7269Preimage a]
+      exact selectedV7269OpenTube h
+    rw [selectedV7269Merge b i r t]
+    exact (small n le_rfl _).preimage (selectedV7269Continuous i r)
+  exact small m (by omega) b
+
+def stage269 (S : Set Real252) (p : ℕ) : ℕ → Set Real252
+  | 0 => S
+  | j+1 => step269 (stage269 S p j) (p+j)
+
+def extend269 (S : Set Real252) (p : ℕ) := ⋃ j, stage269 S p j
+
+theorem selectedV7269Bound (a : S ⊆ layer252 p) (j : ℕ) :
+    stage269 S p j ⊆ layer252 (p+j) := by
+  induction j with
+  | zero => exact a
+  | succ j ih =>
+    intro x h
+    rw [stage269] at h
+    rcases h with h|⟨y,rfl⟩
+    · exact selectedV7261Mono (Nat.le_succ _) (ih h)
+    exact selectedV7261Bound (p+j+1) alt269 y.val.val
+
+theorem selectedV7269Trace (j : ℕ) (a : z ∈ layer252 (p+j)) :
+    z ∈ extend269 S p ↔ z ∈ stage269 S p j := by
+  refine ⟨?_,fun h => Set.mem_iUnion.mpr ⟨j,h⟩⟩
+  intro h
+  obtain ⟨m,d⟩ := Set.mem_iUnion.mp h
+  have grow : Monotone (stage269 S p) := monotone_nat_of_le_succ (by
+    intro l x e
+    rw [stage269]
+    exact Or.inl e)
+  induction m with
+  | zero => exact grow (Nat.zero_le _) d
+  | succ m ih =>
+    rcases le_or_gt (m+1) j with e|e
+    · exact grow e d
+    rw [stage269] at d
+    exact ih (selectedV7269Lower d (selectedV7261Mono (by omega : p+j ≤ p+m) a))
+
+theorem selectedV7269Open (h : weak269 S p) (a : S ⊆ layer252 p) :
+    IsOpen (extend269 S p) := by
+  have w (j : ℕ) : weak269 (stage269 S p j) (p+j) := by
+    induction j with
+    | zero => exact h
+    | succ j ih =>
+      rw [stage269]
+      exact selectedV7269Weak ih (selectedV7269Bound a j)
+  intro m b
+  change IsOpen (chart252 m b ⁻¹' extend269 S p)
+  have e : chart252 m b ⁻¹' extend269 S p = chart252 m b ⁻¹' stage269 S p m := by
+    ext x
+    exact selectedV7269Trace m (selectedV7261Mono (Nat.le_add_left m p) (selectedV7261Bound _ _ x))
+  rw [e]
+  exact w m m (Nat.le_add_left m p) b
+
+
+def hood269 (p : ℕ) := extend269 (layer252 p) p
+
+theorem selectedV7269Hood (p : ℕ) : IsOpen (hood269 p) ∧ layer252 p ⊆ hood269 p := by
+  refine ⟨selectedV7269Open ?_ (Set.Subset.refl _),fun z h => Set.mem_iUnion.mpr ⟨0,h⟩⟩
+  intro m e b
+  have u : chart252 m b ⁻¹' layer252 p = Set.univ :=
+    Set.eq_univ_of_forall fun x => selectedV7261Mono e (selectedV7261Bound _ _ x)
+  rw [u]
+  exact isOpen_univ
+
+theorem selectedV7269Chart (p j : ℕ) :
+    chart252 (p+j+1) alt269 ⁻¹' hood269 p =
+      (Subtype.val '' tube264 (chart252 (p+j+1) alt269 ⁻¹' hood269 p) : Set (D (p+j+1))) := by
+  let R := stage269 (layer252 p) p j
+  have a : chart252 (p+j+1) alt269 ⁻¹' hood269 p = chart252 (p+j+1) alt269 ⁻¹' step269 R (p+j) := by
+    ext x
+    have e := selectedV7269Trace (S := layer252 p) (p := p) (j+1)
+      (selectedV7261Bound (p+j+1) alt269 x)
+    rw [stage269] at e
+    exact e
+  have b : tube264 (chart252 (p+j+1) alt269 ⁻¹' hood269 p) =
+      tube264 (chart252 (p+j+1) alt269 ⁻¹' R) := by
+    ext x
+    exact selectedV7269Trace j (selectedV7262Face alt269 _ (selectedV7262Hit x))
+  rw [b,a]
+  exact selectedV7269Preimage (selectedV7269Bound (Set.Subset.refl _) j)
+
+theorem selectedV7269Final (o : IsOpen S)
+    (eq : chart252 (n+1) alt269 ⁻¹' S =
+      (Subtype.val '' tube264 (chart252 (n+1) alt269 ⁻¹' S) : Set (D (n+1))))
+    (inside : ∀ x : T268 S alt269 n, cell268 x ∈ S)
+    (V : Set (W268 S (n+1))) (lo : IsOpen (old268 ⁻¹' V))
+    (hi : IsOpen ((fun x : T268 S alt269 n =>
+      (⟨cell268 x,inside x,selectedV7261Bound _ _ _⟩ : W268 S (n+1))) ⁻¹' V)) :
+    IsOpen V := by
+  let R : Set Real252 := Subtype.val '' V
+  obtain ⟨O,u,d⟩ := isOpen_induced_iff.mp lo
+  have small (m : ℕ) (e : m ≤ n) (b : Labels252) : IsOpen (chart252 m b ⁻¹' R) := by
+    have r : chart252 m b ⁻¹' R = chart252 m b ⁻¹' (S ∩ O) := by
+      ext x
+      have k := selectedV7261Mono e (selectedV7261Bound m b x)
+      constructor
+      · rintro ⟨z,h,t⟩
+        have a : chart252 m b x ∈ S := t ▸ z.property.1
+        let y : W268 S n := ⟨_,a,k⟩
+        have l : y ∈ old268 ⁻¹' V := by
+          change old268 y ∈ V
+          rwa [show old268 y = z from Subtype.ext t.symm]
+        rw [← d] at l
+        exact ⟨a,l⟩
+      rintro ⟨a,l⟩
+      let y : W268 S n := ⟨_,a,k⟩
+      have h : y ∈ Subtype.val ⁻¹' O := l
+      rw [d] at h
+      exact ⟨old268 y,h,rfl⟩
+    rw [r]
+    exact (o.inter u).preimage (selectedV7252Continuous _ _)
+  have top : IsOpen (chart252 (n+1) alt269 ⁻¹' R) := by
+    let f (x : T268 S alt269 n) : W268 S (n+1) := ⟨cell268 x,inside x,selectedV7261Bound _ _ _⟩
+    have v : chart252 (n+1) alt269 ⁻¹' R =
+        Subtype.val '' (Subtype.val '' (f ⁻¹' V)) := by
+      ext x
+      constructor
+      · rintro ⟨z,h,t⟩
+        have a : x ∈ chart252 (n+1) alt269 ⁻¹' S := t ▸ z.property.1
+        rw [eq] at a
+        obtain ⟨y,g,rfl⟩ := a
+        have l : f ⟨y,g⟩ = z := Subtype.ext t.symm
+        exact ⟨y,⟨⟨y,g⟩,show f ⟨y,g⟩ ∈ V by rwa [l],rfl⟩,rfl⟩
+      rintro ⟨_,⟨y,h,rfl⟩,rfl⟩
+      exact ⟨f y,h,rfl⟩
+    rw [v]
+    have w : IsOpen (tube264 (chart252 (n+1) alt269 ⁻¹' S)) :=
+      (o.preimage (selectedV7252Continuous _ _)).preimage (selectedV7262Radial _)
+    exact (selectedV7262Open _).isOpenMap_subtype_val _ (w.isOpenMap_subtype_val _ hi)
+  have a : R ⊆ layer252 (n+1) := by rintro _ ⟨z,_,rfl⟩; exact z.property.2
+  have h : weak269 R (n+1) := by
+    intro m e b
+    rcases Nat.eq_or_lt_of_le e with rfl|l
+    · rcases selectedV7269Cases b (n+1) with r|⟨i,k,t⟩
+      · rwa [r]
+      rw [selectedV7269Merge b i k t]
+      exact (small n le_rfl _).preimage (selectedV7269Continuous i k)
+    exact small m (by omega) b
+  have r : V = (Subtype.val : W268 S (n+1) → Real252) ⁻¹' extend269 R (n+1) := by
+    ext z
+    have e := selectedV7269Trace (S := R) (p := n+1) 0 z.property.2
+    refine Iff.trans ?_ e.symm
+    constructor
+    · intro u
+      exact ⟨z,u,rfl⟩
+    rintro ⟨y,u,t⟩
+    exact (show y = z from Subtype.ext t) ▸ u
+  rw [r]
+  exact (selectedV7269Open h a).preimage continuous_subtype_val
+
+theorem selectedV7269Inside (p j : ℕ) (x : T268 (hood269 p) alt269 (p+j)) :
+    cell268 x ∈ hood269 p := by
+  change x.val.val ∈ chart252 (p+j+1) alt269 ⁻¹' hood269 p
+  rw [selectedV7269Chart p j]
+  exact ⟨x.val,x.property,rfl⟩
+
+def attach269 (p j : ℕ) : Attach268 (hood269 p) (p+j) where
+  label := alt269
+  alternating := selectedV7269Alt
+  inside := selectedV7269Inside p j
+  cover := by
+    intro z d
+    obtain ⟨m,b,t,e⟩ := selectedV7252Coverage z.val
+    obtain ⟨k,y,pos,u⟩ := selectedV7269Normal m (path252 b) t
+    have r := u.trans e
+    have l : p+j < k := by
+      by_contra! a
+      exact d (r ▸ selectedV7261Mono a (selectedV7261Bound _ _ y))
+    have a : k = p+j+1 := by
+      by_contra h
+      cases k with
+      | zero => omega
+      | succ k =>
+        have v := selectedV7261Mono (by omega : p+j+1 ≤ k) z.property.2
+        rw [← r] at v
+        obtain ⟨i,q⟩ := (selectedV7268Boundary (selectedV7268Top selectedV7269Alt) y).mp v
+        exact (pos i).ne q.symm
+    subst k
+    have h : y ∈ chart252 (p+j+1) alt269 ⁻¹' hood269 p := by
+      change chart252 (p+j+1) alt269 y ∈ hood269 p
+      rw [r]
+      exact z.property.1
+    rw [selectedV7269Chart p j] at h
+    obtain ⟨x,t,rfl⟩ := h
+    exact ⟨⟨x,t⟩,r⟩
+  finalOpen := selectedV7269Final (selectedV7269Hood p).1 (selectedV7269Chart p j) (selectedV7269Inside p j)
+
+theorem selectedV7269Global (p : ℕ) :
+    ∃ S : Set Real252, IsOpen S ∧ layer252 p ⊆ S ∧
+      ∃ K : C(↥S × I,↥S), (∀ z, K (z,0) = z ∧ (K (z,1)).val ∈ layer252 p) ∧
+        ∀ z : S, z.val ∈ layer252 p → ∀ t, K (z,t) = z :=
+  ⟨hood269 p,(selectedV7269Hood p).1,(selectedV7269Hood p).2,
+    selectedV7268Global (selectedV7269Hood p).1 (selectedV7269Hood p).2 (attach269 p)⟩
+end Extensions
+
+#print axioms selectedV7269Alt
+#print axioms selectedV7269Sum
+#print axioms selectedV7269Weight
+#print axioms selectedV7269FuseSum
+#print axioms selectedV7269Pack
+#print axioms selectedV7269Continuous
+#print axioms selectedV7269Cons
+#print axioms selectedV7269MergeWord
+#print axioms selectedV7269Merge
+#print axioms selectedV7269Cases
+#print axioms selectedV7269SkipSum
+#print axioms selectedV7269Face
+#print axioms selectedV7269Normal
+#print axioms selectedV7269Unique
+#print axioms selectedV7269Lower
+#print axioms selectedV7269Radial
+#print axioms selectedV7269Preimage
+#print axioms selectedV7269Bad
+#print axioms selectedV7269OpenTube
+#print axioms selectedV7269Weak
+#print axioms selectedV7269Bound
+#print axioms selectedV7269Trace
+#print axioms selectedV7269Open
+#print axioms selectedV7269Hood
+#print axioms selectedV7269Chart
+#print axioms selectedV7269Final
+#print axioms selectedV7269Inside
+#print axioms selectedV7269Global
+end
+end KUOS.Architecture.QiC60KanV7269
