@@ -1061,3 +1061,5 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 - #440 CBETA T1564 39a27–28 L3469–70、青目共有釈39a29–39b03 L3471–75（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.27 L1260–61、Prasannapadā PP257 L5557–61。直接照合済。upādāna・所取とupādātṛ、受字とvedanāの区別。
 
 - #441 CBETA T1564 39b04–05 L3476–77、青目39b06–12 L3478–84（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.28 L1263–64、Prasannapadā PP257 L5564–67。直接照合済。相待・長短と補関係、否定対象の不成立、prasiddha/siddhaの区別。
+
+- #442 CBETA T1564 39b13–14 L3485–86、青目39b15–24 L3487–96（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.29 L1266–67、Prasannapadā PP258 L5572–77。直接照合済。kva/kasya/katamāḥ/kasmāt と漢訳の時・主体、見とその成立根拠を分離。
