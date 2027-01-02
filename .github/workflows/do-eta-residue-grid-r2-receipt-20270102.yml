@@ -1,0 +1,84 @@
+name: KuuOS DO eta validation
+run-name: DO eta PrimeResidueGrid R2 receipt
+on:
+  push:
+    branches:
+      - validation/do-eta-residue-grid-r2-receipt-20270102
+permissions:
+  contents: read
+  actions: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    timeout-minutes: 10
+    steps:
+      - name: Bind distinct runner and compare independent records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: sha256:5145761c677e62dab69abc266b3640659995b3a5b17ab917462615b96d3c853d
+          ZIP_ID: "18433726889"
+          INDEPENDENT_ID: "18433209353"
+          INDEPENDENT_DIGEST: sha256:0d33176d78d7eaa40ddfdb3732e85e6558270dcbfad3540c7f89bcb776fbfac2
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/do-eta"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$INDEPENDENT_ID/zip" > "$RUNNER_TEMP/verification.zip"
+          python3 - <<'PY'
+          import hashlib, os, zipfile
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          path = root / "verification.zip"
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == os.environ["INDEPENDENT_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(path) as z:
+              assert z.testzip() is None and len(z.namelist()) == len(set(z.namelist()))
+              for name in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean lean-version.log direct-axioms.json direct-receipt.json closure.txt mcp-axioms.json lake-replay-scope.json lake.olean candidate.olean parent-olean.sha256".split():
+                  (root / "do-eta" / name).write_bytes(z.read(name))
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/53219741870/attempts/1/jobs" > "$out/jobs.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ZIP_ID/zip" > "$out/sandbox.zip"
+          python3 - <<'PY'
+          import json,hashlib,zipfile,os
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"do-eta"
+          jobs={j["name"]:j for j in json.loads((out/"jobs.json").read_bytes())["jobs"]}
+          a,b=jobs["sandbox"],jobs["independent"]
+          assert a["conclusion"]==b["conclusion"]=="success" and a["head_sha"]==b["head_sha"]=="36a38573377fe3c4ec1b28367540dd54ab37a3ca"
+          assert a["runner_id"]>0 and b["runner_id"]>0 and a["runner_id"]!=b["runner_id"]
+          sha=lambda data:hashlib.sha256(data).hexdigest()
+          h=sha((out/"sandbox.zip").read_bytes())
+          assert h==os.environ["ZIP_DIGEST"].removeprefix("sha256:")
+          with zipfile.ZipFile(out/"sandbox.zip") as z:
+              assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+              same={}
+              for n in "base.txt proposal.txt candidate-blob.txt candidate.lean parent.lean lean-version.log direct-axioms.json direct-receipt.json closure.txt".split():
+                  assert z.read(n)==(out/n).read_bytes(),n
+                  same[n]=sha(z.read(n))
+          rec=json.loads((out/"direct-receipt.json").read_bytes())
+          assert rec["candidate_head"]=="36a38573377fe3c4ec1b28367540dd54ab37a3ca" and rec["candidate_blob"]=="2bfc4d7f97f3f195f60dd5f0df1d07bc789730c1" and rec["base"]=="7c0574d39402f7b118a0d4e2806ec3027430b403"
+          assert rec["source_sha256"]==sha((out/"candidate.lean").read_bytes())
+          assert a["id"]==164807293676 and b["id"]==164807293361
+          rec["verification_run"]=53219741870
+          rec["independent_zip_sha256"]=os.environ["INDEPENDENT_DIGEST"]
+          m=json.loads((out/"mcp-axioms.json").read_bytes())
+          assert set(m)==set(["deltaRG","powerRG","liftRG","shiftRG","testRG","ratioRG","pointRG","exactGridRG","chainRG","ruleRG","cutRG","pathRG"]) and all(rec["axioms"][n]==v for n,v in m.items())
+          rec.update(status="DO_ETA_RESIDUE_GRID_R2_INDEPENDENT_GREEN",actual_mcp_evaluation=True,independent_ci=True,mcp_axioms=m,exact_compared_members=same,sandbox_zip_sha256=h,sandbox_runner=a["runner_id"],independent_runner=b["runner_id"])
+          rec["lake_replay_scope"]=json.loads((out/"lake-replay-scope.json").read_text())
+          rec["receipt_digest"]=sha(json.dumps(rec,sort_keys=True,separators=(",",":")).encode())
+          (out/"independent-receipt.json").write_text(json.dumps(rec,sort_keys=True,indent=2))
+          lines=(out/"closure.txt").read_text().splitlines()
+          reuse="witnessOF adjustPS normAX exactSL intPD commH gridPL spanLW addLW anyDT forceDT trapPL boundaryCP sievePC ruleRP naturalSL".split()
+          for n in reuse:
+              assert any(line.endswith("."+n) for line in lines),n
+          print("DO_RANK_RECEIPT",json.dumps(rec,sort_keys=True,separators=(",",":")))
+          print("DO_PRIME_METRICS",json.dumps(dict(reuse=reuse,closure=len(lines),lake=sha((out/"lake.olean").read_bytes()),direct=sha((out/"candidate.olean").read_bytes()),parent_olean=(out/"parent-olean.sha256").read_text().split()[0]),separators=(",",":")))
+          PY
+      - name: Preserve actual success or failure evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: do-eta-residue-grid-r2-receipt-20270102-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/do-eta/
+          if-no-files-found: error
