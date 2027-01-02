@@ -360,7 +360,7 @@ jobs:
           target="formal/KUOS/Architecture/QiC60KanV7_267.lean"
           test ! -e "$target"
           cp "$out/candidate.lean" "$target"
-          python3 -I "$GITHUB_WORKSPACE/proposal/scripts/ci_qi_kan_build_v1.py" build 266 "$out"
+          python3 -I "$GITHUB_WORKSPACE/proposal/scripts/ci_qi_kan_build_v1.py" build 267 "$out"
           python3 - <<'PY'
           import re,json,hashlib,os
           from pathlib import Path
