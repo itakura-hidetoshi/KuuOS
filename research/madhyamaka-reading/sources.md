@@ -1065,3 +1065,5 @@ T1564 18c11途中「問曰：汝說不空法」から18c27末「但有言說。�
 - #442 CBETA T1564 39b13–14 L3485–86、青目39b15–24 L3487–96（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.29 L1266–67、Prasannapadā PP258 L5572–77。直接照合済。kva/kasya/katamāḥ/kasmāt と漢訳の時・主体、見とその成立根拠を分離。
 
 - #443 CBETA T1564 39b25–26 L3497–98、青目39b27–29 L3499–3501（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL MMK27.30 L1269–70、Prasannapadā PP258–259 L5581–91。直接照合済。sarvadṛṣṭiprahāṇāya・anukampā・adeśayat、目的/慈悲/説法、八不帰敬偈への回帰、稲芉経引用。
+
+- #444 第二巡帰敬偈01 CBETA T1564 1b14–17 L143–146、青目1b18–1c07 L147–166（固定1f673e067a67d5fb6e43c7295a76566258dfe65f）；GRETIL単独根本冒頭はL39の1.1から、DSBC根本 https://www.dsbcproject.org/public/canon-text/content/931/3060 L99–106、Prasannapadā PP2 L78–91。直接照合済。八不で修飾された縁起・戯論寂滅・空への貪著。実正本 850bcf01544eed66829d382bfbf37ca1b71603f3 は読解と純粋kernel/PhaseBankの合成隔離検査のみ。
