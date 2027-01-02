@@ -84,8 +84,23 @@ class LocalGit(unittest.TestCase):
     def test_alternate_lake_refused(self):
         self.put("lakefile.lean","alternate\n")
         with self.assertRaises(lineage.Hold):m.chain_between(self.root,self.anchor,self.commit("alternate"))
+    def test_deeper_discovery_still_admits_and_rechecks(self):
+        for i in range(6):self.add("X"+str(i))
+        base,head,merge=self.merge(lambda:self.put("formal/Y.lean","def Y := 1\n"))
+        with patch.object(m.cache,"local_scope",return_value=m.scope_at(self.root,merge)), \
+             patch.object(m.cache,"api",side_effect=[{"total_count":0}]*2+[{"total_count":1}]), \
+             patch.object(m.cache,"find_artifact",side_effect=[m.cache.Miss("fixture")]*4+[{"ok":True}]) as find:
+            _,_,anchor,chain,_,_,misses=m.choose(self.root,base,head,merge)
+        self.assertEqual(find.call_args.args[-1],self.anchor)
+        self.assertEqual(anchor,self.anchor)
+        self.assertEqual(chain,m.chain_between(self.root,self.anchor,merge))
+        self.assertEqual(len(misses),6)
+    def test_deep_mixed_refused(self):
+        self.put("README.md","mixed\n");self.add("Bad")
+        for i in range(6):tip=self.add("X"+str(i))
+        with self.assertRaises(lineage.Hold):m.chain_between(self.root,self.anchor,tip)
     def test_bound_refused(self):
-        for name in ("A","B","C","D","E"):tip=self.add(name)
+        for i in range(m.MAX_HOPS+1):tip=self.add("X"+str(i))
         with self.assertRaises(lineage.Hold):m.chain_between(self.root,self.anchor,tip)
     def test_wrong_event_parents_refused(self):
         base,head,merge=self.merge(lambda:self.put("formal/A.lean","def A := 1\n"))
@@ -114,7 +129,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("steps.canonical-project-artifact.outputs.restored != 'true'",job[b:c])
         self.assertIn("steps.additive-pr-base.outputs.restored != 'true'",job[b:c])
         self.assertIn("github.event.pull_request.head.repo.full_name == github.repository",job[b:c])
-        self.assertIn("git fetch --no-tags --depth=6 origin",job[b:c])
+        self.assertIn("git fetch --no-tags --depth=26 origin",job[b:c])
         self.assertIn("scripts/ci_verified_pr_lineage_overlay_v1.py",job[b:c])
         strict=job[c:job.index("      # Save only the local project build",c)]
         for token in ("-KleanArgs=-DwarningAsError=true","-KleanArgs=-DsorryAsError=true",

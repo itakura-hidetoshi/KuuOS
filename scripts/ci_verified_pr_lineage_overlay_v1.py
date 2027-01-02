@@ -8,6 +8,7 @@ artifact admission, required Strict Lean, and receipts are not changed.
 """
 from __future__ import annotations
 import argparse
+from functools import lru_cache
 import json
 from pathlib import Path
 import subprocess
@@ -20,7 +21,7 @@ from scripts import ci_verified_lean_project_cache_v1 as cache
 from scripts import ci_verified_pr_base_overlay_v1 as base_overlay
 
 need,git,rev=lineage.need,lineage.git,lineage.rev
-MAX_HOPS=4
+MAX_HOPS=24
 
 def scope_at(root,commit):
     need(rev(root,commit+"^{commit}")==commit,"commit identity")
@@ -82,17 +83,26 @@ def choose(root,base,head,merge):
     need(scope_at(root,merge)==receiving_scope,"receiving proof scope drift")
     # The anchor is always on the observed PR BASE first-parent lineage.
     # Never seek a cache produced by the PR head or test merge.
+    # Memoize immutable objects only during discovery, never across restore.
+    read_scope=lru_cache(maxsize=MAX_HOPS+1)(scope_at)
     current=base;misses=[]
     for _ in range(MAX_HOPS):
-        chain=chain_between(root,current,merge)
-        scope=scope_at(root,current)
+        newer=merge if not misses else misses[-1]["anchor"]
+        need(lineage.parents(root,newer)[0]==current,"not first parent")
+        classify_hop(root,current,newer,read_scope)
+        scope=read_scope(root,current)
         try:
+            # A negative lookup can only skip a cache. Hits still require full admission.
+            if len(misses)>=4 and cache.api("actions/artifacts?per_page=1&name="+
+                                           cache.PREFIX+cache.digest(scope))["total_count"]==0:
+                raise cache.Miss("absent artifact")
             evidence=cache.find_artifact(cache.api,scope,current)
         except (cache.Miss,OSError,ValueError,KeyError) as exc:
             misses.append({"anchor":current,"reason":type(exc).__name__})
         else:
+            chain=chain_between(root,current,merge,read_scope)
             return tree,receiving_scope,current,chain,scope,evidence,misses
-        if len(chain)>=MAX_HOPS:break
+        if len(misses)>=MAX_HOPS:break
         pp=lineage.parents(root,current)
         current=pp[0]
     raise lineage.Hold("no admissible certified anchor within bounded lineage")
