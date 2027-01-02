@@ -100,7 +100,7 @@ jobs:
             if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
             if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
           }
-          qi_prepare_parallel prepare_deps "$out" 21dea033237e047b13c1cdcf9f141ea376092892 111895d6ae21ac3caa831bc7ee0abfdd89f65c16 7c0574d39402f7b118a0d4e2806ec3027430b403 564a51c4a0cc9e996241a9617460a9486e4fab0e 5c7a1cd12b12ccf066f3799c80daf5bf72eb4d24 8fe3f3ff733515e4ef337ec556d29609b4773f88
+          qi_prepare_parallel prepare_deps "$out" 21dea033237e047b13c1cdcf9f141ea376092892 a1ce52dddbac460f89330ca378c97fe74c485a64 056a78f1ad5988b15f31f141dc3498e350535611 111895d6ae21ac3caa831bc7ee0abfdd89f65c16 7c0574d39402f7b118a0d4e2806ec3027430b403 564a51c4a0cc9e996241a9617460a9486e4fab0e 5c7a1cd12b12ccf066f3799c80daf5bf72eb4d24 8fe3f3ff733515e4ef337ec556d29609b4773f88
           echo "restored=true" >> "$GITHUB_OUTPUT"
       - name: Verify pins, materialize missing parent target, and check actual import
         working-directory: canonical
@@ -311,7 +311,7 @@ jobs:
             if [[ ! -d .lake/packages/mathlib ]]; then lake update; fi
             if [[ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]]; then lake exe cache get; fi
           }
-          qi_prepare_parallel prepare_deps "$out" 21dea033237e047b13c1cdcf9f141ea376092892 111895d6ae21ac3caa831bc7ee0abfdd89f65c16 7c0574d39402f7b118a0d4e2806ec3027430b403 564a51c4a0cc9e996241a9617460a9486e4fab0e 5c7a1cd12b12ccf066f3799c80daf5bf72eb4d24 8fe3f3ff733515e4ef337ec556d29609b4773f88
+          qi_prepare_parallel prepare_deps "$out" 21dea033237e047b13c1cdcf9f141ea376092892 a1ce52dddbac460f89330ca378c97fe74c485a64 056a78f1ad5988b15f31f141dc3498e350535611 111895d6ae21ac3caa831bc7ee0abfdd89f65c16 7c0574d39402f7b118a0d4e2806ec3027430b403 564a51c4a0cc9e996241a9617460a9486e4fab0e 5c7a1cd12b12ccf066f3799c80daf5bf72eb4d24 8fe3f3ff733515e4ef337ec556d29609b4773f88
           echo "restored=true" >> "$GITHUB_OUTPUT"
       - name: Verify pins, materialize missing parent target, and check actual import
         working-directory: canonical
@@ -464,7 +464,7 @@ jobs:
               return x
           def axes(xs):return sorted(x if isinstance(x,str) else x["name"] for x in xs)
           compiled=root/".lake/build/lib/lean/KUOS/Architecture/QiC60KanV7_267.olean"
-          probe=root/"formal/QiKanVerify266.lean"
+          probe=root/"formal/QiKanVerify267.lean"
           with probe.open("x") as stream:
               print("import KUOS.Architecture.QiC60KanV7_267",file=stream)
               for n in re.findall(r"(?m)^theorem (\w+)",target.read_text()):
