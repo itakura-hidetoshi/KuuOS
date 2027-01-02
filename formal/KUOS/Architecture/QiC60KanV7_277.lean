@@ -1,0 +1,481 @@
+import KUOS.Architecture.QiC60KanV7_276
+
+/-! Bigraded integral shuffle coordinates in the marked comparison.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.QiC60KanV7277
+open KUOS.Architecture.QiC60KanV7276
+open KUOS.Architecture.QiC60KanV7275
+open KUOS.Architecture.QiC60KanV7274
+open KUOS.Architecture.QiC60KanV7273
+open KUOS.Architecture.QiC60KanV7272
+open KUOS.Architecture.QiC60KanV7271
+open KUOS.Architecture.QiC60KanV7270
+open KUOS.Architecture.QiC60KanV7269
+open KUOS.Architecture.QiC60KanV7268
+open KUOS.Architecture.QiC60KanV7267
+open KUOS.Architecture.QiC60KanV7266
+open KUOS.Architecture.QiC60KanV7265
+open KUOS.Architecture.QiC60KanV7264
+open KUOS.Architecture.QiC60KanV7263
+open KUOS.Architecture.QiC60KanV7262
+open KUOS.Architecture.QiC60KanV7261
+open KUOS.Architecture.QiC60KanV7260
+open KUOS.Architecture.QiC60KanV7259
+open KUOS.Architecture.QiC60KanV7258
+open KUOS.Architecture.QiC60KanV7257
+open KUOS.Architecture.QiC60KanV7256
+open KUOS.Architecture.QiC60KanV7255
+open KUOS.Architecture.QiC60KanV7254
+open KUOS.Architecture.QiC60KanV7253
+open KUOS.Architecture.QiC60KanV7252
+open KUOS.Architecture.QiC60KanV7251
+open KUOS.Architecture.QiC60KanV7250
+open KUOS.Architecture.QiC60KanV7249
+open KUOS.Architecture.QiC60KanV7248
+open KUOS.Architecture.QiC60KanV7247
+open KUOS.Architecture.QiC60KanV7246
+open KUOS.Architecture.QiC60KanV7245
+open KUOS.Architecture.QiC60KanV7244
+open KUOS.Architecture.QiC60KanV7242
+open KUOS.Architecture.QiC60KanV7236
+open KUOS.Architecture.QiC60KanV7231
+open KUOS.Architecture.QiC60KanV7227
+open CategoryTheory
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+noncomputable section
+
+open KUOS.Architecture.QiC60KanV7243 KUOS.Architecture.QiC60KanV7233
+open KUOS.Architecture.QiC60KanV7238 KUOS.Architecture.QiC60KanV7230
+local notation "U" => target231
+local notation "D" => (fun n : ℕ => _root_.stdSimplex ℝ (Fin (n+1)))
+variable {n : ℕ}
+
+
+variable {m p q : ℕ} {k : ℤ}
+
+open unitInterval
+
+open KUOS.Architecture.QiC60KanV7239 KUOS.Architecture.QiC60KanV7223
+open Homeomorph
+local notation "J" => stdSimplexHomeomorphUnitInterval
+local notation "M₀" => _root_.stdSimplex.map
+
+open Topology
+
+
+
+open KUOS.Architecture.QiC60KanV7240
+local notation "B" => basis231 (X := U)
+local notation "O" => base230
+
+
+def raw277 (s : Sim231 U n) : Fn248 (Index249 n)
+  | [] => 0
+  | a::l => local249 (power242 l.length) s (a::l)
+
+theorem selectedV7277Raw (s : Sim231 U n) (l : List (Index249 n)) (e : l.length = p+1) :
+    raw277 s l = local249 (power242 p) s l := by
+  cases l with
+  | nil => simp at e
+  | cons a l =>
+    have h := Nat.succ.inj e
+    change l.length = p at h
+    subst p
+    rfl
+
+theorem selectedV7277Natural (s : Sim231 U n) (θ : Index249 m → Index249 n) :
+    intertwine249 θ 1 (raw277 (pack242 s θ)) (raw277 s) := by
+  intro l
+  rw [one_mul]
+  cases l with
+  | nil => rfl
+  | cons a l =>
+    let v := read249 a (a::l)
+    rw [← show trace249 (l.length+1) v = a::l from selectedV7251List a (a::l),
+      selectedV7250MapTrace,selectedV7277Raw _ _ (selectedV7250Trace _ _),
+      selectedV7277Raw _ _ (selectedV7250Trace _ _),selectedV7249Natural]
+
+theorem selectedV7277Closed (s : Sim231 U n) : faces248 (raw277 s) = 0 := by
+  funext l
+  match l with
+  | [] => rfl
+  | [_] => rfl
+  | a::b::l =>
+    have e := selectedV7259Vertical s (a::b::l) (show (a::b::l).length = l.length+2 from rfl) (raw277 s) (power242 l.length)
+      (fun z h => selectedV7277Raw s z h)
+    rw [e]
+    exact selectedV7242Closed _ _ _
+
+def vertical277 (s : Sim231 U n) := norm248 (raw277 s)
+
+theorem selectedV7277Norm (s : Sim231 U n) (θ : Index249 m → Index249 n) :
+    intertwine249 θ 1 (vertical277 (pack242 s θ)) (vertical277 s) :=
+  selectedV7249Norm θ 1 _ _ (selectedV7277Natural s θ)
+
+theorem selectedV7277NormClosed (s : Sim231 U n) : faces248 (vertical277 s) = 0 := by
+  have e : norm248 (0 : Fn248 (Index249 n)) = 0 := by
+    have d := selectedV7248NormSub (raw277 s) (raw277 s)
+    rwa [sub_self,sub_self] at d
+  funext l
+  match l with
+  | [] => rfl
+  | [_] => rfl
+  | a::b::l =>
+    rw [vertical277,← selectedV7248NormChain _ _ (by simp),selectedV7277Closed,e]
+
+
+abbrev Field277 := ∀ n : ℕ, Sim231 U n → Fn248 (Index249 n)
+def natural277 (F : Field277) := ∀ {m n : ℕ} (s : Sim231 U n) (θ : Index249 m → Index249 n),
+  intertwine249 θ 1 (F m (pack242 s θ)) (F n s)
+
+def read277 (F : Field277) (q : ℕ) : Co242 q :=
+  extend231 (X := U) fun s => F q s (trace249 (q+1) (ix242 q))
+
+theorem selectedV7277Read (F : Field277) (h : natural277 F) (s : Sim231 U n)
+    (l : List (Index249 n)) (e : l.length = p+1) :
+    local249 (read277 F p) s l = F n s l := by
+  let θ := fun i : Index249 p => read249 0 l i.val
+  have u := h s θ (trace249 (p+1) (ix242 p))
+  have a : trace249 (p+1) (θ ∘ ix242 p) = l := by
+    calc
+      _ = trace249 (p+1) (read249 0 l) := by
+        apply selectedV7251TraceEq
+        intro i hi
+        simp [θ,ix242,min_eq_left (by omega : i ≤ p)]
+      _ = l := by rw [← e,selectedV7251List]
+  rw [selectedV7250MapTrace,a,one_mul] at u
+  rw [local249,win242,read277,selectedV7231Basis]
+  exact u.symm
+
+def normalized277 := read277 (fun _ s => vertical277 s)
+def hom277 (p : ℕ) : Field277 := fun _ s => prism248 norm248 p (raw277 s)
+
+theorem selectedV7277Hom (p : ℕ) : natural277 (hom277 p) := by
+  intro m n s θ
+  exact selectedV7249Prism θ 1 norm248 norm248 (selectedV7249Norm θ 1)
+    p _ _ (selectedV7277Natural s θ)
+
+theorem selectedV7277Period (p : ℕ) :
+    power242 (p+1) - normalized277 (p+1) = del242 (read277 (hom277 p) p) := by
+  apply selectedV7231Ext
+  intro s
+  let y := trace249 (p+2) (ix242 (p+1))
+  have a : y.length = p+2 := selectedV7250Trace _ _
+  have b := selectedV7248Normalize (p+1) (raw277 s) y a
+  have z := selectedV7248PrismSub norm248 selectedV7248NormSub (p+1) (raw277 s) (raw277 s)
+  rw [sub_self,sub_self] at z
+  rw [selectedV7277Closed,z,Pi.zero_apply,zero_add,selectedV7277Raw s y a] at b
+  have e := selectedV7259Vertical s y a (hom277 p _ s) (read277 (hom277 p) p)
+    (fun l h => (selectedV7277Read _ (selectedV7277Hom p) s l h).symm)
+  change faces248 (prism248 norm248 p (raw277 s)) y = _ at e
+  change faces248 (prism248 norm248 p (raw277 s)) y = _ at b
+  rw [e] at b
+  unfold y at b
+  rw [selectedV7249Eval,selectedV7249Eval,selectedV7242Id,selectedV7242Id] at b
+  rw [AddMonoidHom.sub_apply,normalized277,read277,selectedV7231Basis]
+  exact b.symm
+
+theorem selectedV7277Cycle (j : ℕ) :
+    ∃ z : Ch231 U (2*j+2), boundary236 U (2*j+1) z = 0 ∧ normalized277 (2*j+2) z = 1 := by
+  have e : ∃ z : Ch231 U (2*j+2), boundary236 U (2*j+1) z = 0 ∧ power242 (2*j+2) z = 1 := by
+    cases j with
+    | zero => exact ⟨cycle276,selectedV7276Cycle,selectedV7276Value⟩
+    | succ j =>
+      obtain ⟨z,h,_⟩ := selectedV7242Generator j
+      exact ⟨z.val,z.property,h⟩
+  obtain ⟨z,d,v⟩ := e
+  refine ⟨z,d,?_⟩
+  have k := DFunLike.congr_fun (selectedV7277Period (2*j+1)) z
+  rw [AddMonoidHom.sub_apply,del242,AddMonoidHom.comp_apply,d,map_zero] at k
+  exact (sub_eq_zero.mp k).symm.trans v
+
+def period277 (j : ℕ) := (selectedV7277Cycle j).choose
+
+def test277 (A : Mark262) (j : ℕ) (x : List Bool) :=
+  pair276 A x (2*j+2) (period277 j)
+
+theorem selectedV7277Invariant (A : Mark262) (j : ℕ) : invariant273 (test277 A j) := by
+  intro l
+  have e : pair276 A (l.map Bool.not) (2*j+2) = pair276 A l (2*j+2) := by
+    apply selectedV7231Ext
+    intro s
+    have h := selectedV7249Grid Bool.not id 1 _ _ (selectedV7276Flip A s) l
+      (trace249 (2*j+3) (ix242 (2*j+2)))
+    rw [List.map_id,one_mul] at h
+    rw [pair276,pair276,selectedV7231Basis,selectedV7231Basis]
+    exact h
+  unfold test277
+  rw [e]
+
+theorem selectedV7277Boundary (A : Mark262) (j : ℕ) :
+    test277 (delta271 A) j = faces248 (test277 A j) := by
+  funext l
+  cases l with
+  | nil =>
+    have e : pair276 (delta271 A) [] (2*j+2) = 0 := by
+      apply selectedV7231Ext
+      intro s
+      rw [pair276,selectedV7231Basis]
+      rfl
+    rw [test277,e]
+    rfl
+  | cons a l =>
+    unfold test277
+    have h : boundary236 U (2*j+1) (period277 j) = 0 := (selectedV7277Cycle j).choose_spec.1
+    rw [selectedV7276Tensor A a l (2*j+1),AddMonoidHom.add_apply,AddMonoidHom.smul_apply,
+      del242,AddMonoidHom.comp_apply,h,map_zero,smul_zero,add_zero]
+    rfl
+
+def detect277 (A : Mark262) (i j : ℕ) :=
+  norm248 (test277 A j) (zig273 false (2*i+2))
+
+theorem selectedV7277Even (A : Mark262) (i j : ℕ) :
+    detect277 (delta271 A) i j = 2 * norm248 (test277 A j) (zig273 false (2*i+1)) := by
+  rw [detect277,selectedV7277Boundary,selectedV7273Even _ (selectedV7277Invariant A j)]
+
+abbrev Table277 := ℕ → ℕ → ℤ
+def positive277 (w : Table277) := (∀ q, w q 0 = 0) ∧ (∀ p, w 0 p = 0)
+def next277 (w : Table277) : Table277 := fun q => next273 (w q)
+
+def bi277 (w : Table277) (s : Sim231 U n) : Bi248 Bool (Index249 n) :=
+  fun x y => form273 (w (y.length-1)) x * vertical277 s y
+
+theorem selectedV7277Clean (w : Table277) (s : Sim231 U n) : clean248 (bi277 w s) := by
+  constructor
+  · intro l a x y
+    rw [bi277,selectedV7273Reduced,zero_mul]
+  intro l b x y
+  rw [bi277,vertical277,selectedV7248Degenerate,mul_zero]
+
+theorem selectedV7277Restrict (w : Table277) (s : Sim231 U n) (θ : Index249 m → Index249 n) :
+    intertwine249 (Prod.map id θ) 1 (cut248 (bi277 w (pack242 s θ))) (cut248 (bi277 w s)) := by
+  apply selectedV7249Cut
+  intro x y
+  rw [bi277,bi277,List.map_id,List.length_map,selectedV7277Norm s θ y,one_mul,one_mul]
+
+theorem selectedV7277Flip (w : Table277) (s : Sim231 U n) :
+    intertwine249 (Prod.map Bool.not id) 1 (cut248 (bi277 w s)) (cut248 (bi277 w s)) := by
+  apply selectedV7249Cut
+  intro x y
+  rw [bi277,bi277,List.map_id,selectedV7273Invariant,one_mul]
+
+theorem selectedV7277Scale {T : Type} (l : List T) (f g : Fn248 T) (a : ℤ)
+    (h : ∀ x : List T, x.length+1 = l.length → f x = a * g x) :
+    faces248 f l = a * faces248 g l := by
+  have z : faces248 (0 : Fn248 T) = 0 := by
+    have d := selectedV7248Minus f f
+    rwa [sub_self,sub_self] at d
+  have e := selectedV7248Faces l f 0 g a (fun x e => by rw [h x e,Pi.zero_apply,zero_add])
+  rwa [z,Pi.zero_apply,zero_add] at e
+
+theorem selectedV7277Empty (w : Table277) (h : positive277 w) (s : Sim231 U n)
+    (y : List (Index249 n)) : bi277 w s [] y = 0 := by
+  unfold bi277 form273
+  split
+  · exact zero_mul _
+  exact (congrArg (· * vertical277 s y) (h.1 _)).trans (zero_mul _)
+
+theorem selectedV7277Cut (w : Table277) (h : positive277 w) (s : Sim231 U n) :
+    faces248 (cut248 (bi277 w s)) = cut248 (bi277 (next277 w) s) := by
+  funext l
+  cases l with
+  | nil => rfl
+  | cons z l =>
+    have u := selectedV7248CutChain (bi277 w s) (fun x => mul_zero _) z l
+    rw [selectedV7277Empty w h,add_zero] at u
+    rw [← u]
+    apply selectedV7248CutEq
+    intro a x b y _
+    have v : faces248 (bi277 w s (a::x)) (b::y) = 0 := by
+      rw [selectedV7277Scale _ _ (vertical277 s) (form273 (w (y.length-1)) (a::x)) (by
+        intro r e
+        have d : r.length = y.length := Nat.succ.inj e
+        rw [bi277,d]),selectedV7277NormClosed,Pi.zero_apply,mul_zero]
+    rw [tensor248,v,mul_zero,add_zero,selectedV7277Scale _ _ (form273 (w y.length))
+      (vertical277 s (b::y)) (by intro r _; rw [bi277,List.length_cons,Nat.add_sub_cancel,mul_comm])]
+    cases x with
+    | nil =>
+      have e : form273 (w y.length) [] = 0 := by
+        unfold form273
+        split
+        · rfl
+        exact h.1 _
+      rw [faces248,e,faces248,sub_zero,mul_zero,bi277]
+      exact (zero_mul _).symm
+    | cons d x =>
+      rw [selectedV7273Differential _ _ (by simp),mul_comm,bi277,List.length_cons,
+        Nat.add_sub_cancel]
+      rfl
+
+local notation "V₃" => _root_.stdSimplex.vertex
+def word277 (n : ℕ) (b : Labels252) :=
+  trace249 (n+1) (fun i => (b i,ix242 n i))
+
+def mix277 (w : Table277) : Mark262 := fun n s g b =>
+  cut248 (bi277 w s) (word277 n (code273 (selectedV7272Lift g).choose b))
+
+theorem selectedV7277Complement (w : Table277) (s : Sim231 U n) (b : Labels252) :
+    cut248 (bi277 w s) (word277 n (Bool.not ∘ b)) = cut248 (bi277 w s) (word277 n b) := by
+  have e := selectedV7277Flip w s (word277 n b)
+  rw [word277,selectedV7250MapTrace,one_mul] at e
+  exact e
+
+theorem selectedV7277Lift (w : Table277) (s : Sim231 U n)
+    (g : C(D n,Real252)) (b : Labels252) (L : C(D n,Up272))
+    (p : ∀ z, down272 (L z) = g z) :
+    mix277 w n s g b = cut248 (bi277 w s) (word277 n (code273 L b)) := by
+  let A := (selectedV7272Lift g).choose
+  have q (z) : down272 (A z) = down272 (L z) :=
+    ((selectedV7272Lift g).choose_spec z).trans (p z).symm
+  let o := center251 n
+  change cut248 (bi277 w s) (word277 n (code273 A b)) = _
+  rcases (selectedV7272Fibers _ _).mp (q o) with e|e
+  · have r : ⇑A = ⇑L := selectedV7272Double.eq_of_comp_eq A.continuous L.continuous (funext q) o e
+    rw [show A = L from DFunLike.coe_injective r]
+  have v (z) : down272 (A z) = down272 (flip272 (L z)) :=
+    (q z).trans ((selectedV7272Fibers _ _).mpr (Or.inr (selectedV7272Involutive _).symm))
+  have r : ⇑A = flip272 ∘ L := selectedV7272Double.eq_of_comp_eq A.continuous
+    (selectedV7272Turn.comp L.continuous) (funext v) o e
+  have d : code273 A b = Bool.not ∘ code273 L b := by
+    funext i
+    unfold code273
+    rw [r]
+    simp only [Function.comp_apply,selectedV7272Bit]
+    cases b i <;> cases bit272 (L (V₃ (ix242 n i))) <;> rfl
+  rw [d,selectedV7277Complement]
+
+theorem selectedV7277Chain (w : Table277) (h : positive277 w) :
+    delta271 (mix277 w) = mix277 (next277 w) := by
+  funext j s g b
+  cases j with
+  | zero =>
+    change (0 : ℤ) = cut248 (bi277 (next277 w) s) (word277 0 _)
+    rw [← selectedV7277Cut w h]
+    rfl
+  | succ j =>
+    obtain ⟨L,p⟩ := selectedV7272Lift g
+    rw [selectedV7277Lift _ _ _ _ L p,← selectedV7277Cut w h,word277,selectedV7249Alt]
+    change diff262 (mix277 w) s g b = _
+    apply selectedV7242Eq
+    intro i _
+    rw [selectedV7277Lift w _ _ _ (L.comp (face262 j i)) (fun _ => p _)]
+    have u := selectedV7277Restrict w s (skip263 j i)
+      (word277 j (code273 (L.comp (face262 j i)) (b ∘ skip242 i)))
+    rw [one_mul] at u
+    refine u.symm.trans ?_
+    rw [word277,selectedV7250MapTrace]
+    apply congrArg (cut248 (bi277 w s))
+    apply selectedV7251TraceEq
+    intro k hk
+    have e : ix242 j k = ⟨k,hk⟩ := Fin.ext (min_eq_left (by omega))
+    refine Prod.ext ?_ ?_
+    · change (bit272 (L (M₀ (skip263 j i) (V₃ (ix242 j k)))) ^^ b (skip242 i k)) =
+        (bit272 (L (V₃ (ix242 (j+1) (skip242 i k)))) ^^ b (skip242 i k))
+      rw [e,_root_.stdSimplex.map_vertex]
+      rfl
+    change skip263 j i (ix242 j k) = _
+    rw [e]
+    rfl
+
+theorem selectedV7277Cell (w : Table277) (s : Sim231 U n) (b : Labels252) :
+    mix277 w n s (cell262 _ b) (fun _ => false) = cut248 (bi277 w s) (word277 n b) := by
+  let L : C(D n,Up272) := ⟨chart272 n b,selectedV7272Continuous n b⟩
+  rw [selectedV7277Lift w _ _ _ L (selectedV7272Chart n b)]
+  have e : word277 n (code273 L (fun _ => false)) =
+      word277 n (fun i => bit272 (point273 false) ^^ b i) := by
+    unfold word277
+    apply selectedV7251TraceEq
+    intro i hi
+    apply Prod.ext _ rfl
+    change (bit272 (chart272 n b (V₃ (ix242 n i))) ^^ false) = _
+    rw [Bool.xor_false,selectedV7273Vertex,selectedV7273Bit,
+      show (ix242 n i).val = i from min_eq_left (by omega)]
+  rw [e]
+  cases bit272 (point273 false) with
+  | false => simp
+  | true =>
+    have k : (fun i => true ^^ b i) = Bool.not ∘ b := by
+      funext i; cases e : b i <;> simp [e]
+    rw [k,selectedV7277Complement]
+
+
+theorem selectedV7277Probe (w : Table277) (s : Sim231 U n) :
+    probe276 (mix277 w) s = cut248 (bi277 w s) := by
+  funext l
+  cases l with
+  | nil => rfl
+  | cons a l =>
+    let v := read249 a (a::l)
+    let θ := fun i : Index249 l.length => (v i.val).2
+    have e := selectedV7277Restrict w s θ (word277 l.length (fun i => (v i).1))
+    have u : (word277 l.length (fun i => (v i).1)).map (Prod.map id θ) = a::l := by
+      rw [word277,selectedV7250MapTrace]
+      refine Eq.trans ?_ (selectedV7251List a (a::l))
+      apply selectedV7251TraceEq
+      intro i hi
+      change ((v i).1,(v (min i l.length)).2) = v i
+      rw [min_eq_left (by simp at hi; omega)]
+    rw [u,one_mul] at e
+    rw [probe276,selectedV7277Cell]
+    exact e.symm
+
+theorem selectedV7277Pair (w : Table277) (hw : positive277 w) (x : List Bool) (q : ℕ) :
+    pair276 (mix277 w) x q = form273 (w q) x • normalized277 q := by
+  apply selectedV7231Ext
+  intro s
+  rw [pair276,selectedV7231Basis,selectedV7277Probe,AddMonoidHom.smul_apply,
+    zsmul_eq_mul,Int.cast_id,normalized277,read277,selectedV7231Basis]
+  cases x with
+  | nil =>
+    change (0 : ℤ) = _
+    have h : form273 (w q) [] = 0 := by
+      unfold form273
+      split
+      · rfl
+      exact hw.1 _
+    rw [h,zero_mul]
+  | cons a x =>
+    have e : bi277 w s (a::x) (trace249 (q+1) (ix242 q)) =
+        form273 (w q) (a::x) * vertical277 s (trace249 (q+1) (ix242 q)) := by
+      rw [bi277,selectedV7250Trace,Nat.add_sub_cancel]
+    rw [← e,trace249,selectedV7248Reverse _ (selectedV7277Clean w s)]
+
+theorem selectedV7277Test (w : Table277) (h : positive277 w) (j : ℕ) :
+    test277 (mix277 w) j = form273 (w (2*j+2)) := by
+  funext x
+  have e : normalized277 (2*j+2) (period277 j) = 1 := (selectedV7277Cycle j).choose_spec.2
+  rw [test277,selectedV7277Pair w h,AddMonoidHom.smul_apply,zsmul_eq_mul,Int.cast_id,e,mul_one]
+
+theorem selectedV7277Detect (w : Table277) (h : positive277 w) (i j : ℕ) :
+    detect277 (mix277 w) i j = w (2*j+2) (2*i+2) := by
+  rw [detect277,selectedV7277Test w h,selectedV7248Reduced _ (selectedV7273Reduced _),
+    selectedV7273Form]
+#print axioms selectedV7277Raw
+#print axioms selectedV7277Natural
+#print axioms selectedV7277Closed
+#print axioms selectedV7277Norm
+#print axioms selectedV7277NormClosed
+#print axioms selectedV7277Read
+#print axioms selectedV7277Hom
+#print axioms selectedV7277Period
+#print axioms selectedV7277Cycle
+#print axioms selectedV7277Invariant
+#print axioms selectedV7277Boundary
+#print axioms selectedV7277Even
+#print axioms selectedV7277Clean
+#print axioms selectedV7277Restrict
+#print axioms selectedV7277Flip
+#print axioms selectedV7277Scale
+#print axioms selectedV7277Empty
+#print axioms selectedV7277Cut
+#print axioms selectedV7277Complement
+#print axioms selectedV7277Lift
+#print axioms selectedV7277Chain
+#print axioms selectedV7277Cell
+#print axioms selectedV7277Probe
+#print axioms selectedV7277Pair
+#print axioms selectedV7277Test
+#print axioms selectedV7277Detect
+end
+end KUOS.Architecture.QiC60KanV7277
