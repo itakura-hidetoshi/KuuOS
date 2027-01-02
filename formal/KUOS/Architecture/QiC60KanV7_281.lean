@@ -1,0 +1,343 @@
+import KUOS.Architecture.QiC60KanV7_280
+
+/-! Vertical period contraction and horizontal obstruction classes.
+Copyright Hidetoshi Itakura / 板倉英俊. Apache-2.0. -/
+namespace KUOS.Architecture.QiC60KanV7281
+open KUOS.Architecture.QiC60KanV7280
+open KUOS.Architecture.QiC60KanV7279
+open KUOS.Architecture.QiC60KanV7278
+open KUOS.Architecture.QiC60KanV7277
+open KUOS.Architecture.QiC60KanV7276
+open KUOS.Architecture.QiC60KanV7275
+open KUOS.Architecture.QiC60KanV7274
+open KUOS.Architecture.QiC60KanV7273
+open KUOS.Architecture.QiC60KanV7272
+open KUOS.Architecture.QiC60KanV7271
+open KUOS.Architecture.QiC60KanV7270
+open KUOS.Architecture.QiC60KanV7269
+open KUOS.Architecture.QiC60KanV7268
+open KUOS.Architecture.QiC60KanV7267
+open KUOS.Architecture.QiC60KanV7266
+open KUOS.Architecture.QiC60KanV7265
+open KUOS.Architecture.QiC60KanV7264
+open KUOS.Architecture.QiC60KanV7263
+open KUOS.Architecture.QiC60KanV7262
+open KUOS.Architecture.QiC60KanV7261
+open KUOS.Architecture.QiC60KanV7260
+open KUOS.Architecture.QiC60KanV7259
+open KUOS.Architecture.QiC60KanV7258
+open KUOS.Architecture.QiC60KanV7257
+open KUOS.Architecture.QiC60KanV7256
+open KUOS.Architecture.QiC60KanV7255
+open KUOS.Architecture.QiC60KanV7254
+open KUOS.Architecture.QiC60KanV7253
+open KUOS.Architecture.QiC60KanV7252
+open KUOS.Architecture.QiC60KanV7251
+open KUOS.Architecture.QiC60KanV7250
+open KUOS.Architecture.QiC60KanV7249
+open KUOS.Architecture.QiC60KanV7248
+open KUOS.Architecture.QiC60KanV7247
+open KUOS.Architecture.QiC60KanV7246
+open KUOS.Architecture.QiC60KanV7245
+open KUOS.Architecture.QiC60KanV7244
+open KUOS.Architecture.QiC60KanV7242
+open KUOS.Architecture.QiC60KanV7236
+open KUOS.Architecture.QiC60KanV7231
+open KUOS.Architecture.QiC60KanV7227
+open CategoryTheory
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+noncomputable section
+
+open KUOS.Architecture.QiC60KanV7243 KUOS.Architecture.QiC60KanV7233
+open KUOS.Architecture.QiC60KanV7238 KUOS.Architecture.QiC60KanV7230
+local notation "U" => target231
+local notation "D" => (fun n : ℕ => _root_.stdSimplex ℝ (Fin (n+1)))
+variable {n : ℕ}
+
+
+open unitInterval
+open KUOS.Architecture.QiC60KanV7240
+
+
+local notation "Y₉" => Above272 U
+local notation "B₉" => basis231 (X := Y₉)
+
+
+variable {m p : ℕ} {T S : Type}
+
+
+open KUOS.Architecture.QiC60KanV7235
+local notation "B" => basis231 (X := U)
+local notation "C₈" => Ch231 U
+local notation "bd" => boundary236 U
+
+def cycle281 : (n : ℕ) → C₈ n
+  | 0 => B root235
+  | 1 => 0
+  | k+2 => if h : k = 2*(k/2) then h.symm ▸ period277 (k/2) else 0
+
+theorem selectedV7281Even (k : ℕ) : cycle281 (2*k+2) = period277 k := by
+  have a : (2*k)/2 = k := by omega
+  have e (i : ℕ) (u : i = k) (v : 2*k = 2*i) :
+      (v.symm ▸ period277 i : C₈ (2*k+2)) = period277 k := by
+    subst i
+    rfl
+  rw [cycle281,dif_pos (by omega)]
+  exact e _ a _
+
+theorem selectedV7281Odd (k : ℕ) : cycle281 (2*k+1) = 0 := by
+  cases k with
+  | zero => rfl
+  | succ j =>
+    rw [show 2*(j+1)+1 = (2*j+1)+2 by omega,cycle281,dif_neg (by omega)]
+
+theorem selectedV7281Parity (n : ℕ) : (∃ k, n = 2*k) ∨ ∃ k, n = 2*k+1 := by
+  by_cases h : n % 2 = 0
+  · exact Or.inl ⟨n/2,by omega⟩
+  exact Or.inr ⟨n/2,by omega⟩
+
+theorem selectedV7281Cycle (n : ℕ) : bd n (cycle281 (n+1)) = 0 := by
+  rcases selectedV7281Parity n with ⟨k,rfl⟩|⟨k,rfl⟩
+  · rw [selectedV7281Odd,map_zero]
+  change bd (2*k+1) (cycle281 (2*k+2)) = 0
+  rw [selectedV7281Even]
+  exact (selectedV7277Cycle k).choose_spec.1
+
+theorem selectedV7281Value (k : ℕ) : power242 (2*k) (cycle281 (2*k)) = 1 := by
+  cases k with
+  | zero =>
+    change power242 0 (B root235) = 1
+    rw [power242,form242,read242,selectedV7231Basis]
+    rfl
+  | succ k =>
+    rw [show 2*(k+1) = 2*k+2 by omega,selectedV7281Even]
+    have h := DFunLike.congr_fun (selectedV7277Period (2*k+1)) (period277 k)
+    have e : bd (2*k+1) (period277 k) = 0 := (selectedV7277Cycle k).choose_spec.1
+    rw [AddMonoidHom.sub_apply,del242,AddMonoidHom.comp_apply,e,map_zero] at h
+    exact (sub_eq_zero.mp h).trans (selectedV7277Cycle k).choose_spec.2
+
+theorem selectedV7281Zero (k : ℕ) (x : C₈ (2*k+1)) : power242 (2*k+1) x = 0 := by
+  have e : power242 (2*k+1) = 0 := by
+    apply selectedV7231Ext
+    intro s
+    rw [power242,form242,read242,selectedV7231Basis,selectedV7242OddRep]
+    rfl
+  rw [e]
+  rfl
+
+def proj281 (n : ℕ) : C₈ n →+ C₈ n := form242 n (cycle281 n)
+
+theorem selectedV7281Project (x : C₈ n) : power242 n (proj281 n x) = power242 n x := by
+  rcases selectedV7281Parity n with ⟨k,rfl⟩|⟨k,rfl⟩
+  · rw [proj281,selectedV7242Scalar,map_zsmul,selectedV7281Value,zsmul_eq_mul,Int.cast_id,mul_one]
+  rw [selectedV7281Zero,selectedV7281Zero]
+
+theorem selectedV7281Boundary (x : C₈ (n+1)) :
+    bd n (proj281 (n+1) x) = 0 ∧ proj281 n (bd n x) = 0 := by
+  exact ⟨by rw [proj281,selectedV7242Scalar,map_zsmul,selectedV7281Cycle,smul_zero],
+    selectedV7242Closed _ _ _⟩
+
+def closed281 : (n : ℕ) → C₈ n → Prop
+  | 0,_ => True
+  | n+1,x => bd n x = 0
+
+theorem selectedV7281Test {G : Type} [AddCommGroup G] (x : C₈ n) (a : closed281 n x)
+    (h : power242 n x = 0) (W : C₈ n →+ G) (w : ∀ y, W (bd n y) = 0) : W x = 0 := by
+  match n with
+  | 0 =>
+    rw [selectedV7242LowZero W w,selectedV7242Scalar,h,zero_smul]
+  | 1 =>
+    change bd 0 x = 0 at a
+    rw [selectedV7242LowOne W w,AddMonoidHom.comp_apply,a,map_zero]
+  | j+2 =>
+    change bd (j+1) x = 0 at a
+    obtain ⟨z,P,e⟩ := selectedV7242Universal j W w
+    rw [e,h,a,zero_smul,map_zero,add_zero]
+
+theorem selectedV7281Exact (x : C₈ n) (a : closed281 n x) (h : power242 n x = 0) :
+    ∃ y, bd n y = x := by
+  let W := QuotientAddGroup.mk' (bd n).range
+  have w : ∀ y, W (bd n y) = 0 := fun y =>
+    (QuotientAddGroup.eq_zero_iff _).mpr ⟨y,rfl⟩
+  suffices W x = 0 from (QuotientAddGroup.eq_zero_iff _).mp this
+  exact selectedV7281Test x a h W w
+
+open Classical in
+def fill281 (n : ℕ) (x : C₈ n) : C₈ (n+1) :=
+  if h : ∃ y, bd n y = x then h.choose else 0
+
+def lift281 (n : ℕ) (f : C₈ n →+ C₈ n) : C₈ n →+ C₈ (n+1) :=
+  extend231 (X := U) fun s =>
+    fill281 n (f (B s)) - proj281 (n+1) (fill281 n (f (B s)))
+
+theorem selectedV7281Lift (f : C₈ n →+ C₈ n)
+    (h : ∀ x, closed281 n (f x) ∧ power242 n (f x) = 0) :
+    (bd n).comp (lift281 n f) = f ∧ (power242 (n+1)).comp (lift281 n f) = 0 := by
+  constructor
+  · apply selectedV7231Ext
+    intro s
+    have u := selectedV7281Exact _ (h (B s)).1 (h (B s)).2
+    rw [AddMonoidHom.comp_apply,lift281,selectedV7231Basis,map_sub,
+      (selectedV7281Boundary _).1,sub_zero,fill281,dif_pos u]
+    exact u.choose_spec
+  apply selectedV7231Ext
+  intro s
+  rw [AddMonoidHom.comp_apply,lift281,selectedV7231Basis,map_sub,selectedV7281Project,sub_self]
+  rfl
+
+def hom281 : (n : ℕ) → C₈ n →+ C₈ (n+1)
+  | 0 => lift281 0 (AddMonoidHom.id _ - proj281 0)
+  | n+1 => lift281 (n+1) (AddMonoidHom.id _ - proj281 (n+1) - (hom281 n).comp (bd n))
+
+def back281 : (n : ℕ) → C₈ n →+ C₈ n
+  | 0 => 0
+  | n+1 => (hom281 n).comp (bd n)
+
+theorem selectedV7281Hom (n : ℕ) :
+    (∀ x, bd n (hom281 n x) = x - proj281 n x - back281 n x) ∧
+    ∀ x, power242 (n+1) (hom281 n x) = 0 := by
+  induction n with
+  | zero =>
+    have h := selectedV7281Lift (n := 0) (AddMonoidHom.id _ - proj281 0)
+      (fun x => ⟨trivial,by rw [AddMonoidHom.sub_apply,AddMonoidHom.id_apply,map_sub,
+        selectedV7281Project,sub_self]⟩)
+    exact ⟨fun x => by rw [back281,AddMonoidHom.zero_apply,sub_zero]; exact DFunLike.congr_fun h.1 x,
+      fun x => DFunLike.congr_fun h.2 x⟩
+  | succ n ih =>
+    let f := AddMonoidHom.id _ - proj281 (n+1) - (hom281 n).comp (bd n)
+    have z (x : C₈ (n+1)) : back281 n (bd n x) = 0 := by
+      cases n with
+      | zero => rfl
+      | succ j => rw [back281,AddMonoidHom.comp_apply,selectedV7236Complex,map_zero]
+    have u := selectedV7281Lift f (by
+      intro x
+      change closed281 (n+1) (x - proj281 (n+1) x - hom281 n (bd n x)) ∧
+        power242 (n+1) (x - proj281 (n+1) x - hom281 n (bd n x)) = 0
+      constructor
+      · rw [closed281,map_sub,map_sub,(selectedV7281Boundary _).1,ih.1,
+          (selectedV7281Boundary _).2,z,sub_zero,sub_zero,sub_self]
+      rw [map_sub,map_sub,selectedV7281Project,ih.2,sub_self,sub_zero])
+    exact ⟨fun x => DFunLike.congr_fun u.1 x,fun x => DFunLike.congr_fun u.2 x⟩
+
+
+abbrev Row281 := ∀ n : ℕ, C(D n,Real252) → List (Index249 n) → All257 U
+def glue281 (F : Row281) :=
+  (∀ n g, F n g [] = 0) ∧ ∀ {m n : ℕ} (g : C(D n,Real252)) (u : Index249 m → Index249 n) x,
+    F n g (x.map u) = F m (g.comp (map279 u)) x
+
+def inflate281 (a b : ℕ) (h : a ≤ b) (i : Index249 a) : Index249 b := ⟨i.val,by omega⟩
+def shrink281 (a b : ℕ) (i : Index249 b) := ix242 a i.val
+
+def model281 (g : C(D n,Real252)) (s : Sim231 U m) :
+    Model280 (Index249 n × Index249 m) (n+m) :=
+  ⟨pack242 s (shrink281 m (n+m)),g.comp (map279 (shrink281 n (n+m))),
+    inflate281 n (n+m) (by omega) ∘ Prod.fst,inflate281 m (n+m) (by omega) ∘ Prod.snd,
+    fun _ => false⟩
+
+theorem selectedV7281Cancel (a b : ℕ) (h : a ≤ b) :
+    shrink281 a b ∘ inflate281 a b h = id := by
+  funext i
+  exact Fin.ext (min_eq_left (by omega))
+
+theorem selectedV7281Eval (A : Finite275) (g : C(D n,Real252)) (s : Sim231 U m)
+    (x : Index249 p → Index249 n × Index249 m) :
+    eval280 A (model281 g s) x =
+      A p (pack242 s (Prod.snd ∘ x)) (g.comp (map279 (Prod.fst ∘ x))) (fun _ => false) := by
+  change A p ((s.comp (map279 (shrink281 m (n+m)))).comp
+    (map279 ((inflate281 m (n+m) (by omega) ∘ Prod.snd) ∘ x)))
+    ((g.comp (map279 (shrink281 n (n+m)))).comp
+    (map279 ((inflate281 n (n+m) (by omega) ∘ Prod.fst) ∘ x))) (fun _ => false) = _
+  have t {a b : ℕ} (h : a ≤ b) (v : Index249 p → Index249 a) :
+      (map279 (shrink281 a b)).comp (map279 (inflate281 a b h ∘ v)) = map279 v := by
+    rw [← selectedV7280Map,← Function.comp_assoc,selectedV7281Cancel]
+    rfl
+  rw [Function.comp_assoc (inflate281 m _ _),Function.comp_assoc (inflate281 n _ _),
+    ContinuousMap.comp_assoc,ContinuousMap.comp_assoc g,t,t]
+  rfl
+
+variable {q : ℕ}
+theorem selectedV7281Natural (A : Finite275) (g : C(D n,Real252)) (s : Sim231 U m)
+    (u : Index249 p → Index249 n) (v : Index249 q → Index249 m) :
+    intertwine249 (Prod.map u v) 1
+      (word280 A (model281 (g.comp (map279 u)) (pack242 s v))) (word280 A (model281 g s)) := by
+  intro l
+  rw [one_mul]
+  cases l with
+  | nil => rfl
+  | cons a l =>
+    let x := read249 a (a::l)
+    have h : trace249 (l.length+1) x = a::l := selectedV7251List a (a::l)
+    rw [← h,selectedV7250MapTrace,selectedV7280Trace,selectedV7280Trace,
+      selectedV7281Eval,selectedV7281Eval]
+    let y := fun i : Index249 l.length => x i.val
+    change A l.length (s.comp (map279 (v ∘ (Prod.snd ∘ y))))
+      (g.comp (map279 (u ∘ (Prod.fst ∘ y)))) (fun _ => false) = _
+    rw [selectedV7280Map v,selectedV7280Map u]
+    rfl
+
+theorem selectedV7281Square (A : Finite275) (g : C(D n,Real252)) (s : Sim231 U n) :
+    word280 A (model281 g s) = word280 A (split280 s g (fun _ => false)) := by
+  funext l
+  cases l with
+  | nil => rfl
+  | cons a l =>
+    rw [word280,selectedV7281Eval]
+    rfl
+
+def grid281 (A : Finite275) (g : C(D n,Real252)) (x : List (Index249 n)) : Field277 :=
+  fun _ s y => grid248 x y (word280 A (model281 g s))
+def rows281 (A : Finite275) : Row281 := fun _ g x => read277 (grid281 A g x)
+
+theorem selectedV7281Id (n : ℕ) : map279 (id : Index249 n → Index249 n) = ContinuousMap.id _ :=
+  ContinuousMap.ext fun z => _root_.stdSimplex.map_id_apply z
+
+theorem selectedV7281Glue (A : Finite275) : glue281 (rows281 A) := by
+  constructor
+  · intro n g
+    funext j
+    apply selectedV7231Ext
+    intro s
+    rw [rows281,read277,selectedV7231Basis]
+    rfl
+  intro m n g u x
+  funext j
+  apply selectedV7231Ext
+  intro s
+  have e := selectedV7249Grid u id 1 _ _ (selectedV7281Natural A g s u id) x (spine279 j)
+  have h : pack242 s id = s := by
+    change s.comp (map279 (id : Index249 j → Index249 j)) = _
+    rw [selectedV7281Id]
+    rfl
+  rw [List.map_id,one_mul,h] at e
+  simp only [rows281,read277,selectedV7231Basis]
+  exact e
+
+theorem selectedV7281Grid (A : Finite275) (g : C(D n,Real252)) (x : List (Index249 n)) :
+    natural277 (grid281 A g x) := by
+  intro j k s v y
+  have e := selectedV7249Grid id v 1 _ _ (selectedV7281Natural A g s id v) x y
+  rw [List.map_id,selectedV7281Id] at e
+  exact e
+
+#print axioms selectedV7281Even
+#print axioms selectedV7281Odd
+#print axioms selectedV7281Parity
+#print axioms selectedV7281Cycle
+#print axioms selectedV7281Value
+#print axioms selectedV7281Zero
+#print axioms selectedV7281Project
+#print axioms selectedV7281Boundary
+#print axioms selectedV7281Test
+#print axioms selectedV7281Exact
+#print axioms selectedV7281Lift
+#print axioms selectedV7281Hom
+#print axioms selectedV7281Cancel
+#print axioms selectedV7281Eval
+#print axioms selectedV7281Natural
+#print axioms selectedV7281Square
+#print axioms selectedV7281Id
+#print axioms selectedV7281Glue
+#print axioms selectedV7281Grid
+end
+end KUOS.Architecture.QiC60KanV7281
